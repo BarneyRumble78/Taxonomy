@@ -15,6 +15,7 @@ with status "proposed" (R15); nothing here is verified.
 
     python3 taxonomy.py connect-all "customers arrive at random and wait for a free server"
     python3 taxonomy.py connect-all "..." --sig '{"task":["predict"]}' --home BU --away
+    python3 taxonomy.py connect-all "..." --abstract        # a model restates the problem abstractly first
 """
 import argparse
 import json
@@ -231,6 +232,19 @@ def connect_all(text="", signature=None, home=None, away=False, top=12, per_fiel
             "note": "Leads only. Cards and cores are drafts; check each tool's conditions before use."}
 
 
+def connect_abstract(text, llm, model_name="unknown", **options):
+    """Restate the problem abstractly with a model, then search on the restatement and its signature.
+
+    The original wording is not used for matching. The result carries the restatement under "framed".
+    """
+    import abstract as abstraction
+    framed = abstraction.abstract(text, llm, model_name=model_name)
+    out = connect_all(framed["search_text"], framed["signature"] or None, **options)
+    out["kind"], out["original"], out["framed"] = "connect-all-abstract", text, framed
+    out["note"] = "Searched on a model's abstract restatement, not the original wording. " + out["note"]
+    return out
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="connect-all", description=__doc__.split("\n")[0])
     parser.add_argument("text", nargs="?", default="", help="the problem in plain words")
@@ -240,18 +254,31 @@ def main(argv=None):
     parser.add_argument("--top", type=int, default=12)
     parser.add_argument("--per-field", type=int, default=3)
     parser.add_argument("--brief", action="store_true", help="print a short table, not JSON")
+    parser.add_argument("--abstract", action="store_true",
+                        help="first restate the problem abstractly with the local model, then search on that")
     args = parser.parse_args(argv)
     try:
         signature = json.loads(args.sig) if args.sig else None
         if signature is not None and not isinstance(signature, dict):
             raise RosettaError("--sig must be a JSON object")
         graph = rosetta.Graph() if args.home else None
-        out = connect_all(args.text, signature, home=args.home, away=args.away, top=args.top,
-                          per_field=args.per_field, graph=graph)
+        options = {"home": args.home, "away": args.away, "top": args.top, "per_field": args.per_field, "graph": graph}
+        if args.abstract:
+            from llm import LLMError, get_llm
+            llm = get_llm()
+            try:
+                out = connect_abstract(args.text, llm, model_name=getattr(llm, "model", type(llm).__name__), **options)
+            except LLMError as error:
+                raise RosettaError(f"model call failed: {error}") from error
+        else:
+            out = connect_all(args.text, signature, **options)
     except (RosettaError, ValueError) as error:
         print(f"connect-all: {error}", file=sys.stderr)
         return 2
     if args.brief:
+        if "framed" in out:
+            print(f"restated as: {out['framed']['abstract']}")
+            print(f"signature: {json.dumps(out['framed']['signature'])}  carried-over words: {out['framed']['carried_over_share']:.0%}")
         print(f"{out['cards_matched']} of {out['cards_searched']} cards matched; fields: {', '.join(out['fields_in_candidates'])}")
         for item in out["candidates"]:
             tools = "; ".join(tool["name"] for tool in item["tools"][:3])

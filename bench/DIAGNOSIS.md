@@ -92,3 +92,42 @@ The prompt asked for method names and the leads were a list of method names. The
   A stricter or more lenient reading moves each total by two or three.
 - **Fitted to this set.** Every recommendation above comes from looking at these 50 problems.
 - **The 58-core system.** The 30 cores added later were not used.
+
+---
+
+# Follow-up: the abstraction step, measured
+
+1 December 2026. Code: `engine/v3/abstract.py`, `bench/abstract_dev.py`. Restatements logged in `bench/runs/abstractions.json`.
+
+**A development measurement on a set that has been read in full. Not evidence.** Run on the 88-core system.
+
+## What was tried
+A local model (`qwen3.6:27b`, temperature 0, seed 1) restated each of the 50 problems with its subject removed and gave a signature.
+Connect then searched on the restatement and signature instead of the original wording.
+
+## Result
+
+**The restatements were good. Retrieval did not measurably improve.**
+
+| Measure | Original wording | Abstract restatement | Exact McNemar p |
+|---|---|---|---|
+| A card of the right mathematics class in the top 8 | 5/29 | 7/29 | 0.73 |
+| A core of the right mathematics class in the top 6 | 15/29 | 14/29 | 1.00 |
+| A lead matching the answer in the model's context (word rule) | 12/50 | 14/50 | 0.75 |
+| Mean share of the top 8 cards from a source field | 0.19 | 0.23 | n/a |
+
+- All 50 restatements parsed. The median restatement kept 25% of the original's content words. Five kept more than half and were flagged.
+- Example. The option-pricing problem became: "Determine the unique valuation of a contingent claim on a stochastic process when the underlying probability measure is not uniquely specified by observable data."
+- Each measure moved by two problems or fewer. None is distinguishable from no change.
+
+## Reading
+
+Removing the subject words was necessary but not sufficient. The search still matches on shared words, now between an abstract restatement and the cards.
+The restatement says "contingent claim on a stochastic process"; the card that holds the answer says "heat equation". They share no words.
+
+So the remaining fault is the matcher, not the wording of the query. Two things would address it:
+1. **Match on meaning.** Embed the restatement and each card's "solves" lines, and rank by similarity. The repository already uses a local embedding model that costs nothing.
+2. **Richer card signatures.** Cards average 1.6 signature facets, and 72 distinct values across 2,205 cards. That is too coarse to separate them.
+
+The measures here are also crude: the word rule under-counts, as shown above, and a two-digit mathematics class is a blunt target.
+A real effect of a few problems could be hidden. A large one could not.
