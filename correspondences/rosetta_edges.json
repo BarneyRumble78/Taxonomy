@@ -2492,6 +2492,66 @@
    }
   },
   {
+   "id": "CE-0dc275f498",
+   "source": "BI",
+   "target": "MD",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "patches",
+      "target": "treatments",
+      "note": "arms"
+     },
+     {
+      "source": "energy gained",
+      "target": "patient outcome",
+      "note": "reward"
+     },
+     {
+      "source": "the animal's choice rule",
+      "target": "the allocation rule",
+      "note": "rule"
+     },
+     {
+      "source": "energy forgone",
+      "target": "patients given the inferior treatment",
+      "note": "regret"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Foraging among food patches",
+      "target": "Response-adaptive clinical trial"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [
+    "Only the chosen option's reward is seen."
+   ],
+   "breaks_where": [
+    "Each option's rewards are independent draws from a fixed distribution. (BI: n; MD: ~)",
+    "Rewards are bounded. (BI: ~; MD: ~)",
+    "The number of options is finite and small beside the number of rounds. (BI: ~; MD: ~)",
+    "BI: Patches deplete as they are used.",
+    "BI: No evidence shows animals follow any optimal rule.",
+    "MD: Outcomes arrive late, so allocation lags behind the evidence.",
+    "MD: Patient mix drifts over the trial."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Trading exploration against exploitation",
+    "group": "RC-explore-exploit",
+    "note": "Both cells bind RC-explore-exploit (mathematics node MSC:62Lxx). Also linked through RC-search-by-halving.",
+    "locators": []
+   }
+  },
+  {
    "id": "CE-0de03a2191",
    "source": "CS",
    "target": "EC.O.A3.1",
@@ -4637,55 +4697,53 @@
    "mapping": {
     "objects": [
      {
-      "source": "customers or sessions",
-      "target": "households, firms or villages",
-      "note": "units"
+      "source": "partition or the travelling salesman problem",
+      "target": "set packing",
+      "note": "known"
      },
      {
-      "source": "a new design, price or message",
-      "target": "a transfer, price or rule",
-      "note": "intervention"
+      "source": "the firm's scheduling problem",
+      "target": "choosing the best set of bundle bids",
+      "note": "target"
      },
      {
-      "source": "the current version",
-      "target": "no change",
-      "note": "comparison"
+      "source": "a textbook reduction",
+      "target": "bids as sets",
+      "note": "translation"
      },
      {
-      "source": "conversion or revenue",
-      "target": "consumption, income or take-up",
-      "note": "outcome"
+      "source": "no exact fast planner",
+      "target": "no fast exact clearing rule",
+      "note": "consequence"
      }
     ],
     "methods": [
      {
-      "source": "A/B testing",
-      "target": "Randomised field experiment"
+      "source": "Scheduling, routing and timetabling",
+      "target": "Winner determination in combinatorial auctions"
      }
     ],
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
+    "The known problem is NP-hard.",
+    "The translation runs in polynomial time and preserves yes and no answers."
    ],
    "breaks_where": [
-    "One unit's treatment does not change another unit's outcome. (BU: ~; EC: ~)",
-    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (BU: y; EC: ~)",
-    "The units studied resemble the units the conclusion is applied to. (BU: ~; EC: n)",
-    "BU: Short tests miss long-run effects on loyalty.",
-    "BU: Running many tests and stopping early inflates false positives.",
-    "BU: Marketplaces violate a2 because buyers and sellers interact.",
-    "EC: A programme run at scale changes prices, which a small trial cannot show.",
-    "EC: Results from one setting transfer poorly to another."
+    "An exact answer is required for every case. (BU: ~; EC: ~)",
+    "Cost is measured on the worst case as size grows. (BU: ~; EC: ~)",
+    "BU: Good answers, not best ones, are needed, and heuristics give them.",
+    "BU: Real cases have structure the worst case lacks.",
+    "EC: Auction designers restrict bids so that clearing becomes easy."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Controlled comparison by random assignment",
-    "group": "RM-controlled-comparison",
-    "note": "Both cells bind RM-controlled-comparison (shared method role M4). Also linked through RM-probability-sampling. Also linked through RM-discounted-net-benefit. Also linked through RC-linear-allocation. Also linked through RW-causal-identification.",
+    "name": "Hardness shown by reduction",
+    "group": "RC-hardness-by-reduction",
+    "note": "Both cells bind RC-hardness-by-reduction (mathematics node MSC:68Qxx). Also linked through RC-generalisation-bound. Also linked through RM-controlled-comparison. Also linked through RM-probability-sampling. Also linked through RM-discounted-net-benefit. Also linked through RC-linear-allocation. Also linked through RW-causal-identification.",
     "locators": []
    }
   },
@@ -5291,56 +5349,54 @@
    "mapping": {
     "objects": [
      {
-      "source": "customers or sessions",
-      "target": "patients",
-      "note": "units"
+      "source": "versions of an advert or price",
+      "target": "treatments",
+      "note": "arms"
      },
      {
-      "source": "a new design, price or message",
-      "target": "the treatment under test",
-      "note": "intervention"
+      "source": "a click or a sale",
+      "target": "patient outcome",
+      "note": "reward"
      },
      {
-      "source": "the current version",
-      "target": "placebo or standard care",
-      "note": "comparison"
+      "source": "the traffic allocation rule",
+      "target": "the allocation rule",
+      "note": "rule"
      },
      {
-      "source": "conversion or revenue",
-      "target": "a pre-specified clinical endpoint",
-      "note": "outcome"
+      "source": "revenue forgone",
+      "target": "patients given the inferior treatment",
+      "note": "regret"
      }
     ],
     "methods": [
      {
-      "source": "A/B testing",
-      "target": "Randomised controlled trial"
+      "source": "Adaptive experiments in advertising and pricing",
+      "target": "Response-adaptive clinical trial"
      }
     ],
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
+    "Only the chosen option's reward is seen."
    ],
    "breaks_where": [
-    "One unit's treatment does not change another unit's outcome. (BU: ~; MD: y)",
-    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (BU: y; MD: ~)",
-    "The units studied resemble the units the conclusion is applied to. (BU: ~; MD: ~)",
-    "BU: Short tests miss long-run effects on loyalty.",
-    "BU: Running many tests and stopping early inflates false positives.",
-    "BU: Marketplaces violate a2 because buyers and sellers interact.",
-    "MD: Trial populations exclude many patients seen in practice.",
-    "MD: Drop-out and unblinding bias the comparison.",
-    "MD: Infectious-disease trials violate a2 when treatment reduces transmission."
+    "Each option's rewards are independent draws from a fixed distribution. (BU: n; MD: ~)",
+    "Rewards are bounded. (BU: y; MD: ~)",
+    "The number of options is finite and small beside the number of rounds. (BU: y; MD: ~)",
+    "BU: Customer response shifts with season and competition.",
+    "BU: Customers who see several versions are not independent.",
+    "MD: Outcomes arrive late, so allocation lags behind the evidence.",
+    "MD: Patient mix drifts over the trial."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Controlled comparison by random assignment",
-    "group": "RM-controlled-comparison",
-    "note": "Both cells bind RM-controlled-comparison (shared method role M4). Also linked through RM-test-against-specification. Also linked through RM-discounted-net-benefit. Also linked through RC-optimal-stopping. Also linked through RC-expected-utility. Also linked through RC-linear-allocation.",
+    "name": "Trading exploration against exploitation",
+    "group": "RC-explore-exploit",
+    "note": "Both cells bind RC-explore-exploit (mathematics node MSC:62Lxx). Also linked through RC-generalisation-bound. Also linked through RM-disparity-audit. Also linked through RM-controlled-comparison. Also linked through RM-test-against-specification. Also linked through RM-discounted-net-benefit. Also linked through RC-optimal-stopping. Also linked through RC-expected-utility. Also linked through RC-linear-allocation.",
     "locators": []
    }
   },
@@ -5591,54 +5647,52 @@
    "mapping": {
     "objects": [
      {
-      "source": "legal systems",
-      "target": "states or regimes",
-      "note": "cases"
+      "source": "an employment or lending practice",
+      "target": "an eligibility or risk-flagging system",
+      "note": "rule"
      },
      {
-      "source": "how a common problem is resolved",
-      "target": "a political result such as democratisation",
+      "source": "groups protected by statute",
+      "target": "citizens by group and region",
+      "note": "groups"
+     },
+     {
+      "source": "selection or approval",
+      "target": "fraud or need",
       "note": "outcome"
      },
      {
-      "source": "rules, institutions and procedure",
-      "target": "institutions, economy and cleavages",
-      "note": "conditions"
-     },
-     {
-      "source": "the same social problem",
-      "target": "shared region, period and history",
-      "note": "controls"
+      "source": "a ratio of selection rates, with a justification defence",
+      "target": "equal treatment under administrative law",
+      "note": "criterion"
      }
     ],
     "methods": [
      {
-      "source": "Comparative law",
-      "target": "Most-similar-systems comparison"
+      "source": "Indirect discrimination and disparate impact analysis",
+      "target": "Review of automated decisions in public administration"
      }
     ],
     "warrants": []
    },
    "holds_under": [],
    "breaks_where": [
-    "All relevant conditions are among those recorded. (LA: ~; PO: n)",
-    "The cases are independent of one another. (LA: n; PO: ~)",
-    "The cases were not chosen because of their outcome. (LA: ~; PO: ~)",
-    "The causal relation is the same in every case, and the outcome arises by one route, not several. (LA: ?; PO: ?)",
-    "LA: Legal systems borrow rules from one another.",
-    "LA: A rule works differently inside a different procedure.",
-    "PO: There are more plausible causes than cases.",
-    "PO: States learn from one another, which breaks independence.",
-    "PO: Cases are often picked because the outcome occurred."
+    "Group membership is recorded for the cases audited. (LA: ~; PO: ~)",
+    "The criterion is chosen and stated before the audit. (LA: y; PO: n)",
+    "The recorded outcome is itself measured without group bias. (LA: ~; PO: ~)",
+    "The audited cases are those the rule is used on. (LA: y; PO: ~)",
+    "LA: The law asks whether the practice is justified, which no table can answer.",
+    "LA: Jurisdictions set different tests.",
+    "PO: Agencies rarely publish the rule or its error rates."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Structured comparison of cases",
-    "group": "RM-case-comparison",
-    "note": "Both cells bind RM-case-comparison (shared method role M6). Also linked through RW-argument-with-replies. Also linked through RW-proof-to-a-standard-before-a-forum.",
+    "name": "Audit of a decision rule for unequal treatment of groups",
+    "group": "RM-disparity-audit",
+    "note": "Both cells bind RM-disparity-audit (shared method role M7). Also linked through RM-case-comparison. Also linked through RW-argument-with-replies. Also linked through RW-proof-to-a-standard-before-a-forum.",
     "locators": []
    }
   },
@@ -8120,54 +8174,53 @@
    "mapping": {
     "objects": [
      {
-      "source": "positions in two sequences",
-      "target": "depots and customers",
-      "note": "nodes"
+      "source": "candidate predictors",
+      "target": "candidate projects",
+      "note": "items"
      },
      {
-      "source": "match, mismatch or gap",
-      "target": "legs between them",
-      "note": "links"
+      "source": "gain in fit",
+      "target": "return per dollar",
+      "note": "weight"
      },
      {
-      "source": "the scoring penalty",
-      "target": "distance, time or fuel",
-      "note": "cost"
+      "source": "a model of limited size",
+      "target": "total cost within budget",
+      "note": "allowed"
      },
      {
-      "source": "an alignment",
-      "target": "a delivery route",
-      "note": "route"
+      "source": "the chosen predictors",
+      "target": "the funded set",
+      "note": "solution"
      }
     ],
     "methods": [
      {
-      "source": "Sequence alignment by dynamic programming",
-      "target": "Logistics routing"
+      "source": "Stepwise selection of variables or features",
+      "target": "Ranking projects by return and funding down the list"
      }
     ],
     "warrants": []
    },
    "holds_under": [
-    "The cost of a route is the sum of its link costs."
+    "Every part of an allowed collection is allowed."
    ],
    "breaks_where": [
-    "Link costs are known and not negative. (BI: ~; BU: ~)",
-    "A link's cost does not depend on how many others use it. (BI: y; BU: ~)",
-    "The network is finite and known in full, and the destination can be reached from the origin. (BI: y; BU: ~)",
-    "BI: The best-scoring alignment need not be the true evolutionary history.",
-    "BI: The scores are a modelling choice.",
-    "BU: Visiting many customers in one tour is a much harder problem.",
-    "BU: Time windows and vehicle limits add constraints."
+    "A smaller allowed collection can always be extended by some item from a larger one. (BI: n; BU: n)",
+    "The value of a collection is the sum of its items' values. (BI: n; BU: n)",
+    "BI: A predictor's worth depends on which others are in, so values do not add.",
+    "BI: Selection on the same data overstates the fit.",
+    "BU: A budget limit is not an exchange structure, so the ranked list can miss the best set.",
+    "BU: Projects interact, so values do not add."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Shortest paths in a network",
-    "group": "RC-shortest-path",
-    "note": "Both cells bind RC-shortest-path (mathematics node MSC:90Bxx). Also linked through RC-clustering.",
+    "name": "Greedy choice on a structure with the exchange property",
+    "group": "RC-greedy-exchange",
+    "note": "Both cells bind RC-greedy-exchange (mathematics node MSC:05Bxx). Also linked through RC-explore-exploit. Also linked through RC-hardness-by-reduction. Also linked through RC-local-search-annealing. Also linked through RC-shortest-path. Also linked through RC-clustering.",
     "locators": []
    }
   },
@@ -10777,54 +10830,53 @@
    "mapping": {
     "objects": [
      {
-      "source": "alternative designs",
-      "target": "treatments or programmes",
-      "note": "options"
+      "source": "redundant computers and sensors",
+      "target": "readers",
+      "note": "replicas"
      },
      {
-      "source": "capital, operating and disposal costs",
-      "target": "costs and health gained",
-      "note": "effects"
+      "source": "a wrong or missing output",
+      "target": "a missed or false finding",
+      "note": "fault"
      },
      {
-      "source": "money",
-      "target": "net monetary benefit: health gained, valued at a stated threshold, less cost",
-      "note": "valuation"
+      "source": "two of three, or three of four",
+      "target": "agreement of two, with a third to arbitrate",
+      "note": "quorum"
      },
      {
-      "source": "the owner's cost of capital",
-      "target": "a rate set by the health-technology agency",
-      "note": "discount"
+      "source": "the command sent",
+      "target": "the recall decision",
+      "note": "decision"
      }
     ],
     "methods": [
      {
-      "source": "Engineering economy and life-cycle costing",
-      "target": "Cost-effectiveness analysis"
+      "source": "Voting among redundant flight-control channels",
+      "target": "Double reading of screening images"
      }
     ],
     "warrants": []
    },
-   "holds_under": [],
+   "holds_under": [
+    "Messages between sound copies arrive eventually."
+   ],
    "breaks_where": [
-    "Every material effect can be listed and expressed in the common unit. (EN: ~; MD: ~)",
-    "The effects can be forecast. (EN: ~; MD: ~)",
-    "One discount rate fits those who gain and those who lose. (EN: y; MD: ~)",
-    "A gain to one party may be offset against a loss to another. (EN: y; MD: ~)",
-    "EN: Operating costs decades ahead are guesses.",
-    "EN: Safety is hard to set against cost in one unit.",
-    "MD: A year of life is weighted the same whoever gains it, which is contested.",
-    "MD: Health states are valued by people who have not lived them.",
-    "MD: Results are usually reported as a cost per unit of health, a ratio, which ranks options differently from a net sum."
+    "At most f copies are faulty. (EN: ~; MD: ?)",
+    "Faulty copies only stop: n is at least 2f + 1. If they may give arbitrary answers: n is at least 3f + 1. (EN: y; MD: ~)",
+    "Copies fail independently of one another. (EN: ~; MD: n)",
+    "EN: A shared design assumption fails all channels at once.",
+    "EN: The voter itself is a single point of failure.",
+    "MD: Readers miss the same subtle cases, so their errors are correlated."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Appraisal by discounted net benefit",
-    "group": "RM-discounted-net-benefit",
-    "note": "Both cells bind RM-discounted-net-benefit (shared method role M5). Also linked through RC-expected-utility. Also linked through RC-linear-allocation.",
+    "name": "Agreement among replicas by overlapping quorums",
+    "group": "RC-quorum-agreement",
+    "note": "Both cells bind RC-quorum-agreement (mathematics node MSC:68Mxx). Also linked through RC-search-by-halving. Also linked through RM-benchmark-on-held-out-cases. Also linked through RM-discounted-net-benefit. Also linked through RC-expected-utility. Also linked through RC-linear-allocation.",
     "locators": []
    }
   },
@@ -13142,6 +13194,65 @@
    }
   },
   {
+   "id": "CE-43994183a8",
+   "source": "BU",
+   "target": "MA",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "a project",
+      "target": "one large product",
+      "note": "problem"
+     },
+     {
+      "source": "work packages",
+      "target": "a fixed number of half-size products",
+      "note": "parts"
+     },
+     {
+      "source": "integration and coordination",
+      "target": "additions and shifts",
+      "note": "combine"
+     },
+     {
+      "source": "a task one person can do",
+      "target": "machine-word products",
+      "note": "base"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Work breakdown structure",
+      "target": "Fast multiplication of integers and matrices"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [],
+   "breaks_where": [
+    "Each part is the same kind of problem as the whole. (BU: ~; MA: y)",
+    "The whole splits into a fixed number of parts, each a fixed fraction of its size. (BU: n; MA: y)",
+    "The parts can be solved without reference to one another. (BU: ~; MA: y)",
+    "The combining work is a polynomial in the size, with or without a power of its logarithm. (BU: n; MA: y)",
+    "BU: Packages interact, so integration cost grows faster than planned.",
+    "BU: Packages differ in kind and size, so no recurrence applies.",
+    "MA: The saving appears only above a crossover size.",
+    "MA: Fast matrix methods lose numerical accuracy."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Divide and conquer with a cost recurrence",
+    "group": "RC-divide-and-conquer",
+    "note": "Both cells bind RC-divide-and-conquer (mathematics node MSC:68Wxx).",
+    "locators": []
+   }
+  },
+  {
    "id": "CE-43a727b949",
    "source": "AR",
    "target": "DE",
@@ -13428,6 +13539,64 @@
     "name": "Verification against a stated specification",
     "group": "RM-test-against-specification",
     "note": "Both cells bind RM-test-against-specification (shared method role M7). Also linked through RW-proof-to-a-standard-before-a-forum.",
+    "locators": []
+   }
+  },
+  {
+   "id": "CE-462b58897a",
+   "source": "BI",
+   "target": "CS",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "candidate predictors",
+      "target": "links of a network",
+      "note": "items"
+     },
+     {
+      "source": "gain in fit",
+      "target": "link cost",
+      "note": "weight"
+     },
+     {
+      "source": "a model of limited size",
+      "target": "no closed loop",
+      "note": "allowed"
+     },
+     {
+      "source": "the chosen predictors",
+      "target": "a spanning tree",
+      "note": "solution"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Stepwise selection of variables or features",
+      "target": "Minimum spanning tree algorithms"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [
+    "Every part of an allowed collection is allowed."
+   ],
+   "breaks_where": [
+    "A smaller allowed collection can always be extended by some item from a larger one. (BI: n; CS: y)",
+    "The value of a collection is the sum of its items' values. (BI: n; CS: y)",
+    "BI: A predictor's worth depends on which others are in, so values do not add.",
+    "BI: Selection on the same data overstates the fit.",
+    "CS: Adding a requirement such as a degree limit destroys the exchange property."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Greedy choice on a structure with the exchange property",
+    "group": "RC-greedy-exchange",
+    "note": "Both cells bind RC-greedy-exchange (mathematics node MSC:05Bxx). Also linked through RC-explore-exploit. Also linked through RC-hardness-by-reduction. Also linked through RC-search-by-halving.",
     "locators": []
    }
   },
@@ -14574,52 +14743,53 @@
    "mapping": {
     "objects": [
      {
-      "source": "a working increment",
-      "target": "a draft lesson or programme",
-      "note": "prototype"
+      "source": "models",
+      "target": "schools or programmes",
+      "note": "procedures"
      },
      {
-      "source": "use by real users",
-      "target": "use in real classrooms",
-      "note": "trial"
+      "source": "a held-out test split",
+      "target": "an unseen common paper",
+      "note": "cases"
      },
      {
-      "source": "defects and change requests",
-      "target": "observed learning and difficulty",
-      "note": "feedback"
+      "source": "accuracy or a task metric",
+      "target": "the marking scheme",
+      "note": "score"
      },
      {
-      "source": "the next increment",
-      "target": "a redesigned programme",
-      "note": "revision"
+      "source": "the leaderboard",
+      "target": "league tables",
+      "note": "ranking"
      }
     ],
     "methods": [
      {
-      "source": "Incremental and agile development",
-      "target": "Design-based research"
+      "source": "Machine-learning benchmarks",
+      "target": "Standardised examination of taught programmes"
      }
     ],
     "warrants": []
    },
    "holds_under": [],
    "breaks_where": [
-    "A partial version can be made and tried cheaply. (CS: y; ED: ~)",
-    "The trial reveals the faults that matter in the final version. (CS: ~; ED: ~)",
-    "Improvements are possible by small changes from the current version. (CS: ~; ED: ~)",
-    "CS: Early architectural choices become costly to reverse.",
-    "CS: Security and scale problems appear late.",
-    "ED: Each cycle takes a school term.",
-    "ED: Results depend on the particular teacher."
+    "No procedure, or its designer, has seen the test cases. (CS: n; ED: ~)",
+    "The scoring rule was fixed before the results were seen. (CS: ~; ED: y)",
+    "The cases resemble those the procedures will meet in use. (CS: ~; ED: ~)",
+    "There are enough cases for differences to exceed chance. (CS: ~; ED: ~)",
+    "CS: Test sets are reused for years, so methods become fitted to them.",
+    "CS: Test items leak into training data.",
+    "ED: Teaching to the test fits the programme to the paper.",
+    "ED: Intake differences confound the comparison."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Iteration through prototypes",
-    "group": "RM-prototype-and-iterate",
-    "note": "Both cells bind RM-prototype-and-iterate (shared method role M4).",
+    "name": "Comparison on shared cases kept out of design",
+    "group": "RM-benchmark-on-held-out-cases",
+    "note": "Both cells bind RM-benchmark-on-held-out-cases (shared method role M4). Also linked through RM-prototype-and-iterate.",
     "locators": []
    }
   },
@@ -15459,6 +15629,64 @@
    }
   },
   {
+   "id": "CE-4f5662883a",
+   "source": "CS",
+   "target": "PO",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "a trained classifier",
+      "target": "an eligibility or risk-flagging system",
+      "note": "rule"
+     },
+     {
+      "source": "protected attributes",
+      "target": "citizens by group and region",
+      "note": "groups"
+     },
+     {
+      "source": "the label predicted",
+      "target": "fraud or need",
+      "note": "outcome"
+     },
+     {
+      "source": "parity of error rates or calibration",
+      "target": "equal treatment under administrative law",
+      "note": "criterion"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Fairness evaluation of machine-learning models",
+      "target": "Review of automated decisions in public administration"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [],
+   "breaks_where": [
+    "Group membership is recorded for the cases audited. (CS: ~; PO: ~)",
+    "The criterion is chosen and stated before the audit. (CS: ~; PO: n)",
+    "The recorded outcome is itself measured without group bias. (CS: n; PO: ~)",
+    "The audited cases are those the rule is used on. (CS: ~; PO: ~)",
+    "CS: Labels such as arrest record past decisions, not behaviour.",
+    "CS: Dozens of criteria exist and they conflict.",
+    "PO: Agencies rarely publish the rule or its error rates."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Audit of a decision rule for unequal treatment of groups",
+    "group": "RM-disparity-audit",
+    "note": "Both cells bind RM-disparity-audit (shared method role M7).",
+    "locators": []
+   }
+  },
+  {
    "id": "CE-4f78e76e6a",
    "source": "EC.O.A3.1",
    "target": "ED",
@@ -15693,6 +15921,64 @@
     "name": "Sequential decision by backward induction",
     "group": "RC-dynamic-programming",
     "note": "Both cells bind RC-dynamic-programming (mathematics node MSC:90Cxx). Also linked through RC-optimal-stopping.",
+    "locators": []
+   }
+  },
+  {
+   "id": "CE-50472bc020",
+   "source": "CS",
+   "target": "LA",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "servers",
+      "target": "judges or jurors",
+      "note": "replicas"
+     },
+     {
+      "source": "crash or corrupted server",
+      "target": "an erroneous view",
+      "note": "fault"
+     },
+     {
+      "source": "a majority",
+      "target": "the majority or unanimity required",
+      "note": "quorum"
+     },
+     {
+      "source": "the committed entry",
+      "target": "the verdict",
+      "note": "decision"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Replicated databases and consensus protocols",
+      "target": "Decision by a multi-member bench or jury"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [],
+   "breaks_where": [
+    "At most f copies are faulty. (CS: ~; LA: ?)",
+    "Faulty copies only stop: n is at least 2f + 1. If they may give arbitrary answers: n is at least 3f + 1. (CS: y; LA: n)",
+    "Copies fail independently of one another. (CS: ~; LA: n)",
+    "Messages between sound copies arrive eventually. (CS: ~; LA: y)",
+    "CS: Servers run the same software, so one bug can fail them all together.",
+    "LA: Members deliberate together and share evidence, so they are not independent.",
+    "LA: A legal decision has no error-free reference to compare with."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Agreement among replicas by overlapping quorums",
+    "group": "RC-quorum-agreement",
+    "note": "Both cells bind RC-quorum-agreement (mathematics node MSC:68Mxx). Also linked through RM-disparity-audit.",
     "locators": []
    }
   },
@@ -16109,6 +16395,65 @@
     "name": "Under-provision and over-use of shared resources",
     "group": "RC-commons-dilemma",
     "note": "Both cells bind RC-commons-dilemma (mathematics node MSC:91Bxx).",
+    "locators": []
+   }
+  },
+  {
+   "id": "CE-51f7510672",
+   "source": "EN",
+   "target": "MA",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "a transform of length n",
+      "target": "one large product",
+      "note": "problem"
+     },
+     {
+      "source": "two transforms of length n over two",
+      "target": "a fixed number of half-size products",
+      "note": "parts"
+     },
+     {
+      "source": "one pass of multiply and add",
+      "target": "additions and shifts",
+      "note": "combine"
+     },
+     {
+      "source": "a transform of length one",
+      "target": "machine-word products",
+      "note": "base"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Fast Fourier transform",
+      "target": "Fast multiplication of integers and matrices"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [
+    "Each part is the same kind of problem as the whole.",
+    "The parts can be solved without reference to one another.",
+    "The combining work is a polynomial in the size, with or without a power of its logarithm."
+   ],
+   "breaks_where": [
+    "The whole splits into a fixed number of parts, each a fixed fraction of its size. (EN: ~; MA: y)",
+    "EN: Lengths with large prime factors need other methods.",
+    "MA: The saving appears only above a crossover size.",
+    "MA: Fast matrix methods lose numerical accuracy."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Divide and conquer with a cost recurrence",
+    "group": "RC-divide-and-conquer",
+    "note": "Both cells bind RC-divide-and-conquer (mathematics node MSC:68Wxx).",
     "locators": []
    }
   },
@@ -17845,54 +18190,51 @@
    "mapping": {
     "objects": [
      {
-      "source": "accounting standard setters",
-      "target": "the general conference on weights and measures",
-      "note": "body"
+      "source": "an expected payoff or a loss quantile",
+      "target": "an expectation over configurations",
+      "note": "target"
      },
      {
-      "source": "rules for recognising and measuring items",
-      "target": "unit definitions fixed by constants",
-      "note": "convention"
+      "source": "simulated market paths",
+      "target": "sampled histories or configurations",
+      "note": "draws"
      },
      {
-      "source": "entities that report under the standards",
-      "target": "science, trade and law in member states",
-      "note": "scope"
+      "source": "payoff along each path",
+      "target": "the observable for each",
+      "note": "evaluation"
      },
      {
-      "source": "exposure drafts and amendments",
-      "target": "resolutions of the conference",
-      "note": "revision"
+      "source": "the discounted mean",
+      "target": "the sample mean",
+      "note": "estimate"
      }
     ],
     "methods": [
      {
-      "source": "Accounting standards",
-      "target": "The International System of Units"
+      "source": "Simulation of portfolio loss and option value",
+      "target": "Monte Carlo simulation of particle transport and lattice models"
      }
     ],
     "warrants": []
    },
-   "holds_under": [
-    "The body is recognised by those the convention is meant to bind.",
-    "A procedure for revision exists and is used."
-   ],
+   "holds_under": [],
    "breaks_where": [
-    "The convention is published and unambiguous. (BU: ~; PH: y)",
-    "Users actually follow it. (BU: ~; PH: ~)",
-    "BU: Two main sets of standards differ.",
-    "BU: Standards leave room for judgement that firms use to their advantage.",
-    "PH: Some countries and industries keep customary units.",
-    "PH: Unit mix-ups have caused costly failures."
+    "The draws come from the intended distribution. (BU: n; PH: ~)",
+    "The draws are independent. (BU: ~; PH: ~)",
+    "The evaluated values have finite variance. (BU: ~; PH: y)",
+    "BU: The distribution of returns is assumed, and its tails are poorly known.",
+    "BU: Rare large losses need very many draws.",
+    "PH: Chains of configurations are correlated, most strongly near a phase transition."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Stipulation by an agreed convention",
-    "group": "RW-stipulation-by-convention",
-    "note": "Both cells bind RW-stipulation-by-convention (warrant type W12).",
+    "name": "Estimation by random sampling",
+    "group": "RC-monte-carlo",
+    "note": "Both cells bind RC-monte-carlo (mathematics node MSC:65Cxx). Also linked through RC-local-search-annealing. Also linked through RW-stipulation-by-convention.",
     "locators": []
    }
   },
@@ -18127,6 +18469,120 @@
     "name": "Cumulative advantage",
     "group": "RC-cumulative-advantage",
     "note": "Both cells bind RC-cumulative-advantage (mathematics node MSC:91Dxx).",
+    "locators": []
+   }
+  },
+  {
+   "id": "CE-5f820deec8",
+   "source": "BI",
+   "target": "EC",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "Steiner tree and related problems",
+      "target": "set packing",
+      "note": "known"
+     },
+     {
+      "source": "the most parsimonious tree",
+      "target": "choosing the best set of bundle bids",
+      "note": "target"
+     },
+     {
+      "source": "a published reduction",
+      "target": "bids as sets",
+      "note": "translation"
+     },
+     {
+      "source": "exhaustive search is infeasible",
+      "target": "no fast exact clearing rule",
+      "note": "consequence"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Tree search in phylogenetics and structure prediction",
+      "target": "Winner determination in combinatorial auctions"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [
+    "The known problem is NP-hard.",
+    "The translation runs in polynomial time and preserves yes and no answers."
+   ],
+   "breaks_where": [
+    "An exact answer is required for every case. (BI: ~; EC: ~)",
+    "Cost is measured on the worst case as size grows. (BI: ~; EC: ~)",
+    "BI: Biological cases are far from worst case; learned predictors do well on proteins.",
+    "EC: Auction designers restrict bids so that clearing becomes easy."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Hardness shown by reduction",
+    "group": "RC-hardness-by-reduction",
+    "note": "Both cells bind RC-hardness-by-reduction (mathematics node MSC:68Qxx).",
+    "locators": []
+   }
+  },
+  {
+   "id": "CE-607a391fa2",
+   "source": "EA",
+   "target": "EC",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "the analysed state of the atmosphere",
+      "target": "the data matrix",
+      "note": "data"
+     },
+     {
+      "source": "the forecast",
+      "target": "estimated coefficients",
+      "note": "answer"
+     },
+     {
+      "source": "growth rate of small differences",
+      "target": "condition number of the regressors",
+      "note": "condition"
+     },
+     {
+      "source": "analysis error",
+      "target": "rounding and measurement error",
+      "note": "backward_error"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Sensitivity of weather forecasts to initial conditions",
+      "target": "Estimation with nearly collinear regressors"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [],
+   "breaks_where": [
+    "The answer depends smoothly on the data. (EA: ~; EC: y)",
+    "Changes in the data are small. (EA: n; EC: ~)",
+    "The method is backward stable: its answer is exact for slightly changed data. (EA: ~; EC: y)",
+    "EA: Errors grow exponentially, so the first-order bound fails after some days.",
+    "EC: Measurement error in the data dwarfs rounding error."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Conditioning of a problem and stability of a method",
+    "group": "RC-conditioning-and-stability",
+    "note": "Both cells bind RC-conditioning-and-stability (mathematics node MSC:65Fxx).",
     "locators": []
    }
   },
@@ -18841,52 +19297,53 @@
    "mapping": {
     "objects": [
      {
-      "source": "a draft lesson or programme",
-      "target": "breadboards and test articles",
-      "note": "prototype"
+      "source": "schools or programmes",
+      "target": "laboratories or instruments",
+      "note": "procedures"
      },
      {
-      "source": "use in real classrooms",
-      "target": "bench and field tests",
-      "note": "trial"
+      "source": "an unseen common paper",
+      "target": "identical reference specimens",
+      "note": "cases"
      },
      {
-      "source": "observed learning and difficulty",
-      "target": "measured performance and failures",
-      "note": "feedback"
+      "source": "the marking scheme",
+      "target": "deviation from the assigned value",
+      "note": "score"
      },
      {
-      "source": "a redesigned programme",
-      "target": "design changes",
-      "note": "revision"
+      "source": "league tables",
+      "target": "performance scores",
+      "note": "ranking"
      }
     ],
     "methods": [
      {
-      "source": "Design-based research",
-      "target": "Build-test-fix development"
+      "source": "Standardised examination of taught programmes",
+      "target": "Round-robin and interlaboratory tests"
      }
     ],
     "warrants": []
    },
-   "holds_under": [],
+   "holds_under": [
+    "The scoring rule was fixed before the results were seen."
+   ],
    "breaks_where": [
-    "A partial version can be made and tried cheaply. (ED: ~; EN: ~)",
-    "The trial reveals the faults that matter in the final version. (ED: ~; EN: ~)",
-    "Improvements are possible by small changes from the current version. (ED: ~; EN: ~)",
-    "ED: Each cycle takes a school term.",
-    "ED: Results depend on the particular teacher.",
-    "EN: Large structures and safety-critical systems cannot be tried cheaply.",
-    "EN: Rare failures do not show in a few trials."
+    "No procedure, or its designer, has seen the test cases. (ED: ~; EN: y)",
+    "The cases resemble those the procedures will meet in use. (ED: ~; EN: ~)",
+    "There are enough cases for differences to exceed chance. (ED: ~; EN: ~)",
+    "ED: Teaching to the test fits the programme to the paper.",
+    "ED: Intake differences confound the comparison.",
+    "EN: Participants take extra care with test specimens."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Iteration through prototypes",
-    "group": "RM-prototype-and-iterate",
-    "note": "Both cells bind RM-prototype-and-iterate (shared method role M4).",
+    "name": "Comparison on shared cases kept out of design",
+    "group": "RM-benchmark-on-held-out-cases",
+    "note": "Both cells bind RM-benchmark-on-held-out-cases (shared method role M4). Also linked through RM-prototype-and-iterate.",
     "locators": []
    }
   },
@@ -19904,55 +20361,52 @@
    "mapping": {
     "objects": [
      {
-      "source": "pupils, classes or schools",
-      "target": "patients",
-      "note": "units"
+      "source": "schools or programmes",
+      "target": "index tests",
+      "note": "procedures"
      },
      {
-      "source": "the programme",
-      "target": "the treatment under test",
-      "note": "intervention"
+      "source": "an unseen common paper",
+      "target": "patients with a reference diagnosis",
+      "note": "cases"
      },
      {
-      "source": "usual teaching",
-      "target": "placebo or standard care",
-      "note": "comparison"
+      "source": "the marking scheme",
+      "target": "sensitivity and specificity",
+      "note": "score"
      },
      {
-      "source": "a test or attendance measure",
-      "target": "a pre-specified clinical endpoint",
-      "note": "outcome"
+      "source": "league tables",
+      "target": "comparative accuracy",
+      "note": "ranking"
      }
     ],
     "methods": [
      {
-      "source": "Randomised trial of a teaching programme",
-      "target": "Randomised controlled trial"
+      "source": "Standardised examination of taught programmes",
+      "target": "Diagnostic accuracy study"
      }
     ],
     "warrants": []
    },
    "holds_under": [],
    "breaks_where": [
-    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit. (ED: ~; MD: y)",
-    "One unit's treatment does not change another unit's outcome. (ED: n; MD: y)",
-    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (ED: ~; MD: ~)",
-    "The units studied resemble the units the conclusion is applied to. (ED: ~; MD: ~)",
-    "ED: Pupils in one class influence each other, so the class must be the unit.",
-    "ED: Teachers know which group they are in.",
-    "ED: Results often shrink when the programme is scaled up.",
-    "MD: Trial populations exclude many patients seen in practice.",
-    "MD: Drop-out and unblinding bias the comparison.",
-    "MD: Infectious-disease trials violate a2 when treatment reduces transmission."
+    "No procedure, or its designer, has seen the test cases. (ED: ~; MD: y)",
+    "The scoring rule was fixed before the results were seen. (ED: y; MD: ~)",
+    "The cases resemble those the procedures will meet in use. (ED: ~; MD: ~)",
+    "There are enough cases for differences to exceed chance. (ED: ~; MD: ~)",
+    "ED: Teaching to the test fits the programme to the paper.",
+    "ED: Intake differences confound the comparison.",
+    "MD: Study patients are sicker or clearer cases than those in practice."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Controlled comparison by random assignment",
-    "group": "RM-controlled-comparison",
-    "note": "Both cells bind RM-controlled-comparison (shared method role M4). Also linked through RC-latent-trait.",
+    "name": "Comparison on shared cases kept out of design",
+    "group": "RM-benchmark-on-held-out-cases",
+    "note": "Both cells bind RM-benchmark-on-held-out-cases (shared method role M4). Also linked through RM-controlled-comparison. Also linked through RC-latent-trait.",
     "locators": []
    }
   },
@@ -20612,53 +21066,53 @@
    "mapping": {
     "objects": [
      {
-      "source": "public projects or policies",
-      "target": "alternative designs",
-      "note": "options"
+      "source": "imbalance between supply and demand",
+      "target": "mean squared error of the filter output",
+      "note": "objective"
      },
      {
-      "source": "costs and benefits to all affected",
-      "target": "capital, operating and disposal costs",
-      "note": "effects"
+      "source": "the price vector",
+      "target": "filter coefficients",
+      "note": "point"
      },
      {
-      "source": "money, at market or shadow prices",
-      "target": "money",
-      "note": "valuation"
+      "source": "excess demand",
+      "target": "error times input",
+      "note": "gradient"
      },
      {
-      "source": "the social discount rate",
-      "target": "the owner's cost of capital",
-      "note": "discount"
+      "source": "speed of adjustment",
+      "target": "the adaptation gain",
+      "note": "step"
      }
     ],
     "methods": [
      {
-      "source": "Cost-benefit analysis",
-      "target": "Engineering economy and life-cycle costing"
+      "source": "Price adjustment by excess demand (tâtonnement)",
+      "target": "Least-mean-squares adaptive filter"
      }
     ],
     "warrants": []
    },
    "holds_under": [],
    "breaks_where": [
-    "Every material effect can be listed and expressed in the common unit. (EC: ~; EN: ~)",
-    "The effects can be forecast. (EC: ~; EN: ~)",
-    "One discount rate fits those who gain and those who lose. (EC: n; EN: y)",
-    "A gain to one party may be offset against a loss to another. (EC: ~; EN: y)",
-    "EC: The discount rate for long horizons is contested.",
-    "EC: Compensation of losers is hypothetical.",
-    "EN: Operating costs decades ahead are guesses.",
-    "EN: Safety is hard to set against cost in one unit."
+    "The objective is convex. (EC: n; EN: y)",
+    "Its gradient changes at a bounded rate (L-smooth). (EC: ?; EN: y)",
+    "The step is no longer than the reciprocal of that bound. (EC: ~; EN: ~)",
+    "The gradient is computed exactly. (EC: ~; EN: n)",
+    "EC: Excess demand need not be the gradient of anything, and prices can cycle.",
+    "EC: No market is known to adjust this way.",
+    "EN: The gradient is estimated from single samples.",
+    "EN: Too large a gain makes the filter unstable."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Appraisal by discounted net benefit",
-    "group": "RM-discounted-net-benefit",
-    "note": "Both cells bind RM-discounted-net-benefit (shared method role M5). Also linked through RC-linear-allocation. Also linked through RC-normal-error-law.",
+    "name": "Descent along the gradient",
+    "group": "RC-gradient-descent",
+    "note": "Both cells bind RC-gradient-descent (mathematics node MSC:90Cxx). Also linked through RC-contraction-iteration. Also linked through RC-conditioning-and-stability. Also linked through RM-discounted-net-benefit. Also linked through RC-linear-allocation. Also linked through RC-normal-error-law.",
     "locators": []
    }
   },
@@ -21140,53 +21594,52 @@
    "mapping": {
     "objects": [
      {
-      "source": "mass, length, speed and metabolic rate",
-      "target": "the parameters of a phenomenon",
-      "note": "quantities"
+      "source": "a conformation",
+      "target": "a configuration of spins or atoms",
+      "note": "solution"
      },
      {
-      "source": "mass, length and time",
-      "target": "base units",
-      "note": "dimensions"
+      "source": "a small change of bond angles",
+      "target": "a single flip or displacement",
+      "note": "neighbour"
      },
      {
-      "source": "ratios such as the Froude number of gait",
-      "target": "unit-free ratios",
-      "note": "groups"
+      "source": "free energy",
+      "target": "energy",
+      "note": "cost"
      },
      {
-      "source": "another animal of different size",
-      "target": "any system with the same ratios",
-      "note": "model"
+      "source": "simulation temperature",
+      "target": "physical temperature",
+      "note": "temperature"
      }
     ],
     "methods": [
      {
-      "source": "Scaling of form and function with body size",
-      "target": "Scaling arguments and estimates"
+      "source": "Protein folding by energy minimisation",
+      "target": "Annealing of spin glasses and crystals"
      }
     ],
     "warrants": []
    },
    "holds_under": [
-    "The relation holds in any consistent system of units."
+    "Any candidate can be reached from any other by small changes."
    ],
    "breaks_where": [
-    "Every quantity that matters has been listed. (BI: n; PH: ~)",
-    "For a scale model, every unit-free group can be matched. (BI: ~; PH: y)",
-    "BI: Organisms of different size differ in design as well as scale.",
-    "BI: Many relevant quantities are unknown.",
-    "PH: The method gives the form of a law, not its numerical constant.",
-    "PH: Omitting one relevant quantity gives a wrong answer with no warning."
+    "The number of candidates is finite. (BI: ~; PH: ~)",
+    "Temperature falls no faster than a constant over the logarithm of the step number. (BI: n; PH: n)",
+    "The constant is at least the depth of the deepest non-global minimum. (BI: n; PH: n)",
+    "BI: The energy function is approximate, so its minimum may not be the native fold.",
+    "PH: Real cooling leaves defects; glasses never reach the ground state."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Dimensional analysis and similarity",
-    "group": "RC-dimensional-analysis",
-    "note": "Both cells bind RC-dimensional-analysis (mathematics node MSC:00Axx).",
+    "name": "Local search with occasional uphill moves",
+    "group": "RC-local-search-annealing",
+    "note": "Both cells bind RC-local-search-annealing (mathematics node MSC:90Cxx). Also linked through RC-dimensional-analysis.",
     "locators": []
    }
   },
@@ -22261,53 +22714,51 @@
    "mapping": {
     "objects": [
      {
-      "source": "customers or transactions",
-      "target": "organisms or conditions over an area",
-      "note": "population"
+      "source": "an expected payoff or a loss quantile",
+      "target": "the spread of a model output",
+      "note": "target"
      },
      {
-      "source": "a customer list or ledger",
-      "target": "a map of the area",
-      "note": "frame"
+      "source": "simulated market paths",
+      "target": "sampled parameter sets",
+      "note": "draws"
      },
      {
-      "source": "customers surveyed or items tested",
-      "target": "quadrats, transects or monitoring sites",
-      "note": "sample"
+      "source": "payoff along each path",
+      "target": "one model run each",
+      "note": "evaluation"
      },
      {
-      "source": "demand, satisfaction or error rate",
-      "target": "abundance or mean concentration",
+      "source": "the discounted mean",
+      "target": "the output distribution",
       "note": "estimate"
      }
     ],
     "methods": [
      {
-      "source": "Market research and audit sampling",
-      "target": "Ecological field sampling"
+      "source": "Simulation of portfolio loss and option value",
+      "target": "Uncertainty propagation in environmental models"
      }
     ],
     "warrants": []
    },
    "holds_under": [],
    "breaks_where": [
-    "Every unit has a known, non-zero chance of selection. (BU: ~; EV: ~)",
-    "The frame covers the population. (BU: ~; EV: y)",
-    "Selected units respond, or non-response is unrelated to the outcome. (BU: ~; EV: ~)",
-    "The measurement records what it is meant to. (BU: ~; EV: ~)",
-    "BU: Online panels are volunteers.",
-    "BU: Stated willingness to buy overstates purchases.",
-    "EV: Sites are often chosen for access, not by chance.",
-    "EV: Detection is imperfect: absent from the sample is not absent."
+    "The draws come from the intended distribution. (BU: n; EV: ~)",
+    "The draws are independent. (BU: ~; EV: ~)",
+    "The evaluated values have finite variance. (BU: ~; EV: y)",
+    "BU: The distribution of returns is assumed, and its tails are poorly known.",
+    "BU: Rare large losses need very many draws.",
+    "EV: Parameter distributions are judgement, and runs are too costly for many draws."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Inference from a probability sample",
-    "group": "RM-probability-sampling",
-    "note": "Both cells bind RM-probability-sampling (shared method role M3). Also linked through RM-discounted-net-benefit. Also linked through RC-stock-flow-balance. Also linked through RC-extreme-value. Also linked through RW-causal-identification. Also linked through RW-proof-to-a-standard-before-a-forum.",
+    "name": "Estimation by random sampling",
+    "group": "RC-monte-carlo",
+    "note": "Both cells bind RC-monte-carlo (mathematics node MSC:65Cxx). Also linked through RM-probability-sampling. Also linked through RM-discounted-net-benefit. Also linked through RC-stock-flow-balance. Also linked through RC-extreme-value. Also linked through RW-causal-identification. Also linked through RW-proof-to-a-standard-before-a-forum.",
     "locators": []
    }
   },
@@ -24383,52 +24834,52 @@
    "mapping": {
     "objects": [
      {
-      "source": "the smallest sellable offering",
-      "target": "breadboards and test articles",
-      "note": "prototype"
+      "source": "a project",
+      "target": "a transform of length n",
+      "note": "problem"
      },
      {
-      "source": "release to early customers",
-      "target": "bench and field tests",
-      "note": "trial"
+      "source": "work packages",
+      "target": "two transforms of length n over two",
+      "note": "parts"
      },
      {
-      "source": "take-up and retention",
-      "target": "measured performance and failures",
-      "note": "feedback"
+      "source": "integration and coordination",
+      "target": "one pass of multiply and add",
+      "note": "combine"
      },
      {
-      "source": "a pivot or refinement",
-      "target": "design changes",
-      "note": "revision"
+      "source": "a task one person can do",
+      "target": "a transform of length one",
+      "note": "base"
      }
     ],
     "methods": [
      {
-      "source": "Minimum viable product testing",
-      "target": "Build-test-fix development"
+      "source": "Work breakdown structure",
+      "target": "Fast Fourier transform"
      }
     ],
     "warrants": []
    },
    "holds_under": [],
    "breaks_where": [
-    "A partial version can be made and tried cheaply. (BU: ~; EN: ~)",
-    "The trial reveals the faults that matter in the final version. (BU: ~; EN: ~)",
-    "Improvements are possible by small changes from the current version. (BU: ?; EN: ~)",
-    "BU: Early adopters differ from the main market.",
-    "BU: Regulated products cannot be released half-finished.",
-    "EN: Large structures and safety-critical systems cannot be tried cheaply.",
-    "EN: Rare failures do not show in a few trials."
+    "Each part is the same kind of problem as the whole. (BU: ~; EN: y)",
+    "The whole splits into a fixed number of parts, each a fixed fraction of its size. (BU: n; EN: ~)",
+    "The parts can be solved without reference to one another. (BU: ~; EN: y)",
+    "The combining work is a polynomial in the size, with or without a power of its logarithm. (BU: n; EN: y)",
+    "BU: Packages interact, so integration cost grows faster than planned.",
+    "BU: Packages differ in kind and size, so no recurrence applies.",
+    "EN: Lengths with large prime factors need other methods."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Iteration through prototypes",
-    "group": "RM-prototype-and-iterate",
-    "note": "Both cells bind RM-prototype-and-iterate (shared method role M4). Also linked through RM-discounted-net-benefit. Also linked through RC-queueing. Also linked through RC-survival-hazard. Also linked through RC-dynamic-programming. Also linked through RC-auction. Also linked through RC-autoregression. Also linked through RC-expected-utility. Also linked through RC-process-control-chart. Also linked through RC-series-parallel-reliability. Also linked through RC-linear-allocation. Also linked through RC-extreme-value. Also linked through RC-poisson-events.",
+    "name": "Divide and conquer with a cost recurrence",
+    "group": "RC-divide-and-conquer",
+    "note": "Both cells bind RC-divide-and-conquer (mathematics node MSC:68Wxx). Also linked through RC-greedy-exchange. Also linked through RC-monte-carlo. Also linked through RC-local-search-annealing. Also linked through RM-prototype-and-iterate. Also linked through RM-discounted-net-benefit. Also linked through RC-queueing. Also linked through RC-survival-hazard. Also linked through RC-dynamic-programming. Also linked through RC-auction. Also linked through RC-autoregression. Also linked through RC-expected-utility. Also linked through RC-process-control-chart. Also linked through RC-series-parallel-reliability. Also linked through RC-linear-allocation. Also linked through RC-extreme-value. Also linked through RC-poisson-events.",
     "locators": []
    }
   },
@@ -25203,55 +25654,52 @@
    "mapping": {
     "objects": [
      {
-      "source": "patients",
-      "target": "voters or respondents",
-      "note": "units"
+      "source": "a risk score",
+      "target": "an eligibility or risk-flagging system",
+      "note": "rule"
      },
      {
-      "source": "the treatment under test",
-      "target": "a message, contact or question wording",
-      "note": "intervention"
+      "source": "sex, age and ethnic groups",
+      "target": "citizens by group and region",
+      "note": "groups"
      },
      {
-      "source": "placebo or standard care",
-      "target": "no message or neutral wording",
-      "note": "comparison"
-     },
-     {
-      "source": "a pre-specified clinical endpoint",
-      "target": "turnout or stated attitude",
+      "source": "the clinical event",
+      "target": "fraud or need",
       "note": "outcome"
+     },
+     {
+      "source": "calibration within each group",
+      "target": "equal treatment under administrative law",
+      "note": "criterion"
      }
     ],
     "methods": [
      {
-      "source": "Randomised controlled trial",
-      "target": "Survey and field experiments"
+      "source": "Subgroup validation of clinical risk scores",
+      "target": "Review of automated decisions in public administration"
      }
     ],
     "warrants": []
    },
-   "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
-   ],
+   "holds_under": [],
    "breaks_where": [
-    "One unit's treatment does not change another unit's outcome. (MD: y; PO: ~)",
-    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (MD: ~; PO: ~)",
-    "The units studied resemble the units the conclusion is applied to. (MD: ~; PO: ~)",
-    "MD: Trial populations exclude many patients seen in practice.",
-    "MD: Drop-out and unblinding bias the comparison.",
-    "MD: Infectious-disease trials violate a2 when treatment reduces transmission.",
-    "PO: Stated attitudes in a survey may not match behaviour.",
-    "PO: Many institutions of interest cannot be assigned at random."
+    "Group membership is recorded for the cases audited. (MD: ~; PO: ~)",
+    "The criterion is chosen and stated before the audit. (MD: ~; PO: n)",
+    "The recorded outcome is itself measured without group bias. (MD: ~; PO: ~)",
+    "The audited cases are those the rule is used on. (MD: ~; PO: ~)",
+    "MD: Small subgroups give wide intervals.",
+    "MD: Cost of care used as a proxy for need has encoded unequal access.",
+    "PO: Agencies rarely publish the rule or its error rates."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Controlled comparison by random assignment",
-    "group": "RM-controlled-comparison",
-    "note": "Both cells bind RM-controlled-comparison (shared method role M4). Also linked through RM-discounted-net-benefit. Also linked through RC-latent-trait.",
+    "name": "Audit of a decision rule for unequal treatment of groups",
+    "group": "RM-disparity-audit",
+    "note": "Both cells bind RM-disparity-audit (shared method role M7). Also linked through RM-controlled-comparison. Also linked through RM-discounted-net-benefit. Also linked through RC-latent-trait.",
     "locators": []
    }
   },
@@ -25680,52 +26128,53 @@
    "mapping": {
     "objects": [
      {
-      "source": "body mass",
-      "target": "a design parameter",
-      "note": "driver"
+      "source": "candidate predictors",
+      "target": "candidate routes",
+      "note": "items"
      },
      {
-      "source": "metabolic rate, lifespan or organ size",
-      "target": "a performance measure",
-      "note": "response"
+      "source": "gain in fit",
+      "target": "construction cost",
+      "note": "weight"
      },
      {
-      "source": "the scaling exponent",
-      "target": "the normalised sensitivity",
-      "note": "elasticity"
+      "source": "a model of limited size",
+      "target": "no redundant loop",
+      "note": "allowed"
      },
      {
-      "source": "the size range of the group studied",
-      "target": "near the nominal design",
-      "note": "range"
+      "source": "the chosen predictors",
+      "target": "the network built",
+      "note": "solution"
      }
     ],
     "methods": [
      {
-      "source": "Allometric scaling",
-      "target": "Sensitivity analysis of designs"
+      "source": "Stepwise selection of variables or features",
+      "target": "Least-cost layout of cable and pipe networks"
      }
     ],
     "warrants": []
    },
-   "holds_under": [],
+   "holds_under": [
+    "Every part of an allowed collection is allowed."
+   ],
    "breaks_where": [
-    "The response is a smooth function of the driver. (BI: ~; EN: ~)",
-    "Other influences are held fixed. (BI: ~; EN: y)",
-    "The change considered is small. (BI: n; EN: ~)",
-    "BI: Contested: the value and universality of the exponents.",
-    "BI: The relation is fitted across species spanning huge size ranges.",
-    "EN: Parameters interact, so one-at-a-time sensitivities mislead.",
-    "EN: Performance can change abruptly at limits."
+    "A smaller allowed collection can always be extended by some item from a larger one. (BI: n; EN: ~)",
+    "The value of a collection is the sum of its items' values. (BI: n; EN: ~)",
+    "BI: A predictor's worth depends on which others are in, so values do not add.",
+    "BI: Selection on the same data overstates the fit.",
+    "EN: Capacity and reliability needs add loops, so the tree is not what is wanted.",
+    "EN: Junction points may be added, which makes the problem hard."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Proportional sensitivity",
-    "group": "RC-elasticity",
-    "note": "Both cells bind RC-elasticity (mathematics node MSC:26Bxx). Also linked through RC-tomographic-inversion.",
+    "name": "Greedy choice on a structure with the exchange property",
+    "group": "RC-greedy-exchange",
+    "note": "Both cells bind RC-greedy-exchange (mathematics node MSC:05Bxx). Also linked through RC-search-by-halving. Also linked through RC-local-search-annealing. Also linked through RC-elasticity. Also linked through RC-tomographic-inversion.",
     "locators": []
    }
   },
@@ -26923,55 +27372,52 @@
    "mapping": {
     "objects": [
      {
-      "source": "plots",
-      "target": "patients",
-      "note": "units"
+      "source": "cultivars",
+      "target": "index tests",
+      "note": "procedures"
      },
      {
-      "source": "a variety, fertiliser or practice",
-      "target": "the treatment under test",
-      "note": "intervention"
+      "source": "trial sites and seasons",
+      "target": "patients with a reference diagnosis",
+      "note": "cases"
      },
      {
-      "source": "an untreated or standard plot",
-      "target": "placebo or standard care",
-      "note": "comparison"
+      "source": "yield and quality",
+      "target": "sensitivity and specificity",
+      "note": "score"
      },
      {
-      "source": "yield or quality at harvest",
-      "target": "a pre-specified clinical endpoint",
-      "note": "outcome"
+      "source": "the recommended list",
+      "target": "comparative accuracy",
+      "note": "ranking"
      }
     ],
     "methods": [
      {
-      "source": "Randomised field trial with blocks",
-      "target": "Randomised controlled trial"
+      "source": "Cultivar evaluation trials",
+      "target": "Diagnostic accuracy study"
      }
     ],
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
+    "No procedure, or its designer, has seen the test cases."
    ],
    "breaks_where": [
-    "One unit's treatment does not change another unit's outcome. (AG: ~; MD: y)",
-    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (AG: y; MD: ~)",
-    "The units studied resemble the units the conclusion is applied to. (AG: ~; MD: ~)",
-    "AG: Neighbouring plots share water, pests and spray drift.",
-    "AG: One site and season may not represent other soils and years.",
-    "MD: Trial populations exclude many patients seen in practice.",
-    "MD: Drop-out and unblinding bias the comparison.",
-    "MD: Infectious-disease trials violate a2 when treatment reduces transmission."
+    "The scoring rule was fixed before the results were seen. (AG: y; MD: ~)",
+    "The cases resemble those the procedures will meet in use. (AG: ~; MD: ~)",
+    "There are enough cases for differences to exceed chance. (AG: ~; MD: ~)",
+    "AG: Trial plots are managed better than farms, and few seasons are sampled.",
+    "MD: Study patients are sicker or clearer cases than those in practice."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Controlled comparison by random assignment",
-    "group": "RM-controlled-comparison",
-    "note": "Both cells bind RM-controlled-comparison (shared method role M4). Also linked through RM-test-against-specification. Also linked through RM-discounted-net-benefit. Also linked through RC-linear-allocation.",
+    "name": "Comparison on shared cases kept out of design",
+    "group": "RM-benchmark-on-held-out-cases",
+    "note": "Both cells bind RM-benchmark-on-held-out-cases (shared method role M4). Also linked through RM-controlled-comparison. Also linked through RM-test-against-specification. Also linked through RM-discounted-net-benefit. Also linked through RC-linear-allocation.",
     "locators": []
    }
   },
@@ -27345,52 +27791,51 @@
    "mapping": {
     "objects": [
      {
-      "source": "deviations of individual parts",
-      "target": "many small disturbances to a reading",
-      "note": "contributions"
+      "source": "the chance that load exceeds strength",
+      "target": "an expectation over configurations",
+      "note": "target"
      },
      {
-      "source": "the deviation of the assembly",
-      "target": "the measurement error",
-      "note": "sum"
+      "source": "sampled loads and strengths",
+      "target": "sampled histories or configurations",
+      "note": "draws"
      },
      {
-      "source": "the nominal dimension",
-      "target": "zero, if unbiased",
-      "note": "mean"
+      "source": "pass or fail for each sample",
+      "target": "the observable for each",
+      "note": "evaluation"
      },
      {
-      "source": "root sum of squares of part tolerances",
-      "target": "the standard uncertainty",
-      "note": "spread"
+      "source": "the fraction that fail",
+      "target": "the sample mean",
+      "note": "estimate"
      }
     ],
     "methods": [
      {
-      "source": "Statistical tolerance stacking",
-      "target": "Gaussian error analysis of measurements"
+      "source": "Simulation of failure probability",
+      "target": "Monte Carlo simulation of particle transport and lattice models"
      }
     ],
     "warrants": []
    },
-   "holds_under": [],
+   "holds_under": [
+    "The evaluated values have finite variance."
+   ],
    "breaks_where": [
-    "The contributions are independent. (EN: ~; PH: ~)",
-    "Each has finite variance and none dominates. (EN: ~; PH: ~)",
-    "There are many of them, and they add. (EN: n; PH: y)",
-    "EN: Assemblies have few parts, so the approximation is rough.",
-    "EN: Parts from one batch drift together.",
-    "PH: A single systematic error is not averaged away.",
-    "PH: Real error distributions often have heavier tails."
+    "The draws come from the intended distribution. (EN: ~; PH: ~)",
+    "The draws are independent. (EN: y; PH: ~)",
+    "EN: Small failure probabilities need importance sampling to be seen at all.",
+    "PH: Chains of configurations are correlated, most strongly near a phase transition."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "The normal law for sums of small effects",
-    "group": "RC-normal-error-law",
-    "note": "Both cells bind RC-normal-error-law (mathematics node MSC:60Fxx). Also linked through RW-measurement-with-uncertainty.",
+    "name": "Estimation by random sampling",
+    "group": "RC-monte-carlo",
+    "note": "Both cells bind RC-monte-carlo (mathematics node MSC:65Cxx). Also linked through RC-local-search-annealing. Also linked through RC-normal-error-law. Also linked through RW-measurement-with-uncertainty.",
     "locators": []
    }
   },
@@ -28465,54 +28910,51 @@
    "mapping": {
     "objects": [
      {
-      "source": "alternative designs",
-      "target": "development or conservation choices",
-      "note": "options"
+      "source": "the chance that load exceeds strength",
+      "target": "the spread of a model output",
+      "note": "target"
      },
      {
-      "source": "capital, operating and disposal costs",
-      "target": "changes to ecosystems and health",
-      "note": "effects"
+      "source": "sampled loads and strengths",
+      "target": "sampled parameter sets",
+      "note": "draws"
      },
      {
-      "source": "money",
-      "target": "money, from stated or revealed preference",
-      "note": "valuation"
+      "source": "pass or fail for each sample",
+      "target": "one model run each",
+      "note": "evaluation"
      },
      {
-      "source": "the owner's cost of capital",
-      "target": "a declining or low social rate",
-      "note": "discount"
+      "source": "the fraction that fail",
+      "target": "the output distribution",
+      "note": "estimate"
      }
     ],
     "methods": [
      {
-      "source": "Engineering economy and life-cycle costing",
-      "target": "Environmental valuation and appraisal"
+      "source": "Simulation of failure probability",
+      "target": "Uncertainty propagation in environmental models"
      }
     ],
     "warrants": []
    },
-   "holds_under": [],
+   "holds_under": [
+    "The evaluated values have finite variance."
+   ],
    "breaks_where": [
-    "Every material effect can be listed and expressed in the common unit. (EN: ~; EV: n)",
-    "The effects can be forecast. (EN: ~; EV: ~)",
-    "One discount rate fits those who gain and those who lose. (EN: y; EV: n)",
-    "A gain to one party may be offset against a loss to another. (EN: y; EV: n)",
-    "EN: Operating costs decades ahead are guesses.",
-    "EN: Safety is hard to set against cost in one unit.",
-    "EV: Irreversible losses have no price.",
-    "EV: Future generations cannot state a preference.",
-    "EV: Contested: some hold that nature should not be valued in money at all."
+    "The draws come from the intended distribution. (EN: ~; EV: ~)",
+    "The draws are independent. (EN: y; EV: ~)",
+    "EN: Small failure probabilities need importance sampling to be seen at all.",
+    "EV: Parameter distributions are judgement, and runs are too costly for many draws."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Appraisal by discounted net benefit",
-    "group": "RM-discounted-net-benefit",
-    "note": "Both cells bind RM-discounted-net-benefit (shared method role M5). Also linked through RC-negative-feedback. Also linked through RC-extreme-value. Also linked through RW-measurement-with-uncertainty.",
+    "name": "Estimation by random sampling",
+    "group": "RC-monte-carlo",
+    "note": "Both cells bind RC-monte-carlo (mathematics node MSC:65Cxx). Also linked through RM-discounted-net-benefit. Also linked through RC-negative-feedback. Also linked through RC-extreme-value. Also linked through RW-measurement-with-uncertainty.",
     "locators": []
    }
   },
@@ -30418,52 +30860,53 @@
    "mapping": {
     "objects": [
      {
-      "source": "the smallest sellable offering",
-      "target": "a working increment",
-      "note": "prototype"
+      "source": "a project",
+      "target": "sorting a list",
+      "note": "problem"
      },
      {
-      "source": "release to early customers",
-      "target": "use by real users",
-      "note": "trial"
+      "source": "work packages",
+      "target": "two half lists",
+      "note": "parts"
      },
      {
-      "source": "take-up and retention",
-      "target": "defects and change requests",
-      "note": "feedback"
+      "source": "integration and coordination",
+      "target": "merging or partitioning",
+      "note": "combine"
      },
      {
-      "source": "a pivot or refinement",
-      "target": "the next increment",
-      "note": "revision"
+      "source": "a task one person can do",
+      "target": "a list of one item",
+      "note": "base"
      }
     ],
     "methods": [
      {
-      "source": "Minimum viable product testing",
-      "target": "Incremental and agile development"
+      "source": "Work breakdown structure",
+      "target": "Merge sort and quicksort analysis"
      }
     ],
     "warrants": []
    },
    "holds_under": [],
    "breaks_where": [
-    "A partial version can be made and tried cheaply. (BU: ~; CS: y)",
-    "The trial reveals the faults that matter in the final version. (BU: ~; CS: ~)",
-    "Improvements are possible by small changes from the current version. (BU: ?; CS: ~)",
-    "BU: Early adopters differ from the main market.",
-    "BU: Regulated products cannot be released half-finished.",
-    "CS: Early architectural choices become costly to reverse.",
-    "CS: Security and scale problems appear late."
+    "Each part is the same kind of problem as the whole. (BU: ~; CS: y)",
+    "The whole splits into a fixed number of parts, each a fixed fraction of its size. (BU: n; CS: y)",
+    "The parts can be solved without reference to one another. (BU: ~; CS: y)",
+    "The combining work is a polynomial in the size, with or without a power of its logarithm. (BU: n; CS: y)",
+    "BU: Packages interact, so integration cost grows faster than planned.",
+    "BU: Packages differ in kind and size, so no recurrence applies.",
+    "CS: Quicksort's parts are unequal on bad inputs, so its worst case is quadratic.",
+    "CS: On real machines memory traffic, not comparisons, often sets the speed."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Iteration through prototypes",
-    "group": "RM-prototype-and-iterate",
-    "note": "Both cells bind RM-prototype-and-iterate (shared method role M4). Also linked through RC-auction.",
+    "name": "Divide and conquer with a cost recurrence",
+    "group": "RC-divide-and-conquer",
+    "note": "Both cells bind RC-divide-and-conquer (mathematics node MSC:68Wxx). Also linked through RC-greedy-exchange. Also linked through RC-monte-carlo. Also linked through RC-explore-exploit. Also linked through RC-hardness-by-reduction. Also linked through RC-generalisation-bound. Also linked through RM-disparity-audit. Also linked through RM-prototype-and-iterate. Also linked through RC-auction.",
     "locators": []
    }
   },
@@ -31535,6 +31978,62 @@
    }
   },
   {
+   "id": "CE-ad03ce937e",
+   "source": "EA",
+   "target": "EN",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "the analysed state of the atmosphere",
+      "target": "stiffness or admittance matrix and loads",
+      "note": "data"
+     },
+     {
+      "source": "the forecast",
+      "target": "displacements or voltages",
+      "note": "answer"
+     },
+     {
+      "source": "growth rate of small differences",
+      "target": "condition number of the matrix",
+      "note": "condition"
+     },
+     {
+      "source": "analysis error",
+      "target": "residual scaled by the data",
+      "note": "backward_error"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Sensitivity of weather forecasts to initial conditions",
+      "target": "Solution of structural and circuit equations"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [],
+   "breaks_where": [
+    "The answer depends smoothly on the data. (EA: ~; EN: y)",
+    "Changes in the data are small. (EA: n; EN: y)",
+    "The method is backward stable: its answer is exact for slightly changed data. (EA: ~; EN: y)",
+    "EA: Errors grow exponentially, so the first-order bound fails after some days.",
+    "EN: Very stiff members beside flexible ones give huge condition numbers."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Conditioning of a problem and stability of a method",
+    "group": "RC-conditioning-and-stability",
+    "note": "Both cells bind RC-conditioning-and-stability (mathematics node MSC:65Fxx).",
+    "locators": []
+   }
+  },
+  {
    "id": "CE-ad0e9f3f63",
    "source": "BI.O.A5.1",
    "target": "EC",
@@ -31819,6 +32318,66 @@
     "name": "Growth limited by a ceiling",
     "group": "RC-logistic-growth",
     "note": "Both cells bind RC-logistic-growth (mathematics node MSC:34Cxx).",
+    "locators": []
+   }
+  },
+  {
+   "id": "CE-aebe766c46",
+   "source": "CS",
+   "target": "MA",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "sorting a list",
+      "target": "one large product",
+      "note": "problem"
+     },
+     {
+      "source": "two half lists",
+      "target": "a fixed number of half-size products",
+      "note": "parts"
+     },
+     {
+      "source": "merging or partitioning",
+      "target": "additions and shifts",
+      "note": "combine"
+     },
+     {
+      "source": "a list of one item",
+      "target": "machine-word products",
+      "note": "base"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Merge sort and quicksort analysis",
+      "target": "Fast multiplication of integers and matrices"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [
+    "Each part is the same kind of problem as the whole.",
+    "The whole splits into a fixed number of parts, each a fixed fraction of its size.",
+    "The parts can be solved without reference to one another.",
+    "The combining work is a polynomial in the size, with or without a power of its logarithm."
+   ],
+   "breaks_where": [
+    "CS: Quicksort's parts are unequal on bad inputs, so its worst case is quadratic.",
+    "CS: On real machines memory traffic, not comparisons, often sets the speed.",
+    "MA: The saving appears only above a crossover size.",
+    "MA: Fast matrix methods lose numerical accuracy."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Divide and conquer with a cost recurrence",
+    "group": "RC-divide-and-conquer",
+    "note": "Both cells bind RC-divide-and-conquer (mathematics node MSC:68Wxx).",
     "locators": []
    }
   },
@@ -32952,52 +33511,53 @@
    "mapping": {
     "objects": [
      {
-      "source": "a working increment",
-      "target": "breadboards and test articles",
-      "note": "prototype"
+      "source": "sorting a list",
+      "target": "a transform of length n",
+      "note": "problem"
      },
      {
-      "source": "use by real users",
-      "target": "bench and field tests",
-      "note": "trial"
+      "source": "two half lists",
+      "target": "two transforms of length n over two",
+      "note": "parts"
      },
      {
-      "source": "defects and change requests",
-      "target": "measured performance and failures",
-      "note": "feedback"
+      "source": "merging or partitioning",
+      "target": "one pass of multiply and add",
+      "note": "combine"
      },
      {
-      "source": "the next increment",
-      "target": "design changes",
-      "note": "revision"
+      "source": "a list of one item",
+      "target": "a transform of length one",
+      "note": "base"
      }
     ],
     "methods": [
      {
-      "source": "Incremental and agile development",
-      "target": "Build-test-fix development"
+      "source": "Merge sort and quicksort analysis",
+      "target": "Fast Fourier transform"
      }
     ],
     "warrants": []
    },
-   "holds_under": [],
+   "holds_under": [
+    "Each part is the same kind of problem as the whole.",
+    "The parts can be solved without reference to one another.",
+    "The combining work is a polynomial in the size, with or without a power of its logarithm."
+   ],
    "breaks_where": [
-    "A partial version can be made and tried cheaply. (CS: y; EN: ~)",
-    "The trial reveals the faults that matter in the final version. (CS: ~; EN: ~)",
-    "Improvements are possible by small changes from the current version. (CS: ~; EN: ~)",
-    "CS: Early architectural choices become costly to reverse.",
-    "CS: Security and scale problems appear late.",
-    "EN: Large structures and safety-critical systems cannot be tried cheaply.",
-    "EN: Rare failures do not show in a few trials."
+    "The whole splits into a fixed number of parts, each a fixed fraction of its size. (CS: y; EN: ~)",
+    "CS: Quicksort's parts are unequal on bad inputs, so its worst case is quadratic.",
+    "CS: On real machines memory traffic, not comparisons, often sets the speed.",
+    "EN: Lengths with large prime factors need other methods."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Iteration through prototypes",
-    "group": "RM-prototype-and-iterate",
-    "note": "Both cells bind RM-prototype-and-iterate (shared method role M4). Also linked through RC-auction.",
+    "name": "Divide and conquer with a cost recurrence",
+    "group": "RC-divide-and-conquer",
+    "note": "Both cells bind RC-divide-and-conquer (mathematics node MSC:68Wxx). Also linked through RC-greedy-exchange. Also linked through RC-gradient-descent. Also linked through RC-monte-carlo. Also linked through RC-contraction-iteration. Also linked through RC-conditioning-and-stability. Also linked through RC-quorum-agreement. Also linked through RC-search-by-halving. Also linked through RM-benchmark-on-held-out-cases. Also linked through RM-prototype-and-iterate. Also linked through RC-auction.",
     "locators": []
    }
   },
@@ -33300,6 +33860,64 @@
    }
   },
   {
+   "id": "CE-b70a34b1a3",
+   "source": "AG",
+   "target": "CS",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "cultivars",
+      "target": "models",
+      "note": "procedures"
+     },
+     {
+      "source": "trial sites and seasons",
+      "target": "a held-out test split",
+      "note": "cases"
+     },
+     {
+      "source": "yield and quality",
+      "target": "accuracy or a task metric",
+      "note": "score"
+     },
+     {
+      "source": "the recommended list",
+      "target": "the leaderboard",
+      "note": "ranking"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Cultivar evaluation trials",
+      "target": "Machine-learning benchmarks"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [],
+   "breaks_where": [
+    "No procedure, or its designer, has seen the test cases. (AG: y; CS: n)",
+    "The scoring rule was fixed before the results were seen. (AG: y; CS: ~)",
+    "The cases resemble those the procedures will meet in use. (AG: ~; CS: ~)",
+    "There are enough cases for differences to exceed chance. (AG: ~; CS: ~)",
+    "AG: Trial plots are managed better than farms, and few seasons are sampled.",
+    "CS: Test sets are reused for years, so methods become fitted to them.",
+    "CS: Test items leak into training data."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Comparison on shared cases kept out of design",
+    "group": "RM-benchmark-on-held-out-cases",
+    "note": "Both cells bind RM-benchmark-on-held-out-cases (shared method role M4).",
+    "locators": []
+   }
+  },
+  {
    "id": "CE-b78a526d1d",
    "source": "AG",
    "target": "MD.O.A3.1",
@@ -33415,6 +34033,65 @@
     "name": "Stipulation by an agreed convention",
     "group": "RW-stipulation-by-convention",
     "note": "Both cells bind RW-stipulation-by-convention (warrant type W12).",
+    "locators": []
+   }
+  },
+  {
+   "id": "CE-b7e0ecac4f",
+   "source": "LA",
+   "target": "MD",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "judges or jurors",
+      "target": "readers",
+      "note": "replicas"
+     },
+     {
+      "source": "an erroneous view",
+      "target": "a missed or false finding",
+      "note": "fault"
+     },
+     {
+      "source": "the majority or unanimity required",
+      "target": "agreement of two, with a third to arbitrate",
+      "note": "quorum"
+     },
+     {
+      "source": "the verdict",
+      "target": "the recall decision",
+      "note": "decision"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Decision by a multi-member bench or jury",
+      "target": "Double reading of screening images"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [
+    "Messages between sound copies arrive eventually."
+   ],
+   "breaks_where": [
+    "At most f copies are faulty. (LA: ?; MD: ?)",
+    "Faulty copies only stop: n is at least 2f + 1. If they may give arbitrary answers: n is at least 3f + 1. (LA: n; MD: ~)",
+    "Copies fail independently of one another. (LA: n; MD: n)",
+    "LA: Members deliberate together and share evidence, so they are not independent.",
+    "LA: A legal decision has no error-free reference to compare with.",
+    "MD: Readers miss the same subtle cases, so their errors are correlated."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Agreement among replicas by overlapping quorums",
+    "group": "RC-quorum-agreement",
+    "note": "Both cells bind RC-quorum-agreement (mathematics node MSC:68Mxx). Also linked through RM-disparity-audit.",
     "locators": []
    }
   },
@@ -34593,6 +35270,65 @@
    }
   },
   {
+   "id": "CE-c092055e79",
+   "source": "CS",
+   "target": "EC",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "average loss on the training data",
+      "target": "imbalance between supply and demand",
+      "note": "objective"
+     },
+     {
+      "source": "the network's weights",
+      "target": "the price vector",
+      "note": "point"
+     },
+     {
+      "source": "computed by back-propagation",
+      "target": "excess demand",
+      "note": "gradient"
+     },
+     {
+      "source": "the learning rate",
+      "target": "speed of adjustment",
+      "note": "step"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Training of neural networks",
+      "target": "Price adjustment by excess demand (tâtonnement)"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [],
+   "breaks_where": [
+    "The objective is convex. (CS: n; EC: n)",
+    "Its gradient changes at a bounded rate (L-smooth). (CS: ~; EC: ?)",
+    "The step is no longer than the reciprocal of that bound. (CS: ~; EC: ~)",
+    "The gradient is computed exactly. (CS: n; EC: ~)",
+    "CS: The loss is not convex, so only a stationary point is assured, not a best one.",
+    "CS: Gradients come from small random batches, so they are noisy.",
+    "EC: Excess demand need not be the gradient of anything, and prices can cycle.",
+    "EC: No market is known to adjust this way."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Descent along the gradient",
+    "group": "RC-gradient-descent",
+    "note": "Both cells bind RC-gradient-descent (mathematics node MSC:90Cxx). Also linked through RC-hardness-by-reduction. Also linked through RC-contraction-iteration. Also linked through RC-generalisation-bound. Also linked through RC-conditioning-and-stability.",
+    "locators": []
+   }
+  },
+  {
    "id": "CE-c0d52f74d0",
    "source": "CS.O.A1.4",
    "target": "MD",
@@ -34773,54 +35509,51 @@
    "mapping": {
     "objects": [
      {
-      "source": "a concentration or flux in air, water or soil",
-      "target": "a physical quantity or constant",
-      "note": "quantity"
+      "source": "the spread of a model output",
+      "target": "an expectation over configurations",
+      "note": "target"
      },
      {
-      "source": "a regulatory monitoring method",
-      "target": "a documented experiment",
-      "note": "procedure"
+      "source": "sampled parameter sets",
+      "target": "sampled histories or configurations",
+      "note": "draws"
      },
      {
-      "source": "certified standards",
-      "target": "the SI units",
-      "note": "reference"
+      "source": "one model run each",
+      "target": "the observable for each",
+      "note": "evaluation"
      },
      {
-      "source": "method uncertainty",
-      "target": "combined statistical and systematic uncertainty",
-      "note": "uncertainty"
+      "source": "the output distribution",
+      "target": "the sample mean",
+      "note": "estimate"
      }
     ],
     "methods": [
      {
-      "source": "Environmental monitoring",
-      "target": "Precision measurement and metrology"
+      "source": "Uncertainty propagation in environmental models",
+      "target": "Monte Carlo simulation of particle transport and lattice models"
      }
     ],
     "warrants": []
    },
    "holds_under": [
-    "The instrument is calibrated against the reference."
+    "The evaluated values have finite variance."
    ],
    "breaks_where": [
-    "The procedure measures the intended quantity and nothing else. (EV: ~; PH: ~)",
-    "Every significant source of error is in the uncertainty budget. (EV: n; PH: ~)",
-    "Another laboratory following the procedure gets a consistent value. (EV: ~; PH: ~)",
-    "EV: One monitor stands for a wide area.",
-    "EV: Low-cost sensors drift and respond to other substances.",
-    "PH: Unknown systematic errors are by definition not in the budget.",
-    "PH: Independent measurements of one constant sometimes disagree beyond their stated uncertainties."
+    "The draws come from the intended distribution. (EV: ~; PH: ~)",
+    "The draws are independent. (EV: ~; PH: ~)",
+    "EV: Parameter distributions are judgement, and runs are too costly for many draws.",
+    "PH: Chains of configurations are correlated, most strongly near a phase transition."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Measurement with stated uncertainty",
-    "group": "RW-measurement-with-uncertainty",
-    "note": "Both cells bind RW-measurement-with-uncertainty (warrant type W4).",
+    "name": "Estimation by random sampling",
+    "group": "RC-monte-carlo",
+    "note": "Both cells bind RC-monte-carlo (mathematics node MSC:65Cxx). Also linked through RW-measurement-with-uncertainty.",
     "locators": []
    }
   },
@@ -36680,54 +37413,52 @@
    "mapping": {
     "objects": [
      {
-      "source": "enterprises or improvements",
-      "target": "alternative designs",
-      "note": "options"
+      "source": "cultivars",
+      "target": "laboratories or instruments",
+      "note": "procedures"
      },
      {
-      "source": "returns and costs per hectare or head",
-      "target": "capital, operating and disposal costs",
-      "note": "effects"
+      "source": "trial sites and seasons",
+      "target": "identical reference specimens",
+      "note": "cases"
      },
      {
-      "source": "money",
-      "target": "money",
-      "note": "valuation"
+      "source": "yield and quality",
+      "target": "deviation from the assigned value",
+      "note": "score"
      },
      {
-      "source": "the farm's borrowing rate",
-      "target": "the owner's cost of capital",
-      "note": "discount"
+      "source": "the recommended list",
+      "target": "performance scores",
+      "note": "ranking"
      }
     ],
     "methods": [
      {
-      "source": "Farm investment and gross-margin appraisal",
-      "target": "Engineering economy and life-cycle costing"
+      "source": "Cultivar evaluation trials",
+      "target": "Round-robin and interlaboratory tests"
      }
     ],
     "warrants": []
    },
    "holds_under": [
-    "One discount rate fits those who gain and those who lose.",
-    "A gain to one party may be offset against a loss to another."
+    "No procedure, or its designer, has seen the test cases.",
+    "The scoring rule was fixed before the results were seen."
    ],
    "breaks_where": [
-    "Every material effect can be listed and expressed in the common unit. (AG: ~; EN: ~)",
-    "The effects can be forecast. (AG: n; EN: ~)",
-    "AG: Prices and weather vary more than the appraisal allows.",
-    "AG: Soil condition is an unpriced asset.",
-    "EN: Operating costs decades ahead are guesses.",
-    "EN: Safety is hard to set against cost in one unit."
+    "The cases resemble those the procedures will meet in use. (AG: ~; EN: ~)",
+    "There are enough cases for differences to exceed chance. (AG: ~; EN: ~)",
+    "AG: Trial plots are managed better than farms, and few seasons are sampled.",
+    "EN: Participants take extra care with test specimens."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Appraisal by discounted net benefit",
-    "group": "RM-discounted-net-benefit",
-    "note": "Both cells bind RM-discounted-net-benefit (shared method role M5). Also linked through RC-process-control-chart. Also linked through RC-linear-allocation. Also linked through RW-measurement-with-uncertainty.",
+    "name": "Comparison on shared cases kept out of design",
+    "group": "RM-benchmark-on-held-out-cases",
+    "note": "Both cells bind RM-benchmark-on-held-out-cases (shared method role M4). Also linked through RM-discounted-net-benefit. Also linked through RC-process-control-chart. Also linked through RC-linear-allocation. Also linked through RW-measurement-with-uncertainty.",
     "locators": []
    }
   },
@@ -36787,6 +37518,66 @@
     "name": "Choice by expected utility",
     "group": "RC-expected-utility",
     "note": "Both cells bind RC-expected-utility (mathematics node MSC:91Bxx).",
+    "locators": []
+   }
+  },
+  {
+   "id": "CE-ca253ddd46",
+   "source": "CS",
+   "target": "MD",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "items or moves",
+      "target": "treatments",
+      "note": "arms"
+     },
+     {
+      "source": "engagement or game result",
+      "target": "patient outcome",
+      "note": "reward"
+     },
+     {
+      "source": "the selection policy",
+      "target": "the allocation rule",
+      "note": "rule"
+     },
+     {
+      "source": "value lost to poor picks",
+      "target": "patients given the inferior treatment",
+      "note": "regret"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Recommender systems and search in game trees",
+      "target": "Response-adaptive clinical trial"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [
+    "Only the chosen option's reward is seen."
+   ],
+   "breaks_where": [
+    "Each option's rewards are independent draws from a fixed distribution. (CS: n; MD: ~)",
+    "Rewards are bounded. (CS: ~; MD: ~)",
+    "The number of options is finite and small beside the number of rounds. (CS: n; MD: ~)",
+    "CS: The catalogue is huge, so most options are never tried.",
+    "CS: Recommendations change what users want.",
+    "MD: Outcomes arrive late, so allocation lags behind the evidence.",
+    "MD: Patient mix drifts over the trial."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Trading exploration against exploitation",
+    "group": "RC-explore-exploit",
+    "note": "Both cells bind RC-explore-exploit (mathematics node MSC:62Lxx). Also linked through RC-generalisation-bound. Also linked through RC-quorum-agreement. Also linked through RC-search-by-halving. Also linked through RM-benchmark-on-held-out-cases. Also linked through RM-disparity-audit.",
     "locators": []
    }
   },
@@ -37383,6 +38174,64 @@
    }
   },
   {
+   "id": "CE-ccf9b6e19d",
+   "source": "CH",
+   "target": "CS",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "potential energy",
+      "target": "average loss on the training data",
+      "note": "objective"
+     },
+     {
+      "source": "atomic positions",
+      "target": "the network's weights",
+      "note": "point"
+     },
+     {
+      "source": "minus the forces on the atoms",
+      "target": "computed by back-propagation",
+      "note": "gradient"
+     },
+     {
+      "source": "a scaled displacement",
+      "target": "the learning rate",
+      "note": "step"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Geometry optimisation of molecules",
+      "target": "Training of neural networks"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [],
+   "breaks_where": [
+    "The objective is convex. (CH: n; CS: n)",
+    "Its gradient changes at a bounded rate (L-smooth). (CH: ~; CS: ~)",
+    "The step is no longer than the reciprocal of that bound. (CH: ~; CS: ~)",
+    "The gradient is computed exactly. (CH: ~; CS: n)",
+    "CH: The energy surface has many minima; the one found depends on the start.",
+    "CS: The loss is not convex, so only a stationary point is assured, not a best one.",
+    "CS: Gradients come from small random batches, so they are noisy."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Descent along the gradient",
+    "group": "RC-gradient-descent",
+    "note": "Both cells bind RC-gradient-descent (mathematics node MSC:90Cxx). Also linked through RC-contraction-iteration.",
+    "locators": []
+   }
+  },
+  {
    "id": "CE-ce4e55e0cf",
    "source": "EC.O.A2.1",
    "target": "PH.O.A4.1",
@@ -37745,55 +38594,53 @@
    "mapping": {
     "objects": [
      {
-      "source": "the auditor, under professional standards",
-      "target": "a court or tribunal",
-      "note": "forum"
+      "source": "a credit scorecard",
+      "target": "an employment or lending practice",
+      "note": "rule"
      },
      {
-      "source": "management, who assert the accounts are fair",
-      "target": "the claimant or the prosecution",
-      "note": "burden"
+      "source": "groups protected by lending law",
+      "target": "groups protected by statute",
+      "note": "groups"
      },
      {
-      "source": "reasonable assurance of no material misstatement",
-      "target": "balance of probabilities, or beyond reasonable doubt",
-      "note": "standard"
+      "source": "default",
+      "target": "selection or approval",
+      "note": "outcome"
      },
      {
-      "source": "auditing standards on sufficient appropriate evidence",
-      "target": "the law of evidence",
-      "note": "evidence_rules"
+      "source": "approval and pricing parity",
+      "target": "a ratio of selection rates, with a justification defence",
+      "note": "criterion"
      }
     ],
     "methods": [
      {
-      "source": "Audit opinion and reasonable assurance",
-      "target": "Civil and criminal standards of proof"
+      "source": "Fair-lending review of credit models",
+      "target": "Indirect discrimination and disparate impact analysis"
      }
     ],
     "warrants": []
    },
    "holds_under": [
-    "The standard and the burden are fixed before the hearing."
+    "The audited cases are those the rule is used on."
    ],
    "breaks_where": [
-    "The forum has authority over the matter and the parties. (BU: ~; LA: y)",
-    "Both sides can present and test evidence. (BU: n; LA: ~)",
-    "The decision can be reviewed. (BU: ~; LA: y)",
-    "BU: No opposing party tests the evidence.",
-    "BU: Reasonable assurance is routinely misread as a guarantee.",
-    "BU: An auditor gives an opinion and cannot bind the parties as a court can.",
-    "LA: Wrongful convictions show the standard is met in error.",
-    "LA: The standards are not probabilities and resist being stated as numbers."
+    "Group membership is recorded for the cases audited. (BU: n; LA: ~)",
+    "The criterion is chosen and stated before the audit. (BU: ~; LA: y)",
+    "The recorded outcome is itself measured without group bias. (BU: ~; LA: ~)",
+    "BU: Lenders are often barred from recording the group, so it is inferred.",
+    "LA: The law asks whether the practice is justified, which no table can answer.",
+    "LA: Jurisdictions set different tests."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Proof of facts to a standard before a forum",
-    "group": "RW-proof-to-a-standard-before-a-forum",
-    "note": "Both cells bind RW-proof-to-a-standard-before-a-forum (warrant type W10). Also linked through RW-stipulation-by-convention.",
+    "name": "Audit of a decision rule for unequal treatment of groups",
+    "group": "RM-disparity-audit",
+    "note": "Both cells bind RM-disparity-audit (shared method role M7). Also linked through RW-proof-to-a-standard-before-a-forum. Also linked through RW-stipulation-by-convention.",
     "locators": []
    }
   },
@@ -38025,6 +38872,66 @@
     "name": "Growth limited by a ceiling",
     "group": "RC-logistic-growth",
     "note": "Both cells bind RC-logistic-growth (mathematics node MSC:34Cxx).",
+    "locators": []
+   }
+  },
+  {
+   "id": "CE-d1dbed0b67",
+   "source": "EN",
+   "target": "LA",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "redundant computers and sensors",
+      "target": "judges or jurors",
+      "note": "replicas"
+     },
+     {
+      "source": "a wrong or missing output",
+      "target": "an erroneous view",
+      "note": "fault"
+     },
+     {
+      "source": "two of three, or three of four",
+      "target": "the majority or unanimity required",
+      "note": "quorum"
+     },
+     {
+      "source": "the command sent",
+      "target": "the verdict",
+      "note": "decision"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Voting among redundant flight-control channels",
+      "target": "Decision by a multi-member bench or jury"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [
+    "Messages between sound copies arrive eventually."
+   ],
+   "breaks_where": [
+    "At most f copies are faulty. (EN: ~; LA: ?)",
+    "Faulty copies only stop: n is at least 2f + 1. If they may give arbitrary answers: n is at least 3f + 1. (EN: y; LA: n)",
+    "Copies fail independently of one another. (EN: ~; LA: n)",
+    "EN: A shared design assumption fails all channels at once.",
+    "EN: The voter itself is a single point of failure.",
+    "LA: Members deliberate together and share evidence, so they are not independent.",
+    "LA: A legal decision has no error-free reference to compare with."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Agreement among replicas by overlapping quorums",
+    "group": "RC-quorum-agreement",
+    "note": "Both cells bind RC-quorum-agreement (mathematics node MSC:68Mxx).",
     "locators": []
    }
   },
@@ -38919,55 +39826,51 @@
    "mapping": {
     "objects": [
      {
-      "source": "customers or sessions",
-      "target": "voters or respondents",
-      "note": "units"
+      "source": "a credit scorecard",
+      "target": "an eligibility or risk-flagging system",
+      "note": "rule"
      },
      {
-      "source": "a new design, price or message",
-      "target": "a message, contact or question wording",
-      "note": "intervention"
+      "source": "groups protected by lending law",
+      "target": "citizens by group and region",
+      "note": "groups"
      },
      {
-      "source": "the current version",
-      "target": "no message or neutral wording",
-      "note": "comparison"
-     },
-     {
-      "source": "conversion or revenue",
-      "target": "turnout or stated attitude",
+      "source": "default",
+      "target": "fraud or need",
       "note": "outcome"
+     },
+     {
+      "source": "approval and pricing parity",
+      "target": "equal treatment under administrative law",
+      "note": "criterion"
      }
     ],
     "methods": [
      {
-      "source": "A/B testing",
-      "target": "Survey and field experiments"
+      "source": "Fair-lending review of credit models",
+      "target": "Review of automated decisions in public administration"
      }
     ],
     "warrants": []
    },
-   "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
-   ],
+   "holds_under": [],
    "breaks_where": [
-    "One unit's treatment does not change another unit's outcome. (BU: ~; PO: ~)",
-    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (BU: y; PO: ~)",
-    "The units studied resemble the units the conclusion is applied to. (BU: ~; PO: ~)",
-    "BU: Short tests miss long-run effects on loyalty.",
-    "BU: Running many tests and stopping early inflates false positives.",
-    "BU: Marketplaces violate a2 because buyers and sellers interact.",
-    "PO: Stated attitudes in a survey may not match behaviour.",
-    "PO: Many institutions of interest cannot be assigned at random."
+    "Group membership is recorded for the cases audited. (BU: n; PO: ~)",
+    "The criterion is chosen and stated before the audit. (BU: ~; PO: n)",
+    "The recorded outcome is itself measured without group bias. (BU: ~; PO: ~)",
+    "The audited cases are those the rule is used on. (BU: y; PO: ~)",
+    "BU: Lenders are often barred from recording the group, so it is inferred.",
+    "PO: Agencies rarely publish the rule or its error rates."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Controlled comparison by random assignment",
-    "group": "RM-controlled-comparison",
-    "note": "Both cells bind RM-controlled-comparison (shared method role M4). Also linked through RM-probability-sampling. Also linked through RM-discounted-net-benefit. Also linked through RC-preference-aggregation. Also linked through RC-discrete-choice. Also linked through RW-causal-identification. Also linked through RW-proof-to-a-standard-before-a-forum.",
+    "name": "Audit of a decision rule for unequal treatment of groups",
+    "group": "RM-disparity-audit",
+    "note": "Both cells bind RM-disparity-audit (shared method role M7). Also linked through RM-controlled-comparison. Also linked through RM-probability-sampling. Also linked through RM-discounted-net-benefit. Also linked through RC-preference-aggregation. Also linked through RC-discrete-choice. Also linked through RW-causal-identification. Also linked through RW-proof-to-a-standard-before-a-forum.",
     "locators": []
    }
   },
@@ -39153,55 +40056,53 @@
    "mapping": {
     "objects": [
      {
-      "source": "households, firms or villages",
-      "target": "patients",
-      "note": "units"
+      "source": "the estimation period",
+      "target": "the development cohort",
+      "note": "sample"
      },
      {
-      "source": "a transfer, price or rule",
-      "target": "the treatment under test",
-      "note": "intervention"
+      "source": "candidate forecasting models",
+      "target": "candidate models and predictors",
+      "note": "class"
      },
      {
-      "source": "no change",
-      "target": "placebo or standard care",
-      "note": "comparison"
+      "source": "in-sample fit",
+      "target": "apparent performance",
+      "note": "training_error"
      },
      {
-      "source": "consumption, income or take-up",
-      "target": "a pre-specified clinical endpoint",
-      "note": "outcome"
+      "source": "forecast error later",
+      "target": "performance in other hospitals",
+      "note": "true_error"
      }
     ],
     "methods": [
      {
-      "source": "Randomised field experiment",
-      "target": "Randomised controlled trial"
+      "source": "Out-of-sample forecast evaluation",
+      "target": "Validation of clinical prediction models"
      }
     ],
     "warrants": []
    },
-   "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
-   ],
+   "holds_under": [],
    "breaks_where": [
-    "One unit's treatment does not change another unit's outcome. (EC: ~; MD: y)",
-    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (EC: ~; MD: ~)",
-    "The units studied resemble the units the conclusion is applied to. (EC: n; MD: ~)",
-    "EC: A programme run at scale changes prices, which a small trial cannot show.",
-    "EC: Results from one setting transfer poorly to another.",
-    "MD: Trial populations exclude many patients seen in practice.",
-    "MD: Drop-out and unblinding bias the comparison.",
-    "MD: Infectious-disease trials violate a2 when treatment reduces transmission."
+    "Cases are independent draws from one distribution. (EC: n; MD: ~)",
+    "New cases come from that same distribution. (EC: n; MD: n)",
+    "The class of rules has finite capacity. (EC: ~; MD: ~)",
+    "The rule is chosen using the sample only. (EC: n; MD: n)",
+    "EC: Time series are dependent and regimes change.",
+    "EC: Models are respecified until the fit looks good.",
+    "MD: Patients elsewhere differ, so external validation is needed.",
+    "MD: Predictors are often chosen after looking at the outcomes."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Controlled comparison by random assignment",
-    "group": "RM-controlled-comparison",
-    "note": "Both cells bind RM-controlled-comparison (shared method role M4). Also linked through RM-discounted-net-benefit. Also linked through RC-linear-allocation.",
+    "name": "Generalisation from training cases to new cases",
+    "group": "RC-generalisation-bound",
+    "note": "Both cells bind RC-generalisation-bound (mathematics node MSC:68Txx). Also linked through RM-controlled-comparison. Also linked through RM-discounted-net-benefit. Also linked through RC-linear-allocation.",
     "locators": []
    }
   },
@@ -41163,53 +42064,52 @@
    "mapping": {
     "objects": [
      {
-      "source": "the electronic structure of a molecule",
-      "target": "a model's equilibrium conditions",
-      "note": "problem"
+      "source": "potential energy",
+      "target": "imbalance between supply and demand",
+      "note": "objective"
      },
      {
-      "source": "a stated level of theory and basis set",
-      "target": "projection or perturbation methods",
-      "note": "method"
+      "source": "atomic positions",
+      "target": "the price vector",
+      "note": "point"
      },
      {
-      "source": "computed energies and geometries",
-      "target": "policy functions and simulated paths",
-      "note": "result"
+      "source": "minus the forces on the atoms",
+      "target": "excess demand",
+      "note": "gradient"
      },
      {
-      "source": "typical error from benchmark sets",
-      "target": "equation residuals",
-      "note": "bound"
+      "source": "a scaled displacement",
+      "target": "speed of adjustment",
+      "note": "step"
      }
     ],
     "methods": [
      {
-      "source": "Computational chemistry with benchmarked accuracy",
-      "target": "Numerical solution of economic models"
+      "source": "Geometry optimisation of molecules",
+      "target": "Price adjustment by excess demand (tâtonnement)"
      }
     ],
     "warrants": []
    },
    "holds_under": [],
    "breaks_where": [
-    "The algorithm is known to converge for this class of problem. (CH: ~; EC: ~)",
-    "The implementation has been verified against cases with known answers. (CH: y; EC: ~)",
-    "The error bound covers discretisation, rounding and iteration. (CH: n; EC: n)",
-    "The computation can be repeated by others. (CH: y; EC: ~)",
-    "CH: Errors are benchmarked on molecules unlike the one studied.",
-    "CH: The bound is statistical, not guaranteed for the case.",
-    "EC: Residuals are reported in place of true error bounds.",
-    "EC: Code is not always published."
+    "The objective is convex. (CH: n; EC: n)",
+    "Its gradient changes at a bounded rate (L-smooth). (CH: ~; EC: ?)",
+    "The step is no longer than the reciprocal of that bound. (CH: ~; EC: ~)",
+    "The gradient is computed exactly. (CH: ~; EC: ~)",
+    "CH: The energy surface has many minima; the one found depends on the start.",
+    "EC: Excess demand need not be the gradient of anything, and prices can cycle.",
+    "EC: No market is known to adjust this way."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Computation with a stated error bound",
-    "group": "RW-computation-with-error-bound",
-    "note": "Both cells bind RW-computation-with-error-bound (warrant type W2).",
+    "name": "Descent along the gradient",
+    "group": "RC-gradient-descent",
+    "note": "Both cells bind RC-gradient-descent (mathematics node MSC:90Cxx). Also linked through RC-contraction-iteration. Also linked through RW-computation-with-error-bound.",
     "locators": []
    }
   },
@@ -42098,6 +42998,62 @@
     "name": "Principal components of correlated measurements",
     "group": "RC-principal-components",
     "note": "Both cells bind RC-principal-components (mathematics node MSC:62Hxx).",
+    "locators": []
+   }
+  },
+  {
+   "id": "CE-e540403ec1",
+   "source": "CS",
+   "target": "EV",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "light arriving at a pixel",
+      "target": "the spread of a model output",
+      "note": "target"
+     },
+     {
+      "source": "random light paths",
+      "target": "sampled parameter sets",
+      "note": "draws"
+     },
+     {
+      "source": "light carried by each path",
+      "target": "one model run each",
+      "note": "evaluation"
+     },
+     {
+      "source": "the pixel value",
+      "target": "the output distribution",
+      "note": "estimate"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Path tracing in rendering",
+      "target": "Uncertainty propagation in environmental models"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [],
+   "breaks_where": [
+    "The draws come from the intended distribution. (CS: y; EV: ~)",
+    "The draws are independent. (CS: y; EV: ~)",
+    "The evaluated values have finite variance. (CS: ~; EV: y)",
+    "CS: Rare bright paths give speckle that fades slowly.",
+    "EV: Parameter distributions are judgement, and runs are too costly for many draws."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Estimation by random sampling",
+    "group": "RC-monte-carlo",
+    "note": "Both cells bind RC-monte-carlo (mathematics node MSC:65Cxx).",
     "locators": []
    }
   },
@@ -43526,6 +44482,64 @@
    }
   },
   {
+   "id": "CE-eeb4aa400c",
+   "source": "CH",
+   "target": "EN",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "potential energy",
+      "target": "mean squared error of the filter output",
+      "note": "objective"
+     },
+     {
+      "source": "atomic positions",
+      "target": "filter coefficients",
+      "note": "point"
+     },
+     {
+      "source": "minus the forces on the atoms",
+      "target": "error times input",
+      "note": "gradient"
+     },
+     {
+      "source": "a scaled displacement",
+      "target": "the adaptation gain",
+      "note": "step"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Geometry optimisation of molecules",
+      "target": "Least-mean-squares adaptive filter"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [],
+   "breaks_where": [
+    "The objective is convex. (CH: n; EN: y)",
+    "Its gradient changes at a bounded rate (L-smooth). (CH: ~; EN: y)",
+    "The step is no longer than the reciprocal of that bound. (CH: ~; EN: ~)",
+    "The gradient is computed exactly. (CH: ~; EN: n)",
+    "CH: The energy surface has many minima; the one found depends on the start.",
+    "EN: The gradient is estimated from single samples.",
+    "EN: Too large a gain makes the filter unstable."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Descent along the gradient",
+    "group": "RC-gradient-descent",
+    "note": "Both cells bind RC-gradient-descent (mathematics node MSC:90Cxx). Also linked through RC-contraction-iteration.",
+    "locators": []
+   }
+  },
+  {
    "id": "CE-ef1f6b4fcf",
    "source": "EN.M.B1",
    "target": "MD.O.A1.2",
@@ -44476,6 +45490,62 @@
     "name": "Linear regression by least squares",
     "group": "RC-least-squares-regression",
     "note": "Both cells bind RC-least-squares-regression (mathematics node MSC:62Jxx).",
+    "locators": []
+   }
+  },
+  {
+   "id": "CE-f529e7eefc",
+   "source": "CS",
+   "target": "PH",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "light arriving at a pixel",
+      "target": "an expectation over configurations",
+      "note": "target"
+     },
+     {
+      "source": "random light paths",
+      "target": "sampled histories or configurations",
+      "note": "draws"
+     },
+     {
+      "source": "light carried by each path",
+      "target": "the observable for each",
+      "note": "evaluation"
+     },
+     {
+      "source": "the pixel value",
+      "target": "the sample mean",
+      "note": "estimate"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Path tracing in rendering",
+      "target": "Monte Carlo simulation of particle transport and lattice models"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [],
+   "breaks_where": [
+    "The draws come from the intended distribution. (CS: y; PH: ~)",
+    "The draws are independent. (CS: y; PH: ~)",
+    "The evaluated values have finite variance. (CS: ~; PH: y)",
+    "CS: Rare bright paths give speckle that fades slowly.",
+    "PH: Chains of configurations are correlated, most strongly near a phase transition."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Estimation by random sampling",
+    "group": "RC-monte-carlo",
+    "note": "Both cells bind RC-monte-carlo (mathematics node MSC:65Cxx).",
     "locators": []
    }
   },
@@ -45590,6 +46660,62 @@
    }
   },
   {
+   "id": "CE-fb2335d559",
+   "source": "CS",
+   "target": "EA",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "input numbers",
+      "target": "the analysed state of the atmosphere",
+      "note": "data"
+     },
+     {
+      "source": "computed result",
+      "target": "the forecast",
+      "note": "answer"
+     },
+     {
+      "source": "condition number",
+      "target": "growth rate of small differences",
+      "note": "condition"
+     },
+     {
+      "source": "rounding error as a data change",
+      "target": "analysis error",
+      "note": "backward_error"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Floating-point error analysis",
+      "target": "Sensitivity of weather forecasts to initial conditions"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [],
+   "breaks_where": [
+    "The answer depends smoothly on the data. (CS: y; EA: ~)",
+    "Changes in the data are small. (CS: y; EA: n)",
+    "The method is backward stable: its answer is exact for slightly changed data. (CS: ~; EA: ~)",
+    "CS: Subtracting nearly equal numbers makes a stable-looking formula unstable.",
+    "EA: Errors grow exponentially, so the first-order bound fails after some days."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Conditioning of a problem and stability of a method",
+    "group": "RC-conditioning-and-stability",
+    "note": "Both cells bind RC-conditioning-and-stability (mathematics node MSC:65Fxx).",
+    "locators": []
+   }
+  },
+  {
    "id": "CE-fb47d27a0f",
    "source": "AG",
    "target": "ED",
@@ -45598,54 +46724,53 @@
    "mapping": {
     "objects": [
      {
-      "source": "plots",
-      "target": "pupils, classes or schools",
-      "note": "units"
+      "source": "cultivars",
+      "target": "schools or programmes",
+      "note": "procedures"
      },
      {
-      "source": "a variety, fertiliser or practice",
-      "target": "the programme",
-      "note": "intervention"
+      "source": "trial sites and seasons",
+      "target": "an unseen common paper",
+      "note": "cases"
      },
      {
-      "source": "an untreated or standard plot",
-      "target": "usual teaching",
-      "note": "comparison"
+      "source": "yield and quality",
+      "target": "the marking scheme",
+      "note": "score"
      },
      {
-      "source": "yield or quality at harvest",
-      "target": "a test or attendance measure",
-      "note": "outcome"
+      "source": "the recommended list",
+      "target": "league tables",
+      "note": "ranking"
      }
     ],
     "methods": [
      {
-      "source": "Randomised field trial with blocks",
-      "target": "Randomised trial of a teaching programme"
+      "source": "Cultivar evaluation trials",
+      "target": "Standardised examination of taught programmes"
      }
     ],
     "warrants": []
    },
-   "holds_under": [],
+   "holds_under": [
+    "The scoring rule was fixed before the results were seen."
+   ],
    "breaks_where": [
-    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit. (AG: y; ED: ~)",
-    "One unit's treatment does not change another unit's outcome. (AG: ~; ED: n)",
-    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (AG: y; ED: ~)",
-    "The units studied resemble the units the conclusion is applied to. (AG: ~; ED: ~)",
-    "AG: Neighbouring plots share water, pests and spray drift.",
-    "AG: One site and season may not represent other soils and years.",
-    "ED: Pupils in one class influence each other, so the class must be the unit.",
-    "ED: Teachers know which group they are in.",
-    "ED: Results often shrink when the programme is scaled up."
+    "No procedure, or its designer, has seen the test cases. (AG: y; ED: ~)",
+    "The cases resemble those the procedures will meet in use. (AG: ~; ED: ~)",
+    "There are enough cases for differences to exceed chance. (AG: ~; ED: ~)",
+    "AG: Trial plots are managed better than farms, and few seasons are sampled.",
+    "ED: Teaching to the test fits the programme to the paper.",
+    "ED: Intake differences confound the comparison."
    ],
    "status": "generated-unverified",
    "provenance": {
     "origin": "formal-core",
     "date": "2026-11-10",
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Controlled comparison by random assignment",
-    "group": "RM-controlled-comparison",
-    "note": "Both cells bind RM-controlled-comparison (shared method role M4).",
+    "name": "Comparison on shared cases kept out of design",
+    "group": "RM-benchmark-on-held-out-cases",
+    "note": "Both cells bind RM-benchmark-on-held-out-cases (shared method role M4). Also linked through RM-controlled-comparison.",
     "locators": []
    }
   },
