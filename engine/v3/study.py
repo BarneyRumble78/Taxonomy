@@ -6,11 +6,13 @@ Given a question, a method name or a core id, the report shows:
   3. the toolkit cards that match, across all fields, with the checks each tool needs.
 
 Everything shown is draft material. The report says so, and says when nothing matches.
-Ranking is by shared words. Its quality has not been measured.
+Ranking fuses two lists: rare words shared with the question, and closeness in meaning from a local
+embedding (rosetta/core_index.json). Measured figures: eval/study/README.md.
 
     python3 taxonomy.py study "which estimators fail together under sensor bias"
     python3 taxonomy.py study "simulated annealing" --out report.md
     python3 taxonomy.py study "why do redundant systems fail together" --ask    (a local model picks the structures)
+    python3 taxonomy.py study "..." --words-only                             (no embedding model)
     python3 taxonomy.py study --list
 """
 import json
@@ -21,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import connect_all as ca  # noqa: E402
+import core_index  # noqa: E402
 import rosetta  # noqa: E402
 from rosetta import RosettaError  # noqa: E402
 
@@ -82,6 +85,23 @@ def by_own_words(text, cores, asked_as=None, min_shared=None):
     return sorted(ranked, key=lambda row: (-row[0], row[1]))
 
 
+def hybrid(text, cores, asked_as=None, root=ROOT, vector=None):
+    """Cores ranked by words and meaning together. Returns [(core id, shared words, similarity)], best first.
+
+    The two lists are joined by reciprocal rank fusion. A question that shares no rare word with any core
+    returns nothing: closeness in meaning alone is not shown, so an unrelated question still fails plainly.
+    """
+    asked_as = asked_as or {}
+    worded = by_own_words(text, cores, asked_as, min_shared=1)
+    if not worded:
+        return []
+    shared = {core_id: found for _, core_id, found in worded}
+    meant = core_index.by_meaning(text, cores, asked_as, root, vector)
+    similarity = {core_id: value for value, core_id in meant}
+    fused = core_index.fuse([core_id for _, core_id, _ in worded], [core_id for _, core_id in meant])
+    return [(core_id, shared.get(core_id, []), similarity[core_id]) for _, core_id in fused]
+
+
 def ask_prompt(text, cores, limit):
     lines = "\n".join(f"{core['id']}: {core['name']}. {core['structure']} Used for: {'; '.join(b['tool'] for b in core['bindings'][:5])}." for core in cores)
     return (f"A researcher asks: {text}\n\nBelow is a catalogue of shared structures, one per line, as 'id: name. description'.\n"
@@ -129,10 +149,11 @@ def core_section(core, why):
             "status": core["status"]}
 
 
-def study(text, root=ROOT, max_cores=3, max_cards=6, llm=None, model_name=None, use_asked_as=True):
+def study(text, root=ROOT, max_cores=3, max_cards=6, llm=None, model_name=None, use_asked_as=True, use_meaning=True, vector=None):
     """Build the report data for a question. Raises RosettaError when nothing matches.
 
-    With llm, a local model chooses the structures from the full catalogue; its choices are marked as such.
+    With llm, a local model chooses the structures from a shortlist; its choices are marked as such.
+    use_meaning=False ranks by words alone, as before the embedding index existed.
     """
     if not text or not text.strip():
         raise RosettaError("give a question, a method name or a core id")
@@ -140,17 +161,27 @@ def study(text, root=ROOT, max_cores=3, max_cards=6, llm=None, model_name=None, 
     by_id = {core["id"]: core for core in cores}
     result = ca.connect_all(text, top=max_cards, max_cores=max_cores, root=root)
     chosen = [(core_id, "named in the question") for core_id in named_in(text, cores)]
+    phrases = load_asked_as(root) if use_asked_as else None
+    fused = hybrid(text, cores, phrases, root, vector) if use_meaning else None
     if llm is not None:
-        # Two stages: words narrow the catalogue to a shortlist, then the model reads fuller entries and picks.
-        phrases = load_asked_as(root) if use_asked_as else None
-        short_ids = [core_id for _, core_id, _ in by_own_words(text, cores, phrases, min_shared=1)[:SHORTLIST]]
+        # Two stages: the ranking narrows the catalogue to a shortlist, then the model reads fuller entries and picks.
+        if fused is not None:
+            short_ids = [core_id for core_id, _, _ in fused[:SHORTLIST]]
+        else:
+            short_ids = [core_id for _, core_id, _ in by_own_words(text, cores, phrases, min_shared=1)[:SHORTLIST]]
         shortlist = [by_id[core_id] for core_id in short_ids] or cores
         for core_id, reason in ask_model(text, shortlist, llm, max_cores):
             if core_id not in {c for c, _ in chosen}:
                 chosen.append((core_id, f"chosen by {model_name or 'a local model'} (unverified): {reason}"))
-    for score, core_id, shared in by_own_words(text, cores, load_asked_as(root) if use_asked_as else None):
-        if score >= MIN_SCORE and core_id not in {c for c, _ in chosen}:
-            chosen.append((core_id, f"shares the words: {', '.join(shared)}"))
+    if fused is not None:
+        for core_id, shared, similarity in fused[:max_cores]:
+            if core_id not in {c for c, _ in chosen}:
+                words_note = f"; shares the words: {', '.join(shared)}" if shared else ""
+                chosen.append((core_id, f"close in meaning (similarity {similarity:.2f}){words_note}"))
+    else:
+        for score, core_id, shared in by_own_words(text, cores, phrases):
+            if score >= MIN_SCORE and core_id not in {c for c, _ in chosen}:
+                chosen.append((core_id, f"shares the words: {', '.join(shared)}"))
     for item in result["via_cores"]:
         if item["core"] not in {c for c, _ in chosen}:
             chosen.append((item["core"], "linked from a matching toolkit card"))
@@ -160,7 +191,7 @@ def study(text, root=ROOT, max_cores=3, max_cards=6, llm=None, model_name=None, 
              for c in result["candidates"]]
     if not chosen and not cards:
         raise RosettaError("nothing in the cores or cards matches that question; try naming a method or using other words")
-    return {"kind": "study", "question": text.strip(), "chosen_by": model_name if llm is not None else "shared words",
+    return {"kind": "study", "question": text.strip(), "chosen_by": model_name if llm is not None else ("shared words and meaning" if use_meaning else "shared words"),
             "structures": [core_section(by_id[core_id], why) for core_id, why in chosen],
             "cards": cards, "cards_searched": result["cards_searched"], "cores_searched": len(cores),
             "status": "draft",
@@ -173,7 +204,8 @@ def render(report):
     out = [f"# Study: {report['question']}", "",
            f"*Draft. {report['note']}*", "",
            f"Searched {report['cores_searched']} shared structures and {report['cards_searched']} toolkit cards. "
-           + ("No model was used." if report["chosen_by"] == "shared words" else f"Structures were chosen by the local model {report['chosen_by']}; its choices are unverified."), ""]
+           + ("No language model was used; a local embedding model helped rank the structures." if report["chosen_by"] == "shared words and meaning"
+              else "No model was used." if report["chosen_by"] == "shared words" else f"Structures were chosen by the local model {report['chosen_by']}; its choices are unverified."), ""]
     if not report["structures"]:
         out += ["## Shared structures", "", "None matched. The cards below are the only leads.", ""]
     for number, s in enumerate(report["structures"], 1):
@@ -226,6 +258,7 @@ def main(argv=None):
             print(listing())
             return 0
         as_json = "--json" in args
+        use_meaning = "--words-only" not in args
         llm = name = None
         if "--ask" in args:
             from llm import LLMError, get_llm
@@ -243,7 +276,7 @@ def main(argv=None):
             del args[position:position + 2]
         text = " ".join(a for a in args if not a.startswith("--"))
         try:
-            report = study(text, llm=llm, model_name=name)
+            report = study(text, llm=llm, model_name=name, use_meaning=use_meaning)
         except RosettaError:
             raise
         except Exception as exc:

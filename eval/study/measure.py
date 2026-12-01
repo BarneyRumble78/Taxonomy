@@ -58,17 +58,32 @@ def main():
         model = sys.argv[sys.argv.index("--ask") + 1]
         n = int(sys.argv[sys.argv.index("--ask") + 2]) if len(sys.argv) > sys.argv.index("--ask") + 2 else 40
         sample = random.Random(SEED).sample(pairs, n)
-        results["words_same_sample"] = run(sample)
-        results["ask"] = run(sample, llm=Ollama(model), model_name=model)
-        print(line("word ranking (same sample)", results["words_same_sample"]))
+        meaning = "--words-only" not in sys.argv
+        results["shortlist_from"] = "words and meaning" if meaning else "words"
+        results["ranking_same_sample"] = run(sample, use_meaning=meaning)
+        results["ask"] = run(sample, llm=Ollama(model), model_name=model, use_meaning=meaning)
+        print(line("ranking alone (same sample)", results["ranking_same_sample"]))
         print(line(f"picked by {model}", results["ask"]))
-        out = ROOT / "eval/study/results_ask.json"
+        out = ROOT / ("eval/study/results_ask_hybrid.json" if meaning else "eval/study/results_ask.json")
     else:
-        results["words_only"] = run(pairs, use_asked_as=False)
+        results["words_only"] = run(pairs, use_asked_as=False, use_meaning=False)
         print(line("word ranking, core text only", results["words_only"]))
-        if (ROOT / study.ASKED_AS).exists():
-            results["words_with_asked_as"] = run(pairs, use_asked_as=True)
-            print(line("word ranking, with asked-as phrases", results["words_with_asked_as"]))
+        results["words_with_asked_as"] = run(pairs, use_asked_as=True, use_meaning=False)
+        print(line("word ranking, with asked-as phrases", results["words_with_asked_as"]))
+        results["words_and_meaning"] = run(pairs, use_asked_as=True, use_meaning=True)
+        print(line("words and meaning (default)", results["words_and_meaning"]))
+        cores, phrases = study.rosetta.load(ROOT), study.load_asked_as(ROOT)
+        for label, size in (("words", None), ("meaning", True)):
+            held = 0
+            for core_id, question in pairs:
+                if size:
+                    short = [c for c, _, _ in study.hybrid(question, cores, phrases, ROOT)[:study.SHORTLIST]]
+                else:
+                    short = [c for _, c, _ in study.by_own_words(question, cores, phrases, min_shared=1)[:study.SHORTLIST]]
+                held += core_id in short
+            key = "shortlist_holds_right_core_" + ("words_and_meaning" if size else "words")
+            results[key] = {"held": held, "n": len(pairs)}
+            print(f"shortlist of {study.SHORTLIST} holds the right core ({'words and meaning' if size else 'words'}): {held}/{len(pairs)}")
         out = ROOT / "eval/study/results_words.json"
     out.write_text(json.dumps(results, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 

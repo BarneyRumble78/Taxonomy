@@ -47,6 +47,12 @@ if not index_path.exists():
     problems.append("Pyramid index: registry/pyramid_index.json is missing; run scripts/build_pyramid_index.py")
 elif json.loads(index_path.read_text(encoding="utf-8")) != json.loads(json.dumps(pyramid_index.build(ROOT))):
     problems.append("Pyramid index: registry/pyramid_index.json is out of date; run scripts/build_pyramid_index.py")
+# The core embedding index must match the cores and asked-as phrases. Checked by digest; nothing is embedded here.
+import core_index, rosetta as _rosetta, study as _study
+try:
+    core_index.load(_rosetta.load(ROOT), _study.load_asked_as(ROOT), ROOT)
+except _rosetta.RosettaError as exc:
+    problems.append(f"Core index: {exc}")
 found = cross_check(ROOT)
 for item in found["dangling"]:
     problems.append(f"Cross-link: {item}")

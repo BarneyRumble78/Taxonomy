@@ -19,8 +19,8 @@ python3 taxonomy.py study "does this scoring rule treat groups fairly" --ask
 python3 taxonomy.py study --list
 ```
 
-- Without `--ask` no model is used. Structures are ranked by words shared with the question.
-- With `--ask` a local Ollama model picks the structures from a shortlist of 15 that the word ranking makes. This is much the better mode. Set the model with `TAXONOMY_MODEL`. Nothing is sent off the machine.
+- Without `--ask` no language model is used. Structures are ranked by shared words and by closeness in meaning, from a small local embedding model. Add `--words-only` to skip the embedding.
+- With `--ask` a local Ollama model picks the structures from a shortlist of 15 that this ranking makes. This is much the better mode. Set the model with `TAXONOMY_MODEL`. Nothing is sent off the machine.
 - `--list` shows all 102 structures.
 
 Follow-up commands:
@@ -54,7 +54,7 @@ The quantitative method is in `flash_demo/`. It measures whether algorithms that
 
 - **The cores are drafts.** An independent audit checked 25 against textbooks and found 15 missing a condition (`docs/audit/ANTIGRAVITY_AUDIT.md`).
   The ones it named are corrected. About 63 older cores have had no textbook check. The 14 algorithm cores are new and unchecked by anyone else.
-- **Ranking is measured on synthetic questions only.** On 204 model-written questions, the word ranking puts the right structure first 36% of the time.
-  With `--ask` it is 69% (80% in the first three). Real questions are vaguer, so expect less. Details: `eval/study/README.md`. Prefer `--ask`.
+- **Ranking is measured on synthetic questions only.** On 204 model-written questions, the ranking without a language model puts the right structure first 46% of the time.
+  With `--ask` it is 76% (86% in the first three). On ten real questions every method missed the same one, and none can say that nothing fits. Real questions are vaguer, so expect less. Details: `eval/study/README.md`. Prefer `--ask`.
 - **No evidence yet that the tool beats a good local model working alone.** The development benchmark showed no gain (`bench/SUMMARY.md`).
 - **Not reviewed by subject experts.** Treat every report as a list of leads to check.

@@ -142,12 +142,15 @@ def match_cores(problem_words, cores):
 
 
 def connect_all(text="", signature=None, home=None, away=False, top=12, per_field=3, max_cores=8,
-                root=ROOT, cards=None, links=None, cores=None, graph=None):
+                root=ROOT, cards=None, links=None, cores=None, graph=None, meaning=False):
     """Rank toolkit cards across every field and follow their cores to other fields.
 
     home      the asker's own field. With a graph, each candidate reports its lineage distance from it.
     away      leave the home field out of the candidates.
     per_field at most this many candidates from any one field, so one field cannot fill the list.
+    meaning   also rank cores by closeness in meaning (local embedding, rosetta/core_index.json). The three core
+              rankings (own words, matched cards, meaning) are joined by reciprocal rank fusion. Off by default,
+              so earlier runs reproduce. Its effect on connect-all has not been measured.
     """
     problem_words = sorted(set(words(text or "")))
     problem_values = {(facet, value) for facet, raw in (signature or {}).items() for value in _vals(raw)}
@@ -209,6 +212,17 @@ def connect_all(text="", signature=None, home=None, away=False, top=12, per_fiel
         combined = CORE_TEXT_WEIGHT * by_text[0] + (1 - CORE_TEXT_WEIGHT) * by_cards if problem_words else by_cards
         ranked.append((combined, core_id, by_text, by_cards))
     ranked.sort(key=lambda row: (-row[0], row[1]))
+    similarity = {}
+    if meaning and problem_words:
+        import core_index
+        import study
+        meant = core_index.by_meaning(text, cores, study.load_asked_as(root), root)
+        similarity = {core_id: value for value, core_id in meant}
+        rows = {row[1]: row for row in ranked}
+        worded = [core_id for _, core_id in sorted(((-rows[c][2][0], c) for c in rows if rows[c][2][0] > 0))]
+        carded = [core_id for _, core_id in sorted(((-rows[c][3], c) for c in rows if rows[c][3] > 0))]
+        fused = core_index.fuse(worded, carded, [core_id for _, core_id in meant])
+        ranked = [(value, core_id) + (rows[core_id][2:] if core_id in rows else ((0.0, []), 0.0)) for value, core_id in fused]
     via_cores = []
     for combined, core_id, by_text, by_cards in ranked[:max_cores]:
         core = core_of[core_id]
@@ -218,6 +232,7 @@ def connect_all(text="", signature=None, home=None, away=False, top=12, per_fiel
         via_cores.append({
             "core": core_id, "face": core["face"], "name": core["name"], "structure": core["structure"],
             "score": round(combined, 3), "matched_core_words": by_text[1], "score_from_cards": round(by_cards, 3),
+            **({"similarity": round(similarity[core_id], 3)} if core_id in similarity else {}),
             "reached_through": core_from.get(core_id, []),
             "check_assumptions": [a["text"] for a in core["assumptions"]], "guarantee_if_all_hold": core["guarantee"],
             "tools_in_other_fields": elsewhere,
@@ -256,13 +271,15 @@ def main(argv=None):
     parser.add_argument("--brief", action="store_true", help="print a short table, not JSON")
     parser.add_argument("--abstract", action="store_true",
                         help="first restate the problem abstractly with the local model, then search on that")
+    parser.add_argument("--meaning", action="store_true",
+                        help="also rank cores by closeness in meaning, using the local embedding index")
     args = parser.parse_args(argv)
     try:
         signature = json.loads(args.sig) if args.sig else None
         if signature is not None and not isinstance(signature, dict):
             raise RosettaError("--sig must be a JSON object")
         graph = rosetta.Graph() if args.home else None
-        options = {"home": args.home, "away": args.away, "top": args.top, "per_field": args.per_field, "graph": graph}
+        options = {"home": args.home, "away": args.away, "top": args.top, "per_field": args.per_field, "graph": graph, "meaning": args.meaning}
         if args.abstract:
             from llm import LLMError, get_llm
             llm = get_llm()

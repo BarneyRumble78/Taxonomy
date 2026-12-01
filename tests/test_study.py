@@ -39,7 +39,8 @@ def test_report_is_marked_draft_and_renders():
     text = study.render(report)
     assert report["status"] == "draft" and "Draft." in text
     assert "| Field | Tool |" in text and "Where it breaks" in text
-    assert "No model was used." in text
+    assert "No language model was used" in text
+    assert "No model was used." in study.render(study.study("simulated annealing", use_meaning=False))
 
 
 def test_model_choice_is_validated_and_labelled():
