@@ -72,3 +72,24 @@ def test_algorithm_cores_are_present_and_valid():
 def test_listing_names_every_core():
     text = study.listing(ROOT)
     assert all(f"`{core['id']}`" in text for core in rosetta.load(ROOT))
+
+
+def test_asked_as_phrases_cover_every_core_and_widen_the_match():
+    cores = rosetta.load(ROOT)
+    phrases = study.load_asked_as(ROOT)
+    assert set(phrases) == {core["id"] for core in cores}
+    question = "long wait for service at the clinic"
+    with_phrases = [c for _, c, _ in study.by_own_words(question, cores, phrases)]
+    assert with_phrases and with_phrases[0] == "RC-queueing"
+
+
+def test_model_picks_from_a_shortlist_not_the_whole_catalogue():
+    seen = {}
+
+    def fake(prompt, max_tokens=0):
+        seen["prompt"] = prompt
+        return {"choices": []}
+
+    study.study("long wait for service at the clinic", llm=fake, model_name="fake")
+    listed = [core["id"] for core in rosetta.load(ROOT) if core["id"] + ":" in seen["prompt"]]
+    assert "RC-queueing" in listed and len(listed) == study.SHORTLIST

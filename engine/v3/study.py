@@ -27,6 +27,8 @@ from rosetta import RosettaError  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 CODE_WORDS = {"y": "holds", "~": "roughly", "n": "fails", "?": "unknown"}
 MIN_NAME = 6          # shortest name counted as a mention in the question
+ASKED_AS = "rosetta/asked_as.json"
+SHORTLIST = 15        # cores the word ranking passes to the model when --ask is used
 ROUGH = 5             # letters kept by the rough stem
 MIN_SHARED = 2        # rare words a core must share with the question
 FILLER = {w[:ROUGH] for w in "get gets need needs too different field fields why which what when where does this that these those much way ways work works use used using problem problems method methods".split()}
@@ -49,9 +51,25 @@ def rough(word):
     return word[:ROUGH] if len(word) > ROUGH else word
 
 
-def by_own_words(text, cores):
+def load_asked_as(root=ROOT):
+    """Phrases people use when they need each core: core id -> [phrase]. Empty if the file is absent.
+
+    The phrases are written by a local model (rosetta/asked_as.json, generated-unverified). They widen the
+    words a core can be found by; they are never shown as claims.
+    """
+    path = Path(root) / ASKED_AS
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))["items"]
+    except (json.JSONDecodeError, KeyError) as exc:
+        raise RosettaError(f"{ASKED_AS} is malformed: {exc}")
+
+
+def by_own_words(text, cores, asked_as=None, min_shared=None):
     """Cores ranked by rare words shared with the question. Returns [(score, core id, shared words)]."""
-    docs = {core["id"]: {rough(w) for w in ca.words(ca.core_text(core))} for core in cores}
+    asked_as = asked_as or {}
+    docs = {core["id"]: {rough(w) for w in ca.words(ca.core_text(core) + " " + " ".join(asked_as.get(core["id"], [])))} for core in cores}
     seen_in = Counter(word for found in docs.values() for word in found)
     asked = {rough(w) for w in ca.words(text)} - FILLER
     weight = {w: math.log(1 + len(docs) / seen_in[w]) for w in asked if w in seen_in}
@@ -59,15 +77,15 @@ def by_own_words(text, cores):
     ranked = []
     for core_id, found in docs.items():
         shared = sorted(w for w in weight if w in found)
-        if len(shared) >= MIN_SHARED:
+        if len(shared) >= (MIN_SHARED if min_shared is None else min_shared):
             ranked.append((sum(weight[w] for w in shared) / total, core_id, shared))
     return sorted(ranked, key=lambda row: (-row[0], row[1]))
 
 
 def ask_prompt(text, cores, limit):
-    lines = "\n".join(f"{core['id']}: {core['name']}. {core['structure']}" for core in cores)
+    lines = "\n".join(f"{core['id']}: {core['name']}. {core['structure']} Used for: {'; '.join(b['tool'] for b in core['bindings'][:5])}." for core in cores)
     return (f"A researcher asks: {text}\n\nBelow is a catalogue of shared structures, one per line, as 'id: name. description'.\n"
-            f"Choose up to {limit} whose conditions and guarantee bear most directly on the question. Choose none if none fits.\n"
+            f"Choose up to {limit} that bear most directly on the question, best first. Choose fewer, or none, if fewer fit.\n"
             "Use ids exactly as written. Do not invent ids.\n\n"
             f"{lines}\n\nReply with JSON only:\n"
             '{"choices": [{"id": "an id from the catalogue", "reason": "one sentence on why it bears on the question"}]}')
@@ -111,7 +129,7 @@ def core_section(core, why):
             "status": core["status"]}
 
 
-def study(text, root=ROOT, max_cores=3, max_cards=6, llm=None, model_name=None):
+def study(text, root=ROOT, max_cores=3, max_cards=6, llm=None, model_name=None, use_asked_as=True):
     """Build the report data for a question. Raises RosettaError when nothing matches.
 
     With llm, a local model chooses the structures from the full catalogue; its choices are marked as such.
@@ -123,10 +141,14 @@ def study(text, root=ROOT, max_cores=3, max_cards=6, llm=None, model_name=None):
     result = ca.connect_all(text, top=max_cards, max_cores=max_cores, root=root)
     chosen = [(core_id, "named in the question") for core_id in named_in(text, cores)]
     if llm is not None:
-        for core_id, reason in ask_model(text, cores, llm, max_cores):
+        # Two stages: words narrow the catalogue to a shortlist, then the model reads fuller entries and picks.
+        phrases = load_asked_as(root) if use_asked_as else None
+        short_ids = [core_id for _, core_id, _ in by_own_words(text, cores, phrases, min_shared=1)[:SHORTLIST]]
+        shortlist = [by_id[core_id] for core_id in short_ids] or cores
+        for core_id, reason in ask_model(text, shortlist, llm, max_cores):
             if core_id not in {c for c, _ in chosen}:
                 chosen.append((core_id, f"chosen by {model_name or 'a local model'} (unverified): {reason}"))
-    for score, core_id, shared in by_own_words(text, cores):
+    for score, core_id, shared in by_own_words(text, cores, load_asked_as(root) if use_asked_as else None):
         if score >= MIN_SCORE and core_id not in {c for c, _ in chosen}:
             chosen.append((core_id, f"shares the words: {', '.join(shared)}"))
     for item in result["via_cores"]:
