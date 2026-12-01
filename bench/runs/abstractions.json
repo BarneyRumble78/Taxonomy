@@ -1,0 +1,3116 @@
+{
+ "model": "qwen3.6:27b",
+ "temperature": 0,
+ "seed": 1,
+ "abstractions": {
+  "R01": {
+   "kind": "abstraction",
+   "original": "MRI scans are slow because the Nyquist rate seems to demand many Fourier samples. Can a sparse image be recovered exactly from far fewer, randomly chosen frequency measurements, and under what conditions?",
+   "abstract": "Given a high-dimensional structure that is sparse in a specific basis, can the original structure be uniquely reconstructed from a small number of linear measurements, and what conditions on the measurement process guarantee this recovery?",
+   "known": "a set of linear measurements of a high-dimensional item",
+   "sought": "the original high-dimensional item",
+   "difficulty": "the number of measurements is significantly lower than the dimension of the item, making the system underdetermined",
+   "signature": {
+    "task": [
+     "infer"
+    ],
+    "domain_type": [
+     "continuous"
+    ],
+    "structure": [
+     "function_space"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "none"
+    ],
+    "linearity": [
+     "linear"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "equality"
+    ],
+    "scale": [
+     "high_dimensional"
+    ],
+    "goal_quality": [
+     "exact"
+    ]
+   },
+   "search_text": "Given a high-dimensional structure that is sparse in a specific basis, can the original structure be uniquely reconstructed from a small number of linear measurements, and what conditions on the measurement process guarantee this recovery? a set of linear measurements of a high-dimensional item the original high-dimensional item the number of measurements is significantly lower than the dimension of the item, making the system underdetermined",
+   "carried_over_words": [
+    "condition",
+    "measurement",
+    "spars"
+   ],
+   "carried_over_share": 0.14,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R02": {
+   "kind": "abstraction",
+   "original": "Point-cloud data in high dimensions seem to have loops and voids. How can one robustly measure the shape of noisy data at every scale at once?",
+   "abstract": "Given a set of units in a high-dimensional geometric space corrupted by noise, how can one robustly quantify the topological features (loops and voids) across all scales simultaneously?",
+   "known": "a set of measurements in a high-dimensional space with noise",
+   "sought": "a robust measure of topological structure across all scales",
+   "difficulty": "high dimensionality, presence of noise, and the need for multiscale robustness",
+   "signature": {
+    "task": [
+     "estimate"
+    ],
+    "domain_type": [
+     "mixed"
+    ],
+    "structure": [
+     "geometric_space"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "noise"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "multiscale"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_rich"
+    ],
+    "constraints": [
+     "none"
+    ],
+    "scale": [
+     "high_dimensional"
+    ]
+   },
+   "search_text": "Given a set of units in a high-dimensional geometric space corrupted by noise, how can one robustly quantify the topological features (loops and voids) across all scales simultaneously? a set of measurements in a high-dimensional space with noise a robust measure of topological structure across all scales high dimensionality, presence of noise, and the need for multiscale robustness",
+   "carried_over_words": [
+    "high",
+    "loop",
+    "measur",
+    "robust",
+    "scal",
+    "void"
+   ],
+   "carried_over_share": 0.43,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R03": {
+   "kind": "abstraction",
+   "original": "Generative adversarial networks train unstably and collapse to a few modes. The divergence they minimise gives no useful gradient when distributions do not overlap. What distance between distributions would?",
+   "abstract": "Two adaptive agents compete to align their respective probability distributions, but the standard metric for alignment fails to provide directional guidance when the distributions have disjoint support. Identify a distance metric that yields non-zero gradients even when the distributions do not overlap.",
+   "known": "two probability distributions, a competitive training dynamic, a divergence measure that vanishes on disjoint supports",
+   "sought": "a distance metric between distributions that provides useful gradients regardless of support overlap",
+   "difficulty": "the lack of gradient signal when distributions do not overlap, leading to unstable optimization and mode collapse",
+   "signature": {
+    "task": [
+     "design"
+    ],
+    "domain_type": [
+     "continuous"
+    ],
+    "structure": [
+     "probability_space"
+    ],
+    "dynamics": [
+     "dynamic_stochastic"
+    ],
+    "uncertainty": [
+     "adversarial"
+    ],
+    "linearity": [
+     "nonconvex"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "multiple_competing"
+    ],
+    "data": [
+     "data_rich"
+    ],
+    "constraints": [
+     "none"
+    ],
+    "scale": [
+     "high_dimensional"
+    ],
+    "goal_quality": [
+     "approximate"
+    ]
+   },
+   "search_text": "Two adaptive agents compete to align their respective probability distributions, but the standard metric for alignment fails to provide directional guidance when the distributions have disjoint support. Identify a distance metric that yields non-zero gradients even when the distributions do not overlap. two probability distributions, a competitive training dynamic, a divergence measure that vanishes on disjoint supports a distance metric between distributions that provides useful gradients regardless of support overlap the lack of gradient signal when distributions do not overlap, leading to unstable optimization and mode collapse",
+   "carried_over_words": [
+    "collaps",
+    "distanc",
+    "distribution",
+    "divergenc",
+    "gradient",
+    "mod",
+    "overlap",
+    "train",
+    "useful"
+   ],
+   "carried_over_share": 0.56,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified",
+   "warning": "The restatement keeps more than half of the original's content words. It may still name the subject."
+  },
+  "R04": {
+   "kind": "abstraction",
+   "original": "What is the densest packing of equal spheres in 8-dimensional space, and can it be proved optimal?",
+   "abstract": "Find the configuration of identical units in a high-dimensional geometric space that maximizes the density of occupied volume, and prove that no other configuration yields a higher density.",
+   "known": "The dimension of the space and the shape/size of the units.",
+   "sought": "The maximum density value and a proof of its optimality.",
+   "difficulty": "The combinatorial explosion of possible arrangements in high dimensions and the lack of simple geometric intuition for optimality conditions.",
+   "signature": {
+    "task": [
+     "optimise",
+     "prove"
+    ],
+    "domain_type": [
+     "continuous"
+    ],
+    "structure": [
+     "geometric_space"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "none"
+    ],
+    "linearity": [
+     "nonconvex"
+    ],
+    "symmetry": [
+     "translation",
+     "rotation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "forward"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "no_data"
+    ],
+    "constraints": [
+     "inequality"
+    ],
+    "scale": [
+     "high_dimensional"
+    ],
+    "goal_quality": [
+     "exact"
+    ]
+   },
+   "search_text": "Find the configuration of identical units in a high-dimensional geometric space that maximizes the density of occupied volume, and prove that no other configuration yields a higher density. The dimension of the space and the shape/size of the units. The maximum density value and a proof of its optimality. The combinatorial explosion of possible arrangements in high dimensions and the lack of simple geometric intuition for optimality conditions.",
+   "carried_over_words": [
+    "dimension",
+    "prov",
+    "spac"
+   ],
+   "carried_over_share": 0.38,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R05": {
+   "kind": "abstraction",
+   "original": "Find an asymptotic formula for p(n), the number of ways to write n as a sum of positive integers.",
+   "abstract": "Determine the asymptotic growth rate of the number of distinct ways to decompose a large scalar value into a sum of positive integer units, where the order of units does not distinguish the decomposition.",
+   "known": "a positive integer scalar",
+   "sought": "an asymptotic formula for the count of valid decompositions",
+   "difficulty": "the combinatorial explosion of partitions and the need to approximate discrete counts for large inputs",
+   "signature": {
+    "task": [
+     "count",
+     "estimate"
+    ],
+    "domain_type": [
+     "discrete"
+    ],
+    "structure": [
+     "set"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "none"
+    ],
+    "linearity": [
+     "combinatorial"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "forward"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "no_data"
+    ],
+    "constraints": [
+     "equality",
+     "integrality"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "approximate"
+    ]
+   },
+   "search_text": "Determine the asymptotic growth rate of the number of distinct ways to decompose a large scalar value into a sum of positive integer units, where the order of units does not distinguish the decomposition. a positive integer scalar an asymptotic formula for the count of valid decompositions the combinatorial explosion of partitions and the need to approximate discrete counts for large inputs",
+   "carried_over_words": [
+    "asymptotic",
+    "formula",
+    "integ",
+    "numb",
+    "positiv",
+    "sum",
+    "way"
+   ],
+   "carried_over_share": 0.88,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified",
+   "warning": "The restatement keeps more than half of the original's content words. It may still name the subject."
+  },
+  "R06": {
+   "kind": "abstraction",
+   "original": "Why do animals with lethal weapons usually fight ritualised contests instead of escalating? Group-selection explanations seem inadequate.",
+   "abstract": "Given a population of agents with high-cost destructive capabilities, explain why interactions stabilize into low-cost ritualized sequences rather than escalating to maximal damage, despite the inadequacy of group-level selection models.",
+   "known": "agents with lethal potential, interaction outcomes, group-selection hypotheses",
+   "sought": "mechanistic explanation for stable low-intensity equilibrium",
+   "difficulty": "reconciling individual-level incentives with observed cooperative restraint without invoking group selection",
+   "signature": {
+    "task": [
+     "explain"
+    ],
+    "domain_type": [
+     "mixed"
+    ],
+    "structure": [
+     "graph_network"
+    ],
+    "dynamics": [
+     "dynamic_stochastic"
+    ],
+    "uncertainty": [
+     "probabilistic_model"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "local"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "multiple_competing"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "physical_law"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "qualitative"
+    ]
+   },
+   "search_text": "Given a population of agents with high-cost destructive capabilities, explain why interactions stabilize into low-cost ritualized sequences rather than escalating to maximal damage, despite the inadequacy of group-level selection models. agents with lethal potential, interaction outcomes, group-selection hypotheses mechanistic explanation for stable low-intensity equilibrium reconciling individual-level incentives with observed cooperative restraint without invoking group selection",
+   "carried_over_words": [
+    "escalat",
+    "explan",
+    "group-selection",
+    "leth"
+   ],
+   "carried_over_share": 0.31,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R07": {
+   "kind": "abstraction",
+   "original": "What is the rational price of a call option, given that the stock follows a random walk and investors' risk preferences are unknown?",
+   "abstract": "Determine the unique valuation of a contingent claim on a stochastic process when the underlying probability measure is not uniquely specified by observable data.",
+   "known": "the structure of the stochastic process and the payoff function of the claim",
+   "sought": "a single scalar value representing the fair price",
+   "difficulty": "the inability to distinguish between risk-neutral and real-world probabilities due to unknown risk preferences, requiring a change of measure that is not directly observable",
+   "signature": {
+    "task": [
+     "estimate"
+    ],
+    "domain_type": [
+     "continuous"
+    ],
+    "structure": [
+     "probability_space"
+    ],
+    "dynamics": [
+     "dynamic_stochastic"
+    ],
+    "uncertainty": [
+     "unknown_distribution"
+    ],
+    "linearity": [
+     "linear"
+    ],
+    "symmetry": [
+     "duality"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "forward"
+    ],
+    "agents": [
+     "single_decision_maker"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "equality"
+    ],
+    "scale": [
+     "infinite"
+    ],
+    "goal_quality": [
+     "exact"
+    ]
+   },
+   "search_text": "Determine the unique valuation of a contingent claim on a stochastic process when the underlying probability measure is not uniquely specified by observable data. the structure of the stochastic process and the payoff function of the claim a single scalar value representing the fair price the inability to distinguish between risk-neutral and real-world probabilities due to unknown risk preferences, requiring a change of measure that is not directly observable",
+   "carried_over_words": [
+    "preferenc",
+    "pric",
+    "risk",
+    "unknown"
+   ],
+   "carried_over_share": 0.33,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R08": {
+   "kind": "abstraction",
+   "original": "Keyword search engines return huge, poorly ordered result lists. How can pages be ranked by importance using only the link structure of the Web?",
+   "abstract": "Given a large directed graph where nodes represent items and edges represent connections, assign a scalar importance value to each node based solely on the topology of the network. The goal is to derive a global ranking that reflects the structural centrality of each item within the system.",
+   "known": "the adjacency structure of a directed graph",
+   "sought": "a scalar score for each node representing its relative importance",
+   "difficulty": "the scale of the graph and the recursive, interdependent nature of importance where a node's value depends on the values of its neighbors",
+   "signature": {
+    "task": [
+     "estimate"
+    ],
+    "domain_type": [
+     "discrete"
+    ],
+    "structure": [
+     "graph_network"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "none"
+    ],
+    "linearity": [
+     "linear"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "forward"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_rich"
+    ],
+    "constraints": [
+     "none"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "approximate"
+    ]
+   },
+   "search_text": "Given a large directed graph where nodes represent items and edges represent connections, assign a scalar importance value to each node based solely on the topology of the network. The goal is to derive a global ranking that reflects the structural centrality of each item within the system. the adjacency structure of a directed graph a scalar score for each node representing its relative importance the scale of the graph and the recursive, interdependent nature of importance where a node's value depends on the values of its neighbors",
+   "carried_over_words": [
+    "importanc",
+    "rank",
+    "structur"
+   ],
+   "carried_over_share": 0.19,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R09": {
+   "kind": "abstraction",
+   "original": "Dozens of hadrons and resonances have been discovered with assorted charges and strangeness. Is there an organising principle that predicts missing particles?",
+   "abstract": "Given a sparse set of observed items characterized by multiple attributes, determine if an underlying structural rule exists that defines the complete set of possible items and identifies which valid configurations are currently missing.",
+   "known": "A partial set of items with associated attribute values.",
+   "sought": "A generative rule or organizing principle that predicts the existence and properties of unobserved items.",
+   "difficulty": "The space of possible items is large and the observed data is incomplete, requiring inference of hidden structure from sparse samples.",
+   "signature": {
+    "task": [
+     "infer",
+     "predict",
+     "explain"
+    ],
+    "domain_type": [
+     "discrete",
+     "symbolic"
+    ],
+    "structure": [
+     "set",
+     "algebraic"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "unknown_distribution"
+    ],
+    "linearity": [
+     "combinatorial"
+    ],
+    "symmetry": [
+     "conserved_quantity",
+     "permutation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "equality",
+     "integrality"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "existence_only",
+     "qualitative"
+    ]
+   },
+   "search_text": "Given a sparse set of observed items characterized by multiple attributes, determine if an underlying structural rule exists that defines the complete set of possible items and identifies which valid configurations are currently missing. A partial set of items with associated attribute values. A generative rule or organizing principle that predicts the existence and properties of unobserved items. The space of possible items is large and the observed data is incomplete, requiring inference of hidden structure from sparse samples.",
+   "carried_over_words": [
+    "miss",
+    "predict",
+    "principl"
+   ],
+   "carried_over_share": 0.23,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R10": {
+   "kind": "abstraction",
+   "original": "Radiologists want the 2-D distribution of X-ray absorption inside a body, but each measurement gives only total attenuation along a line. Can the distribution be recovered?",
+   "abstract": "Given a set of linear projections of an unknown field, determine if the original field can be uniquely reconstructed from these measurements.",
+   "known": "measurements of total attenuation along lines",
+   "sought": "2-D distribution of absorption",
+   "difficulty": "the mapping from the field to measurements is many-to-one without sufficient constraints or coverage",
+   "signature": {
+    "task": [
+     "infer"
+    ],
+    "domain_type": [
+     "continuous"
+    ],
+    "structure": [
+     "field_spatial"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "noise"
+    ],
+    "linearity": [
+     "linear"
+    ],
+    "symmetry": [
+     "translation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "equality"
+    ],
+    "scale": [
+     "high_dimensional"
+    ],
+    "goal_quality": [
+     "existence_only"
+    ]
+   },
+   "search_text": "Given a set of linear projections of an unknown field, determine if the original field can be uniquely reconstructed from these measurements. measurements of total attenuation along lines 2-D distribution of absorption the mapping from the field to measurements is many-to-one without sufficient constraints or coverage",
+   "carried_over_words": [
+    "absorption",
+    "along",
+    "attenu",
+    "distribution",
+    "lin",
+    "measurement",
+    "tot"
+   ],
+   "carried_over_share": 0.44,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R11": {
+   "kind": "abstraction",
+   "original": "Enzymes such as recombinases change DNA topology. From the knotted or linked products seen under the electron microscope, can one infer the enzyme's mechanism?",
+   "abstract": "Given a set of observed structural configurations resulting from an unknown transformation process, determine the specific rules or mechanism that generated these outcomes from a known initial state.",
+   "known": "initial structure and final structural configurations",
+   "sought": "transformation mechanism or rule set",
+   "difficulty": "the mapping from mechanism to outcome is many-to-one and the observation space is high-dimensional with limited samples",
+   "signature": {
+    "task": [
+     "infer"
+    ],
+    "domain_type": [
+     "discrete"
+    ],
+    "structure": [
+     "graph_network"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "unknown_distribution"
+    ],
+    "linearity": [
+     "combinatorial"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "physical_law"
+    ],
+    "scale": [
+     "small"
+    ],
+    "goal_quality": [
+     "qualitative"
+    ]
+   },
+   "search_text": "Given a set of observed structural configurations resulting from an unknown transformation process, determine the specific rules or mechanism that generated these outcomes from a known initial state. initial structure and final structural configurations transformation mechanism or rule set the mapping from mechanism to outcome is many-to-one and the observation space is high-dimensional with limited samples",
+   "carried_over_words": [
+    "mechanism"
+   ],
+   "carried_over_share": 0.08,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R12": {
+   "kind": "abstraction",
+   "original": "Computer viruses survive for very long times at low prevalence, contradicting classical epidemic thresholds. Why?",
+   "abstract": "A dynamic system exhibits persistent non-zero activity levels despite parameters falling below the theoretical threshold for stability. Explain the structural or dynamical mechanisms that sustain this low-level persistence against decay.",
+   "known": "system dynamics, theoretical stability threshold, observed persistent state",
+   "sought": "explanation of mechanism",
+   "difficulty": "discrepancy between classical theoretical prediction and observed long-term behavior",
+   "signature": {
+    "task": [
+     "explain"
+    ],
+    "domain_type": [
+     "mixed"
+    ],
+    "structure": [
+     "graph_network"
+    ],
+    "dynamics": [
+     "dynamic_stochastic"
+    ],
+    "uncertainty": [
+     "probabilistic_model"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "physical_law"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "qualitative"
+    ]
+   },
+   "search_text": "A dynamic system exhibits persistent non-zero activity levels despite parameters falling below the theoretical threshold for stability. Explain the structural or dynamical mechanisms that sustain this low-level persistence against decay. system dynamics, theoretical stability threshold, observed persistent state explanation of mechanism discrepancy between classical theoretical prediction and observed long-term behavior",
+   "carried_over_words": [
+    "classic",
+    "threshold"
+   ],
+   "carried_over_share": 0.17,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R13": {
+   "kind": "abstraction",
+   "original": "Neurons in a retina patch have weak pairwise correlations. Does the population nonetheless behave collectively, and how can its states be modelled from limited data?",
+   "abstract": "Given a set of units with weak pairwise dependencies, determine if the population exhibits collective behavior and construct a model of its states from limited measurements.",
+   "known": "measurements of units with weak pairwise correlations",
+   "sought": "model of collective states",
+   "difficulty": "limited data and weak pairwise signals masking global structure",
+   "signature": {
+    "task": [
+     "infer",
+     "construct"
+    ],
+    "domain_type": [
+     "discrete"
+    ],
+    "structure": [
+     "graph_network"
+    ],
+    "dynamics": [
+     "dynamic_stochastic"
+    ],
+    "uncertainty": [
+     "probabilistic_model"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "multiple_cooperative"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "none"
+    ],
+    "scale": [
+     "high_dimensional"
+    ],
+    "goal_quality": [
+     "approximate"
+    ]
+   },
+   "search_text": "Given a set of units with weak pairwise dependencies, determine if the population exhibits collective behavior and construct a model of its states from limited measurements. measurements of units with weak pairwise correlations model of collective states limited data and weak pairwise signals masking global structure",
+   "carried_over_words": [
+    "correl",
+    "data",
+    "limit",
+    "pairwis",
+    "popul",
+    "stat",
+    "weak"
+   ],
+   "carried_over_share": 0.5,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R14": {
+   "kind": "abstraction",
+   "original": "How can a network of simple neuron-like units store memories retrievable from partial cues, robustly and without a central address?",
+   "abstract": "Design a distributed network structure where the global state encodes specific patterns such that partial input signals reliably reconstruct the complete original pattern without centralized indexing.",
+   "known": "A set of interconnected units with local interaction rules and a collection of target patterns to be stored.",
+   "sought": "A configuration of connection weights or structural parameters that enables robust pattern completion from incomplete cues.",
+   "difficulty": "The requirement for distributed storage without unique addresses creates a high-dimensional, non-convex optimization landscape where interference between stored patterns must be minimized while maintaining stability against noise.",
+   "signature": {
+    "task": [
+     "design"
+    ],
+    "domain_type": [
+     "mixed"
+    ],
+    "structure": [
+     "graph_network"
+    ],
+    "dynamics": [
+     "dynamic_deterministic"
+    ],
+    "uncertainty": [
+     "noise"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "inequality"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "approximate"
+    ]
+   },
+   "search_text": "Design a distributed network structure where the global state encodes specific patterns such that partial input signals reliably reconstruct the complete original pattern without centralized indexing. A set of interconnected units with local interaction rules and a collection of target patterns to be stored. A configuration of connection weights or structural parameters that enables robust pattern completion from incomplete cues. The requirement for distributed storage without unique addresses creates a high-dimensional, non-convex optimization landscape where interference between stored patterns must be minimized while maintaining stability against noise.",
+   "carried_over_words": [
+    "cue",
+    "network",
+    "parti",
+    "robust",
+    "stor",
+    "unit"
+   ],
+   "carried_over_share": 0.5,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R15": {
+   "kind": "abstraction",
+   "original": "Chip placement and wiring involve astronomically many configurations with many local optima. Is there a general heuristic that escapes local minima?",
+   "abstract": "Given a vast, nonconvex landscape of configurations with numerous local optima, find a general heuristic strategy that reliably escapes these traps to locate the global optimum.",
+   "known": "A high-dimensional configuration space with a complex objective function containing many local minima.",
+   "sought": "A general heuristic method capable of escaping local minima.",
+   "difficulty": "The astronomical number of configurations and the presence of many local optima that trap standard search processes.",
+   "signature": {
+    "task": [
+     "optimise"
+    ],
+    "domain_type": [
+     "discrete"
+    ],
+    "structure": [
+     "graph_network"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "none"
+    ],
+    "linearity": [
+     "nonconvex",
+     "combinatorial"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "single_decision_maker"
+    ],
+    "data": [
+     "no_data"
+    ],
+    "constraints": [
+     "integrality"
+    ],
+    "scale": [
+     "high_dimensional"
+    ],
+    "goal_quality": [
+     "approximate"
+    ]
+   },
+   "search_text": "Given a vast, nonconvex landscape of configurations with numerous local optima, find a general heuristic strategy that reliably escapes these traps to locate the global optimum. A high-dimensional configuration space with a complex objective function containing many local minima. A general heuristic method capable of escaping local minima. The astronomical number of configurations and the presence of many local optima that trap standard search processes.",
+   "carried_over_words": [
+    "configur",
+    "escap",
+    "gener",
+    "heuristic",
+    "loc",
+    "minima",
+    "optima"
+   ],
+   "carried_over_share": 0.58,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified",
+   "warning": "The restatement keeps more than half of the original's content words. It may still name the subject."
+  },
+  "R16": {
+   "kind": "abstraction",
+   "original": "Radiocarbon dates have irregular calibration errors. How should archaeologists combine many dates with stratigraphic order to get the tightest chronology?",
+   "abstract": "Given a sequence of noisy measurements with irregular error distributions and a known partial ordering constraint, determine the underlying state values that minimize the total variance while respecting the order.",
+   "known": "a sequence of measurements with associated error characteristics and a partial order constraint",
+   "sought": "the optimal state values for each item in the sequence",
+   "difficulty": "the irregularity of the error distributions and the coupling of statistical estimation with combinatorial ordering constraints",
+   "signature": {
+    "task": [
+     "estimate"
+    ],
+    "domain_type": [
+     "mixed"
+    ],
+    "structure": [
+     "sequence"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "probabilistic_model"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_rich"
+    ],
+    "constraints": [
+     "inequality"
+    ],
+    "scale": [
+     "small"
+    ],
+    "goal_quality": [
+     "approximate"
+    ]
+   },
+   "search_text": "Given a sequence of noisy measurements with irregular error distributions and a known partial ordering constraint, determine the underlying state values that minimize the total variance while respecting the order. a sequence of measurements with associated error characteristics and a partial order constraint the optimal state values for each item in the sequence the irregularity of the error distributions and the coupling of statistical estimation with combinatorial ordering constraints",
+   "carried_over_words": [
+    "error",
+    "irregular",
+    "ord"
+   ],
+   "carried_over_share": 0.25,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R17": {
+   "kind": "abstraction",
+   "original": "Governments allocate interdependent radio spectrum licences by hearings or lotteries, which is slow and leaves value with speculators. How should licences be allocated efficiently?",
+   "abstract": "Given a set of interdependent items and a population of agents with private valuations, determine an allocation mechanism that maximizes total value while preventing strategic manipulation by agents seeking to capture surplus.",
+   "known": "A set of items with interdependencies and a population of agents with private preferences.",
+   "sought": "An allocation rule or mechanism that ensures efficient distribution and minimizes strategic exploitation.",
+   "difficulty": "The interdependence of items creates complex valuation structures, while private information allows agents to manipulate outcomes for personal gain, creating a tension between efficiency and incentive compatibility.",
+   "signature": {
+    "task": [
+     "design",
+     "optimise"
+    ],
+    "domain_type": [
+     "discrete"
+    ],
+    "structure": [
+     "graph_network",
+     "set"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "unknown_distribution",
+     "adversarial"
+    ],
+    "linearity": [
+     "combinatorial",
+     "nonlinear"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "multiple_competing"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "integrality",
+     "resource_budget",
+     "legal_or_normative"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "approximate"
+    ]
+   },
+   "search_text": "Given a set of interdependent items and a population of agents with private valuations, determine an allocation mechanism that maximizes total value while preventing strategic manipulation by agents seeking to capture surplus. A set of items with interdependencies and a population of agents with private preferences. An allocation rule or mechanism that ensures efficient distribution and minimizes strategic exploitation. The interdependence of items creates complex valuation structures, while private information allows agents to manipulate outcomes for personal gain, creating a tension between efficiency and incentive compatibility.",
+   "carried_over_words": [
+    "efficient",
+    "interdependent",
+    "valu"
+   ],
+   "carried_over_share": 0.23,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R18": {
+   "kind": "abstraction",
+   "original": "The Indo-European homeland is disputed (Kurgan steppe c. 6,000 years ago vs Anatolian farming c. 8,000-9,500 years ago). Can lexical data date the split independently?",
+   "abstract": "Given a set of correlated sequences evolving under stochastic substitution rules, infer the time of divergence between two branches when the root location is unknown and the evolutionary rate is uncertain.",
+   "known": "A set of discrete symbolic sequences representing states at the present time, along with a model of state transitions over time.",
+   "sought": "An estimate of the time elapsed since the common ancestor of the sequences, independent of the assumed origin point.",
+   "difficulty": "The separation of signal from noise in sparse data, the uncertainty of the transition rate, and the confounding effect of unknown initial conditions on the temporal inference.",
+   "signature": {
+    "task": [
+     "infer",
+     "estimate"
+    ],
+    "domain_type": [
+     "discrete",
+     "symbolic"
+    ],
+    "structure": [
+     "hierarchy_tree",
+     "sequence"
+    ],
+    "dynamics": [
+     "dynamic_stochastic"
+    ],
+    "uncertainty": [
+     "probabilistic_model",
+     "unknown_distribution"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "none"
+    ],
+    "scale": [
+     "high_dimensional"
+    ],
+    "goal_quality": [
+     "approximate"
+    ]
+   },
+   "search_text": "Given a set of correlated sequences evolving under stochastic substitution rules, infer the time of divergence between two branches when the root location is unknown and the evolutionary rate is uncertain. A set of discrete symbolic sequences representing states at the present time, along with a model of state transitions over time. An estimate of the time elapsed since the common ancestor of the sequences, independent of the assumed origin point. The separation of signal from noise in sparse data, the uncertainty of the transition rate, and the confounding effect of unknown initial conditions on the temporal inference.",
+   "carried_over_words": [
+    "data",
+    "independent"
+   ],
+   "carried_over_share": 0.14,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R19": {
+   "kind": "abstraction",
+   "original": "Hospitals and medical graduates face chaotic, unravelling offer timing for internships. Is there a centralised procedure that participants will not want to circumvent?",
+   "abstract": "Given a population of agents and a set of options with time-dependent availability, design a centralized allocation mechanism that is strategy-proof, ensuring no agent benefits from misrepresenting their preferences or timing.",
+   "known": "A set of agents, a set of options, and a sequence of states over time.",
+   "sought": "A mechanism or procedure for matching agents to options.",
+   "difficulty": "The presence of strategic agents who may manipulate the process to gain advantage, requiring the solution to be incentive-compatible.",
+   "signature": {
+    "task": [
+     "design"
+    ],
+    "domain_type": [
+     "discrete"
+    ],
+    "structure": [
+     "graph_network"
+    ],
+    "dynamics": [
+     "dynamic_deterministic"
+    ],
+    "uncertainty": [
+     "adversarial"
+    ],
+    "linearity": [
+     "combinatorial"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "forward"
+    ],
+    "agents": [
+     "multiple_competing"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "legal_or_normative"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "existence_only"
+    ]
+   },
+   "search_text": "Given a population of agents and a set of options with time-dependent availability, design a centralized allocation mechanism that is strategy-proof, ensuring no agent benefits from misrepresenting their preferences or timing. A set of agents, a set of options, and a sequence of states over time. A mechanism or procedure for matching agents to options. The presence of strategic agents who may manipulate the process to gain advantage, requiring the solution to be incentive-compatible.",
+   "carried_over_words": [
+    "procedur",
+    "tim"
+   ],
+   "carried_over_share": 0.14,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R20": {
+   "kind": "abstraction",
+   "original": "Patients with willing but incompatible living kidney donors cannot transplant. How can incompatible pairs be combined to maximise transplants?",
+   "abstract": "Given a set of paired units where each pair has an internal incompatibility, find a reassignment of units across pairs such that the number of compatible matches is maximized.",
+   "known": "A set of pairs, each containing two items with a defined compatibility relation between them.",
+   "sought": "A permutation of items that maximizes the count of compatible pairings.",
+   "difficulty": "The combinatorial explosion of possible reassignments and the constraint that compatibility is not transitive or universal.",
+   "signature": {
+    "task": [
+     "optimise"
+    ],
+    "domain_type": [
+     "discrete"
+    ],
+    "structure": [
+     "graph_network"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "none"
+    ],
+    "linearity": [
+     "combinatorial"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "forward"
+    ],
+    "agents": [
+     "single_decision_maker"
+    ],
+    "data": [
+     "data_rich"
+    ],
+    "constraints": [
+     "integrality"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "exact"
+    ]
+   },
+   "search_text": "Given a set of paired units where each pair has an internal incompatibility, find a reassignment of units across pairs such that the number of compatible matches is maximized. A set of pairs, each containing two items with a defined compatibility relation between them. A permutation of items that maximizes the count of compatible pairings. The combinatorial explosion of possible reassignments and the constraint that compatibility is not transitive or universal.",
+   "carried_over_words": [
+    "pair"
+   ],
+   "carried_over_share": 0.08,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R21": {
+   "kind": "abstraction",
+   "original": "City school-assignment systems such as the Boston mechanism reward strategic misreporting by parents. Can a mechanism be strategy-proof and fair?",
+   "abstract": "Given a population of agents and a set of items, design an allocation rule that maps agent preferences to outcomes such that no agent benefits from misreporting their true preferences, while satisfying a specified fairness criterion.",
+   "known": "A set of agents, a set of items, and a preference structure for each agent.",
+   "sought": "An allocation mechanism (function) that is strategy-proof and fair.",
+   "difficulty": "The inherent tension between incentive compatibility (strategy-proofness) and fairness constraints, often leading to impossibility results or requiring relaxation of one property.",
+   "signature": {
+    "task": [
+     "design",
+     "decide_existence"
+    ],
+    "domain_type": [
+     "discrete"
+    ],
+    "structure": [
+     "set",
+     "graph_network"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "adversarial"
+    ],
+    "linearity": [
+     "combinatorial"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "multiple_competing"
+    ],
+    "data": [
+     "no_data"
+    ],
+    "constraints": [
+     "equality",
+     "integrality",
+     "legal_or_normative"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "existence_only",
+     "exact"
+    ]
+   },
+   "search_text": "Given a population of agents and a set of items, design an allocation rule that maps agent preferences to outcomes such that no agent benefits from misreporting their true preferences, while satisfying a specified fairness criterion. A set of agents, a set of items, and a preference structure for each agent. An allocation mechanism (function) that is strategy-proof and fair. The inherent tension between incentive compatibility (strategy-proofness) and fairness constraints, often leading to impossibility results or requiring relaxation of one property.",
+   "carried_over_words": [
+    "fair",
+    "mechanism",
+    "misreport",
+    "strategy-proof"
+   ],
+   "carried_over_share": 0.36,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R22": {
+   "kind": "abstraction",
+   "original": "Social networks show six degrees of separation and high clustering together; regular and random graphs each give only one. What simple model gives both?",
+   "abstract": "Given a network structure that must simultaneously exhibit short path lengths between arbitrary nodes and high local clustering, identify a generative model that produces this combination of global and local structural properties.",
+   "known": "A network topology characterized by two specific statistical properties: low average distance between nodes and high clustering coefficient.",
+   "sought": "A simple generative model or construction rule that yields a structure satisfying both properties simultaneously.",
+   "difficulty": "Standard regular structures provide high clustering but long paths, while random structures provide short paths but low clustering; reconciling these opposing structural tendencies requires a non-trivial mixing of local and global connectivity.",
+   "signature": {
+    "task": [
+     "construct",
+     "explain"
+    ],
+    "domain_type": [
+     "discrete"
+    ],
+    "structure": [
+     "graph_network"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "none"
+    ],
+    "linearity": [
+     "combinatorial"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "no_data"
+    ],
+    "constraints": [
+     "none"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "existence_only"
+    ]
+   },
+   "search_text": "Given a network structure that must simultaneously exhibit short path lengths between arbitrary nodes and high local clustering, identify a generative model that produces this combination of global and local structural properties. A network topology characterized by two specific statistical properties: low average distance between nodes and high clustering coefficient. A simple generative model or construction rule that yields a structure satisfying both properties simultaneously. Standard regular structures provide high clustering but long paths, while random structures provide short paths but low clustering; reconciling these opposing structural tendencies requires a non-trivial mixing of local and global connectivity.",
+   "carried_over_words": [
+    "both",
+    "cluster",
+    "high",
+    "model",
+    "network",
+    "random",
+    "regular",
+    "simpl"
+   ],
+   "carried_over_share": 0.47,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R23": {
+   "kind": "abstraction",
+   "original": "Earthquake magnitudes follow the Gutenberg-Richter power law, and many systems show 1/f noise with no tuning parameter. Why are scale-free fluctuations so common?",
+   "abstract": "Given a system that exhibits scale-invariant fluctuations across multiple orders of magnitude without explicit tuning, explain why this structural property emerges as a common outcome in diverse complex systems.",
+   "known": "a system exhibiting power-law distributions and 1/f noise characteristics",
+   "sought": "an explanation for the prevalence of scale-free behavior",
+   "difficulty": "the lack of specific tuning parameters and the universality of the phenomenon across different domains",
+   "signature": {
+    "task": [
+     "explain"
+    ],
+    "domain_type": [
+     "continuous"
+    ],
+    "structure": [
+     "probability_space"
+    ],
+    "dynamics": [
+     "dynamic_stochastic"
+    ],
+    "uncertainty": [
+     "probabilistic_model"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "scaling"
+    ],
+    "scope": [
+     "multiscale"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_rich"
+    ],
+    "constraints": [
+     "physical_law"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "qualitative"
+    ]
+   },
+   "search_text": "Given a system that exhibits scale-invariant fluctuations across multiple orders of magnitude without explicit tuning, explain why this structural property emerges as a common outcome in diverse complex systems. a system exhibiting power-law distributions and 1/f noise characteristics an explanation for the prevalence of scale-free behavior the lack of specific tuning parameters and the universality of the phenomenon across different domains",
+   "carried_over_words": [
+    "common",
+    "fluctu",
+    "magnitud",
+    "nois",
+    "paramet",
+    "scale-fre",
+    "system",
+    "tun"
+   ],
+   "carried_over_share": 0.57,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified",
+   "warning": "The restatement keeps more than half of the original's content words. It may still name the subject."
+  },
+  "R24": {
+   "kind": "abstraction",
+   "original": "Neighbourhoods become highly segregated even where surveys show only mild preferences for same-group neighbours. How?",
+   "abstract": "Given a population of agents on a network with weak local preferences for similar neighbors, explain how the system evolves into a state of high global segregation.",
+   "known": "local preference parameters and initial distribution",
+   "sought": "mechanism or explanation for emergent global structure",
+   "difficulty": "nonlinear amplification of weak local signals into strong global patterns",
+   "signature": {
+    "task": [
+     "explain"
+    ],
+    "domain_type": [
+     "discrete"
+    ],
+    "structure": [
+     "graph_network"
+    ],
+    "dynamics": [
+     "dynamic_stochastic"
+    ],
+    "uncertainty": [
+     "probabilistic_model"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "multiscale"
+    ],
+    "direction": [
+     "forward"
+    ],
+    "agents": [
+     "multiple_cooperative"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "none"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "qualitative"
+    ]
+   },
+   "search_text": "Given a population of agents on a network with weak local preferences for similar neighbors, explain how the system evolves into a state of high global segregation. local preference parameters and initial distribution mechanism or explanation for emergent global structure nonlinear amplification of weak local signals into strong global patterns",
+   "carried_over_words": [
+    "high",
+    "preferenc"
+   ],
+   "carried_over_share": 0.17,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R25": {
+   "kind": "abstraction",
+   "original": "People systematically violate expected-utility theory (Allais paradox, framing, reflection). What descriptive theory of risky choice fits the data?",
+   "abstract": "Given a set of observed choices that violate standard linear aggregation rules, identify a functional mapping from state-outcome pairs to preference scores that accounts for systematic deviations from linearity.",
+   "known": "A collection of choice outcomes and their associated structural contexts (frames) that exhibit consistent non-linear patterns relative to a baseline linear model.",
+   "sought": "A descriptive mathematical function or structure that maps inputs to outputs, capturing the observed non-linearities and context-dependencies.",
+   "difficulty": "The target function must explain systematic violations of linearity and additivity, requiring a model that accommodates context-dependent distortions rather than simple noise.",
+   "signature": {
+    "task": [
+     "infer",
+     "explain"
+    ],
+    "domain_type": [
+     "mixed"
+    ],
+    "structure": [
+     "function_space",
+     "probability_space"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "probabilistic_model"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "single_decision_maker"
+    ],
+    "data": [
+     "data_rich"
+    ],
+    "constraints": [
+     "none"
+    ],
+    "scale": [
+     "small"
+    ],
+    "goal_quality": [
+     "qualitative"
+    ]
+   },
+   "search_text": "Given a set of observed choices that violate standard linear aggregation rules, identify a functional mapping from state-outcome pairs to preference scores that accounts for systematic deviations from linearity. A collection of choice outcomes and their associated structural contexts (frames) that exhibit consistent non-linear patterns relative to a baseline linear model. A descriptive mathematical function or structure that maps inputs to outputs, capturing the observed non-linearities and context-dependencies. The target function must explain systematic violations of linearity and additivity, requiring a model that accommodates context-dependent distortions rather than simple noise.",
+   "carried_over_words": [
+    "choic",
+    "descriptiv",
+    "fram",
+    "violat"
+   ],
+   "carried_over_share": 0.29,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R26": {
+   "kind": "abstraction",
+   "original": "Seismic monitoring of nuclear tests and other large-scale spectral analyses need Fourier transforms of long series, which cost N squared operations. Can this be reduced?",
+   "abstract": "Given a long sequence of measurements, compute a specific global transformation of the entire sequence. The standard method requires quadratic operations relative to the sequence length; determine if the computational complexity can be reduced.",
+   "known": "a sequence of measurements",
+   "sought": "a reduced computational cost for the transformation",
+   "difficulty": "the quadratic scaling of operations with sequence length",
+   "signature": {
+    "task": [
+     "optimise"
+    ],
+    "domain_type": [
+     "continuous"
+    ],
+    "structure": [
+     "sequence"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "none"
+    ],
+    "linearity": [
+     "linear"
+    ],
+    "symmetry": [
+     "translation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "forward"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_rich"
+    ],
+    "constraints": [
+     "resource_budget"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "exact"
+    ]
+   },
+   "search_text": "Given a long sequence of measurements, compute a specific global transformation of the entire sequence. The standard method requires quadratic operations relative to the sequence length; determine if the computational complexity can be reduced. a sequence of measurements a reduced computational cost for the transformation the quadratic scaling of operations with sequence length",
+   "carried_over_words": [
+    "cost",
+    "long",
+    "oper",
+    "reduc",
+    "transform"
+   ],
+   "carried_over_share": 0.29,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R27": {
+   "kind": "abstraction",
+   "original": "Epidemics such as plague in Bombay stop while many susceptibles remain. Is that due to falling virulence, or something structural?",
+   "abstract": "A dynamic process on a network halts before exhausting the available resource pool. Determine whether this cessation is caused by a decay in the interaction strength or by the topological structure of the network.",
+   "known": "The sequence of state changes, the initial population of susceptible units, and the observation that the process stops with remaining units.",
+   "sought": "The causal factor responsible for the early termination: parameter decay or structural constraint.",
+   "difficulty": "Distinguishing between temporal parameter changes and static structural limitations using only observational data of the process trajectory.",
+   "signature": {
+    "task": [
+     "explain",
+     "infer"
+    ],
+    "domain_type": [
+     "mixed"
+    ],
+    "structure": [
+     "graph_network"
+    ],
+    "dynamics": [
+     "dynamic_stochastic"
+    ],
+    "uncertainty": [
+     "unknown_distribution"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "physical_law"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "qualitative"
+    ]
+   },
+   "search_text": "A dynamic process on a network halts before exhausting the available resource pool. Determine whether this cessation is caused by a decay in the interaction strength or by the topological structure of the network. The sequence of state changes, the initial population of susceptible units, and the observation that the process stops with remaining units. The causal factor responsible for the early termination: parameter decay or structural constraint. Distinguishing between temporal parameter changes and static structural limitations using only observational data of the process trajectory.",
+   "carried_over_words": [
+    "remain",
+    "stop",
+    "structur",
+    "susceptibl"
+   ],
+   "carried_over_share": 0.33,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R28": {
+   "kind": "abstraction",
+   "original": "How much redundancy does written English contain, and how predictable is the next letter?",
+   "abstract": "Given a sequence of symbols generated by an unknown source, estimate the degree of redundancy and the predictability of the next symbol in the sequence.",
+   "known": "a sequence of symbols",
+   "sought": "a measure of redundancy and predictability",
+   "difficulty": "the underlying distribution is unknown and the dependencies between symbols are complex",
+   "signature": {
+    "task": [
+     "estimate"
+    ],
+    "domain_type": [
+     "discrete"
+    ],
+    "structure": [
+     "sequence"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "unknown_distribution"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "forward"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_rich"
+    ],
+    "constraints": [
+     "none"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "approximate"
+    ]
+   },
+   "search_text": "Given a sequence of symbols generated by an unknown source, estimate the degree of redundancy and the predictability of the next symbol in the sequence. a sequence of symbols a measure of redundancy and predictability the underlying distribution is unknown and the dependencies between symbols are complex",
+   "carried_over_words": [
+    "next",
+    "redundanci"
+   ],
+   "carried_over_share": 0.25,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R29": {
+   "kind": "abstraction",
+   "original": "Biologists need the most probable evolutionary correspondence between two protein sequences of different lengths, allowing gaps. Exhaustive search is impossible.",
+   "abstract": "Find the highest-probability alignment between two sequences of different lengths by inserting gaps, where the search space is too large for exhaustive enumeration.",
+   "known": "two sequences of items with a probabilistic model for transitions and gaps",
+   "sought": "the optimal sequence of states (alignment) that maximizes probability",
+   "difficulty": "combinatorial explosion of possible gap configurations makes exhaustive search intractable",
+   "signature": {
+    "task": [
+     "optimise"
+    ],
+    "domain_type": [
+     "discrete"
+    ],
+    "structure": [
+     "sequence"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "probabilistic_model"
+    ],
+    "linearity": [
+     "combinatorial"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_rich"
+    ],
+    "constraints": [
+     "integrality"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "exact"
+    ]
+   },
+   "search_text": "Find the highest-probability alignment between two sequences of different lengths by inserting gaps, where the search space is too large for exhaustive enumeration. two sequences of items with a probabilistic model for transitions and gaps the optimal sequence of states (alignment) that maximizes probability combinatorial explosion of possible gap configurations makes exhaustive search intractable",
+   "carried_over_words": [
+    "different",
+    "exhaustiv",
+    "gap",
+    "length",
+    "search",
+    "sequenc"
+   ],
+   "carried_over_share": 0.43,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R30": {
+   "kind": "abstraction",
+   "original": "A spacecraft's position must be estimated in real time from noisy sequential measurements with a computer of very limited memory.",
+   "abstract": "Estimate the hidden state of a dynamic system from a streaming sequence of noisy observations under strict memory constraints.",
+   "known": "a sequence of noisy measurements",
+   "sought": "the current state of the system",
+   "difficulty": "limited memory capacity and measurement noise",
+   "signature": {
+    "task": [
+     "estimate"
+    ],
+    "domain_type": [
+     "mixed"
+    ],
+    "structure": [
+     "time_series"
+    ],
+    "dynamics": [
+     "dynamic_stochastic"
+    ],
+    "uncertainty": [
+     "noise"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "local"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "single_decision_maker"
+    ],
+    "data": [
+     "streaming"
+    ],
+    "constraints": [
+     "resource_budget"
+    ],
+    "scale": [
+     "small"
+    ],
+    "goal_quality": [
+     "approximate"
+    ]
+   },
+   "search_text": "Estimate the hidden state of a dynamic system from a streaming sequence of noisy observations under strict memory constraints. a sequence of noisy measurements the current state of the system limited memory capacity and measurement noise",
+   "carried_over_words": [
+    "estimat",
+    "limit",
+    "measurement",
+    "memori",
+    "noisi"
+   ],
+   "carried_over_share": 0.42,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R31": {
+   "kind": "abstraction",
+   "original": "After WWI fishing pauses, Adriatic catches showed more predatory fish. Why should reduced fishing favour predators?",
+   "abstract": "In a structured population of interacting units, a reduction in the removal rate of specific items leads to an observed increase in the proportion of high-level consumers. Explain the structural mechanism by which relaxing a constraint on one subset of the population shifts the equilibrium state toward another subset.",
+   "known": "The structure of interactions between units and the change in removal rates applied to specific subsets.",
+   "sought": "A qualitative explanation of the causal link between the change in removal rates and the shift in population composition.",
+   "difficulty": "The indirect, non-linear coupling between subsets means that changing a parameter for one group affects the state of another group through intermediate dependencies.",
+   "signature": {
+    "task": [
+     "explain"
+    ],
+    "domain_type": [
+     "mixed"
+    ],
+    "structure": [
+     "graph_network"
+    ],
+    "dynamics": [
+     "dynamic_stochastic"
+    ],
+    "uncertainty": [
+     "unknown_distribution"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "multiple_competing"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "physical_law"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "qualitative"
+    ]
+   },
+   "search_text": "In a structured population of interacting units, a reduction in the removal rate of specific items leads to an observed increase in the proportion of high-level consumers. Explain the structural mechanism by which relaxing a constraint on one subset of the population shifts the equilibrium state toward another subset. The structure of interactions between units and the change in removal rates applied to specific subsets. A qualitative explanation of the causal link between the change in removal rates and the shift in population composition. The indirect, non-linear coupling between subsets means that changing a parameter for one group affects the state of another group through intermediate dependencies.",
+   "carried_over_words": [],
+   "carried_over_share": 0.0,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R32": {
+   "kind": "abstraction",
+   "original": "How does a nearly uniform embryo spontaneously develop regular patterns (spots, stripes, tentacles)?",
+   "abstract": "How does a homogeneous field spontaneously break symmetry to form stable, periodic structures under local interaction rules?",
+   "known": "a uniform initial state and local interaction constraints",
+   "sought": "the mechanism or conditions leading to structured patterns",
+   "difficulty": "emergence of global order from local rules without external templates",
+   "signature": {
+    "task": [
+     "explain"
+    ],
+    "domain_type": [
+     "continuous"
+    ],
+    "structure": [
+     "field_spatial"
+    ],
+    "dynamics": [
+     "dynamic_deterministic"
+    ],
+    "uncertainty": [
+     "noise"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "translation"
+    ],
+    "scope": [
+     "multiscale"
+    ],
+    "direction": [
+     "forward"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "no_data"
+    ],
+    "constraints": [
+     "physical_law"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "qualitative"
+    ]
+   },
+   "search_text": "How does a homogeneous field spontaneously break symmetry to form stable, periodic structures under local interaction rules? a uniform initial state and local interaction constraints the mechanism or conditions leading to structured patterns emergence of global order from local rules without external templates",
+   "carried_over_words": [
+    "pattern",
+    "spontaneous",
+    "uniform"
+   ],
+   "carried_over_share": 0.3,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R33": {
+   "kind": "abstraction",
+   "original": "What ionic mechanism generates and propagates the nerve action potential, quantitatively?",
+   "abstract": "Identify the nonlinear dynamical rules governing a continuous state variable that undergoes a self-sustaining, threshold-dependent pulse propagation across a spatial medium.",
+   "known": "The spatial structure of the medium and the observed pulse waveform.",
+   "sought": "The quantitative functional form of the internal state transitions and coupling mechanisms.",
+   "difficulty": "The system is highly nonlinear, involves coupled differential equations, and requires distinguishing between multiple interacting state variables to explain the propagation speed and shape.",
+   "signature": {
+    "task": [
+     "explain",
+     "infer"
+    ],
+    "domain_type": [
+     "continuous"
+    ],
+    "structure": [
+     "field_spatial",
+     "time_series"
+    ],
+    "dynamics": [
+     "dynamic_deterministic"
+    ],
+    "uncertainty": [
+     "none"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "translation"
+    ],
+    "scope": [
+     "local",
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "physical_law"
+    ],
+    "scale": [
+     "small"
+    ],
+    "goal_quality": [
+     "exact"
+    ]
+   },
+   "search_text": "Identify the nonlinear dynamical rules governing a continuous state variable that undergoes a self-sustaining, threshold-dependent pulse propagation across a spatial medium. The spatial structure of the medium and the observed pulse waveform. The quantitative functional form of the internal state transitions and coupling mechanisms. The system is highly nonlinear, involves coupled differential equations, and requires distinguishing between multiple interacting state variables to explain the propagation speed and shape.",
+   "carried_over_words": [
+    "mechanism"
+   ],
+   "carried_over_share": 0.12,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R34": {
+   "kind": "abstraction",
+   "original": "Can soft tissue (e.g. tumours) be imaged in 3-D without ionising radiation?",
+   "abstract": "Reconstruct a three-dimensional internal structure from external boundary measurements using a signal source that satisfies specific safety constraints, without direct access to the interior.",
+   "known": "external signal measurements and source constraints",
+   "sought": "internal 3D structure",
+   "difficulty": "ill-posed inverse problem with limited data and strict physical constraints on the probing signal",
+   "signature": {
+    "task": [
+     "infer"
+    ],
+    "domain_type": [
+     "continuous"
+    ],
+    "structure": [
+     "geometric_space"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "noise"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "physical_law"
+    ],
+    "scale": [
+     "high_dimensional"
+    ],
+    "goal_quality": [
+     "approximate"
+    ]
+   },
+   "search_text": "Reconstruct a three-dimensional internal structure from external boundary measurements using a signal source that satisfies specific safety constraints, without direct access to the interior. external signal measurements and source constraints internal 3D structure ill-posed inverse problem with limited data and strict physical constraints on the probing signal",
+   "carried_over_words": [],
+   "carried_over_share": 0.0,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R35": {
+   "kind": "abstraction",
+   "original": "Archaeologists lack absolute dates for organic remains beyond written records. How can the age of wood, bone or charcoal be measured?",
+   "abstract": "Given a set of items with unknown initial states and a known decay process, infer the elapsed time since the start of the process based on current measurements.",
+   "known": "current measurements of a decaying quantity and the decay rate",
+   "sought": "the elapsed time (age)",
+   "difficulty": "the initial state is unknown and measurements are subject to noise",
+   "signature": {
+    "task": [
+     "infer"
+    ],
+    "domain_type": [
+     "continuous"
+    ],
+    "structure": [
+     "time_series"
+    ],
+    "dynamics": [
+     "dynamic_deterministic"
+    ],
+    "uncertainty": [
+     "noise"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "scaling"
+    ],
+    "scope": [
+     "local"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "physical_law"
+    ],
+    "scale": [
+     "small"
+    ],
+    "goal_quality": [
+     "approximate"
+    ]
+   },
+   "search_text": "Given a set of items with unknown initial states and a known decay process, infer the elapsed time since the start of the process based on current measurements. current measurements of a decaying quantity and the decay rate the elapsed time (age) the initial state is unknown and measurements are subject to noise",
+   "carried_over_words": [
+    "age"
+   ],
+   "carried_over_share": 0.07,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R36": {
+   "kind": "abstraction",
+   "original": "If continents drift, what physical record on the ocean floor would prove seafloor spreading?",
+   "abstract": "Given a dynamic system where internal components undergo continuous displacement, determine the specific spatial pattern of accumulated markers that would serve as empirical evidence for the expansion of the underlying medium.",
+   "known": "The existence of a displacement process and the medium's capacity to record history.",
+   "sought": "A verifiable spatial signature or pattern of records.",
+   "difficulty": "The signal is distributed over a large spatial domain and must be distinguished from background noise or static features.",
+   "signature": {
+    "task": [
+     "prove"
+    ],
+    "domain_type": [
+     "continuous"
+    ],
+    "structure": [
+     "field_spatial"
+    ],
+    "dynamics": [
+     "dynamic_deterministic"
+    ],
+    "uncertainty": [
+     "noise"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "translation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "physical_law"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "existence_only"
+    ]
+   },
+   "search_text": "Given a dynamic system where internal components undergo continuous displacement, determine the specific spatial pattern of accumulated markers that would serve as empirical evidence for the expansion of the underlying medium. The existence of a displacement process and the medium's capacity to record history. A verifiable spatial signature or pattern of records. The signal is distributed over a large spatial domain and must be distinguished from background noise or static features.",
+   "carried_over_words": [
+    "record"
+   ],
+   "carried_over_share": 0.11,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R37": {
+   "kind": "abstraction",
+   "original": "Why do weather forecasts lose skill after a few days even with better models? Is there a fundamental limit?",
+   "abstract": "Given a high-dimensional dynamical system with sensitive dependence on initial conditions, determine if the divergence of trajectories imposes a fundamental bound on the horizon of accurate state prediction.",
+   "known": "initial state measurements and system evolution rules",
+   "sought": "theoretical limit on prediction accuracy over time",
+   "difficulty": "exponential growth of uncertainty due to nonlinear dynamics",
+   "signature": {
+    "task": [
+     "explain"
+    ],
+    "domain_type": [
+     "continuous"
+    ],
+    "structure": [
+     "manifold",
+     "time_series"
+    ],
+    "dynamics": [
+     "dynamic_deterministic"
+    ],
+    "uncertainty": [
+     "noise"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "forward"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_rich"
+    ],
+    "constraints": [
+     "physical_law"
+    ],
+    "scale": [
+     "high_dimensional"
+    ],
+    "goal_quality": [
+     "bound"
+    ]
+   },
+   "search_text": "Given a high-dimensional dynamical system with sensitive dependence on initial conditions, determine if the divergence of trajectories imposes a fundamental bound on the horizon of accurate state prediction. initial state measurements and system evolution rules theoretical limit on prediction accuracy over time exponential growth of uncertainty due to nonlinear dynamics",
+   "carried_over_words": [
+    "fundament",
+    "limit"
+   ],
+   "carried_over_share": 0.17,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R38": {
+   "kind": "abstraction",
+   "original": "Factoring is hard but multiplying is easy. Can two strangers communicate secretly over a public channel without first sharing a key?",
+   "abstract": "Given a public channel where operations are easy to perform but hard to reverse, can two independent agents establish a shared secret state without prior coordination?",
+   "known": "public signal, easy forward operation, hard inverse operation",
+   "sought": "shared secret state between agents",
+   "difficulty": "asymmetry between forward and inverse computational complexity",
+   "signature": {
+    "task": [
+     "construct"
+    ],
+    "domain_type": [
+     "discrete"
+    ],
+    "structure": [
+     "algebraic"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "adversarial"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "multiple_cooperative"
+    ],
+    "data": [
+     "no_data"
+    ],
+    "constraints": [
+     "integrality"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "exact"
+    ]
+   },
+   "search_text": "Given a public channel where operations are easy to perform but hard to reverse, can two independent agents establish a shared secret state without prior coordination? public signal, easy forward operation, hard inverse operation shared secret state between agents asymmetry between forward and inverse computational complexity",
+   "carried_over_words": [
+    "but",
+    "channel",
+    "easi",
+    "hard",
+    "public",
+    "secret",
+    "shar"
+   ],
+   "carried_over_share": 0.54,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified",
+   "warning": "The restatement keeps more than half of the original's content words. It may still name the subject."
+  },
+  "R39": {
+   "kind": "abstraction",
+   "original": "Telephone relay circuits are designed ad hoc. Is there a systematic calculus for simplifying and verifying switching circuits?",
+   "abstract": "Given a set of logical constraints defining valid states, find a systematic method to reduce any valid configuration to a minimal canonical form and verify its correctness against the constraints.",
+   "known": "A set of logical rules and a specific configuration of units.",
+   "sought": "A general algorithm for simplification and a verification procedure.",
+   "difficulty": "The combinatorial explosion of possible configurations and the lack of a standard reduction framework.",
+   "signature": {
+    "task": [
+     "design",
+     "verify",
+     "optimise"
+    ],
+    "domain_type": [
+     "discrete",
+     "symbolic"
+    ],
+    "structure": [
+     "logical",
+     "graph_network"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "none"
+    ],
+    "linearity": [
+     "combinatorial"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "both"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "no_data"
+    ],
+    "constraints": [
+     "equality",
+     "integrality"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "exact"
+    ]
+   },
+   "search_text": "Given a set of logical constraints defining valid states, find a systematic method to reduce any valid configuration to a minimal canonical form and verify its correctness against the constraints. A set of logical rules and a specific configuration of units. A general algorithm for simplification and a verification procedure. The combinatorial explosion of possible configurations and the lack of a standard reduction framework.",
+   "carried_over_words": [
+    "systematic",
+    "verifi"
+   ],
+   "carried_over_share": 0.2,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R40": {
+   "kind": "abstraction",
+   "original": "A mathematical framework is needed in which gravitation is described covariantly for arbitrary coordinate systems.",
+   "abstract": "Construct a representation of a field defined on a manifold such that its structural relationships remain invariant under arbitrary continuous coordinate transformations.",
+   "known": "a geometric space with a defined metric structure",
+   "sought": "a covariant formulation of the field's behavior",
+   "difficulty": "maintaining invariance under general coordinate changes requires handling nonlinear transformation rules and ensuring consistency across all possible reference frames",
+   "signature": {
+    "task": [
+     "construct"
+    ],
+    "domain_type": [
+     "continuous"
+    ],
+    "structure": [
+     "manifold"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "none"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "gauge_or_local"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "forward"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "no_data"
+    ],
+    "constraints": [
+     "equality"
+    ],
+    "scale": [
+     "infinite"
+    ],
+    "goal_quality": [
+     "exact"
+    ]
+   },
+   "search_text": "Construct a representation of a field defined on a manifold such that its structural relationships remain invariant under arbitrary continuous coordinate transformations. a geometric space with a defined metric structure a covariant formulation of the field's behavior maintaining invariance under general coordinate changes requires handling nonlinear transformation rules and ensuring consistency across all possible reference frames",
+   "carried_over_words": [
+    "arbitrari",
+    "coordinat",
+    "covariant"
+   ],
+   "carried_over_share": 0.33,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R41": {
+   "kind": "abstraction",
+   "original": "The Hall conductance is quantised to extraordinary precision regardless of sample impurities. Why is it so robust?",
+   "abstract": "Given a system with a complex, disordered internal structure, why does a specific global measurement remain invariant and take on discrete values despite significant local perturbations?",
+   "known": "A system with local disorder and a global measurement that exhibits discrete quantization.",
+   "sought": "An explanation for the robustness and invariance of the global measurement against local structural variations.",
+   "difficulty": "The apparent contradiction between local disorder (noise/impurities) and global precision (quantization).",
+   "signature": {
+    "task": [
+     "explain"
+    ],
+    "domain_type": [
+     "mixed"
+    ],
+    "structure": [
+     "field_spatial"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "noise"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "gauge_or_local"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "physical_law"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "qualitative"
+    ]
+   },
+   "search_text": "Given a system with a complex, disordered internal structure, why does a specific global measurement remain invariant and take on discrete values despite significant local perturbations? A system with local disorder and a global measurement that exhibits discrete quantization. An explanation for the robustness and invariance of the global measurement against local structural variations. The apparent contradiction between local disorder (noise/impurities) and global precision (quantization).",
+   "carried_over_words": [
+    "impuriti",
+    "precision"
+   ],
+   "carried_over_share": 0.22,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R42": {
+   "kind": "abstraction",
+   "original": "An electron-diffraction pattern of rapidly cooled Al-Mn shows sharp tenfold symmetry, which classical crystallography forbids. What kind of order is this?",
+   "abstract": "Given a signal exhibiting rotational symmetry of an order forbidden by standard lattice constraints, determine the structural classification that accounts for this pattern.",
+   "known": "A spatial pattern with specific rotational symmetry and sharp features.",
+   "sought": "The type of order or structural model that generates this pattern.",
+   "difficulty": "The observed symmetry violates the constraints of the standard classification framework.",
+   "signature": {
+    "task": [
+     "classify",
+     "explain"
+    ],
+    "domain_type": [
+     "mixed"
+    ],
+    "structure": [
+     "geometric_space",
+     "grid_lattice"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "none"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "rotation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_rich"
+    ],
+    "constraints": [
+     "physical_law"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "qualitative"
+    ]
+   },
+   "search_text": "Given a signal exhibiting rotational symmetry of an order forbidden by standard lattice constraints, determine the structural classification that accounts for this pattern. A spatial pattern with specific rotational symmetry and sharp features. The type of order or structural model that generates this pattern. The observed symmetry violates the constraints of the standard classification framework.",
+   "carried_over_words": [
+    "ord",
+    "pattern",
+    "sharp",
+    "symmetri"
+   ],
+   "carried_over_share": 0.29,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R43": {
+   "kind": "abstraction",
+   "original": "The commons literature predicts overuse of shared fisheries, forests and irrigation unless there is privatisation or state control, yet many communities manage commons sustainably for centuries. How?",
+   "abstract": "Given a shared resource pool subject to individual extraction incentives that theoretically lead to depletion, explain how specific structural configurations allow the system to maintain a stable, non-depleted state over long time horizons without external enforcement.",
+   "known": "A shared resource system with individual agents, extraction rates, and theoretical depletion dynamics under uncoordinated access.",
+   "sought": "The structural or normative conditions that enable sustainable equilibrium despite individual incentives for overuse.",
+   "difficulty": "Reconciling the theoretical prediction of collapse with empirical observations of stability, requiring identification of hidden constraints or cooperative mechanisms not present in the baseline model.",
+   "signature": {
+    "task": [
+     "explain"
+    ],
+    "domain_type": [
+     "mixed"
+    ],
+    "structure": [
+     "graph_network"
+    ],
+    "dynamics": [
+     "dynamic_stochastic"
+    ],
+    "uncertainty": [
+     "unknown_distribution"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "multiscale"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "multiple_competing"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "legal_or_normative"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "qualitative"
+    ]
+   },
+   "search_text": "Given a shared resource pool subject to individual extraction incentives that theoretically lead to depletion, explain how specific structural configurations allow the system to maintain a stable, non-depleted state over long time horizons without external enforcement. A shared resource system with individual agents, extraction rates, and theoretical depletion dynamics under uncoordinated access. The structural or normative conditions that enable sustainable equilibrium despite individual incentives for overuse. Reconciling the theoretical prediction of collapse with empirical observations of stability, requiring identification of hidden constraints or cooperative mechanisms not present in the baseline model.",
+   "carried_over_words": [
+    "overus",
+    "shar",
+    "stat"
+   ],
+   "carried_over_share": 0.18,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R44": {
+   "kind": "abstraction",
+   "original": "Late-dry-season wildfires in northern Australian savannas emit large amounts of greenhouse gas and damage biodiversity. How can fire regimes be managed at landscape scale?",
+   "abstract": "Given a spatial field of units subject to stochastic propagation dynamics and resource constraints, determine a control policy that minimizes a global cost function associated with state transitions.",
+   "known": "spatial structure, propagation rules, cost metrics, constraints",
+   "sought": "control policy or intervention strategy",
+   "difficulty": "high dimensionality, stochastic dynamics, nonconvex objective, spatial coupling",
+   "signature": {
+    "task": [
+     "optimise",
+     "control"
+    ],
+    "domain_type": [
+     "mixed"
+    ],
+    "structure": [
+     "field_spatial",
+     "graph_network"
+    ],
+    "dynamics": [
+     "dynamic_stochastic"
+    ],
+    "uncertainty": [
+     "probabilistic_model"
+    ],
+    "linearity": [
+     "nonconvex"
+    ],
+    "symmetry": [
+     "translation"
+    ],
+    "scope": [
+     "global",
+     "multiscale"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "single_decision_maker"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "inequality",
+     "resource_budget"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "approximate"
+    ]
+   },
+   "search_text": "Given a spatial field of units subject to stochastic propagation dynamics and resource constraints, determine a control policy that minimizes a global cost function associated with state transitions. spatial structure, propagation rules, cost metrics, constraints control policy or intervention strategy high dimensionality, stochastic dynamics, nonconvex objective, spatial coupling",
+   "carried_over_words": [],
+   "carried_over_share": 0.0,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R45": {
+   "kind": "abstraction",
+   "original": "Chloroquine-resistant malaria is spreading in Southeast Asia. Where can a new antimalarial compound be found?",
+   "abstract": "Given a population of units exhibiting a specific resistance state that is propagating through a network, identify a source unit from a vast search space that possesses a structural property capable of neutralizing the resistance state.",
+   "known": "the structure of the resistance state and the propagation dynamics within the population",
+   "sought": "the location or identity of a novel unit with a complementary structural property",
+   "difficulty": "the search space is high-dimensional and sparse, with unknown distribution of effective units and evolving resistance constraints",
+   "signature": {
+    "domain_type": [
+     "mixed"
+    ],
+    "structure": [
+     "graph_network"
+    ],
+    "dynamics": [
+     "dynamic_stochastic"
+    ],
+    "uncertainty": [
+     "unknown_distribution"
+    ],
+    "linearity": [
+     "nonconvex"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "single_decision_maker"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "inequality",
+     "resource_budget"
+    ],
+    "scale": [
+     "high_dimensional"
+    ],
+    "goal_quality": [
+     "existence_only"
+    ]
+   },
+   "search_text": "Given a population of units exhibiting a specific resistance state that is propagating through a network, identify a source unit from a vast search space that possesses a structural property capable of neutralizing the resistance state. the structure of the resistance state and the propagation dynamics within the population the location or identity of a novel unit with a complementary structural property the search space is high-dimensional and sparse, with unknown distribution of effective units and evolving resistance constraints",
+   "carried_over_words": [],
+   "carried_over_share": 0.0,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R46": {
+   "kind": "abstraction",
+   "original": "Some scholars argued that Polynesia was settled by accidental drift voyages, because long-distance navigation without instruments seemed impossible. Could it be tested?",
+   "abstract": "Given a source population and a target region separated by a high-cost barrier, determine if a stochastic transport process can produce a non-zero probability of successful transfer under strict resource constraints. The problem asks to verify the existence of a viable pathway from source to target within a probabilistic framework.",
+   "known": "source distribution, transport mechanism parameters, barrier characteristics, target location",
+   "sought": "boolean existence of a feasible path or non-zero probability of arrival",
+   "difficulty": "high dimensionality of state space, sparse success events, and lack of direct observational data for the transition process",
+   "signature": {
+    "task": [
+     "decide_existence"
+    ],
+    "domain_type": [
+     "mixed"
+    ],
+    "structure": [
+     "probability_space"
+    ],
+    "dynamics": [
+     "dynamic_stochastic"
+    ],
+    "uncertainty": [
+     "probabilistic_model"
+    ],
+    "linearity": [
+     "nonlinear"
+    ],
+    "symmetry": [
+     "none_known"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "physical_law"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "existence_only"
+    ]
+   },
+   "search_text": "Given a source population and a target region separated by a high-cost barrier, determine if a stochastic transport process can produce a non-zero probability of successful transfer under strict resource constraints. The problem asks to verify the existence of a viable pathway from source to target within a probabilistic framework. source distribution, transport mechanism parameters, barrier characteristics, target location boolean existence of a feasible path or non-zero probability of arrival high dimensionality of state space, sparse success events, and lack of direct observational data for the transition process",
+   "carried_over_words": [],
+   "carried_over_share": 0.0,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R47": {
+   "kind": "abstraction",
+   "original": "Several hundred fragmentary manuscripts of The Canterbury Tales exist. Can their copying genealogy be reconstructed objectively?",
+   "abstract": "Given a population of noisy copies derived from an unknown source through a branching process, reconstruct the underlying hierarchical tree structure that explains the observed variations.",
+   "known": "a set of items containing corrupted signals derived from a common origin",
+   "sought": "the hierarchical tree structure representing the derivation history",
+   "difficulty": "the original source is missing, the copying process introduces stochastic noise, and the structure is high-dimensional with combinatorial complexity",
+   "signature": {
+    "task": [
+     "infer"
+    ],
+    "domain_type": [
+     "discrete"
+    ],
+    "structure": [
+     "hierarchy_tree"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "noise"
+    ],
+    "linearity": [
+     "combinatorial"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_rich"
+    ],
+    "constraints": [
+     "none"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "approximate"
+    ]
+   },
+   "search_text": "Given a population of noisy copies derived from an unknown source through a branching process, reconstruct the underlying hierarchical tree structure that explains the observed variations. a set of items containing corrupted signals derived from a common origin the hierarchical tree structure representing the derivation history the original source is missing, the copying process introduces stochastic noise, and the structure is high-dimensional with combinatorial complexity",
+   "carried_over_words": [
+    "copi",
+    "reconstruct"
+   ],
+   "carried_over_share": 0.18,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R48": {
+   "kind": "abstraction",
+   "original": "Object-oriented programmers keep reinventing solutions to recurring design problems. How can design know-how be captured and communicated?",
+   "abstract": "Given a population of recurring structural patterns and a set of valid configurations, how can the space of successful solutions be compressed into a reusable schema that allows agents to reconstruct optimal structures without re-deriving them from first principles?",
+   "known": "A set of historical instances of successful configurations and the constraints defining validity.",
+   "sought": "A generalized template or schema that captures the essential structure of these configurations.",
+   "difficulty": "The high dimensionality of the configuration space and the need to abstract away irrelevant details while preserving functional integrity.",
+   "signature": {
+    "task": [
+     "design",
+     "infer"
+    ],
+    "domain_type": [
+     "symbolic",
+     "discrete"
+    ],
+    "structure": [
+     "hierarchy_tree",
+     "graph_network"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "none"
+    ],
+    "linearity": [
+     "combinatorial"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "multiple_cooperative"
+    ],
+    "data": [
+     "data_rich"
+    ],
+    "scale": [
+     "large"
+    ],
+    "goal_quality": [
+     "qualitative"
+    ]
+   },
+   "search_text": "Given a population of recurring structural patterns and a set of valid configurations, how can the space of successful solutions be compressed into a reusable schema that allows agents to reconstruct optimal structures without re-deriving them from first principles? A set of historical instances of successful configurations and the constraints defining validity. A generalized template or schema that captures the essential structure of these configurations. The high dimensionality of the configuration space and the need to abstract away irrelevant details while preserving functional integrity.",
+   "carried_over_words": [
+    "captur",
+    "recurr",
+    "solution"
+   ],
+   "carried_over_share": 0.27,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R49": {
+   "kind": "abstraction",
+   "original": "In a murder trial, an expert claimed a 1-in-73-million chance of two cot deaths in one family. Was the reasoning sound?",
+   "abstract": "Given a sequence of two observed events within a specific unit, evaluate the validity of a probability estimate derived from assuming independence between the events.",
+   "known": "a sequence of two events and a claimed joint probability based on individual rates",
+   "sought": "a verification of the reasoning's soundness",
+   "difficulty": "the potential violation of the independence assumption between the two events",
+   "signature": {
+    "task": [
+     "verify"
+    ],
+    "domain_type": [
+     "discrete"
+    ],
+    "structure": [
+     "sequence"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "probabilistic_model"
+    ],
+    "linearity": [
+     "combinatorial"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "local"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "none"
+    ],
+    "data": [
+     "data_poor"
+    ],
+    "constraints": [
+     "none"
+    ],
+    "scale": [
+     "small"
+    ],
+    "goal_quality": [
+     "qualitative"
+    ]
+   },
+   "search_text": "Given a sequence of two observed events within a specific unit, evaluate the validity of a probability estimate derived from assuming independence between the events. a sequence of two events and a claimed joint probability based on individual rates a verification of the reasoning's soundness the potential violation of the independence assumption between the two events",
+   "carried_over_words": [
+    "claim",
+    "reason"
+   ],
+   "carried_over_share": 0.17,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  },
+  "R50": {
+   "kind": "abstraction",
+   "original": "Is there a voting rule for three or more options that respects unanimity, independence of irrelevant alternatives, and non-dictatorship?",
+   "abstract": "Determine whether a mapping exists from a set of input states to a single output state that satisfies a specific set of logical constraints regarding consistency, independence, and non-dominance.",
+   "known": "A set of options and a collection of input states representing preferences or signals.",
+   "sought": "The existence or non-existence of a function (rule) that maps inputs to outputs while adhering to specified structural constraints.",
+   "difficulty": "The constraints are mutually exclusive under the given structural assumptions, requiring a proof of impossibility rather than construction.",
+   "signature": {
+    "task": [
+     "decide_existence"
+    ],
+    "domain_type": [
+     "discrete"
+    ],
+    "structure": [
+     "set"
+    ],
+    "dynamics": [
+     "static"
+    ],
+    "uncertainty": [
+     "none"
+    ],
+    "linearity": [
+     "combinatorial"
+    ],
+    "symmetry": [
+     "permutation"
+    ],
+    "scope": [
+     "global"
+    ],
+    "direction": [
+     "inverse"
+    ],
+    "agents": [
+     "multiple_cooperative"
+    ],
+    "data": [
+     "no_data"
+    ],
+    "scale": [
+     "small"
+    ],
+    "goal_quality": [
+     "existence_only"
+    ]
+   },
+   "search_text": "Determine whether a mapping exists from a set of input states to a single output state that satisfies a specific set of logical constraints regarding consistency, independence, and non-dominance. A set of options and a collection of input states representing preferences or signals. The existence or non-existence of a function (rule) that maps inputs to outputs while adhering to specified structural constraints. The constraints are mutually exclusive under the given structural assumptions, requiring a proof of impossibility rather than construction.",
+   "carried_over_words": [
+    "independenc",
+    "option",
+    "rul"
+   ],
+   "carried_over_share": 0.3,
+   "model": "qwen3.6:27b",
+   "status": "generated-unverified"
+  }
+ }
+}

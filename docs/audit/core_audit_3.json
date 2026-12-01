@@ -1,0 +1,789 @@
+{
+ "date_read": "2026-12-01",
+ "seed_for_bindings": 20261205,
+ "auditor": "claude-fable-5-2 (also the drafter; not an independent review)",
+ "source": "English Wikipedia, plain-text extracts via the MediaWiki API",
+ "note": "Pages are recorded per item for misses and unsettled items; all pages read are under 'pages_read'.",
+ "core_claims": [
+  {
+   "core": "RC-auction",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-autoregression",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-bistability-tipping",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-boolean-logic",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-capture-recapture",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-clustering",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-commons-dilemma",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-counting-under-symmetry",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-dimensional-analysis",
+   "verdict": "miss",
+   "pages": [
+    "Buckingham pi theorem"
+   ],
+   "note": "The count is n minus the number of independent dimensions, the rank of the dimension matrix. The guarantee said 'k base dimensions' without 'independent'."
+  },
+  {
+   "core": "RC-discrete-choice",
+   "verdict": "miss",
+   "pages": [
+    "Discrete choice"
+   ],
+   "note": "The logit form needs the unobserved parts to follow the extreme-value distribution. The assumption said only that they share a distribution; with normal errors the result is probit and the fixed-ratio property fails."
+  },
+  {
+   "core": "RC-error-correction-learning",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-error-detecting-codes",
+   "verdict": "not confirmed",
+   "pages": [
+    "Block code",
+    "Hamming distance"
+   ],
+   "note": "The passages read define minimum distance but did not reach the detect d − 1, correct half of d − 1 rule."
+  },
+  {
+   "core": "RC-expected-utility",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-extreme-value",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-hidden-markov",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-latent-trait",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-linear-allocation",
+   "verdict": "not confirmed",
+   "pages": [
+    "Linear programming"
+   ],
+   "note": "Polynomial-time solvability is supported. An optimum at a corner of the feasible region was not found in the passages read."
+  },
+  {
+   "core": "RC-nash-equilibrium",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-normal-error-law",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-persistent-homology",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-poisson-events",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-process-control-chart",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-reaction-diffusion-patterns",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-repeated-cooperation",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-series-parallel-reliability",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-sparse-recovery",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-spatial-interpolation",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-stable-matching",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-synchronisation",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-tomographic-inversion",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  }
+ ],
+ "bindings": [
+  {
+   "core": "RC-auction",
+   "field": "BU",
+   "tool": "Competitive tendering and procurement",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-auction",
+   "field": "EC",
+   "tool": "Auction theory and design",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-autoregression",
+   "field": "EN",
+   "tool": "Linear prediction in signal processing",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-autoregression",
+   "field": "BU",
+   "tool": "Demand and sales forecasting",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-bistability-tipping",
+   "field": "BI",
+   "tool": "Genetic switches and cell-fate decisions",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-bistability-tipping",
+   "field": "EV",
+   "tool": "Regime shifts in lakes, reefs and rangelands",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-boolean-logic",
+   "field": "LA",
+   "tool": "Formal modelling of rules and conditions",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-boolean-logic",
+   "field": "CS",
+   "tool": "Logic at the machine level and satisfiability",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-capture-recapture",
+   "field": "BI",
+   "tool": "Mark-recapture estimation of animal abundance",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-capture-recapture",
+   "field": "MD",
+   "tool": "Capture-recapture in disease surveillance",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-clustering",
+   "field": "MS",
+   "tool": "Typologies from cluster and latent class analysis",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-clustering",
+   "field": "BI",
+   "tool": "Clustering of expression profiles and numerical taxonomy",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-commons-dilemma",
+   "field": "EV",
+   "tool": "Open-access fisheries, grazing and groundwater",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-commons-dilemma",
+   "field": "EC",
+   "tool": "Public goods and externalities",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-counting-under-symmetry",
+   "field": "AR",
+   "tool": "Enumeration of chords, scales and rhythms",
+   "verdict": "not confirmed",
+   "pages": [
+    "Set theory (music)"
+   ],
+   "note": "Set classes under transposition and inversion are described. Counting them by this lemma is not."
+  },
+  {
+   "core": "RC-counting-under-symmetry",
+   "field": "CH",
+   "tool": "Enumeration of isomers",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-dimensional-analysis",
+   "field": "PH",
+   "tool": "Scaling arguments and estimates",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-dimensional-analysis",
+   "field": "EA",
+   "tool": "Scaled experiments on rivers and landforms",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-discrete-choice",
+   "field": "PO",
+   "tool": "Models of vote choice",
+   "verdict": "not confirmed",
+   "pages": [
+    "Discrete choice"
+   ],
+   "note": "No mention of vote choice."
+  },
+  {
+   "core": "RC-discrete-choice",
+   "field": "EA",
+   "tool": "Travel mode and destination choice models",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-error-correction-learning",
+   "field": "CS",
+   "tool": "Gradient descent training of models",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-error-correction-learning",
+   "field": "EC",
+   "tool": "Adaptive expectations and learning in macroeconomics",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-error-detecting-codes",
+   "field": "BI",
+   "tool": "Redundancy of the genetic code and proofreading",
+   "verdict": "not confirmed",
+   "pages": [
+    "Genetic code"
+   ],
+   "note": "The passage read does not discuss error tolerance. The binding is marked speculative."
+  },
+  {
+   "core": "RC-error-detecting-codes",
+   "field": "IS",
+   "tool": "Check digits in identifiers",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-expected-utility",
+   "field": "EC",
+   "tool": "Expected utility theory of choice under risk",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-expected-utility",
+   "field": "EN",
+   "tool": "Risk-based design and decision trees",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-extreme-value",
+   "field": "EN",
+   "tool": "Design loads from wind, wave and earthquake records",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-extreme-value",
+   "field": "EV",
+   "tool": "Extremes of pollution and heat",
+   "verdict": "not confirmed",
+   "pages": [
+    "Extreme value theory"
+   ],
+   "note": "Earth sciences are listed; pollution and heat extremes are not."
+  },
+  {
+   "core": "RC-hidden-markov",
+   "field": "MS",
+   "tool": "State models of brain activity and behaviour",
+   "verdict": "not confirmed",
+   "pages": [
+    "Hidden Markov model"
+   ],
+   "note": "No mention of brain or behavioural state models."
+  },
+  {
+   "core": "RC-hidden-markov",
+   "field": "CS",
+   "tool": "Speech recognition and sequence tagging",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-latent-trait",
+   "field": "PO",
+   "tool": "Ideal-point estimation from roll-call votes",
+   "verdict": "not confirmed",
+   "pages": [
+    "NOMINATE (scaling method)"
+   ],
+   "note": "Roll-call scaling is described as multidimensional scaling, not as a latent-trait response model."
+  },
+  {
+   "core": "RC-latent-trait",
+   "field": "ED",
+   "tool": "Item response theory in testing",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-linear-allocation",
+   "field": "EN",
+   "tool": "Network flow and scheduling by linear programming",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-linear-allocation",
+   "field": "MD",
+   "tool": "Radiotherapy treatment planning",
+   "verdict": "not confirmed",
+   "pages": [
+    "Radiation treatment planning"
+   ],
+   "note": "Inverse planning by optimisation is described; linear programming is not named."
+  },
+  {
+   "core": "RC-nash-equilibrium",
+   "field": "BI",
+   "tool": "Game models of animal contests",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-nash-equilibrium",
+   "field": "ST",
+   "tool": "Deterrence and crisis bargaining models",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-normal-error-law",
+   "field": "PH",
+   "tool": "Gaussian error analysis of measurements",
+   "verdict": "not confirmed",
+   "pages": [
+    "Observational error"
+   ],
+   "note": "No mention of the normal distribution in the passages read."
+  },
+  {
+   "core": "RC-normal-error-law",
+   "field": "EN",
+   "tool": "Statistical tolerance stacking",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-persistent-homology",
+   "field": "PH",
+   "tool": "Structure of glasses, porous media and the cosmic web",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-persistent-homology",
+   "field": "BI",
+   "tool": "Topological analysis of molecular and cellular structure",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-poisson-events",
+   "field": "BI",
+   "tool": "Distribution of mutations among cultures",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-poisson-events",
+   "field": "PH",
+   "tool": "Counting statistics of radiation detection",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-process-control-chart",
+   "field": "EN",
+   "tool": "Control charts in manufacturing",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-process-control-chart",
+   "field": "BU",
+   "tool": "Quality management and service monitoring",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-reaction-diffusion-patterns",
+   "field": "PH",
+   "tool": "Pattern-forming instabilities",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-reaction-diffusion-patterns",
+   "field": "BI",
+   "tool": "Models of pattern in development",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-repeated-cooperation",
+   "field": "EC",
+   "tool": "Tacit collusion in repeated oligopoly",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-repeated-cooperation",
+   "field": "ST",
+   "tool": "Tacit bargaining and arms control",
+   "verdict": "not confirmed",
+   "pages": [
+    "The Evolution of Cooperation"
+   ],
+   "note": "The passage read does not reach arms control or tacit restraint."
+  },
+  {
+   "core": "RC-series-parallel-reliability",
+   "field": "BI",
+   "tool": "Redundancy in metabolic and genetic networks",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-series-parallel-reliability",
+   "field": "MD",
+   "tool": "Layered-defence analysis of patient safety",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-sparse-recovery",
+   "field": "PH",
+   "tool": "Sparse image reconstruction in radio astronomy",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-sparse-recovery",
+   "field": "EN",
+   "tool": "Compressive sensing in radar and communications",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-spatial-interpolation",
+   "field": "CS",
+   "tool": "Gaussian process regression",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-spatial-interpolation",
+   "field": "MD",
+   "tool": "Disease mapping",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-stable-matching",
+   "field": "MD",
+   "tool": "Residency matching and kidney exchange",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-stable-matching",
+   "field": "ED",
+   "tool": "School choice mechanisms",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-synchronisation",
+   "field": "MS",
+   "tool": "Neural synchrony and brain rhythms",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-synchronisation",
+   "field": "EN",
+   "tool": "Synchronism of generators in a power grid",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-tomographic-inversion",
+   "field": "EA",
+   "tool": "Seismic travel-time tomography",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  },
+  {
+   "core": "RC-tomographic-inversion",
+   "field": "PH",
+   "tool": "Plasma tomography",
+   "verdict": "confirmed",
+   "pages": [],
+   "note": ""
+  }
+ ],
+ "pages_read": {
+  "1 auction": "Revenue equivalence",
+  "1b vickrey": "Vickrey auction",
+  "2 AR": "Autoregressive model",
+  "3 bistab": "Bistability",
+  "4 boolean": "Functional completeness",
+  "5 capture": "Mark and recapture",
+  "6 cluster": "K-means clustering",
+  "7 commons": "Tragedy of the commons",
+  "8 burnside": "Burnside's lemma",
+  "9 buckingham": "Buckingham π theorem",
+  "10 choice": "Discrete choice",
+  "11 GD": "Gradient descent",
+  "12 codes": "Block code",
+  "13 EU": "Von Neumann–Morgenstern utility theorem",
+  "14 EVT": "Fisher–Tippett–Gnedenko theorem",
+  "15 HMM": "Viterbi algorithm",
+  "16 IRT": "Item response theory",
+  "17 LP": "Linear programming",
+  "18 nash": "Nash equilibrium",
+  "19 CLT": "Central limit theorem",
+  "20 PH": "Persistent homology",
+  "21 poisson": "Poisson distribution",
+  "22 SPC": "Control chart",
+  "23 turing": "Turing pattern",
+  "24 folk": "Folk theorem (game theory)",
+  "25 RBD": "Reliability block diagram",
+  "26 CS": "Compressed sensing",
+  "27 kriging": "Kriging",
+  "28 GS": "Gale–Shapley algorithm",
+  "29 kuramoto": "Kuramoto model",
+  "30 radon": "Radon transform",
+  "C12 codes": "Hamming distance",
+  "C17 LP": "Linear programming",
+  "C18 nash": "Nash equilibrium",
+  "C28 GS": "Stable marriage problem",
+  "auction/BU": "Reverse auction",
+  "auction/EC": "Auction theory",
+  "AR/EN": "Linear predictive coding",
+  "AR/BU": "Demand forecasting",
+  "bistab/BI": "Bistability",
+  "bistab/EV": "Regime shift",
+  "boolean/LA": "Computational law",
+  "boolean/CS": "Boolean satisfiability problem",
+  "capture/BI": "Mark and recapture",
+  "cluster/MS": "Latent class model",
+  "cluster/BI": "Cluster analysis",
+  "commons/EV": "Tragedy of the commons",
+  "commons/EC": "Public good",
+  "counting/AR": "Set theory (music)",
+  "counting/CH": "Pólya enumeration theorem",
+  "dim/PH": "Dimensional analysis",
+  "dim/EA": "Similitude",
+  "choice/PO": "Discrete choice",
+  "choice/EA": "Mode choice",
+  "learn/CS": "Gradient descent",
+  "learn/EC": "Adaptive expectations",
+  "codes/BI": "Genetic code",
+  "codes/IS": "Check digit",
+  "EU/EC": "Expected utility hypothesis",
+  "EU/EN": "Decision analysis",
+  "EVT/EN": "Extreme value theory",
+  "EVT/EV": "Extreme value theory",
+  "HMM/MS": "Hidden Markov model",
+  "HMM/CS": "Hidden Markov model",
+  "IRT/PO": "NOMINATE (scaling method)",
+  "IRT/ED": "Item response theory",
+  "LP/EN": "Minimum-cost flow problem",
+  "LP/MD": "Radiation treatment planning",
+  "nash/BI": "Evolutionarily stable strategy",
+  "nash/ST": "Deterrence theory",
+  "normal/PH": "Observational error",
+  "normal/EN": "Tolerance analysis",
+  "PH/PH+BI": "Topological data analysis",
+  "poisson/BI": "Luria–Delbrück experiment",
+  "poisson/PH": "Poisson distribution",
+  "SPC/EN": "Control chart",
+  "SPC/BU": "Statistical process control",
+  "turing/PH": "Pattern formation",
+  "folk/EC": "Collusion",
+  "folk/ST": "The Evolution of Cooperation",
+  "reliab/BI": "Genetic redundancy",
+  "reliab/MD": "Swiss cheese model",
+  "sparse/PH+EN": "Compressed sensing",
+  "spatial/MD": "Spatial epidemiology",
+  "matching/MD": "National Resident Matching Program",
+  "matching/ED": "Gale–Shapley algorithm",
+  "sync/MS": "Neural oscillation",
+  "sync/EN": "Swing equation",
+  "tomo/PH": "Tomography"
+ }
+}
