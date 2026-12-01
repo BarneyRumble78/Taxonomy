@@ -58,5 +58,15 @@ if not rosetta_problems:
     stored = json.loads((ROOT / "correspondences" / "rosetta_edges.json").read_text(encoding="utf-8"))["edges"]
     if stored != derived_edges(rosetta_load(ROOT)):
         problems.append("Rosetta: correspondences/rosetta_edges.json is stale; run scripts/build_rosetta_edges.py")
+# Card links: every link names a real core, and the stored file matches the rules.
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_card_links
+try:
+    built, _ = build_card_links.build()
+    stored_links = json.loads((ROOT / "rosetta" / "card_links.json").read_text(encoding="utf-8"))["links"]
+    if stored_links != built:
+        problems.append("Card links: rosetta/card_links.json is stale; run scripts/build_card_links.py")
+except (OSError, ValueError, SystemExit) as error:
+    problems.append(f"Card links: {error}")
 print("\n".join(sorted(set(problems))) or "All checks pass.")
 sys.exit(1 if problems else 0)

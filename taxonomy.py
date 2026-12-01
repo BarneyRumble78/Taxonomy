@@ -6,7 +6,7 @@
   python3 taxonomy.py connect "problem" --field MA            [--top 8]
   python3 taxonomy.py check   "a single claim"                (v2 classifier)
   python3 taxonomy.py check   "a single claim" --verdict      [--sources FILE] [--tool-outputs FILE]
-  python3 taxonomy.py rosetta find|translate|holes|matrix|distance ...   (no model; see engine/v3/rosetta.py)
+  python3 taxonomy.py rosetta find|translate|holes|matrix|distance|links|bridge ...   (no model; see engine/v3/rosetta.py)
   python3 taxonomy.py transfer CORE FIELD [--fill] [--out FILE]         (--fill asks the local model)
 
 Backend: TAXONOMY_LLM=ollama (default, local) | manual | anthropic.

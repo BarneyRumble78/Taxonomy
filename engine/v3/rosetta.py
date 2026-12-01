@@ -13,6 +13,8 @@ Operations:
   lineage_distance(x, y)     shortest path through pyramid tree, cores and edges
   assumption_distance(p, q)  1 - Jaccard overlap of the assumptions two bindings meet
   derived_edges()            correspondence edges implied by shared cores
+  tools_for(core, links)     toolkit tools linked to a core, by field
+  bridge(card, links, cores) from one card's tools to the same structures elsewhere
 
 Every output is a lead to check, not a finding. Data: rosetta/cores.json.
 
@@ -257,6 +259,63 @@ def matrix(cores=None):
     return table
 
 
+# ------------------------------------------------------- card links (bridge)
+
+LINKS_FILE = "rosetta/card_links.json"
+
+
+def load_links(root=ROOT):
+    """Links from toolkit-card tools to cores. Raises if the file is missing or bad."""
+    path = Path(root) / LINKS_FILE
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise RosettaError(f"{LINKS_FILE}: cannot read: {error}. Run scripts/build_card_links.py") from error
+    if not isinstance(data, dict) or not isinstance(data.get("links"), list):
+        raise RosettaError(f"{LINKS_FILE}: expected an object with a 'links' list")
+    return data["links"]
+
+
+def tools_for(core_id, links, cores=None):
+    """Toolkit tools linked to one core, grouped by field."""
+    if cores is not None:
+        core_by_id(cores, core_id)
+    by_field = {}
+    for link in links:
+        if link["core"] == core_id:
+            by_field.setdefault(link["field"], []).append({"card": link["card"], "card_name": link["card_name"], "tool": link["tool"]})
+    return by_field
+
+
+def bridge(card_id, links, cores, tool=None):
+    """From one card's tools to the same structures in other fields.
+
+    For each linked tool on the card: the core it instantiates, the tools in
+    other fields linked to that core, and the fields that bind the core with
+    their stated breaks. Every item is a lead to check, not a finding.
+    """
+    mine = [link for link in links if link["card"] == card_id]
+    if tool:
+        mine = [link for link in mine if tool.lower() in link["tool"].lower()]
+    if not mine:
+        known = any(link["card"] == card_id for link in links)
+        raise RosettaError(f"{card_id} has no linked tool" + (f" matching '{tool}'" if tool and known else "")
+                           + ". Either the card has no tools, or none of them matches a core.")
+    out = []
+    for link in mine:
+        core = core_by_id(cores, link["core"])
+        elsewhere = {field: items for field, items in tools_for(core["id"], links).items() if field != link["field"]}
+        out.append({
+            "tool": link["tool"], "field": link["field"], "card": card_id,
+            "core": core["id"], "face": core["face"], "name": core["name"], "structure": core["structure"],
+            "assumptions": [a["text"] for a in core["assumptions"]], "guarantee": core["guarantee"],
+            "same_structure_in_other_fields": elsewhere,
+            "bindings_elsewhere": [{"field": b["field"], "tool": b["tool"], "maturity": b["maturity"], "breaks": b["breaks"]}
+                                   for b in core["bindings"] if b["field"] != link["field"]],
+            "status": "generated-unverified"})
+    return out
+
+
 # ----------------------------------------------------------------- distances
 
 def met_set(binding):
@@ -432,6 +491,10 @@ def main(argv=None):
     p = sub.add_parser("holes", help="fields where a core is not yet bound")
     p.add_argument("--core"), p.add_argument("--field")
     sub.add_parser("matrix", help="bindings per core and field")
+    p = sub.add_parser("links", help="toolkit tools linked to a core, by field")
+    p.add_argument("core")
+    p = sub.add_parser("bridge", help="from one card's tools to the same structures in other fields")
+    p.add_argument("card"), p.add_argument("--tool")
     p = sub.add_parser("distance", help="lineage distance between two nodes")
     p.add_argument("a"), p.add_argument("b")
     args = parser.parse_args(argv)
@@ -447,6 +510,10 @@ def main(argv=None):
             out = holes(cores, args.core, args.field)
         elif args.command == "matrix":
             out = matrix(cores)
+        elif args.command == "links":
+            out = tools_for(args.core, load_links(), cores)
+        elif args.command == "bridge":
+            out = bridge(args.card, load_links(), cores, args.tool)
         else:
             graph = Graph(cores=cores)
             out = {"a": args.a, "b": args.b, "distance": graph.distance(args.a, args.b),
