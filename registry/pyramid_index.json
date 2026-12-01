@@ -12,10 +12,10 @@
   "fields": 25,
   "cells": 2113,
   "cards": 8295,
-  "cores": 102,
-  "bindings_on_a_cell": 266,
-  "bindings_at_field_level": 248,
-  "card_links": 754,
+  "cores": 115,
+  "bindings_on_a_cell": 306,
+  "bindings_at_field_level": 254,
+  "card_links": 811,
   "catalogues_agreeing": [
    "AR",
    "BI",
@@ -263,6 +263,7 @@
     "RC-hardness-by-reduction",
     "RC-hidden-markov",
     "RC-latent-trait",
+    "RC-lattice-fixed-point",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
@@ -409,7 +410,9 @@
     "RC-greedy-exchange",
     "RC-hardness-by-reduction",
     "RC-hidden-markov",
+    "RC-holonomy",
     "RC-latent-trait",
+    "RC-lattice-fixed-point",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
     "RC-local-search-annealing",
@@ -418,6 +421,7 @@
     "RC-monte-carlo",
     "RC-nash-equilibrium",
     "RC-negative-feedback",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-optimal-stopping",
     "RC-percolation-threshold",
@@ -431,16 +435,22 @@
     "RC-repeated-cooperation",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
+    "RC-shock-formation",
     "RC-shortest-path",
     "RC-signal-detection",
+    "RC-soliton",
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
     "RC-stable-matching",
     "RC-survival-hazard",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-universal-construction",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-adversarial-review",
     "RM-benchmark-on-held-out-cases",
     "RM-case-comparison",
@@ -561,6 +571,12 @@
      "maturity": "specialist"
     },
     {
+     "core": "RC-holonomy",
+     "name": "Geometric change after a closed cycle (holonomy)",
+     "tool": "Net displacement of a swimming micro-organism per stroke",
+     "maturity": "specialist"
+    },
+    {
      "core": "RC-shortest-path",
      "name": "Shortest paths in a network",
      "tool": "Sequence alignment by dynamic programming",
@@ -618,24 +634,31 @@
     "RC-fourier-diagonalisation",
     "RC-generalisation-bound",
     "RC-gradient-descent",
+    "RC-group-representation",
     "RC-harmonic-oscillator",
     "RC-latent-trait",
+    "RC-lattice-fixed-point",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
     "RC-monte-carlo",
+    "RC-noether-conservation",
     "RC-percolation-threshold",
     "RC-preference-aggregation",
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-shock-formation",
     "RC-signal-detection",
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
+    "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
     "RC-survival-hazard",
     "RC-symmetry-groups",
+    "RC-universal-construction",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-adversarial-review",
     "RM-benchmark-on-held-out-cases",
     "RM-case-comparison",
@@ -777,11 +800,15 @@
     "RC-generalisation-bound",
     "RC-gradient-descent",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-hardness-by-reduction",
     "RC-hidden-markov",
+    "RC-holonomy",
     "RC-latent-trait",
+    "RC-lattice-fixed-point",
     "RC-least-squares-regression",
     "RC-linear-allocation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-lyapunov-stability",
@@ -791,6 +818,7 @@
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-optimal-stopping",
     "RC-persistent-homology",
@@ -809,6 +837,9 @@
     "RC-survival-hazard",
     "RC-symmetry-groups",
     "RC-synchronisation",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
     "RC-variational-control",
     "RM-adversarial-review",
     "RM-benchmark-on-held-out-cases",
@@ -915,6 +946,12 @@
      "maturity": "standard"
     },
     {
+     "core": "RC-weak-formulation",
+     "name": "Weak formulation of a linear boundary-value problem",
+     "tool": "Finite element models of bone and soft tissue",
+     "maturity": "specialist"
+    },
+    {
      "core": "RM-controlled-comparison",
      "name": "Controlled comparison by random assignment",
      "tool": "Randomised controlled trial",
@@ -981,10 +1018,14 @@
     "RC-fourier-diagonalisation",
     "RC-gradient-descent",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
+    "RC-holonomy",
+    "RC-lattice-fixed-point",
     "RC-linear-gaussian-estimation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-lyapunov-stability",
     "RC-markov-stationary",
@@ -992,6 +1033,7 @@
     "RC-monte-carlo",
     "RC-nash-equilibrium",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-persistent-homology",
     "RC-positive-matrix-growth",
@@ -1000,11 +1042,18 @@
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
+    "RC-shock-formation",
     "RC-shortest-path",
+    "RC-soliton",
+    "RC-spectral-decomposition",
     "RC-stock-flow-balance",
     "RC-symmetry-groups",
     "RC-synchronisation",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RM-case-comparison",
     "RM-descent-reconstruction",
     "RM-interpretation-part-and-whole",
@@ -1150,6 +1199,18 @@
      "maturity": "standard"
     },
     {
+     "core": "RC-shock-formation",
+     "name": "Steepening and shocks in a nonlinear conservation law",
+     "tool": "Kinematic-wave model of road traffic (Lighthill–Whitham–Richards)",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-noether-conservation",
+     "name": "Conserved quantities from continuous symmetries",
+     "tool": "Structure-preserving time integration in computational mechanics",
+     "maturity": "specialist"
+    },
+    {
      "core": "RM-prototype-and-iterate",
      "name": "Iteration through prototypes",
      "tool": "Build-test-fix development",
@@ -1280,7 +1341,9 @@
     "RC-hardness-by-reduction",
     "RC-hidden-markov",
     "RC-latent-trait",
+    "RC-lattice-fixed-point",
     "RC-least-squares-regression",
+    "RC-linking-number",
     "RC-logistic-growth",
     "RC-markov-stationary",
     "RC-mass-action",
@@ -1299,6 +1362,9 @@
     "RC-spatial-interpolation",
     "RC-stable-matching",
     "RC-symmetry-groups",
+    "RC-total-curvature",
+    "RC-universal-construction",
+    "RC-vector-field-index",
     "RM-case-comparison",
     "RM-classification-by-type",
     "RM-controlled-comparison",
@@ -1472,15 +1538,19 @@
     "RC-exponential-change",
     "RC-extreme-value",
     "RC-fourier-diagonalisation",
+    "RC-group-representation",
     "RC-harmonic-oscillator",
+    "RC-holonomy",
     "RC-latent-trait",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-mass-action",
     "RC-negative-feedback",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-optimal-stopping",
     "RC-poisson-events",
@@ -1488,13 +1558,20 @@
     "RC-process-control-chart",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
+    "RC-shock-formation",
+    "RC-soliton",
+    "RC-spectral-decomposition",
     "RC-stock-flow-balance",
     "RC-survival-hazard",
     "RC-symmetry-groups",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-adversarial-review",
     "RM-case-comparison",
     "RM-classification-by-type",
@@ -1622,9 +1699,13 @@
     "RC-generalisation-bound",
     "RC-gradient-descent",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
+    "RC-holonomy",
+    "RC-lattice-fixed-point",
     "RC-linear-allocation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-lyapunov-stability",
@@ -1635,6 +1716,7 @@
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-optimal-stopping",
     "RC-percolation-threshold",
     "RC-poisson-events",
@@ -1646,15 +1728,23 @@
     "RC-replicator-dynamics",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
+    "RC-shock-formation",
     "RC-shortest-path",
+    "RC-soliton",
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
+    "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
     "RC-symmetry-groups",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-adversarial-review",
     "RM-benchmark-on-held-out-cases",
     "RM-classification-by-type",
@@ -1746,6 +1836,12 @@
      "name": "Conditioning of a problem and stability of a method",
      "tool": "Estimation with nearly collinear regressors",
      "maturity": "standard"
+    },
+    {
+     "core": "RC-lattice-fixed-point",
+     "name": "Fixed points of an order-preserving map on a complete lattice",
+     "tool": "Extremal equilibria of games with strategic complements",
+     "maturity": "specialist"
     },
     {
      "core": "RM-controlled-comparison",
@@ -1855,8 +1951,11 @@
     "RC-formal-grammar",
     "RC-fourier-diagonalisation",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-harmonic-oscillator",
+    "RC-holonomy",
     "RC-latent-trait",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-markov-stationary",
@@ -1872,14 +1971,22 @@
     "RC-reaction-diffusion-patterns",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
+    "RC-shock-formation",
     "RC-shortest-path",
     "RC-signal-detection",
+    "RC-soliton",
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
+    "RC-spectral-decomposition",
     "RC-symmetry-groups",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-adversarial-review",
     "RM-benchmark-on-held-out-cases",
     "RM-case-comparison",
@@ -2176,11 +2283,15 @@
     "RC-formal-grammar",
     "RC-fourier-diagonalisation",
     "RC-gradient-descent",
+    "RC-group-representation",
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
+    "RC-holonomy",
     "RC-latent-trait",
+    "RC-lattice-fixed-point",
     "RC-least-squares-regression",
     "RC-linear-gaussian-estimation",
+    "RC-linking-number",
     "RC-lyapunov-stability",
     "RC-markov-stationary",
     "RC-mass-action",
@@ -2188,6 +2299,7 @@
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-percolation-threshold",
     "RC-persistent-homology",
@@ -2198,15 +2310,23 @@
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-shock-formation",
     "RC-signal-detection",
+    "RC-soliton",
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
+    "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-symmetry-groups",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-adversarial-review",
     "RM-benchmark-on-held-out-cases",
     "RM-case-comparison",
@@ -2336,13 +2456,17 @@
     "RC-generalisation-bound",
     "RC-gradient-descent",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
+    "RC-holonomy",
     "RC-latent-trait",
+    "RC-lattice-fixed-point",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-lyapunov-stability",
@@ -2352,6 +2476,7 @@
     "RC-monte-carlo",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-optimal-stopping",
     "RC-percolation-threshold",
@@ -2367,18 +2492,26 @@
     "RC-replicator-dynamics",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
+    "RC-shock-formation",
     "RC-shortest-path",
     "RC-signal-detection",
+    "RC-soliton",
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
+    "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
     "RC-survival-hazard",
     "RC-symmetry-groups",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-benchmark-on-held-out-cases",
     "RM-classification-by-type",
     "RM-controlled-comparison",
@@ -2573,12 +2706,16 @@
     "RC-generalisation-bound",
     "RC-gradient-descent",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
+    "RC-holonomy",
+    "RC-lattice-fixed-point",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-lyapunov-stability",
@@ -2588,6 +2725,7 @@
     "RC-monte-carlo",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-optimal-stopping",
     "RC-percolation-threshold",
@@ -2602,18 +2740,26 @@
     "RC-replicator-dynamics",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
+    "RC-shock-formation",
     "RC-shortest-path",
     "RC-signal-detection",
+    "RC-soliton",
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
+    "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
     "RC-survival-hazard",
     "RC-symmetry-groups",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-adversarial-review",
     "RM-benchmark-on-held-out-cases",
     "RM-classification-by-type",
@@ -2798,13 +2944,17 @@
     "RC-generalisation-bound",
     "RC-gradient-descent",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
+    "RC-holonomy",
     "RC-latent-trait",
+    "RC-lattice-fixed-point",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-lyapunov-stability",
@@ -2815,6 +2965,7 @@
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-optimal-stopping",
     "RC-percolation-threshold",
@@ -2830,17 +2981,25 @@
     "RC-replicator-dynamics",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
+    "RC-shock-formation",
     "RC-shortest-path",
+    "RC-soliton",
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
+    "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
     "RC-survival-hazard",
     "RC-symmetry-groups",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-benchmark-on-held-out-cases",
     "RM-classification-by-type",
     "RM-controlled-comparison",
@@ -2910,6 +3069,12 @@
    },
    "field_level_bindings": [
     {
+     "core": "RC-lattice-fixed-point",
+     "name": "Fixed points of an order-preserving map on a complete lattice",
+     "tool": "Fixed-point constructions of a truth predicate",
+     "maturity": "specialist"
+    },
+    {
      "core": "RC-boolean-logic",
      "name": "Two-valued logic of switching",
      "tool": "Classical propositional logic",
@@ -2949,13 +3114,16 @@
     "RC-generalisation-bound",
     "RC-gradient-descent",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
+    "RC-holonomy",
     "RC-latent-trait",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-lyapunov-stability",
@@ -2966,6 +3134,7 @@
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-optimal-stopping",
     "RC-percolation-threshold",
@@ -2982,18 +3151,26 @@
     "RC-replicator-dynamics",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
+    "RC-shock-formation",
     "RC-shortest-path",
     "RC-signal-detection",
+    "RC-soliton",
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
+    "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
     "RC-survival-hazard",
     "RC-symmetry-groups",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-benchmark-on-held-out-cases",
     "RM-case-comparison",
     "RM-classification-by-type",
@@ -3136,13 +3313,17 @@
     "RC-generalisation-bound",
     "RC-gradient-descent",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
+    "RC-holonomy",
     "RC-latent-trait",
+    "RC-lattice-fixed-point",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-lyapunov-stability",
@@ -3153,6 +3334,7 @@
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-optimal-stopping",
     "RC-percolation-threshold",
@@ -3169,18 +3351,26 @@
     "RC-replicator-dynamics",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
+    "RC-shock-formation",
     "RC-shortest-path",
     "RC-signal-detection",
+    "RC-soliton",
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
+    "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
     "RC-survival-hazard",
     "RC-symmetry-groups",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-adversarial-review",
     "RM-benchmark-on-held-out-cases",
     "RM-classification-by-type",
@@ -3342,12 +3532,16 @@
     "RC-generalisation-bound",
     "RC-gradient-descent",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
+    "RC-holonomy",
     "RC-latent-trait",
+    "RC-lattice-fixed-point",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-lyapunov-stability",
@@ -3358,6 +3552,7 @@
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-optimal-stopping",
     "RC-percolation-threshold",
@@ -3374,18 +3569,25 @@
     "RC-replicator-dynamics",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
+    "RC-shock-formation",
     "RC-shortest-path",
     "RC-signal-detection",
+    "RC-soliton",
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
+    "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
     "RC-survival-hazard",
     "RC-symmetry-groups",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-adversarial-review",
     "RM-benchmark-on-held-out-cases",
     "RM-case-comparison",
@@ -3528,13 +3730,17 @@
     "RC-generalisation-bound",
     "RC-gradient-descent",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
+    "RC-holonomy",
     "RC-latent-trait",
+    "RC-lattice-fixed-point",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-lyapunov-stability",
@@ -3545,6 +3751,7 @@
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-optimal-stopping",
     "RC-percolation-threshold",
@@ -3561,16 +3768,24 @@
     "RC-replicator-dynamics",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
+    "RC-shock-formation",
     "RC-shortest-path",
     "RC-signal-detection",
+    "RC-soliton",
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
+    "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
     "RC-survival-hazard",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
     "RC-variational-control",
+    "RC-vector-field-index",
+    "RC-weak-formulation",
     "RM-adversarial-review",
     "RM-benchmark-on-held-out-cases",
     "RM-case-comparison",
@@ -3698,13 +3913,17 @@
     "RC-generalisation-bound",
     "RC-gradient-descent",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
+    "RC-holonomy",
     "RC-latent-trait",
+    "RC-lattice-fixed-point",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-lyapunov-stability",
@@ -3715,6 +3934,7 @@
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-optimal-stopping",
     "RC-percolation-threshold",
@@ -3731,18 +3951,26 @@
     "RC-replicator-dynamics",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
+    "RC-shock-formation",
     "RC-shortest-path",
     "RC-signal-detection",
+    "RC-soliton",
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
+    "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
     "RC-survival-hazard",
     "RC-symmetry-groups",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-adversarial-review",
     "RM-benchmark-on-held-out-cases",
     "RM-case-comparison",
@@ -3897,12 +4125,16 @@
     "RC-generalisation-bound",
     "RC-gradient-descent",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
+    "RC-holonomy",
+    "RC-lattice-fixed-point",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-lyapunov-stability",
@@ -3913,6 +4145,7 @@
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-optimal-stopping",
     "RC-percolation-threshold",
@@ -3929,17 +4162,25 @@
     "RC-replicator-dynamics",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
+    "RC-shock-formation",
     "RC-shortest-path",
     "RC-signal-detection",
+    "RC-soliton",
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
+    "RC-spectral-decomposition",
     "RC-stock-flow-balance",
     "RC-survival-hazard",
     "RC-symmetry-groups",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-adversarial-review",
     "RM-classification-by-type",
     "RM-descent-reconstruction",
@@ -4081,13 +4322,17 @@
     "RC-generalisation-bound",
     "RC-gradient-descent",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
+    "RC-holonomy",
     "RC-latent-trait",
+    "RC-lattice-fixed-point",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-lyapunov-stability",
@@ -4098,6 +4343,7 @@
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-optimal-stopping",
     "RC-percolation-threshold",
@@ -4114,17 +4360,25 @@
     "RC-replicator-dynamics",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
+    "RC-shock-formation",
     "RC-shortest-path",
     "RC-signal-detection",
+    "RC-soliton",
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
+    "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
     "RC-survival-hazard",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-adversarial-review",
     "RM-benchmark-on-held-out-cases",
     "RM-case-comparison",
@@ -4294,11 +4548,15 @@
     "RC-generalisation-bound",
     "RC-gradient-descent",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
+    "RC-holonomy",
     "RC-latent-trait",
+    "RC-lattice-fixed-point",
     "RC-linear-gaussian-estimation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-lyapunov-stability",
     "RC-markov-stationary",
@@ -4308,6 +4566,7 @@
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-optimal-stopping",
     "RC-percolation-threshold",
@@ -4323,17 +4582,25 @@
     "RC-replicator-dynamics",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
+    "RC-shock-formation",
     "RC-shortest-path",
     "RC-signal-detection",
+    "RC-soliton",
     "RC-sparse-recovery",
+    "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
     "RC-survival-hazard",
     "RC-symmetry-groups",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-adversarial-review",
     "RM-case-comparison",
     "RM-classification-by-type",
@@ -4530,13 +4797,17 @@
     "RC-generalisation-bound",
     "RC-gradient-descent",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
+    "RC-holonomy",
     "RC-latent-trait",
+    "RC-lattice-fixed-point",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-lyapunov-stability",
@@ -4545,6 +4816,7 @@
     "RC-maximum-entropy",
     "RC-nash-equilibrium",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-optimal-stopping",
     "RC-persistent-homology",
@@ -4559,16 +4831,24 @@
     "RC-replicator-dynamics",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
+    "RC-shock-formation",
     "RC-shortest-path",
     "RC-signal-detection",
+    "RC-soliton",
     "RC-sparse-recovery",
+    "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-survival-hazard",
     "RC-symmetry-groups",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-adversarial-review",
     "RM-benchmark-on-held-out-cases",
     "RM-case-comparison",
@@ -4679,13 +4959,17 @@
     "RC-generalisation-bound",
     "RC-gradient-descent",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
+    "RC-holonomy",
     "RC-latent-trait",
+    "RC-lattice-fixed-point",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-lyapunov-stability",
@@ -4695,6 +4979,7 @@
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-optimal-stopping",
     "RC-percolation-threshold",
@@ -4711,18 +4996,26 @@
     "RC-replicator-dynamics",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
+    "RC-shock-formation",
     "RC-shortest-path",
     "RC-signal-detection",
+    "RC-soliton",
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
+    "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
     "RC-survival-hazard",
     "RC-symmetry-groups",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-benchmark-on-held-out-cases",
     "RM-case-comparison",
     "RM-controlled-comparison",
@@ -4828,13 +5121,17 @@
     "RC-generalisation-bound",
     "RC-gradient-descent",
     "RC-greedy-exchange",
+    "RC-group-representation",
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
+    "RC-holonomy",
     "RC-latent-trait",
+    "RC-lattice-fixed-point",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
+    "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-lyapunov-stability",
@@ -4845,6 +5142,7 @@
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-noether-conservation",
     "RC-normal-error-law",
     "RC-optimal-stopping",
     "RC-percolation-threshold",
@@ -4861,18 +5159,26 @@
     "RC-replicator-dynamics",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
+    "RC-shock-formation",
     "RC-shortest-path",
     "RC-signal-detection",
+    "RC-soliton",
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
+    "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
     "RC-survival-hazard",
     "RC-symmetry-groups",
     "RC-synchronisation",
     "RC-tomographic-inversion",
+    "RC-topological-defects",
+    "RC-total-curvature",
+    "RC-universal-construction",
     "RC-variational-control",
+    "RC-vector-field-index",
     "RC-wave-propagation",
+    "RC-weak-formulation",
     "RM-adversarial-review",
     "RM-benchmark-on-held-out-cases",
     "RM-case-comparison",
@@ -12779,6 +13085,12 @@
    "tools": 0,
    "bindings": [
     {
+     "core": "RC-linking-number",
+     "name": "Linking, twist and writhe of a closed ribbon",
+     "tool": "DNA supercoiling and the action of topoisomerases",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-channel-capacity",
      "name": "Capacity of a noisy channel",
      "tool": "Fidelity of genetic copying",
@@ -13047,7 +13359,14 @@
    "text": "BI.O.A2.2 Membrane, excitability and signalling. A lipid bilayer sets an inside; transport is passive or pumped. The resting membrane potential is owned here. The Nernst equation that gives each ion's equilibrium potential is owned by chemistry (uses CH.O.A3.3). The action potential is owned here as an excitable-membrane claim. CONTESTED: alternative home MS.O.A2. Signalling covers receptor, second messenger and response. Specificity is binding, not a new force.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-soliton",
+     "name": "Solitary waves from a balance of steepening and spreading",
+     "tool": "Soliton proposal for the nerve impulse",
+     "maturity": "speculative"
+    }
+   ],
    "linked_cores": []
   },
   "BI.O.A2.3": {
@@ -13111,7 +13430,14 @@
    "text": "BI.O.A2.5 Acellular replicators. Viruses, viroids and similar replicators reproduce only inside a host cell. The Baltimore scheme classifies viruses into seven classes by genome type and route to mRNA. Quasispecies theory describes mutant swarms under high mutation rate; its fit to real viral populations is CONTESTED. Virology as a named group is in the catalog register (BI.B.K).",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-total-curvature",
+     "name": "Total curvature fixed by topology",
+     "tool": "Twelve pentamers in icosahedral virus capsids",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "BI.O.A3": {
@@ -13411,6 +13737,18 @@
      "name": "Variational principle and optimal control",
      "tool": "Optimal life-history allocation",
      "maturity": "specialist"
+    },
+    {
+     "core": "RC-topological-defects",
+     "name": "Topological classification of defects in an ordered medium",
+     "tool": "Orientation defects in cell monolayers and tissues",
+     "maturity": "specialist"
+    },
+    {
+     "core": "RC-vector-field-index",
+     "name": "Index sum of a direction field on a closed surface",
+     "tool": "Orientation defects on closed epithelia and embryos",
+     "maturity": "speculative"
     },
     {
      "core": "RC-reaction-diffusion-patterns",
@@ -16846,6 +17184,12 @@
      "name": "Linear flow on a network (graph Laplacian)",
      "tool": "Hückel molecular-orbital theory",
      "maturity": "specialist"
+    },
+    {
+     "core": "RC-spectral-decomposition",
+     "name": "Decomposition of a self-adjoint operator into independent modes",
+     "tool": "Molecular orbitals as eigenfunctions of an effective one-electron operator",
+     "maturity": "standard"
     }
    ],
    "linked_cores": []
@@ -16895,6 +17239,24 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-total-curvature",
+     "name": "Total curvature fixed by topology",
+     "tool": "Twelve pentagons in closed carbon cages (fullerenes)",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-group-representation",
+     "name": "Decomposition of states under a symmetry group",
+     "tool": "Character tables for molecular vibrations and orbitals",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-linking-number",
+     "name": "Linking, twist and writhe of a closed ribbon",
+     "tool": "Catenanes and molecular knots",
+     "maturity": "specialist"
+    },
     {
      "core": "RC-symmetry-groups",
      "name": "Classification by symmetry",
@@ -18784,6 +19146,12 @@
    "tools": 0,
    "bindings": [
     {
+     "core": "RC-lattice-fixed-point",
+     "name": "Fixed points of an order-preserving map on a complete lattice",
+     "tool": "Least-fixed-point semantics of recursion and dataflow analysis",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-formal-grammar",
      "name": "Formal grammars",
      "tool": "Programming-language syntax and parsing",
@@ -18835,7 +19203,14 @@
    "text": "CS.O.A1.3 Types. **Well-typed programs do not go wrong, for languages whose type system is proved sound.** Soundness is shown as progress and preservation.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-universal-construction",
+     "name": "Objects defined by a universal property",
+     "tool": "Product types, sum types and free constructions in typed functional languages",
+     "maturity": "specialist"
+    }
+   ],
    "linked_cores": []
   },
   "CS.O.A1.4": {
@@ -19104,6 +19479,13 @@
      "name": "Hardness shown by reduction",
      "card": "CS.TK.10003752.10003777",
      "tool": "NP-completeness by reduction",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-lattice-fixed-point",
+     "name": "Fixed points of an order-preserving map on a complete lattice",
+     "card": "CS.TK.10003752.10010124",
+     "tool": "Abstract interpretation",
      "bound_in_field": true
     },
     {
@@ -23414,6 +23796,12 @@
      "maturity": "standard"
     },
     {
+     "core": "RC-spectral-decomposition",
+     "name": "Decomposition of a self-adjoint operator into independent modes",
+     "tool": "Free oscillations of the Earth",
+     "maturity": "specialist"
+    },
+    {
      "core": "RC-harmonic-oscillator",
      "name": "Linear oscillator",
      "tool": "Seismometer response",
@@ -24556,6 +24944,18 @@
    "tools": 0,
    "bindings": [
     {
+     "core": "RC-shock-formation",
+     "name": "Steepening and shocks in a nonlinear conservation law",
+     "tool": "Kinematic flood waves in rivers",
+     "maturity": "specialist"
+    },
+    {
+     "core": "RC-weak-formulation",
+     "name": "Weak formulation of a linear boundary-value problem",
+     "tool": "Numerical groundwater flow models",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-percolation-threshold",
      "name": "Percolation threshold",
      "tool": "Flow through fractured and porous rock",
@@ -24595,6 +24995,18 @@
      "name": "Recursive linear-Gaussian state estimation",
      "tool": "Data assimilation in weather and ocean forecasting",
      "maturity": "standard"
+    },
+    {
+     "core": "RC-vector-field-index",
+     "name": "Index sum of a direction field on a closed surface",
+     "tool": "Calm points in a global horizontal wind field",
+     "maturity": "specialist"
+    },
+    {
+     "core": "RC-soliton",
+     "name": "Solitary waves from a balance of steepening and spreading",
+     "tool": "Internal solitary waves in the ocean and atmosphere",
+     "maturity": "specialist"
     },
     {
      "core": "RC-principal-components",
@@ -26626,6 +27038,12 @@
      "name": "Variational principle and optimal control",
      "tool": "Optimal growth (Ramsey model)",
      "maturity": "standard"
+    },
+    {
+     "core": "RC-noether-conservation",
+     "name": "Conserved quantities from continuous symmetries",
+     "tool": "Conservation laws in optimal growth models",
+     "maturity": "speculative"
     }
    ],
    "linked_cores": []
@@ -40625,6 +41043,13 @@
      "bound_in_field": true
     },
     {
+     "core": "RC-shock-formation",
+     "name": "Steepening and shocks in a nonlinear conservation law",
+     "card": "EN.TK.Traffic control",
+     "tool": "Lighthill-Whitham-Richards model",
+     "bound_in_field": true
+    },
+    {
      "core": "RC-shortest-path",
      "name": "Shortest paths in a network",
      "card": "EN.TK.Computational biology",
@@ -40692,6 +41117,13 @@
      "name": "Variational principle and optimal control",
      "card": "EN.TK.Optimal control",
      "tool": "Pontryagin's maximum principle",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-weak-formulation",
+     "name": "Weak formulation of a linear boundary-value problem",
+     "card": "EN.TK.Finite element analysis",
+     "tool": "Galerkin finite element method",
      "bound_in_field": true
     },
     {
@@ -40763,6 +41195,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-holonomy",
+     "name": "Geometric change after a closed cycle (holonomy)",
+     "tool": "Reorientation of a free-floating body by internal motion",
+     "maturity": "specialist"
+    },
     {
      "core": "RC-harmonic-oscillator",
      "name": "Linear oscillator",
@@ -40950,6 +41388,18 @@
      "name": "Convex optimisation and its dual",
      "tool": "Limit analysis of structures",
      "maturity": "specialist"
+    },
+    {
+     "core": "RC-spectral-decomposition",
+     "name": "Decomposition of a self-adjoint operator into independent modes",
+     "tool": "Modal analysis of structures",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-weak-formulation",
+     "name": "Weak formulation of a linear boundary-value problem",
+     "tool": "Finite element analysis of linear elasticity",
+     "maturity": "standard"
     }
    ],
    "linked_cores": []
@@ -41356,6 +41806,13 @@
      "bound_in_field": true
     },
     {
+     "core": "RC-shock-formation",
+     "name": "Steepening and shocks in a nonlinear conservation law",
+     "card": "EN.TK.Intelligent transportation systems",
+     "tool": "Lighthill–Whitham–Richards traffic model",
+     "bound_in_field": true
+    },
+    {
      "core": "RC-shortest-path",
      "name": "Shortest paths in a network",
      "card": "EN.TK.Intelligent transportation systems",
@@ -41534,7 +41991,14 @@
    "text": "EN.O.A2.3 Free-surface flows.**",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-shock-formation",
+     "name": "Steepening and shocks in a nonlinear conservation law",
+     "tool": "Hydraulic jumps and bores",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "EN.O.A2.3.1": {
@@ -43824,6 +44288,12 @@
    "tools": 0,
    "bindings": [
     {
+     "core": "RC-soliton",
+     "name": "Solitary waves from a balance of steepening and spreading",
+     "tool": "Optical solitons in fibres",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-signal-detection",
      "name": "Detection of a signal in noise",
      "tool": "Radar and sonar detection",
@@ -44435,7 +44905,20 @@
    "text": "EN.O.A5.3 Microstructure–property relations.**",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-topological-defects",
+     "name": "Topological classification of defects in an ordered medium",
+     "tool": "Dislocations in crystals and the Burgers vector",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-group-representation",
+     "name": "Decomposition of states under a symmetry group",
+     "tool": "Symmetry limits on the property tensors of crystals (Neumann's principle)",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "EN.O.A5.3.1": {
@@ -59790,7 +60273,14 @@
    "text": "LN.O.A3.2 Compositional semantics.** **The meaning of a complex expression is a function of the meanings of its parts and how they combine, in a stated fragment.** Frege's principle (concept cited from PL); Montague grammar.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-universal-construction",
+     "name": "Objects defined by a universal property",
+     "tool": "Categorial and compositional distributional semantics",
+     "maturity": "specialist"
+    }
+   ],
    "linked_cores": []
   },
   "LN.O.A3.2.1": {
@@ -61209,6 +61699,27 @@
      "bound_in_field": false
     },
     {
+     "core": "RC-weak-formulation",
+     "name": "Weak formulation of a linear boundary-value problem",
+     "card": "MA.TK.65",
+     "tool": "Finite elements and finite differences",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-weak-formulation",
+     "name": "Weak formulation of a linear boundary-value problem",
+     "card": "MA.TK.65Nxx",
+     "tool": "Céa's lemma",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-weak-formulation",
+     "name": "Weak formulation of a linear boundary-value problem",
+     "card": "MA.TK.65Nxx",
+     "tool": "Finite element a priori error estimate",
+     "bound_in_field": false
+    },
+    {
      "core": "RM-simulation-of-a-model",
      "name": "Simulation of a stated model",
      "card": "MA.TK.65",
@@ -61867,6 +62378,13 @@
      "bound_in_field": false
     },
     {
+     "core": "RC-group-representation",
+     "name": "Decomposition of states under a symmetry group",
+     "card": "MA.TK.81Rxx",
+     "tool": "Wigner–Eckart theorem",
+     "bound_in_field": false
+    },
+    {
      "core": "RC-harmonic-oscillator",
      "name": "Linear oscillator",
      "card": "MA.TK.70Jxx",
@@ -61944,6 +62462,20 @@
      "bound_in_field": false
     },
     {
+     "core": "RC-noether-conservation",
+     "name": "Conserved quantities from continuous symmetries",
+     "card": "MA.TK.70Hxx",
+     "tool": "Noether's theorem",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-noether-conservation",
+     "name": "Conserved quantities from continuous symmetries",
+     "card": "MA.TK.70Sxx",
+     "tool": "Noether's theorem for fields",
+     "bound_in_field": false
+    },
+    {
      "core": "RC-preference-aggregation",
      "name": "Aggregation of rankings",
      "card": "MA.TK.91",
@@ -61969,6 +62501,48 @@
      "name": "Pattern formation by reaction and diffusion",
      "card": "MA.TK.92Cxx",
      "tool": "Turing instability conditions",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-shock-formation",
+     "name": "Steepening and shocks in a nonlinear conservation law",
+     "card": "MA.TK.76Hxx",
+     "tool": "Rankine-Hugoniot conditions",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-shock-formation",
+     "name": "Steepening and shocks in a nonlinear conservation law",
+     "card": "MA.TK.76Jxx",
+     "tool": "Method of characteristics",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-shock-formation",
+     "name": "Steepening and shocks in a nonlinear conservation law",
+     "card": "MA.TK.76Jxx",
+     "tool": "Rankine-Hugoniot conditions",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-shock-formation",
+     "name": "Steepening and shocks in a nonlinear conservation law",
+     "card": "MA.TK.76Kxx",
+     "tool": "Rankine-Hugoniot relations",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-shock-formation",
+     "name": "Steepening and shocks in a nonlinear conservation law",
+     "card": "MA.TK.76Lxx",
+     "tool": "Rankine–Hugoniot relations",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-spectral-decomposition",
+     "name": "Decomposition of a self-adjoint operator into independent modes",
+     "card": "MA.TK.70Jxx",
+     "tool": "Normal mode decomposition",
      "bound_in_field": false
     },
     {
@@ -62004,6 +62578,13 @@
      "name": "Variational principle and optimal control",
      "card": "MA.TK.74Hxx",
      "tool": "Hamilton's principle",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-weak-formulation",
+     "name": "Weak formulation of a linear boundary-value problem",
+     "card": "MA.TK.74Sxx",
+     "tool": "Finite element method with Céa's lemma",
      "bound_in_field": false
     },
     {
@@ -62286,6 +62867,48 @@
      "name": "Two-valued logic of switching",
      "card": "MA.TK.03",
      "tool": "Model checking and SAT/SMT",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-universal-construction",
+     "name": "Objects defined by a universal property",
+     "card": "MA.TK.18Axx",
+     "tool": "Yoneda lemma",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-universal-construction",
+     "name": "Objects defined by a universal property",
+     "card": "MA.TK.18Cxx",
+     "tool": "Freyd's adjoint functor theorem",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-universal-construction",
+     "name": "Objects defined by a universal property",
+     "card": "MA.TK.18Cxx",
+     "tool": "Yoneda lemma",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-universal-construction",
+     "name": "Objects defined by a universal property",
+     "card": "MA.TK.18Dxx",
+     "tool": "Freyd's adjoint functor theorem",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-universal-construction",
+     "name": "Objects defined by a universal property",
+     "card": "MA.TK.18Dxx",
+     "tool": "Yoneda lemma",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-universal-construction",
+     "name": "Objects defined by a universal property",
+     "card": "MA.TK.18Fxx",
+     "tool": "Yoneda lemma",
      "bound_in_field": false
     },
     {
@@ -63022,6 +63645,55 @@
      "bound_in_field": false
     },
     {
+     "core": "RC-group-representation",
+     "name": "Decomposition of states under a symmetry group",
+     "card": "MA.TK.16Dxx",
+     "tool": "Schur's lemma",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-group-representation",
+     "name": "Decomposition of states under a symmetry group",
+     "card": "MA.TK.20",
+     "tool": "Representation theory",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-group-representation",
+     "name": "Decomposition of states under a symmetry group",
+     "card": "MA.TK.20Cxx",
+     "tool": "Schur's lemma",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-group-representation",
+     "name": "Decomposition of states under a symmetry group",
+     "card": "MA.TK.22Axx",
+     "tool": "Peter–Weyl theorem",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-group-representation",
+     "name": "Decomposition of states under a symmetry group",
+     "card": "MA.TK.22Cxx",
+     "tool": "Peter–Weyl theorem",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-lattice-fixed-point",
+     "name": "Fixed points of an order-preserving map on a complete lattice",
+     "card": "MA.TK.06Bxx",
+     "tool": "Knaster–Tarski fixed-point theorem",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-lattice-fixed-point",
+     "name": "Fixed points of an order-preserving map on a complete lattice",
+     "card": "MA.TK.06Fxx",
+     "tool": "Knaster-Tarski theorem",
+     "bound_in_field": false
+    },
+    {
      "core": "RC-positive-matrix-growth",
      "name": "Growth governed by a non-negative matrix",
      "card": "MA.TK.15",
@@ -63047,6 +63719,20 @@
      "name": "Principal components of correlated measurements",
      "card": "MA.TK.15Axx",
      "tool": "Singular value decomposition",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-spectral-decomposition",
+     "name": "Decomposition of a self-adjoint operator into independent modes",
+     "card": "MA.TK.15",
+     "tool": "Spectral theorem",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-spectral-decomposition",
+     "name": "Decomposition of a self-adjoint operator into independent modes",
+     "card": "MA.TK.15Axx",
+     "tool": "Spectral theorem",
      "bound_in_field": false
     },
     {
@@ -63788,6 +64474,27 @@
      "name": "Shape of data across scales",
      "card": "MA.TK.55",
      "tool": "Homology and persistent homology",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-total-curvature",
+     "name": "Total curvature fixed by topology",
+     "card": "MA.TK.51Mxx",
+     "tool": "Gauss–Bonnet theorem for geodesic triangles",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-total-curvature",
+     "name": "Total curvature fixed by topology",
+     "card": "MA.TK.53",
+     "tool": "Gauss–Bonnet",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-total-curvature",
+     "name": "Total curvature fixed by topology",
+     "card": "MA.TK.53Cxx",
+     "tool": "Gauss–Bonnet theorem",
      "bound_in_field": false
     }
    ]
@@ -64986,10 +65693,73 @@
      "bound_in_field": false
     },
     {
+     "core": "RC-noether-conservation",
+     "name": "Conserved quantities from continuous symmetries",
+     "card": "MA.TK.49Sxx",
+     "tool": "Noether's theorem",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-shock-formation",
+     "name": "Steepening and shocks in a nonlinear conservation law",
+     "card": "MA.TK.35Fxx",
+     "tool": "Method of characteristics",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-shock-formation",
+     "name": "Steepening and shocks in a nonlinear conservation law",
+     "card": "MA.TK.35Lxx",
+     "tool": "Rankine–Hugoniot condition",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-shock-formation",
+     "name": "Steepening and shocks in a nonlinear conservation law",
+     "card": "MA.TK.35Mxx",
+     "tool": "Method of characteristics",
+     "bound_in_field": false
+    },
+    {
      "core": "RC-sparse-recovery",
      "name": "Recovery of sparse signals from few measurements",
      "card": "MA.TK.42",
      "tool": "Compressed sensing",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-spectral-decomposition",
+     "name": "Decomposition of a self-adjoint operator into independent modes",
+     "card": "MA.TK.34Bxx",
+     "tool": "Sturm–Liouville theory",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-spectral-decomposition",
+     "name": "Decomposition of a self-adjoint operator into independent modes",
+     "card": "MA.TK.34Lxx",
+     "tool": "Sturm–Liouville theory",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-spectral-decomposition",
+     "name": "Decomposition of a self-adjoint operator into independent modes",
+     "card": "MA.TK.47Axx",
+     "tool": "Spectral theorem for self-adjoint operators",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-spectral-decomposition",
+     "name": "Decomposition of a self-adjoint operator into independent modes",
+     "card": "MA.TK.47Bxx",
+     "tool": "Spectral theorem for compact self-adjoint operators",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-spectral-decomposition",
+     "name": "Decomposition of a self-adjoint operator into independent modes",
+     "card": "MA.TK.47Exx",
+     "tool": "Spectral theorem",
      "bound_in_field": false
     },
     {
@@ -65046,6 +65816,27 @@
      "name": "Wave propagation",
      "card": "MA.TK.35Cxx",
      "tool": "D'Alembert's formula",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-weak-formulation",
+     "name": "Weak formulation of a linear boundary-value problem",
+     "card": "MA.TK.35Dxx",
+     "tool": "Lax–Milgram theorem",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-weak-formulation",
+     "name": "Weak formulation of a linear boundary-value problem",
+     "card": "MA.TK.35Jxx",
+     "tool": "Lax–Milgram theorem",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-weak-formulation",
+     "name": "Weak formulation of a linear boundary-value problem",
+     "card": "MA.TK.45Lxx",
+     "tool": "Galerkin method",
      "bound_in_field": false
     }
    ]
@@ -70866,10 +71657,24 @@
      "bound_in_field": true
     },
     {
+     "core": "RC-noether-conservation",
+     "name": "Conserved quantities from continuous symmetries",
+     "card": "PH.TK.780edcc1",
+     "tool": "Noether's theorem",
+     "bound_in_field": true
+    },
+    {
      "core": "RC-reaction-diffusion-patterns",
      "name": "Pattern formation by reaction and diffusion",
      "card": "PH.TK.5ad87d23",
      "tool": "Reaction-diffusion-advection equations",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-shock-formation",
+     "name": "Steepening and shocks in a nonlinear conservation law",
+     "card": "PH.TK.7a4e6b3d",
+     "tool": "Rankine–Hugoniot relations",
      "bound_in_field": true
     },
     {
@@ -70884,6 +71689,13 @@
      "name": "Wave propagation",
      "card": "PH.TK.40a5bd01",
      "tool": "Linear wave equation",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-weak-formulation",
+     "name": "Weak formulation of a linear boundary-value problem",
+     "card": "PH.TK.be790dcd",
+     "tool": "Finite-element solution of Maxwell's equations",
      "bound_in_field": true
     },
     {
@@ -70943,6 +71755,12 @@
      "core": "RC-variational-control",
      "name": "Variational principle and optimal control",
      "tool": "Principle of stationary action",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-holonomy",
+     "name": "Geometric change after a closed cycle (holonomy)",
+     "tool": "Precession of the Foucault pendulum",
      "maturity": "standard"
     },
     {
@@ -71018,6 +71836,12 @@
      "core": "RC-fourier-diagonalisation",
      "name": "Fourier analysis of shift-invariant linear systems",
      "tool": "Normal modes and wave superposition",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-weak-formulation",
+     "name": "Weak formulation of a linear boundary-value problem",
+     "tool": "Variational solution of electrostatic and steady diffusion problems",
      "maturity": "standard"
     },
     {
@@ -71134,6 +71958,18 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-group-representation",
+     "name": "Decomposition of states under a symmetry group",
+     "tool": "Angular momentum multiplets and selection rules",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-noether-conservation",
+     "name": "Conserved quantities from continuous symmetries",
+     "tool": "Conservation of energy, momentum and angular momentum",
+     "maturity": "standard"
+    },
     {
      "core": "RC-symmetry-groups",
      "name": "Classification by symmetry",
@@ -71615,6 +72451,20 @@
      "bound_in_field": true
     },
     {
+     "core": "RC-group-representation",
+     "name": "Decomposition of states under a symmetry group",
+     "card": "PH.TK.8ab3d2b7",
+     "tool": "Electric-dipole selection rules",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-noether-conservation",
+     "name": "Conserved quantities from continuous symmetries",
+     "card": "PH.TK.54b389aa",
+     "tool": "Noether's theorem",
+     "bound_in_field": true
+    },
+    {
      "core": "RC-poisson-events",
      "name": "Counts of rare independent events",
      "card": "PH.TK.f27a3e9c",
@@ -71659,7 +72509,20 @@
    "text": "PH.O.A2.1 States and dynamics. A closed system's state evolves unitarily by the Schrödinger equation.** The Born rule gives outcome probabilities. Both are stated here for non-relativistic systems, and the Born rule needs a stated measurement basis. An open system evolves non-unitarily, which is the setting of decoherence.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-holonomy",
+     "name": "Geometric change after a closed cycle (holonomy)",
+     "tool": "Berry phase of a slowly cycled quantum state",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-spectral-decomposition",
+     "name": "Decomposition of a self-adjoint operator into independent modes",
+     "tool": "Energy eigenstates of a bound quantum system",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "PH.O.A2.1.1": {
@@ -71770,7 +72633,20 @@
    "text": "PH.O.A2.3 Quantum fields and particles. The Standard Model describes three of the four known interactions, with gauge group SU(3)×SU(2)×U(1).** It omits gravity, and in its minimal form it omits neutrino masses and dark matter. The Standard Model prediction for the muon anomalous magnetic moment depends on how the hadronic contribution is computed. The agreement with measurement is CONTESTED (UNVERIFIED as to the latest result).",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-group-representation",
+     "name": "Decomposition of states under a symmetry group",
+     "tool": "Particle multiplets under isospin and flavour symmetry",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-universal-construction",
+     "name": "Objects defined by a universal property",
+     "tool": "Topological quantum field theory as a functor",
+     "maturity": "specialist"
+    }
+   ],
    "linked_cores": []
   },
   "PH.O.A2.3.1": {
@@ -72899,6 +73775,13 @@
      "bound_in_field": true
     },
     {
+     "core": "RC-group-representation",
+     "name": "Decomposition of states under a symmetry group",
+     "card": "PH.TK.eac8c4d5",
+     "tool": "Group representation theory",
+     "bound_in_field": true
+    },
+    {
      "core": "RC-local-search-annealing",
      "name": "Local search with occasional uphill moves",
      "card": "PH.TK.b96ba7a9",
@@ -72987,6 +73870,13 @@
      "name": "Synchronisation of coupled oscillators",
      "card": "PH.TK.5b3df46f",
      "tool": "Kuramoto model",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-weak-formulation",
+     "name": "Weak formulation of a linear boundary-value problem",
+     "card": "PH.TK.45a22032",
+     "tool": "Finite element method",
      "bound_in_field": true
     },
     {
@@ -73265,6 +74155,30 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-topological-defects",
+     "name": "Topological classification of defects in an ordered medium",
+     "tool": "Disclinations in nematic liquid crystals",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-topological-defects",
+     "name": "Topological classification of defects in an ordered medium",
+     "tool": "Quantised vortices in superfluids and superconductors",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-vector-field-index",
+     "name": "Index sum of a direction field on a closed surface",
+     "tool": "Defects on nematic shells and spherical crystals",
+     "maturity": "specialist"
+    },
+    {
+     "core": "RC-total-curvature",
+     "name": "Total curvature fixed by topology",
+     "tool": "Disclination charge on curved crystals and colloidal shells",
+     "maturity": "specialist"
+    },
     {
      "core": "RC-persistent-homology",
      "name": "Shape of data across scales",
@@ -74131,6 +75045,20 @@
      "bound_in_field": false
     },
     {
+     "core": "RC-noether-conservation",
+     "name": "Conserved quantities from continuous symmetries",
+     "card": "PH.TK.b43baaca",
+     "tool": "Noether's theorem",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-noether-conservation",
+     "name": "Conserved quantities from continuous symmetries",
+     "card": "PH.TK.be085c40",
+     "tool": "Noether's theorem",
+     "bound_in_field": true
+    },
+    {
      "core": "RC-percolation-threshold",
      "name": "Percolation threshold",
      "card": "PH.TK.06891d57",
@@ -74192,6 +75120,13 @@
      "card": "PH.TK.06acf1f4",
      "tool": "Smith-Waterman algorithm",
      "bound_in_field": false
+    },
+    {
+     "core": "RC-soliton",
+     "name": "Solitary waves from a balance of steepening and spreading",
+     "card": "PH.TK.2375c1d2",
+     "tool": "Inverse scattering transform",
+     "bound_in_field": true
     },
     {
      "core": "RC-stock-flow-balance",
@@ -74327,7 +75262,14 @@
    "text": "PH.O.A5.2 Fluids. Navier–Stokes governs Newtonian fluids.** Global smoothness in three dimensions is OPEN and owned by MA.O.A4. The continuum hypothesis and a linear stress–strain-rate relation are assumed. Rarefied and non-Newtonian flows need other closures. Engineering use of flow is EN.O.A2, which cites this cell.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-shock-formation",
+     "name": "Steepening and shocks in a nonlinear conservation law",
+     "tool": "Shock waves in gas dynamics",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "PH.O.A5.2.1": {
@@ -74373,6 +75315,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-linking-number",
+     "name": "Linking, twist and writhe of a closed ribbon",
+     "tool": "Magnetic helicity of linked and twisted flux tubes",
+     "maturity": "standard"
+    },
     {
      "core": "RC-tomographic-inversion",
      "name": "Reconstruction from projections",
@@ -74502,6 +75450,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-soliton",
+     "name": "Solitary waves from a balance of steepening and spreading",
+     "tool": "Solitary waves on shallow water (Korteweg–de Vries)",
+     "maturity": "standard"
+    },
     {
      "core": "RC-reaction-diffusion-patterns",
      "name": "Pattern formation by reaction and diffusion",

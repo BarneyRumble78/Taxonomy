@@ -160,6 +160,11 @@ def check(root=ROOT):
             tools.add(key)
             if binding["field"] == "IK" and binding["maturity"] != "speculative":
                 problems.append(f"{where}: IK bindings stay provisional (maturity speculative)")
+    if not problems:
+        try:
+            problems += [f"{RELATIONS_FILE}: {item}" for item in check_relations(cores, load_relations(root))]
+        except RosettaError as error:
+            problems.append(str(error))
     return problems
 
 
@@ -482,6 +487,156 @@ def derived_edges(cores=None):
 
 # ----------------------------------------------------------------------- CLI
 
+# ------------------------------------------------------- generative operators
+
+RELATIONS_FILE = "rosetta/core_relations.json"
+
+
+def load_relations(root=ROOT):
+    """Recorded results of dropping conditions: [{from, drop, to, result, source, status}]."""
+    path = Path(root) / RELATIONS_FILE
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise RosettaError(f"{RELATIONS_FILE}: cannot read: {error}") from error
+    if not isinstance(data, dict) or not isinstance(data.get("relations"), list):
+        raise RosettaError(f"{RELATIONS_FILE}: expected an object with a 'relations' list")
+    return data["relations"]
+
+
+def check_relations(cores, relations):
+    """Problems in the relations: unknown cores or conditions, self-reference, duplicates."""
+    by_id = {core["id"]: core for core in cores}
+    problems, seen = [], set()
+    for number, relation in enumerate(relations, 1):
+        where = f"relation {number}"
+        if not isinstance(relation, dict) or not {"from", "drop", "to", "result", "status"} <= set(relation):
+            problems.append(f"{where}: needs from, drop, to, result and status")
+            continue
+        where = f"relation {number} ({relation['from']} drop {relation['drop']})"
+        source = by_id.get(relation["from"])
+        if source is None:
+            problems.append(f"{where}: unknown core {relation['from']}")
+            continue
+        known = {a["id"] for a in source["assumptions"]}
+        drop = relation["drop"]
+        if not isinstance(drop, list) or not drop or len(set(drop)) != len(drop):
+            problems.append(f"{where}: drop must be a non-empty list without repeats")
+            continue
+        for item in drop:
+            if item not in known:
+                problems.append(f"{where}: {relation['from']} has no condition {item}")
+        if relation["to"] is not None and relation["to"] not in by_id:
+            problems.append(f"{where}: unknown target core {relation['to']}")
+        if relation["to"] == relation["from"]:
+            problems.append(f"{where}: a core cannot be its own relaxation")
+        if not isinstance(relation["result"], str) or not relation["result"].strip():
+            problems.append(f"{where}: result must say what follows")
+        if relation["status"] not in ("generated-unverified", "reviewed"):
+            problems.append(f"{where}: status must be generated-unverified or reviewed")
+        key = (relation["from"], tuple(sorted(drop)), relation["to"])
+        if key in seen:
+            problems.append(f"{where}: duplicate relation")
+        seen.add(key)
+    return problems
+
+
+def relax(core, drop, relations, cores):
+    """What is known when the named conditions of a core are dropped. No model; nothing is inferred.
+
+    Returns the conditions that remain, the guarantee that is no longer licensed, any recorded relation
+    for exactly this set of conditions or a subset of it, and the field bindings where a dropped
+    condition already fails or holds only roughly. Those bindings are where the relaxed case is live.
+    """
+    text = {a["id"]: a["text"] for a in core["assumptions"]}
+    drop = list(dict.fromkeys(drop))
+    if not drop:
+        raise RosettaError("name at least one condition to drop, such as a2")
+    unknown = [item for item in drop if item not in text]
+    if unknown:
+        raise RosettaError(f"{core['id']} has no condition {', '.join(unknown)}; it has {', '.join(text)}")
+    by_id = {c["id"]: c for c in cores}
+    recorded = []
+    for relation in relations:
+        if relation["from"] != core["id"] or not set(relation["drop"]) <= set(drop):
+            continue
+        entry = {"drops": relation["drop"], "exact": set(relation["drop"]) == set(drop), "result": relation["result"],
+                 "source": relation.get("source"), "status": relation["status"], "to": relation["to"]}
+        if relation["to"]:
+            target = by_id[relation["to"]]
+            entry["target"] = {"core": target["id"], "name": target["name"], "structure": target["structure"],
+                               "conditions": target["assumptions"], "guarantee": target["guarantee"],
+                               "fields_bound": sorted({b["field"] for b in target["bindings"]})}
+        else:
+            entry["open_hole"] = "No core has been written for this case."
+        recorded.append(entry)
+    recorded.sort(key=lambda entry: (not entry["exact"], -len(entry["drops"])))
+    live = []
+    for binding in core["bindings"]:
+        weak = {item: binding["assumptions_met"][item] for item in drop if binding["assumptions_met"][item] in ("n", "~")}
+        if weak:
+            live.append({"field": binding["field"], "cell": binding["cell"], "tool": binding["tool"],
+                         "dropped_conditions_here": weak, "breaks": binding["breaks"]})
+    return {"kind": "relax", "core": core["id"], "name": core["name"],
+            "dropped": [{"id": item, "text": text[item]} for item in drop],
+            "kept": [{"id": key, "text": value} for key, value in text.items() if key not in drop],
+            "guarantee_no_longer_licensed": core["guarantee"],
+            "recorded": recorded,
+            "no_relation_recorded": not recorded,
+            "fields_where_a_dropped_condition_already_fails": live,
+            "note": "The guarantee was stated under all the conditions. With one dropped it is not shown false; it is "
+                    "no longer licensed. Recorded results are drafts from general knowledge and are unverified."}
+
+
+def collide(core_a, core_b, links=None):
+    """Two cores side by side: where both are used, their conditions, and where only one is used.
+
+    A field with one core and not the other is an open question, not a finding.
+    """
+    if core_a["id"] == core_b["id"]:
+        raise RosettaError("name two different cores")
+    links = links or []
+
+    def uses(core):
+        out = {}
+        for binding in core["bindings"]:
+            out.setdefault(binding["field"], []).append({"cell": binding["cell"], "tool": binding["tool"], "maturity": binding["maturity"],
+                                                         "conditions": binding["assumptions_met"], "breaks": binding["breaks"]})
+        return out
+
+    def linked(core):
+        out = {}
+        for link in links:
+            if link["core"] == core["id"]:
+                out.setdefault(link["field"], set()).add(link["tool"])
+        return out
+
+    use_a, use_b, link_a, link_b = uses(core_a), uses(core_b), linked(core_a), linked(core_b)
+    both = sorted(set(use_a) & set(use_b))
+    shared = []
+    for field in both:
+        cells_a, cells_b = {u["cell"] for u in use_a[field]}, {u["cell"] for u in use_b[field]}
+        shared.append({"field": field, "same_cell": sorted(c for c in cells_a & cells_b if c != field),
+                       core_a["id"]: use_a[field], core_b["id"]: use_b[field]})
+
+    def one_sided(have, lack, lack_links, present, absent):
+        return [{"field": field, "has": present["id"], "tools": [u["tool"] for u in have[field]], "lacks": absent["id"],
+                 "card_tools_hinting_at_it": sorted(lack_links.get(field, ())),
+                 "question": f"{present['name']} is used in {field}. Does the structure of {absent['name']} also apply there, and under which of its conditions?"}
+                for field in sorted(set(have) - set(lack))]
+
+    def side(core):
+        return {"core": core["id"], "name": core["name"], "anchor": anchor_of(core), "structure": core["structure"],
+                "conditions": core["assumptions"], "guarantee": core["guarantee"]}
+
+    return {"kind": "collide", "a": side(core_a), "b": side(core_b),
+            "fields_with_both": shared,
+            "open_questions": one_sided(use_a, use_b, link_b, core_a, core_b) + one_sided(use_b, use_a, link_a, core_b, core_a),
+            "fields_with_neither": sorted(set(FIELDS) - set(use_a) - set(use_b)),
+            "note": "Nothing here is inferred. Shared fields and conditions are read from the cores. Each open question "
+                    "is a prompt for a person to check, not a claim that the second structure applies."}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="rosetta", description=__doc__.split("\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -499,6 +654,10 @@ def main(argv=None):
     p.add_argument("card"), p.add_argument("--tool")
     p = sub.add_parser("distance", help="lineage distance between two nodes")
     p.add_argument("a"), p.add_argument("b")
+    p = sub.add_parser("relax", help="drop one or more conditions of a core and see what is recorded to follow")
+    p.add_argument("core"), p.add_argument("--drop", required=True, help="condition ids, comma separated, such as a2 or a1,a2")
+    p = sub.add_parser("collide", help="set two cores side by side: shared fields, conditions, open questions")
+    p.add_argument("core_a"), p.add_argument("core_b")
     args = parser.parse_args(argv)
     try:
         cores = load()
@@ -516,6 +675,11 @@ def main(argv=None):
             out = tools_for(args.core, load_links(), cores)
         elif args.command == "bridge":
             out = bridge(args.card, load_links(), cores, args.tool)
+        elif args.command == "relax":
+            out = relax(core_by_id(cores, args.core), [item.strip() for item in args.drop.split(",") if item.strip()],
+                        load_relations(), cores)
+        elif args.command == "collide":
+            out = collide(core_by_id(cores, args.core_a), core_by_id(cores, args.core_b), load_links())
         else:
             graph = Graph(cores=cores)
             out = {"a": args.a, "b": args.b, "distance": graph.distance(args.a, args.b),

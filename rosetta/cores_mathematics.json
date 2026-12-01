@@ -1,0 +1,285 @@
+{
+ "note": "Mathematics cores for physics and biology: topology, curvature, nonlinear waves, operators, group representations, order and categories. Written 1 December 2026 on branch v4-generative-rebuild from general knowledge, with no textbook open. Every reference is given from memory and is unverified. All cores are draft and await an independent audit. assumptions_met codes: y = normally met, ~ = met approximately, n = normally violated, ? = not known.",
+ "generated_by": "claude-fable-5-2",
+ "date": "2026-12-01",
+ "cores": [
+  {
+   "id": "RC-topological-defects", "face": "object", "ma_node": "MSC:55Qxx", "name": "Topological classification of defects in an ordered medium", "status": "draft",
+   "structure": "An ordered medium gives each point a value in a space of possible orders. A defect is a place where that assignment cannot be made continuous, and defects are sorted by the homotopy classes of maps from a surrounding loop or sphere into that space.",
+   "roles": {"medium": "the region that carries the order", "order_space": "the space of possible local orders", "defect": "the place where the order cannot be continuous", "charge": "the homotopy class that labels the defect"},
+   "assumptions": [
+    {"id": "a1", "text": "Away from defects the order is a continuous field with values in one fixed order-parameter space."},
+    {"id": "a2", "text": "The order-parameter space is known: it is the set of equivalent states left by the broken symmetry."},
+    {"id": "a3", "text": "The strength of the order does not vanish outside a small core around each defect."},
+    {"id": "a4", "text": "The medium is large compared with the core, so that a loop or sphere can be drawn round the defect inside ordered material."}
+   ],
+   "guarantee": "A defect of dimension e in a medium of dimension d is labelled by an element of the homotopy group of order d − e − 1 of the order-parameter space. A defect with a non-trivial label cannot be removed by any continuous change of the field. Labels combine by the group law, so defects annihilate only when their labels combine to the identity. Where the fundamental group is not abelian, line defects are labelled by conjugacy classes.",
+   "sources": [
+    "Mermin, N. D. (1979), The topological theory of defects in ordered media, Reviews of Modern Physics 51, 591 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "Chaikin and Lubensky, Principles of Condensed Matter Physics (Cambridge, 1995), chapter 9 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "Nakahara, Geometry, Topology and Physics, 2nd edition (2003), chapter 4 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)"
+   ],
+   "bindings": [
+    {"field": "PH", "cell": "PH.O.A4.4", "tool": "Disclinations in nematic liquid crystals", "maturity": "standard", "roles": {"medium": "a nematic film or bulk sample", "order_space": "directions of the director, with opposite directions identified", "defect": "a disclination point or line", "charge": "a half-integer winding number in a film"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "y"}, "breaks": ["In three dimensions line defects have only a two-element label, so the half-integer strengths of the film picture do not all survive.", "Topology says which defects may exist. Elastic energy decides which appear."]},
+    {"field": "PH", "cell": "PH.O.A4.4", "tool": "Quantised vortices in superfluids and superconductors", "maturity": "standard", "roles": {"medium": "the superfluid or superconductor", "order_space": "the circle of phases of the condensate", "defect": "a vortex line", "charge": "an integer winding number, read as quantised circulation or flux"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["Topology fixes that circulation is quantised. It does not fix how many vortices form or where they pin."]},
+    {"field": "EN", "cell": "EN.O.A5.3", "tool": "Dislocations in crystals and the Burgers vector", "maturity": "standard", "roles": {"medium": "the crystal", "order_space": "displacements modulo lattice translations", "defect": "a dislocation line", "charge": "the Burgers vector"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["The label says which dislocations can exist. Strength and plasticity depend on how they move and interact."]},
+    {"field": "BI", "cell": "BI.O.A3.2", "tool": "Orientation defects in cell monolayers and tissues", "maturity": "specialist", "roles": {"medium": "a layer of elongated cells", "order_space": "cell orientations, with opposite directions identified", "defect": "a point of winding plus one half or minus one half", "charge": "the winding number"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "~", "a4": "~"}, "breaks": ["Cells divide, die and move under their own power, so defects are created and driven; the field is not at equilibrium.", "Reported links between defects and cell extrusion or shape change are experimental findings. They do not follow from the classification.", "Tissue is finite, noisy and ordered only locally."]}
+   ]
+  },
+  {
+   "id": "RC-vector-field-index", "face": "object", "ma_node": "MSC:57Rxx", "name": "Index sum of a direction field on a closed surface", "status": "draft",
+   "structure": "A field of tangent directions on a closed surface must have singular points, and the indices of those points add up to a number fixed by the surface alone.",
+   "roles": {"surface": "the closed surface", "field": "the tangent direction at each point", "zero": "a point where the field vanishes or is undefined", "index": "the number of turns the field makes round a zero"},
+   "assumptions": [
+    {"id": "a1", "text": "The surface is compact and smooth, with no boundary."},
+    {"id": "a2", "text": "The field is continuous and tangent to the surface, and its zeros are isolated."},
+    {"id": "a3", "text": "The surface does not change its topology."}
+   ],
+   "guarantee": "For a tangent vector field the indices of the zeros sum to the Euler characteristic of the surface (Poincaré–Hopf): 2 for a sphere and 0 for a torus. So a sphere carries no tangent vector field without a zero. For a field of undirected lines, half-integer indices occur and the total is the same.",
+   "sources": [
+    "Milnor, Topology from the Differentiable Viewpoint (1965), section 6 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "Guillemin and Pollack, Differential Topology (1974), chapter 3 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)"
+   ],
+   "bindings": [
+    {"field": "PH", "cell": "PH.O.A4.4", "tool": "Defects on nematic shells and spherical crystals", "maturity": "specialist", "roles": {"surface": "a spherical shell of ordered material", "field": "the director or bond direction", "zero": "a disclination", "index": "its strength"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y"}, "breaks": ["Only the total is fixed. Four defects of one half and two defects of one both satisfy it; energy chooses."]},
+    {"field": "EA", "cell": "EA.O.A4.3", "tool": "Calm points in a global horizontal wind field", "maturity": "specialist", "roles": {"surface": "one level surface round the Earth", "field": "the horizontal wind at one instant", "zero": "a point of no horizontal wind", "index": "the turning of the wind round it"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "~"}, "breaks": ["The atmosphere is three-dimensional. The result applies to the horizontal wind on one level at one instant.", "It says that a calm point exists. It does not say where, or that it persists."]},
+    {"field": "BI", "cell": "BI.O.A3.2", "tool": "Orientation defects on closed epithelia and embryos", "maturity": "speculative", "roles": {"surface": "a closed sheet of cells", "field": "cell or fibre orientation", "zero": "a point where orientation is undefined", "index": "the winding of orientation round it"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "n"}, "breaks": ["Tissues grow, fold and open, which changes the topology the total depends on.", "Large regions may have no orientational order, so no field is defined there."]}
+   ]
+  },
+  {
+   "id": "RC-total-curvature", "face": "object", "ma_node": "MSC:53Axx", "name": "Total curvature fixed by topology", "status": "draft",
+   "structure": "The total curvature of a closed surface is fixed by its topology, so curvature added in one place must be removed in another.",
+   "roles": {"surface": "the closed surface", "curvature": "how sharply the surface bends at each point, as Gaussian curvature", "topology": "the Euler characteristic of the surface", "carrier": "the features where curvature is concentrated"},
+   "assumptions": [
+    {"id": "a1", "text": "The surface is compact, with no boundary."},
+    {"id": "a2", "text": "The surface is smooth, or is a polyhedron whose curvature sits at its vertices as angle deficit."},
+    {"id": "a3", "text": "The topology of the surface is known and does not change."}
+   ],
+   "guarantee": "The integral of Gaussian curvature equals 2π times the Euler characteristic (Gauss–Bonnet). For a polyhedral surface the angle deficits sum to the same value (Descartes). A closed spherical network of pentagons and hexagons with three edges at each vertex has exactly twelve pentagons (Euler's formula).",
+   "sources": [
+    "do Carmo, Differential Geometry of Curves and Surfaces (1976), section 4-5 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "Lee, Riemannian Manifolds: An Introduction to Curvature (1997), chapter 9 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)"
+   ],
+   "bindings": [
+    {"field": "CH", "cell": "CH.O.A2.2", "tool": "Twelve pentagons in closed carbon cages (fullerenes)", "maturity": "standard", "roles": {"surface": "the carbon cage", "curvature": "bending concentrated at non-hexagonal rings", "topology": "a sphere", "carrier": "the pentagons"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y"}, "breaks": ["The number of pentagons is fixed, not their arrangement. The isolated-pentagon rule is a fact about energy.", "Seven-membered rings add negative curvature and call for more pentagons."]},
+    {"field": "BI", "cell": "BI.O.A2.5", "tool": "Twelve pentamers in icosahedral virus capsids", "maturity": "standard", "roles": {"surface": "the protein shell", "curvature": "bending concentrated at five-fold positions", "topology": "a sphere", "carrier": "the pentamers"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "y"}, "breaks": ["Conical, elongated and irregular capsids are not closed shells of hexamers and pentamers in this simple sense.", "Quasi-equivalence is a model of where subunits sit. Real capsids depart from it."]},
+    {"field": "PH", "cell": "PH.O.A4.4", "tool": "Disclination charge on curved crystals and colloidal shells", "maturity": "specialist", "roles": {"surface": "a spherical crystal", "curvature": "the curvature of the shell", "topology": "a sphere", "carrier": "five-fold disclinations"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y"}, "breaks": ["Large shells lower their energy with chains of extra defects. The total charge is fixed but the number of defects is not."]}
+   ]
+  },
+  {
+   "id": "RC-holonomy", "face": "object", "ma_node": "MSC:53Cxx", "name": "Geometric change after a closed cycle (holonomy)", "status": "draft",
+   "structure": "When a system is carried round a closed loop of configurations under a fixed rule of transport, it returns changed by an amount that depends on the shape of the loop and not on how fast the loop was travelled.",
+   "roles": {"base": "the space of shapes or control settings", "fibre": "the quantity that is carried along: a phase, an orientation or a position", "connection": "the rule that says how the carried quantity changes for a small step in the base", "loop": "the closed path in the base"},
+   "assumptions": [
+    {"id": "a1", "text": "The physics fixes a rule of transport: adiabatic evolution, zero angular momentum, or zero net force and torque."},
+    {"id": "a2", "text": "The path in the base space is closed."},
+    {"id": "a3", "text": "The rule of transport holds throughout the cycle: the change is slow enough, or the constraint is exact."},
+    {"id": "a4", "text": "The rule of transport is smooth along the loop; no degeneracy is crossed."}
+   ],
+   "guarantee": "The net change is the same however the loop is timed. Where the changes commute, it equals the integral of the curvature of the connection over a surface bounded by the loop. It reverses when the loop is reversed and is zero where the curvature is zero.",
+   "sources": [
+    "Nakahara, Geometry, Topology and Physics, 2nd edition (2003), chapter 10 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "Frankel, The Geometry of Physics, 3rd edition (2011), chapters 9 and 16 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "Shapere and Wilczek (eds), Geometric Phases in Physics (1989) (UNVERIFIED: cited from memory; chapter and statement not checked against the book)"
+   ],
+   "bindings": [
+    {"field": "PH", "cell": "PH.O.A2.1", "tool": "Berry phase of a slowly cycled quantum state", "maturity": "standard", "roles": {"base": "the parameters of the Hamiltonian", "fibre": "the phase of the state", "connection": "adiabatic evolution within one energy level", "loop": "one cycle of the parameters"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "y"}, "breaks": ["Changes that are not slow add corrections.", "Near a degeneracy the adiabatic condition fails."]},
+    {"field": "PH", "cell": "PH.O.A1.1", "tool": "Precession of the Foucault pendulum", "maturity": "standard", "roles": {"base": "the pendulum's position on the rotating Earth", "fibre": "the plane of swing", "connection": "parallel transport of the swing plane", "loop": "one day's circle of latitude"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["Uneven suspension and elliptical swings add a precession that has nothing to do with the Earth."]},
+    {"field": "BI", "cell": "BI", "tool": "Net displacement of a swimming micro-organism per stroke", "maturity": "specialist", "roles": {"base": "the shapes the body can take", "fibre": "the position and orientation of the body", "connection": "zero net force and torque at low Reynolds number", "loop": "one cycle of the stroke"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "y"}, "breaks": ["Holds only where inertia is negligible. Larger or faster swimmers are not covered.", "It says a stroke must not retrace itself. It does not say which stroke an organism uses."]},
+    {"field": "EN", "cell": "EN.O.A1.1", "tool": "Reorientation of a free-floating body by internal motion", "maturity": "specialist", "roles": {"base": "the joint configurations of the body", "fibre": "the orientation of the whole body", "connection": "zero total angular momentum", "loop": "one cycle of joint motion"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["An outside torque, such as drag or a gravity gradient, breaks the zero-momentum rule.", "Joint limits restrict which loops can be travelled."]}
+   ]
+  },
+  {
+   "id": "RC-shock-formation", "face": "object", "ma_node": "MSC:35Lxx", "name": "Steepening and shocks in a nonlinear conservation law", "status": "draft",
+   "structure": "A conserved quantity whose speed of travel depends on its own density steepens until a jump forms, and the jump then moves at a speed fixed by conservation.",
+   "roles": {"density": "the amount of the conserved quantity per unit length", "flux": "the rate at which it passes a point", "characteristic": "a path along which the density is carried unchanged", "shock": "the moving jump in density"},
+   "assumptions": [
+    {"id": "a1", "text": "The quantity is conserved: its change in any stretch equals the net flux across the ends."},
+    {"id": "a2", "text": "The flux depends on the local density alone, with no diffusion, delay or memory."},
+    {"id": "a3", "text": "The flux is a nonlinear function of density, convex or concave throughout."},
+    {"id": "a4", "text": "An admissibility condition (the entropy condition) picks out the physical jump."}
+   ],
+   "guarantee": "A smooth profile whose characteristics converge breaks down in finite time. After that a weak solution exists with jumps that move at the jump in flux divided by the jump in density (Rankine–Hugoniot). For one equation with convex flux, the weak solution that meets the entropy condition is unique.",
+   "sources": [
+    "Evans, Partial Differential Equations, 2nd edition (2010), section 3.4 and chapter 11 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "Whitham, Linear and Nonlinear Waves (1974), chapter 2 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "LeVeque, Numerical Methods for Conservation Laws (1992) (UNVERIFIED: cited from memory; chapter and statement not checked against the book)"
+   ],
+   "bindings": [
+    {"field": "PH", "cell": "PH.O.A5.2", "tool": "Shock waves in gas dynamics", "maturity": "standard", "roles": {"density": "mass, momentum and energy densities", "flux": "their fluxes in the Euler equations", "characteristic": "the paths of sound and material signals", "shock": "the shock front"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "~", "a4": "y"}, "breaks": ["Gas dynamics is a system of laws, not one. Uniqueness is not established for systems in several dimensions.", "A real shock has a thin structure set by viscosity and heat conduction."]},
+    {"field": "EN", "cell": "EN.O.A2.3", "tool": "Hydraulic jumps and bores", "maturity": "standard", "roles": {"density": "water depth", "flux": "discharge per unit width", "characteristic": "paths of long surface waves", "shock": "the jump or bore"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "y", "a4": "~"}, "breaks": ["Energy is lost to turbulence at the jump, so the admissibility condition is a statement about energy loss.", "The shallow-water equations assume long waves; short waves near the jump are left out."]},
+    {"field": "EN", "cell": "EN", "tool": "Kinematic-wave model of road traffic (Lighthill–Whitham–Richards)", "maturity": "standard", "roles": {"density": "vehicles per kilometre", "flux": "vehicles per hour", "characteristic": "paths of constant density", "shock": "the upstream-moving front of a queue"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "y", "a4": "~"}, "breaks": ["Drivers anticipate and react with a delay, so flow is not a function of density alone.", "The model explains how the back of a jam travels upstream. It does not make a jam arise from uniform flow; that takes a second-order model with an instability."]},
+    {"field": "EA", "cell": "EA.O.A4.2", "tool": "Kinematic flood waves in rivers", "maturity": "specialist", "roles": {"density": "cross-sectional area of flow", "flux": "discharge", "characteristic": "the path of the flood crest", "shock": "a steep flood front"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "y", "a4": "~"}, "breaks": ["Backwater and overbank storage add diffusion, which smooths the front."]}
+   ]
+  },
+  {
+   "id": "RC-soliton", "face": "object", "ma_node": "MSC:35Qxx", "name": "Solitary waves from a balance of steepening and spreading", "status": "draft",
+   "structure": "A solitary wave keeps its shape because the tendency of large amplitudes to steepen is exactly offset by the tendency of different wavelengths to spread apart.",
+   "roles": {"wave": "the localised disturbance", "nonlinearity": "the dependence of speed on amplitude", "dispersion": "the dependence of speed on wavelength", "medium": "what carries the wave"},
+   "assumptions": [
+    {"id": "a1", "text": "The medium is weakly nonlinear and weakly dispersive, to comparable degrees."},
+    {"id": "a2", "text": "The wave travels in one direction, and variation across that direction is negligible."},
+    {"id": "a3", "text": "Loss is negligible over the distance considered."},
+    {"id": "a4", "text": "The governing equation is integrable, as the Korteweg–de Vries, nonlinear Schrödinger and sine-Gordon equations are."}
+   ],
+   "guarantee": "A family of solitary waves exists; for Korteweg–de Vries, taller waves are narrower and faster. For the integrable equations a localised disturbance resolves into a finite number of solitary waves and a spreading tail, and two solitary waves come out of a collision with shape and speed unchanged and only their positions shifted. The collision property needs the fourth condition.",
+   "sources": [
+    "Drazin and Johnson, Solitons: An Introduction (Cambridge, 1989), chapters 2 to 4 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "Whitham, Linear and Nonlinear Waves (1974), chapters 13 and 17 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "Ablowitz and Segur, Solitons and the Inverse Scattering Transform (1981) (UNVERIFIED: cited from memory; chapter and statement not checked against the book)"
+   ],
+   "bindings": [
+    {"field": "PH", "cell": "PH.O.A5.5", "tool": "Solitary waves on shallow water (Korteweg–de Vries)", "maturity": "standard", "roles": {"wave": "a single hump of water", "nonlinearity": "deeper water under the crest moves faster", "dispersion": "longer waves travel faster", "medium": "a shallow channel"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "y"}, "breaks": ["Friction slowly lowers the wave.", "The equation is a limit of small amplitude and long wavelength. Large waves break."]},
+    {"field": "EN", "cell": "EN.O.A4.3", "tool": "Optical solitons in fibres", "maturity": "standard", "roles": {"wave": "a light pulse envelope", "nonlinearity": "the refractive index rises with intensity", "dispersion": "group velocity depends on frequency", "medium": "a glass fibre"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "~"}, "breaks": ["Fibre loss calls for amplification.", "Higher-order dispersion and Raman scattering break integrability, so collisions are no longer clean."]},
+    {"field": "EA", "cell": "EA.O.A4.3", "tool": "Internal solitary waves in the ocean and atmosphere", "maturity": "specialist", "roles": {"wave": "a travelling displacement of a density layer", "nonlinearity": "amplitude-dependent speed", "dispersion": "wavelength-dependent speed", "medium": "a stratified fluid"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "~", "a4": "~"}, "breaks": ["Depth and layering vary along the path, so the waves radiate and decay."]},
+    {"field": "BI", "cell": "BI.O.A2.2", "tool": "Soliton proposal for the nerve impulse", "maturity": "speculative", "roles": {"wave": "the nerve impulse", "nonlinearity": "the membrane's compressibility near a phase transition", "dispersion": "frequency-dependent sound speed in the membrane", "medium": "the nerve membrane"}, "assumptions_met": {"a1": "?", "a2": "?", "a3": "n", "a4": "?"}, "breaks": ["The accepted account of the nerve impulse is the Hodgkin–Huxley model, which is a dissipative excitable system and not a soliton.", "Hodgkin–Huxley pulses annihilate when they collide; solitons pass through one another.", "The proposal is contested and is not established."]}
+   ]
+  },
+  {
+   "id": "RC-spectral-decomposition", "face": "object", "ma_node": "MSC:47Bxx", "name": "Decomposition of a self-adjoint operator into independent modes", "status": "draft",
+   "structure": "A linear operator that equals its own adjoint has real eigenvalues and mutually orthogonal eigenvectors, so any state is a sum of modes that do not interact.",
+   "roles": {"space": "the states of the system, with an inner product", "operator": "the linear rule acting on states", "mode": "an eigenvector of the operator", "eigenvalue": "the real number by which the operator scales a mode"},
+   "assumptions": [
+    {"id": "a1", "text": "The states form a complete inner-product space (a Hilbert space)."},
+    {"id": "a2", "text": "The operator is linear and self-adjoint, not merely symmetric on a smaller domain."},
+    {"id": "a3", "text": "The operator is compact or has compact resolvent, as on a bounded region with regular boundary conditions."}
+   ],
+   "guarantee": "The eigenvalues are real, modes with different eigenvalues are orthogonal, and the modes form a complete orthonormal basis. Each mode evolves on its own. Without the third condition the eigenvalues are still real, but the spectrum may be continuous and the sum becomes an integral (spectral theorem).",
+   "sources": [
+    "Reed and Simon, Methods of Modern Mathematical Physics I: Functional Analysis (1980), chapters VI to VIII (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "Kreyszig, Introductory Functional Analysis with Applications (1978), chapters 8 and 9 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)"
+   ],
+   "bindings": [
+    {"field": "PH", "cell": "PH.O.A2.1", "tool": "Energy eigenstates of a bound quantum system", "maturity": "standard", "roles": {"space": "square-integrable wavefunctions", "operator": "the Hamiltonian", "mode": "a stationary state", "eigenvalue": "its energy"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~"}, "breaks": ["Unbound states give a continuous spectrum, and scattering states are not normalisable."]},
+    {"field": "EN", "cell": "EN.O.A1.3", "tool": "Modal analysis of structures", "maturity": "standard", "roles": {"space": "displacement fields of the structure", "operator": "stiffness relative to mass", "mode": "a mode shape", "eigenvalue": "the square of a natural frequency"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "y"}, "breaks": ["Damping that is not proportional to mass and stiffness makes the problem non-self-adjoint. Modes are then complex and not orthogonal."]},
+    {"field": "CH", "cell": "CH.O.A2.1", "tool": "Molecular orbitals as eigenfunctions of an effective one-electron operator", "maturity": "standard", "roles": {"space": "one-electron wavefunctions", "operator": "the Fock or Kohn–Sham operator", "mode": "a molecular orbital", "eigenvalue": "an orbital energy"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "~"}, "breaks": ["The effective operator depends on its own solutions, so the full problem is nonlinear and is solved by iteration."]},
+    {"field": "EA", "cell": "EA.O.A2.3", "tool": "Free oscillations of the Earth", "maturity": "specialist", "roles": {"space": "displacement fields of the Earth", "operator": "the elastic and gravitational restoring operator", "mode": "a normal mode", "eigenvalue": "the square of its frequency"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "y"}, "breaks": ["Rotation, attenuation and lateral variation split and couple the modes."]}
+   ]
+  },
+  {
+   "id": "RC-weak-formulation", "face": "object", "ma_node": "MSC:46Exx", "name": "Weak formulation of a linear boundary-value problem", "status": "draft",
+   "structure": "A linear boundary-value problem is restated as finding the state whose energy pairing with every test state equals the load's action on that test state. One solution exists, and any finite set of trial shapes gives an approximation close to the best those shapes allow.",
+   "roles": {"state_space": "the admissible states, with boundary conditions built in", "form": "the energy pairing of two states", "load": "the forcing, as a rule that assigns a number to each test state", "trial_space": "the finite set of shapes used to approximate"},
+   "assumptions": [
+    {"id": "a1", "text": "The admissible states form a Hilbert space, usually a Sobolev space."},
+    {"id": "a2", "text": "The pairing is bilinear and bounded."},
+    {"id": "a3", "text": "The pairing is coercive: the energy of a state is at least a fixed positive multiple of its squared norm."},
+    {"id": "a4", "text": "The load is a bounded linear functional on the state space."}
+   ],
+   "guarantee": "Exactly one solution exists, and it depends continuously on the load (Lax–Milgram). The Galerkin approximation in any finite-dimensional subspace exists and is unique, and its error is at most the ratio of the boundedness constant to the coercivity constant times the best error achievable in that subspace (Céa's lemma).",
+   "sources": [
+    "Evans, Partial Differential Equations, 2nd edition (2010), section 6.2 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "Brenner and Scott, The Mathematical Theory of Finite Element Methods, 3rd edition (2008), chapter 2 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)"
+   ],
+   "bindings": [
+    {"field": "EN", "cell": "EN.O.A1.3", "tool": "Finite element analysis of linear elasticity", "maturity": "standard", "roles": {"state_space": "displacement fields with finite strain energy", "form": "strain energy pairing", "load": "applied forces", "trial_space": "piecewise polynomial shape functions on a mesh"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["For nearly incompressible materials the constant in the error bound grows large (locking).", "Plasticity, contact and large deformation are nonlinear and lie outside the theorem."]},
+    {"field": "PH", "cell": "PH.O.A1.2", "tool": "Variational solution of electrostatic and steady diffusion problems", "maturity": "standard", "roles": {"state_space": "potentials with finite field energy", "form": "field energy pairing", "load": "charges or sources", "trial_space": "a finite basis of trial potentials"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["Wave problems at high frequency are not coercive, and the bound does not apply."]},
+    {"field": "EA", "cell": "EA.O.A4.2", "tool": "Numerical groundwater flow models", "maturity": "standard", "roles": {"state_space": "hydraulic head fields", "form": "pairing weighted by hydraulic conductivity", "load": "recharge and pumping", "trial_space": "elements on a mesh of the aquifer"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "y"}, "breaks": ["Unsaturated flow is nonlinear.", "Conductivity is known at few points, so the error in the data outweighs the numerical error."]},
+    {"field": "MD", "cell": "MD", "tool": "Finite element models of bone and soft tissue", "maturity": "specialist", "roles": {"state_space": "displacement fields of the tissue", "form": "strain energy pairing", "load": "muscle and joint forces", "trial_space": "elements on a mesh from imaging"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "~", "a4": "y"}, "breaks": ["Tissue is nonlinear, anisotropic and time dependent. The linear theory covers small strains only.", "Material properties vary between patients and are rarely measured."]}
+   ]
+  },
+  {
+   "id": "RC-group-representation", "face": "object", "ma_node": "MSC:22Exx", "name": "Decomposition of states under a symmetry group", "status": "draft",
+   "structure": "When a symmetry group acts linearly on the states of a system, the states split into irreducible blocks that the dynamics cannot mix, and the possible blocks are fixed by the group alone.",
+   "roles": {"group": "the symmetry operations", "state_space": "the states they act on", "block": "an irreducible set of states carried into itself by every operation", "label": "the name of the block's type, such as a quantum number"},
+   "assumptions": [
+    {"id": "a1", "text": "The symmetry operations form a group that acts on the state space by linear, unitary maps."},
+    {"id": "a2", "text": "The group is finite or compact."},
+    {"id": "a3", "text": "The dynamics commutes with every symmetry operation."}
+   ],
+   "guarantee": "The state space is a direct sum of irreducible representations (Maschke for finite groups; Peter–Weyl for compact groups). The dynamics acts as a single number on an irreducible block that occurs once (Schur's lemma), so each level is degenerate with the dimension of its block. Matrix elements of a symmetric operator between blocks of different type are zero, which gives selection rules.",
+   "sources": [
+    "Serre, Linear Representations of Finite Groups (1977), chapters 1 and 2 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "Hall, Lie Groups, Lie Algebras, and Representations, 2nd edition (2015), chapters 4 and 12 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "Tinkham, Group Theory and Quantum Mechanics (1964) (UNVERIFIED: cited from memory; chapter and statement not checked against the book)"
+   ],
+   "bindings": [
+    {"field": "PH", "cell": "PH.O.A1.4", "tool": "Angular momentum multiplets and selection rules", "maturity": "standard", "roles": {"group": "rotations", "state_space": "states of an atom or nucleus", "block": "a multiplet of fixed total angular momentum", "label": "the angular momentum quantum number"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~"}, "breaks": ["A perturbation that breaks the symmetry splits the levels. The labels then hold only approximately."]},
+    {"field": "CH", "cell": "CH.O.A2.2", "tool": "Character tables for molecular vibrations and orbitals", "maturity": "standard", "roles": {"group": "the point group of the molecule", "state_space": "vibrations or orbitals", "block": "a symmetry species", "label": "its Mulliken symbol"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~"}, "breaks": ["The point group belongs to an idealised rigid shape. Real molecules vibrate and may distort (Jahn–Teller)."]},
+    {"field": "PH", "cell": "PH.O.A2.3", "tool": "Particle multiplets under isospin and flavour symmetry", "maturity": "standard", "roles": {"group": "isospin or flavour rotations", "state_space": "hadron states", "block": "a multiplet", "label": "isospin, or the dimension of the multiplet"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~"}, "breaks": ["Flavour symmetry is broken by quark masses, so its relations hold only roughly."]},
+    {"field": "EN", "cell": "EN.O.A5.3", "tool": "Symmetry limits on the property tensors of crystals (Neumann's principle)", "maturity": "standard", "roles": {"group": "the point group of the crystal", "state_space": "the components of a property tensor", "block": "a set of components that transform together", "label": "its symmetry species"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~"}, "breaks": ["Defects, strain and texture lower the symmetry of a real sample.", "Symmetry says which components vanish or are equal. It gives no magnitudes."]}
+   ]
+  },
+  {
+   "id": "RC-noether-conservation", "face": "object", "ma_node": "MSC:70Hxx", "name": "Conserved quantities from continuous symmetries", "status": "draft",
+   "structure": "If the action of a system is unchanged by a continuous family of transformations, a quantity built from the generator of that family stays constant along every motion.",
+   "roles": {"action": "the quantity whose stationary value gives the equations of motion", "symmetry": "the continuous family of transformations", "generator": "the infinitesimal transformation", "conserved_quantity": "the quantity that stays constant"},
+   "assumptions": [
+    {"id": "a1", "text": "The equations of motion follow from a variational principle."},
+    {"id": "a2", "text": "The action is unchanged by a one-parameter continuous group of transformations, up to a boundary term."},
+    {"id": "a3", "text": "The motion satisfies the equations of motion."},
+    {"id": "a4", "text": "The Lagrangian is smooth enough for the variation to be taken."}
+   ],
+   "guarantee": "Each such symmetry gives one conserved quantity (Noether's first theorem). Invariance under shifts in time gives energy, under shifts in space gives momentum, and under rotations gives angular momentum.",
+   "sources": [
+    "Arnold, Mathematical Methods of Classical Mechanics, 2nd edition (1989), section 20 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "Olver, Applications of Lie Groups to Differential Equations, 2nd edition (1993), chapter 4 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)"
+   ],
+   "bindings": [
+    {"field": "PH", "cell": "PH.O.A1.4", "tool": "Conservation of energy, momentum and angular momentum", "maturity": "standard", "roles": {"action": "the action of a mechanical system or field", "symmetry": "translations in time and space, and rotations", "generator": "the infinitesimal shift or rotation", "conserved_quantity": "energy, momentum or angular momentum"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["Friction and other forces that do not come from a variational principle are outside the theorem.", "A discrete symmetry gives no conserved quantity in this way."]},
+    {"field": "EN", "cell": "EN", "tool": "Structure-preserving time integration in computational mechanics", "maturity": "specialist", "roles": {"action": "a discrete action summed over time steps", "symmetry": "a symmetry kept by the discrete action", "generator": "its infinitesimal form", "conserved_quantity": "the matching discrete momentum"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "~", "a4": "y"}, "breaks": ["A time-stepping scheme has no continuous time-shift symmetry, so energy is nearly conserved, not exactly.", "Dissipation and contact break the variational structure."]},
+    {"field": "EC", "cell": "EC.O.A4.1", "tool": "Conservation laws in optimal growth models", "maturity": "speculative", "roles": {"action": "the discounted objective of the growth model", "symmetry": "an invariance of the chosen functional forms", "generator": "its infinitesimal form", "conserved_quantity": "a combination such as an income–wealth ratio"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "?", "a4": "~"}, "breaks": ["An economy is not known to follow a variational principle. The invariance belongs to the model's functional forms.", "The result is rarely used in applied work."]}
+   ]
+  },
+  {
+   "id": "RC-lattice-fixed-point", "face": "object", "ma_node": "MSC:06Bxx", "name": "Fixed points of an order-preserving map on a complete lattice", "status": "draft",
+   "structure": "A rule that never reverses order, applied to an ordered collection in which every subset has a least upper bound and a greatest lower bound, has a smallest and a largest fixed point.",
+   "roles": {"ordered_set": "the collection with its order", "map": "the rule applied to its elements", "fixed_point": "an element the rule leaves unchanged", "iteration": "repeated application from the bottom or top element"},
+   "assumptions": [
+    {"id": "a1", "text": "The collection is a complete lattice under its order."},
+    {"id": "a2", "text": "The map preserves order."},
+    {"id": "a3", "text": "For computation: the map preserves least upper bounds of chains, or the lattice has finite height."}
+   ],
+   "guarantee": "The fixed points themselves form a complete lattice, so a least and a greatest fixed point exist (Knaster–Tarski). Under the third condition the least fixed point is the limit of iterating the map from the bottom element (Kleene).",
+   "sources": [
+    "Davey and Priestley, Introduction to Lattices and Order, 2nd edition (2002), chapters 2 and 8 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)"
+   ],
+   "bindings": [
+    {"field": "CS", "cell": "CS.O.A1.1", "tool": "Least-fixed-point semantics of recursion and dataflow analysis", "maturity": "standard", "roles": {"ordered_set": "program properties ordered by information", "map": "the transfer function of the program", "fixed_point": "the meaning of the loop or recursion", "iteration": "the analysis run to stability"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y"}, "breaks": ["A lattice of infinite height needs widening, which gives a sound answer that is not the least one."]},
+    {"field": "EC", "cell": "EC", "tool": "Extremal equilibria of games with strategic complements", "maturity": "specialist", "roles": {"ordered_set": "strategy profiles ordered player by player", "map": "the joint best reply", "fixed_point": "an equilibrium", "iteration": "repeated best replies from the lowest or highest profile"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "~"}, "breaks": ["Where one player's action lowers another's incentive to act, the best reply is not order-preserving.", "It says a least and a greatest equilibrium exist. It does not say which is played."]},
+    {"field": "PL", "cell": "PL", "tool": "Fixed-point constructions of a truth predicate", "maturity": "specialist", "roles": {"ordered_set": "partial assignments of truth values ordered by extension", "map": "one round of evaluating sentences", "fixed_point": "an assignment that evaluation leaves unchanged", "iteration": "evaluation repeated through the ordinals"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~"}, "breaks": ["The least fixed point leaves the liar sentence without a truth value. Whether that resolves the paradox is disputed."]}
+   ]
+  },
+  {
+   "id": "RC-universal-construction", "face": "object", "ma_node": "MSC:18Axx", "name": "Objects defined by a universal property", "status": "draft",
+   "structure": "An object is specified by how every other object of its kind maps to or from it, not by what it is made of. Anything that meets the specification is the same object up to one reversible relabelling.",
+   "roles": {"category": "a kind of thing together with its structure-preserving maps", "diagram": "the given objects and maps the construction starts from", "universal_object": "the object that the specification picks out", "mediating_map": "the unique map that the specification demands"},
+   "assumptions": [
+    {"id": "a1", "text": "The things and maps form a category: maps compose associatively and every object has an identity map."},
+    {"id": "a2", "text": "The specification is stated wholly through maps: for each rival object, exactly one mediating map exists."},
+    {"id": "a3", "text": "An object meeting the specification exists in the category."}
+   ],
+   "guarantee": "Any two objects that meet the same specification are isomorphic, by exactly one isomorphism that respects the specification. A functor with a left adjoint preserves every limit that exists, and a functor with a right adjoint preserves every colimit that exists.",
+   "sources": [
+    "Mac Lane, Categories for the Working Mathematician, 2nd edition (1998), chapters III to V (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "Riehl, Category Theory in Context (2016), chapters 2 to 4 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)"
+   ],
+   "bindings": [
+    {"field": "CS", "cell": "CS.O.A1.3", "tool": "Product types, sum types and free constructions in typed functional languages", "maturity": "specialist", "roles": {"category": "types and programs between them", "diagram": "the component types", "universal_object": "the pair or tagged-union type", "mediating_map": "the program defined by its components or its cases"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "~"}, "breaks": ["Non-termination and side effects mean the laws hold only for a restricted fragment of a real language."]},
+    {"field": "PH", "cell": "PH.O.A2.3", "tool": "Topological quantum field theory as a functor", "maturity": "specialist", "roles": {"category": "spaces and the spacetimes that join them", "diagram": "a spacetime cut into pieces", "universal_object": "the state space assigned to a boundary", "mediating_map": "the linear map assigned to a spacetime"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~"}, "breaks": ["It covers theories with no local dynamics. Realistic field theories are not captured in this form."]},
+    {"field": "LN", "cell": "LN.O.A3.2", "tool": "Categorial and compositional distributional semantics", "maturity": "specialist", "roles": {"category": "grammatical types and their reductions", "diagram": "the words of a phrase with their types", "universal_object": "the meaning space of the phrase type", "mediating_map": "the composition of word meanings along the grammar"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "?"}, "breaks": ["Meaning in use depends on context. Strict compositionality is an idealisation."]}
+   ]
+  },
+  {
+   "id": "RC-linking-number", "face": "object", "ma_node": "MSC:57Kxx", "name": "Linking, twist and writhe of a closed ribbon", "status": "draft",
+   "structure": "For a closed ribbon, the number of times its two edges link is a whole number that cannot change without cutting, and it equals the twist of the ribbon plus the writhe of its axis.",
+   "roles": {"ribbon": "the closed two-stranded band", "link": "the number of times one edge passes through the loop of the other", "twist": "the turning of the band about its own axis", "writhe": "the coiling of the axis in space"},
+   "assumptions": [
+    {"id": "a1", "text": "Both strands are closed curves, or their ends are held fixed."},
+    {"id": "a2", "text": "The strands are not cut and do not pass through one another."},
+    {"id": "a3", "text": "The ribbon is smooth and does not cross itself."}
+   ],
+   "guarantee": "Linking number equals twist plus writhe (Călugăreanu; White; Fuller). The linking number is an integer that no deformation changes. Twist and writhe are not separately fixed, so a change in one is matched by an opposite change in the other.",
+   "sources": [
+    "White, J. H. (1969), Self-linking and the Gauss integral in higher dimensions, American Journal of Mathematics 91, 693 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "Fuller, F. B. (1971), The writhing number of a space curve, PNAS 68, 815 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)",
+    "Bates and Maxwell, DNA Topology, 2nd edition (Oxford, 2005), chapter 2 (UNVERIFIED: cited from memory; chapter and statement not checked against the book)"
+   ],
+   "bindings": [
+    {"field": "BI", "cell": "BI.O.A1.1", "tool": "DNA supercoiling and the action of topoisomerases", "maturity": "standard", "roles": {"ribbon": "closed circular double-stranded DNA", "link": "the linking number of the two strands", "twist": "the helical winding of the strands", "writhe": "supercoiling of the helix axis"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y"}, "breaks": ["Topoisomerases cut and rejoin strands, which is the one step the invariant forbids; they change the linking number by one or two per cycle.", "Linear DNA is constrained only where its ends or loops are anchored."]},
+    {"field": "PH", "cell": "PH.O.A5.3", "tool": "Magnetic helicity of linked and twisted flux tubes", "maturity": "standard", "roles": {"ribbon": "a magnetic flux tube", "link": "linking of field lines", "twist": "twist of field lines about the tube axis", "writhe": "coiling of the tube axis"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "~"}, "breaks": ["Finite resistivity lets field lines reconnect, so helicity is conserved only approximately."]},
+    {"field": "CH", "cell": "CH.O.A2.2", "tool": "Catenanes and molecular knots", "maturity": "specialist", "roles": {"ribbon": "interlocked or knotted molecular rings", "link": "the linking number of two rings", "twist": "twist within a ring", "writhe": "coiling of a ring"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y"}, "breaks": ["Topology fixes which isomer a molecule is. It says little about its yield or properties."]}
+   ]
+  }
+ ]
+}

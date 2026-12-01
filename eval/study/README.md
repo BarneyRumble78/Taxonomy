@@ -21,6 +21,13 @@ A question counts as answered when its own core appears in the report.
 Intervals are Wilson 95%. The `--ask` model was `qwen2.5:14b-instruct`.
 The shortlist of 15 holds the right core for 168 of 204 questions by words, and 189 of 204 by words and meaning.
 
+## After 13 more cores
+The figures above were measured with 102 cores. Thirteen mathematics cores were then added, with no test questions of their own.
+With 115 cores, words and meaning gave 94/204 first and 132/204 in the first three; the fused shortlist held the right core for 187.
+The `--ask` run was not repeated with 115 cores. Stored result files are the 102-core runs.
+Two real questions changed. Topological defects (Q3) now returns `RC-topological-defects` first; its key, fixed earlier, still says no core fits.
+Phantom traffic jams (Q2) now shows `RC-shock-formation` second, behind queueing.
+
 ## What changed
 - `rosetta/asked_as.json`: eight phrases per core that people use when they need it, written by `qwen2.5:14b-instruct`. They are never shown as claims.
 - `rosetta/core_index.json`: one local embedding per core (`BAAI/bge-small-en-v1.5` through fastembed). It embeds the name, structure, roles, conditions, guarantee and asked-as phrases, and leaves out field bindings.
