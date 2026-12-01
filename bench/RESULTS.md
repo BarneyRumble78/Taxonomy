@@ -14,6 +14,8 @@ The cores and the local model both know these famous cases, and the harness auth
 | `connect_cards_only` | 9/50 (18%, 10–31%) | 32/50 (64%, 50–76%) | 0.36 |
 | `connect_cores_only` | 30/50 (60%, 46–72%) | 30/50 (60%, 46–72%) | 0.60 |
 | `local_model` | 22/50 (44%, 31–58%) | 41/50 (82%, 69–90%) | 0.61 |
+| `model_with_connect` | 26/50 (52%, 39–65%) | 44/50 (88%, 76–94%) | 0.68 |
+| `model_with_placebo` | 25/50 (50%, 37–63%) | 44/50 (88%, 76–94%) | 0.67 |
 | `pyramid_embedding` | 5/50 (10%, 4–21%) | 16/50 (32%, 21–46%) | 0.18 |
 | `pyramid_keyword` | 3/50 (6%, 2–16%) | 13/50 (26%, 16–40%) | 0.15 |
 | `fixed_prior` | 30/50 (60%, 46–72%) | 42/50 (84%, 71–92%) | 0.71 |
@@ -26,6 +28,8 @@ The cores and the local model both know these famous cases, and the harness auth
 | `connect_cards_only` | 6/29 (21%, 10–38%) | 7/29 (24%, 12–42%) | 0.22 |
 | `connect_cores_only` | 7/29 (24%, 12–42%) | 12/29 (41%, 26–59%) | 0.31 |
 | `local_model` | 18/29 (62%, 44–77%) | 26/29 (90%, 74–96%) | 0.73 |
+| `model_with_connect` | 16/29 (55%, 38–72%) | 24/29 (83%, 65–92%) | 0.69 |
+| `model_with_placebo` | 16/29 (55%, 38–72%) | 25/29 (86%, 69–95%) | 0.70 |
 
 ## Tool (word-overlap rule; secondary)
 
@@ -35,6 +39,8 @@ The cores and the local model both know these famous cases, and the harness auth
 | `connect_cards_only` | 5/50 (10%, 4–21%) | 11/50 (22%, 13–35%) | 0.14 |
 | `connect_cores_only` | 0/50 (0%, 0–7%) | 2/50 (4%, 1–13%) | 0.01 |
 | `local_model` | 20/50 (40%, 28–54%) | 31/50 (62%, 48–74%) | 0.50 |
+| `model_with_connect` | 21/50 (42%, 29–56%) | 28/50 (56%, 42–69%) | 0.48 |
+| `model_with_placebo` | 19/50 (38%, 26–52%) | 29/50 (58%, 44–71%) | 0.46 |
 
 ## Paired comparisons on top-5 hits
 
@@ -47,6 +53,12 @@ The cores and the local model both know these famous cases, and the harness auth
 | msc | `connect_full` | `connect_cards_only` | 9 | 1 | 6 | 13 | 0.021 |
 | tool | `connect_full` | `connect_cards_only` | 0 | 3 | 8 | 39 | 0.250 |
 | field | `connect_full` | `pyramid_embedding` | 32 | 6 | 10 | 2 | 0.000 |
+| field | `model_with_connect` | `local_model` | 5 | 2 | 39 | 4 | 0.453 |
+| msc | `model_with_connect` | `local_model` | 1 | 3 | 23 | 2 | 0.625 |
+| tool | `model_with_connect` | `local_model` | 2 | 5 | 26 | 17 | 0.453 |
+| field | `model_with_connect` | `model_with_placebo` | 2 | 2 | 42 | 4 | 1.000 |
+| msc | `model_with_connect` | `model_with_placebo` | 1 | 2 | 23 | 3 | 1.000 |
+| tool | `model_with_connect` | `model_with_placebo` | 2 | 3 | 26 | 19 | 1.000 |
 
 ## Run details
 
@@ -56,6 +68,8 @@ The cores and the local model both know these famous cases, and the harness auth
 | `connect_cards_only` | `f80e71f` | 2026-12-01 | 0 |
 | `connect_cores_only` | `f80e71f` | 2026-12-01 | 0 |
 | `local_model` | `f80e71f` | 2026-12-01 | 0 |
+| `model_with_connect` | `f8fb93d` | 2026-12-01 | 0 |
+| `model_with_placebo` | `f8fb93d` | 2026-12-01 | 0 |
 | `pyramid_embedding` | `f80e71f` | 2026-12-01 | 0 |
 | `pyramid_keyword` | `f80e71f` | 2026-12-01 | 0 |
 | `fixed_prior` | `f80e71f` | 2026-12-01 | 0 |
