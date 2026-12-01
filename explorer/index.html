@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxonomy explorer (local)</title>
+<style>
+:root { --ink:#1b1b1b; --muted:#5a5f66; --line:#c9ced6; --band:#1f4e8c; --soft:#eef2f7; --warn:#8a5a00; --warnbg:#fff6df; --bad:#9b1c1c; --good:#1e6b34; }
+* { box-sizing: border-box; }
+body { margin:0; font:15px/1.5 Arial, Helvetica, sans-serif; color:var(--ink); background:#fff; }
+h1,h2,h3 { font-family: Georgia, "Times New Roman", serif; font-weight:normal; margin:.9em 0 .4em; }
+h1 { font-size:1.5rem; } h2 { font-size:1.25rem; } h3 { font-size:1.05rem; }
+header { background:var(--band); color:#fff; padding:10px 16px; display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
+header strong { font:1.25rem Georgia, serif; }
+header span { font-size:.85rem; opacity:.9; }
+nav.tabs { display:flex; gap:2px; background:var(--soft); border-bottom:1px solid var(--line); padding:0 12px; flex-wrap:wrap; }
+nav.tabs a { padding:8px 14px; text-decoration:none; color:var(--ink); border:1px solid transparent; border-bottom:none; margin-top:6px; }
+nav.tabs a.on { background:#fff; border-color:var(--line); font-weight:bold; }
+.wrap { display:grid; grid-template-columns: 210px minmax(0,1fr); gap:0; }
+aside { border-right:1px solid var(--line); padding:10px 8px; background:#fafbfc; min-height:80vh; }
+aside h3 { margin:.2em 6px .5em; font-size:.95rem; }
+aside a { display:block; padding:3px 6px; text-decoration:none; color:var(--band); font-size:.9rem; }
+aside a.on { background:var(--soft); font-weight:bold; }
+main { padding:12px 20px 60px; min-width:0; }
+a { color:var(--band); }
+.note { background:var(--warnbg); border-left:4px solid var(--warn); padding:8px 12px; margin:10px 0; font-size:.9rem; }
+.err { background:#fdecec; border-left:4px solid var(--bad); padding:8px 12px; margin:10px 0; }
+.crumb { color:var(--muted); font-size:.9rem; }
+.tag { display:inline-block; font-size:.75rem; padding:1px 6px; border:1px solid var(--line); border-radius:3px; color:var(--muted); margin-left:6px; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; margin:8px 0 14px; font-size:.9rem; }
+th,td { border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }
+th { background:var(--soft); }
+td.y { color:var(--good); } td.n { color:var(--bad); font-weight:bold; } td.q { color:var(--warn); }
+ul { margin:.3em 0 .8em 1.2em; padding:0; }
+form.row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:8px 0 12px; }
+input[type=text], select { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:3px; }
+input[type=text] { flex:1 1 320px; min-width:0; }
+select { max-width:100%; }
+button { font:inherit; padding:6px 14px; background:var(--band); color:#fff; border:0; border-radius:3px; cursor:pointer; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.box { border:1px solid var(--line); padding:8px 12px; border-radius:3px; min-width:0; }
+.muted { color:var(--muted); }
+@media (max-width:760px) { .wrap { grid-template-columns:1fr; } aside { min-height:0; border-right:0; border-bottom:1px solid var(--line); } aside a { display:inline-block; } .two { grid-template-columns:1fr; } main { padding:12px 16px 60px; } }
+</style>
+</head>
+<body>
+<header><strong>Taxonomy explorer</strong><span>Local, read-only. Cores and cards are drafts; check each condition against a textbook before relying on it.</span></header>
+<nav class="tabs" id="tabs"></nav>
+<div class="wrap">
+ <aside><h3>Fields</h3><div id="fields"></div></aside>
+ <main id="main"><p class="muted">Loading…</p></main>
+</div>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const ENTITY = {bull:"\u2022", ndash:"\u2013", mdash:"\u2014", amp:"&", nbsp:" ", rsquo:"\u2019", lsquo:"\u2018"};
+// Some map names carry HTML entities from their source files. Turn the known ones into characters, then escape everything.
+const esc = (s) => String(s ?? "").replace(/&(bull|ndash|mdash|amp|nbsp|rsquo|lsquo);/g, (_, n) => ENTITY[n]).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CODE = {y:"holds", "~":"roughly", n:"fails", "?":"unknown"};
+const TABS = [["pyramid","Pyramids"],["study","Study"],["cores","Cores"],["translate","Translate"],["relax","Relax"],["collide","Collide"]];
+let CORES = [], FIELDS = [];
+
+async function api(name, params) {
+  const query = new URLSearchParams(params || {}).toString();
+  const reply = await fetch("/api/" + name + (query ? "?" + query : ""));
+  const body = await reply.json();
+  if (!body.ok) throw new Error(body.error);
+  return body.result;
+}
+function go(hash) { location.hash = hash; }
+function link(hash, text) { return `<a href="#${esc(hash)}">${esc(text)}</a>`; }
+function coreLink(id, name) { return link("core/" + id, id) + (name ? " " + esc(name) : ""); }
+function cellLink(id, label) { return link("pyramid/" + id, id) + (label ? " " + esc(label) : ""); }
+function list(items) { return items.length ? "<ul>" + items.map((i) => `<li>${i}</li>`).join("") + "</ul>" : '<p class="muted">None.</p>'; }
+function coreOptions(selected) { return CORES.map((c) => `<option value="${esc(c.core)}"${c.core === selected ? " selected" : ""}>${esc(c.core)} · ${esc(c.name)}</option>`).join(""); }
+function conditions(items) { return list(items.map((a) => `<strong>${esc(a.id)}</strong> ${esc(a.text)}`)); }
+function codeCell(code) { const cls = code === "y" ? "y" : code === "n" ? "n" : "q"; return `<td class="${cls}">${esc(CODE[code] || code)}</td>`; }
+function show(html) { $("main").innerHTML = html; }
+function fail(error) { show(`<div class="err">${esc(error.message || error)}</div>`); }
+
+function renderShell(tab, field) {
+  $("tabs").innerHTML = TABS.map(([key, label]) => `<a href="#${key}" class="${key === tab ? "on" : ""}">${label}</a>`).join("");
+  $("fields").innerHTML = FIELDS.map((f) => `<a href="#pyramid/${f.field}" class="${f.field === field ? "on" : ""}" title="${esc(f.title)}">${f.field}</a>`).join("");
+}
+
+async function viewPyramid(name) {
+  if (!name) { show("<h1>Pyramids</h1><p>Each field is one Minto pyramid. Choose a field.</p>" + "<table><tr><th>Field</th><th>Title</th><th>Key line</th></tr>" + FIELDS.map((f) => `<tr><td>${link("pyramid/" + f.field, f.field)}</td><td>${esc(f.title)}</td><td>${f.key_line.map(esc).join(" · ")}</td></tr>`).join("") + "</table>"); return; }
+  const r = await api("pyramid", {name});
+  if (r.kind === "field") {
+    const faces = {O:"Objects", M:"Methods", W:"Warrants", B:"Bridges"};
+    let html = `<h1>${esc(r.title)}</h1><p class="crumb">Field ${r.field} · canonical pyramid ${esc(r.canonical)}</p><h2>Governing thought</h2><p>${esc(r.governing_thought)}</p><h2>Key line</h2><ol>${r.key_line.map((k) => `<li>${esc(k)}</li>`).join("")}</ol>`;
+    for (const [face, label] of Object.entries(faces)) {
+      const cells = r.cells.filter((c) => c.face === face);
+      if (cells.length) html += `<h2>Face ${face}: ${label}</h2>` + list(cells.map((c) => `${cellLink(c.id, c.label)} <span class="muted">(${c.cells_below} below)</span>`));
+    }
+    if (r.catalogue && !r.catalogue.agrees_with_key_line) html += `<div class="note">The subfield catalogue ${esc(r.catalogue.file)} uses a different key line and is not attached to these cells.</div>`;
+    html += `<h2>Cores bound to ${r.field} with no cell stated (${r.field_level_bindings.length})</h2>` + list(r.field_level_bindings.map((b) => `${coreLink(b.core, b.name)}: ${esc(b.tool)}`));
+    html += `<h2>Open holes: cores with no use recorded in ${r.field} (${r.cores_without_binding.length})</h2><p>${r.cores_without_binding.map((c) => link("core/" + c, c)).join(", ") || "None."}</p>`;
+    show(html); return;
+  }
+  let html = `<h1>${esc(r.id)} ${esc(r.label)}</h1><p class="crumb">Up: ${r.parent ? cellLink(r.parent) + " · " : ""}${link("pyramid/" + r.field, r.field)} · face ${r.face}${r.line ? ` · stated at pyramids/${r.field}.md:${r.line}` : ""}</p>`;
+  if (r.text && r.text !== r.id + " " + r.label) html += `<p>${esc(r.text)}</p>`;
+  if (r.uses && r.uses.length) html += `<p class="muted">Uses: ${r.uses.map(esc).join(", ")}</p>`;
+  html += `<h2>Down (${r.children.length})</h2>` + list(r.children.map((c) => cellLink(c.id, c.label)));
+  html += `<h2>Toolkit cards on this cell (${r.cards.length}; ${r.cards_here_and_below} here and below)</h2>` + list(r.cards.slice(0, 40).map((c) => `${esc(c.id)} ${esc(c.name)}`)) + (r.cards.length > 40 ? `<p class="muted">… and ${r.cards.length - 40} more.</p>` : "");
+  html += `<h2>Cores bound here and below (${r.bindings_here_and_below.length})</h2>` + list(r.bindings_here_and_below.map((b) => `${coreLink(b.core, b.name)}: ${esc(b.tool)} <span class="tag">${esc(b.cell)}</span>`));
+  const seen = new Set(), linked = r.linked_cores_here_and_below.filter((l) => !seen.has(l.core + l.tool) && seen.add(l.core + l.tool));
+  html += `<h2>Cores linked through card tools (${linked.length})</h2>` + list(linked.slice(0, 60).map((l) => `${coreLink(l.core, l.name)}: ${esc(l.tool)}`));
+  html += `<h2>Open holes (${r.open_holes.length})</h2><p class="muted">Cores that a card tool here points to, with no use recorded in ${r.field}.</p>` + list(r.open_holes.map((l) => `${coreLink(l.core, l.name)} via ${esc(l.tool)}`));
+  show(html);
+}
+
+function coreHtml(c, why) {
+  const ids = c.conditions ? c.conditions.map((a) => a.id) : c.assumptions.map((a) => a.id);
+  const conds = c.conditions || c.assumptions, uses = c.uses || c.bindings.map((b) => ({field:b.field, tool:b.tool, maturity:b.maturity, conditions:b.assumptions_met, breaks:b.breaks}));
+  const id = c.core || c.id;
+  let html = `<h2>${esc(c.name)}</h2><p class="crumb">${link("core/" + id, id)} · ${esc(c.face)} core · ${esc(c.status)}${why ? " · " + esc(why) : ""}</p><p>${esc(c.structure)}</p><h3>It holds when</h3>` +
+    list(conds.map((a) => `<strong>${esc(a.id)}</strong> ${esc(a.text)} <a href="#relax/${esc(id)}/${esc(a.id)}" class="tag">drop</a>`)) + `<h3>Then</h3><p>${esc(c.guarantee)}</p>`;
+  if (c.sources && c.sources.length) html += `<h3>Sources named</h3>` + list(c.sources.map(esc));
+  html += `<h3>Where it is used</h3><div class="scroll"><table><tr><th>Field</th><th>Tool</th>${ids.map((i) => `<th>${esc(i)}</th>`).join("")}<th>Where it breaks</th></tr>` +
+    uses.map((u) => `<tr><td>${link("pyramid/" + u.field, u.field)}</td><td>${esc(u.tool)} <span class="muted">(${esc(u.maturity)})</span></td>${ids.map((i) => codeCell(u.conditions[i])).join("")}<td>${u.breaks.map(esc).join(" ")}</td></tr>`).join("") + "</table></div>";
+  return html;
+}
+async function viewCore(id) {
+  if (!id) { show("<h1>Cores</h1><p>Shared structures, procedures and standards. All are drafts.</p><table><tr><th>Core</th><th>Name</th><th>Face</th><th>Fields</th></tr>" + CORES.map((c) => `<tr><td>${link("core/" + c.core, c.core)}</td><td>${esc(c.name)}</td><td>${esc(c.face)}</td><td>${c.fields.join(" ")}</td></tr>`).join("") + "</table>"); return; }
+  const c = await api("core", {core: id});
+  const fields = [...new Set(c.bindings.map((b) => b.field))];
+  let html = coreHtml(c);
+  if (fields.length > 1) html += `<p>${link(`translate/${id}/${fields[0]}/${fields[1]}`, `Translate ${fields[0]} to ${fields[1]}`)} · ${link("collide/" + id, "Collide with another core")}</p>`;
+  show(html);
+}
+
+async function viewStudy(q) {
+  let html = `<h1>Study a question</h1><form class="row" onsubmit="go('study/' + encodeURIComponent(this.q.value)); return false"><input type="text" name="q" value="${esc(q || "")}" placeholder="A question, a method name or a core id" aria-label="Question"><button>Study</button></form>`;
+  if (!q) { show(html + '<p class="muted">Ranking uses shared words and a local embedding model. No language model is called from this page.</p>'); return; }
+  show(html + '<p class="muted">Searching…</p>');
+  try {
+    const r = await api("study", {question: q});
+    html += `<div class="note">${esc(r.note)}</div><p class="muted">Searched ${r.cores_searched} cores and ${r.cards_searched} cards. Chosen by ${esc(r.chosen_by)}.</p>`;
+    html += r.structures.length ? r.structures.map((s) => coreHtml(s, s.why_shown)).join("<hr>") : "<p>No core matched. The cards below are the only leads.</p>";
+    html += "<h2>Toolkit cards that match</h2>" + list(r.cards.map((c) => `<strong>${esc(c.field)}: ${esc(c.name)}</strong> <span class="muted">${esc(c.card)}</span><br>` + c.tools.map((t) => esc(t.name)).join("; ")));
+    show(html);
+  } catch (error) { show(html + `<div class="err">${esc(error.message)}</div>`); }
+}
+
+async function viewTranslate(core, source, target) {
+  const chosen = CORES.find((c) => c.core === core) || CORES[0];
+  const opts = (sel) => chosen.fields.map((f) => `<option${f === sel ? " selected" : ""}>${f}</option>`).join("");
+  let html = `<h1>Translate a core between fields</h1><form class="row" onsubmit="go('translate/' + this.c.value + '/' + this.s.value + '/' + this.t.value); return false"><select name="c" aria-label="Core" onchange="go('translate/' + this.value)">${coreOptions(chosen.core)}</select><select name="s" aria-label="From field">${opts(source)}</select><select name="t" aria-label="To field">${opts(target || chosen.fields[1])}</select><button>Translate</button></form>`;
+  if (!source || !target) { show(html); return; }
+  try {
+    const r = await api("translate", {core: chosen.core, source, target});
+    html += `<p>${esc(r.structure)}</p><div class="scroll"><table><tr><th>Role</th><th>${esc(r.source.field)}: ${esc(r.source.tool)}</th><th>${esc(r.target.field)}: ${esc(r.target.tool)}</th></tr>` + r.roles.map((x) => `<tr><td><strong>${esc(x.role)}</strong><br><span class="muted">${esc(x.meaning)}</span></td><td>${esc(x.source)}</td><td>${esc(x.target)}</td></tr>`).join("") + "</table></div>";
+    html += `<div class="scroll"><table><tr><th>Condition</th><th>${esc(r.source.field)}</th><th>${esc(r.target.field)}</th><th>Verdict</th></tr>` + r.assumptions.map((a) => `<tr><td><strong>${esc(a.id)}</strong> ${esc(a.text)}</td>${codeCell(a.source)}${codeCell(a.target)}<td>${esc(a.verdict)}</td></tr>`).join("") + "</table></div>";
+    html += `<p><strong>Guarantee:</strong> ${esc(r.guarantee)}</p><p><strong>Carries to both fields:</strong> ${r.guarantee_carries ? "yes" : "no"} <span class="tag">${esc(r.status)}</span></p>`;
+    show(html);
+  } catch (error) { show(html + `<div class="err">${esc(error.message)}</div>`); }
+}
+
+async function viewRelax(core, drop) {
+  const id = core || CORES[0].core;
+  const c = await api("core", {core: id});
+  const dropped = (drop || "").split(",").filter(Boolean);
+  let html = `<h1>Relax: drop a condition</h1><form class="row" onsubmit="const d=[...this.querySelectorAll('input:checked')].map(x=>x.value).join(','); go('relax/' + this.c.value + (d ? '/' + d : '')); return false"><select name="c" aria-label="Core" onchange="go('relax/' + this.value)">${coreOptions(id)}</select><button>Relax</button><div style="flex-basis:100%">` +
+    c.assumptions.map((a) => `<label style="display:block"><input type="checkbox" value="${esc(a.id)}"${dropped.includes(a.id) ? " checked" : ""}> <strong>${esc(a.id)}</strong> ${esc(a.text)}</label>`).join("") + "</div></form>";
+  if (!dropped.length) { show(html + '<p class="muted">Tick one or more conditions to drop.</p>'); return; }
+  try {
+    const r = await api("relax", {core: id, drop: dropped.join(",")});
+    html += `<div class="note">${esc(r.note)}</div><div class="two"><div class="box"><h3>${esc(r.name)}</h3><p><strong>Dropped</strong></p>${conditions(r.dropped)}<p><strong>Kept</strong></p>${conditions(r.kept)}<p><strong>No longer licensed</strong></p><p>${esc(r.guarantee_no_longer_licensed)}</p></div><div class="box"><h3>What is recorded to follow</h3>`;
+    if (r.no_relation_recorded) html += '<p>No relation is recorded for this drop.</p>';
+    for (const x of r.recorded) {
+      html += `<p>${esc(x.result)} <span class="tag">${esc(x.status)}</span>${x.exact ? "" : ` <span class="tag">drops ${x.drops.join(",")} only</span>`}</p>`;
+      if (x.target) html += `<p><strong>Then applies:</strong> ${coreLink(x.target.core, x.target.name)}</p>${conditions(x.target.conditions)}<p><strong>Then:</strong> ${esc(x.target.guarantee)}</p>`;
+      else html += `<p class="muted">${esc(x.open_hole)}</p>`;
+      if (x.source) html += `<p class="muted">Source named: ${esc(x.source)}</p>`;
+    }
+    html += "</div></div><h2>Fields where a dropped condition already fails or holds only roughly</h2>" + list(r.fields_where_a_dropped_condition_already_fails.map((u) => `${link("pyramid/" + u.field, u.field)} ${esc(u.tool)}: ${Object.entries(u.dropped_conditions_here).map(([k, v]) => `${k} ${CODE[v]}`).join(", ")}. ${u.breaks.map(esc).join(" ")}`));
+    show(html);
+  } catch (error) { show(html + `<div class="err">${esc(error.message)}</div>`); }
+}
+
+async function viewCollide(a, b) {
+  let html = `<h1>Collide two cores</h1><form class="row" onsubmit="go('collide/' + this.a.value + '/' + this.b.value); return false"><select name="a" aria-label="First core">${coreOptions(a || CORES[0].core)}</select><select name="b" aria-label="Second core">${coreOptions(b || CORES[1].core)}</select><button>Collide</button></form>`;
+  if (!a || !b) { show(html); return; }
+  try {
+    const r = await api("collide", {core_a: a, core_b: b});
+    const side = (s) => `<div class="box"><h3>${coreLink(s.core)} ${esc(s.name)}</h3><p>${esc(s.structure)}</p>${conditions(s.conditions)}<p><strong>Then:</strong> ${esc(s.guarantee)}</p></div>`;
+    html += `<div class="note">${esc(r.note)}</div><div class="two">${side(r.a)}${side(r.b)}</div><h2>Fields where both are used (${r.fields_with_both.length})</h2>`;
+    html += list(r.fields_with_both.map((f) => `<strong>${link("pyramid/" + f.field, f.field)}</strong>${f.same_cell.length ? ` <span class="tag">same cell ${f.same_cell.join(", ")}</span>` : ""}<br>${esc(r.a.core)}: ${f[r.a.core].map((u) => esc(u.tool)).join("; ")}<br>${esc(r.b.core)}: ${f[r.b.core].map((u) => esc(u.tool)).join("; ")}`));
+    html += `<h2>Open questions (${r.open_questions.length})</h2>` + list(r.open_questions.map((q) => `<strong>${link("pyramid/" + q.field, q.field)}</strong> has ${esc(q.has)} (${q.tools.map(esc).join("; ")}). ${esc(q.question)}${q.card_tools_hinting_at_it.length ? ` <span class="muted">Card tools that hint at it: ${q.card_tools_hinting_at_it.map(esc).join("; ")}</span>` : ""}`));
+    show(html);
+  } catch (error) { show(html + `<div class="err">${esc(error.message)}</div>`); }
+}
+
+async function route() {
+  const parts = decodeURIComponent(location.hash.replace(/^#/, "")).split("/");
+  const tab = parts[0] || "pyramid";
+  const field = tab === "pyramid" && parts[1] ? parts[1].slice(0, 2) : "";
+  renderShell(tab === "core" ? "cores" : tab, field);
+  try {
+    if (tab === "pyramid") await viewPyramid(parts[1]);
+    else if (tab === "study") await viewStudy(parts.slice(1).join("/"));
+    else if (tab === "cores") await viewCore("");
+    else if (tab === "core") await viewCore(parts[1]);
+    else if (tab === "translate") await viewTranslate(parts[1], parts[2], parts[3]);
+    else if (tab === "relax") await viewRelax(parts[1], parts[2]);
+    else if (tab === "collide") await viewCollide(parts[1], parts[2]);
+    else show('<div class="err">No such page.</div>');
+  } catch (error) { fail(error); }
+  window.scrollTo(0, 0);
+}
+(async function start() {
+  try { [FIELDS, CORES] = await Promise.all([api("fields"), api("cores")]); } catch (error) { fail(error); return; }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>

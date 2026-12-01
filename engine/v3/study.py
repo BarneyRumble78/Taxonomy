@@ -252,41 +252,39 @@ def listing(root=ROOT):
 
 
 def main(argv=None):
-    args = list(sys.argv[1:] if argv is None else argv)
+    import argparse
+    parser = argparse.ArgumentParser(prog="taxonomy.py study", description="One readable report for a question, a method name or a core id.")
+    parser.add_argument("text", nargs="*", help="the question, in plain words")
+    parser.add_argument("--ask", action="store_true", help="let a local model pick the cores from the shortlist (set TAXONOMY_MODEL)")
+    parser.add_argument("--words-only", action="store_true", help="rank by shared words alone, without the local embedding index")
+    parser.add_argument("--out", metavar="FILE", help="write the report to this file")
+    parser.add_argument("--json", action="store_true", help="print the report as JSON, not Markdown")
+    parser.add_argument("--list", action="store_true", help="list every core and stop")
+    args = parser.parse_args(list(sys.argv[1:] if argv is None else argv))
     try:
-        if "--list" in args:
+        if args.list:
             print(listing())
             return 0
-        as_json = "--json" in args
-        use_meaning = "--words-only" not in args
         llm = name = None
-        if "--ask" in args:
+        if args.ask:
             from llm import LLMError, get_llm
             try:
                 llm = get_llm()
             except LLMError as exc:
                 raise RosettaError(str(exc))
             name = getattr(llm, "model", type(llm).__name__)
-        out_path = None
-        if "--out" in args:
-            position = args.index("--out")
-            if position + 1 >= len(args):
-                raise RosettaError("--out needs a file name")
-            out_path = args[position + 1]
-            del args[position:position + 2]
-        text = " ".join(a for a in args if not a.startswith("--"))
         try:
-            report = study(text, llm=llm, model_name=name, use_meaning=use_meaning)
+            report = study(" ".join(args.text), llm=llm, model_name=name, use_meaning=not args.words_only)
         except RosettaError:
             raise
         except Exception as exc:
             if llm is None:
                 raise
-            raise RosettaError(f"the local model failed ({exc}). Is Ollama running? Run again without --ask for the word-based report.")
-        body = json.dumps(report, indent=1, ensure_ascii=False) if as_json else render(report)
-        if out_path:
-            Path(out_path).write_text(body + "\n", encoding="utf-8")
-            print(f"wrote {out_path}")
+            raise RosettaError(f"the local model failed ({exc}). Is Ollama running? Run again without --ask for the report without it.")
+        body = json.dumps(report, indent=1, ensure_ascii=False) if args.json else render(report)
+        if args.out:
+            Path(args.out).write_text(body + "\n", encoding="utf-8")
+            print(f"wrote {args.out}")
         else:
             print(body)
         return 0
