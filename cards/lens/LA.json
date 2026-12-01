@@ -24,7 +24,13 @@
    "W10",
    "W12"
   ],
-  "breaks": [],
+  "breaks": [
+   "repeal, inconsistency with a higher source",
+   "defences, vitiating factors",
+   "defences, limitation periods",
+   "non-justiciability",
+   "lack of jurisdiction"
+  ],
   "rules_of_thumb": [
    "Canons of construction (expressio unius, ejusdem generis)",
    "\"hard cases make bad law\"",
@@ -46,6 +52,7 @@
    "dated legal history → HI"
   ],
   "open": [
+   "(second level): convergence of precedent traditions (A1.2.3); edges of jus cogens (A1.4.3); scope of anti-avoidance (A2.5.2); causation departures (A3.1.2); self-entrenchment (A4.1.3); substantive legitimate expectation (A4.2.3); proportionality and probability models of proof.",
    "the status of tikanga as a source (LA vs IK, with Māori-led review); jurisprudence between LA and PL."
   ],
   "status": "draft",
@@ -55,13 +62,25 @@
   "id": "LA.O.A1",
   "field": "LA",
   "name": "Sources",
-  "question": "What is law in this system?",
+  "question": "What is law in this system, and on what ranking?",
   "look_for": [
-   "Legislation — statutes and delegated legislation, valid when made by the procedure the system recognises.",
+   "Legislation — statutes and delegated legislation are valid when made by the procedure the system recognises.",
+   "In New Zealand, Parliament is sovereign: a court may not strike down an Act of Parliament for inconsistency with a higher norm. This is testable against the absence of any strike-down power in the Senior Courts Act 2016 and the NZ Bill of R",
+   "Delegated legislation is valid only within the power granted by its parent Act. A court may hold a regulation ultra vires and of no effect. New Zealand regulations are also open to disallowance by the House.",
+   "Statutory meaning is fixed from text read in light of purpose and context (Legislation Act 2019 s 10). A reading that ignores stated purpose is open to challenge on this ground.",
+   "A later statute prevails over an earlier inconsistent one, unless the earlier one is entrenched or the later one shows no intent to repeal. Implied repeal is a defeater for any claim under A1.1.",
    "Case law — precedent binds lower courts in common-law systems (stare decisis); its weight in civil-law systems is lower.",
+   "Only the ratio decidendi binds. Obiter dicta are persuasive only. Whether a given statement is ratio is itself a question a later court may dispute.",
+   "Apex courts in many common-law systems may depart from their own earlier decisions. The House of Lords Practice Statement (1966) is a standard example in the English line.",
+   "In civil-law systems a settled line of decisions (jurisprudence constante) carries weight, but a single decision does not bind as a source. The degree of convergence between the two traditions is CONTESTED.",
    "Custom and tikanga — in New Zealand, the Supreme Court in Ellis v R (2022) held that tikanga Māori forms part of the common law, as a source to be applied with care (UNVERIFIED wording; Māori-led review required). The tikanga itself, as tra",
-   "International law — treaties and custom (ICJ Statute art. 38). Domestic effect depends on the system.",
-   "Validity — what makes a rule law in a system (for example Hart's rule of recognition). The concept analysis is PL; the claim that a rule is valid here is LA."
+   "International law — treaties and custom are the main sources (ICJ Statute art. 38); domestic effect depends on the system.",
+   "Customary international law requires general state practice accepted as law (opinio juris). A claim that lacks evidence of either element is not placeable here.",
+   "New Zealand is broadly dualist. An unincorporated treaty creates no directly enforceable domestic right. Courts still prefer readings of statutes consistent with international obligations.",
+   "A treaty that conflicts with a peremptory norm (jus cogens) is void (Vienna Convention on the Law of Treaties 1969 art. 53). The list of peremptory norms is CONTESTED at its edges.",
+   "Validity — what makes a rule law in a system (for example Hart's rule of recognition). The concept analysis is PL; the claim that a rule is valid here is LA.",
+   "Sources form a ranking. In New Zealand, statute overrides inconsistent common law, and common law fills gaps that statute leaves. A validity claim must state where the rule sits in this ranking.",
+   "Validity is distinct from efficacy. A rule may be valid but widely ignored. Measuring compliance is PO or MS work; LA states only the validity claim."
   ],
   "find_out": [
    "State the rule (M1 Represent)",
@@ -87,13 +106,27 @@
   "id": "LA.O.A2",
   "field": "LA",
   "name": "Obligations",
-  "question": "What is owed, and by whom?",
+  "question": "What is owed, by whom, and on what event?",
   "look_for": [
    "Contract — formation needs offer, acceptance, consideration (in common law) and intention to create legal relations.",
-   "Property — title, possession, land registration (Torrens in NZ and Australia). Title to goods sold passes under the sale contract and the governing law, not under Incoterms.",
-   "Trusts and equity.",
-   "Family and succession.",
-   "Tax duty — the liability to pay, set by statute. Incidence is EC and computation is BU."
+   "Damages for breach are limited by remoteness. Recoverable loss is that which arises naturally or was within the parties' contemplation (Hadley v Baxendale (1854)).",
+   "A contract may be set aside or varied for misrepresentation, mistake or duress. In New Zealand these rules are largely codified in the Contract and Commercial Law Act 2017.",
+   "Privity limits enforcement to the parties, subject to statutory exceptions. New Zealand allows a named third-party beneficiary to enforce a promise under the 2017 Act.",
+   "Property — title, possession and land registration (Torrens in NZ and Australia) state who holds rights in things. Title to goods sold passes under the sale contract and the governing law, not under Incoterms.",
+   "Under a Torrens system, registration confers title that is indefeasible except for stated exceptions, chiefly fraud. In New Zealand this is set by the Land Transfer Act 2017.",
+   "A seller cannot pass better title than they hold (nemo dat), subject to statutory exceptions for buyers in good faith.",
+   "Possession gives a title good against everyone except a person with a better right. Priority between competing interests is decided by stated rules, not by fairness at large.",
+   "Trusts and equity — a trust separates legal title from beneficial interest and imposes fiduciary duties on the trustee.",
+   "An express trust requires certainty of intention, subject matter and objects. A purported trust that lacks one of the three fails.",
+   "A fiduciary must not profit from the position or act in conflict of interest without informed consent. Breach gives equitable remedies, including account of profits.",
+   "In New Zealand the Trusts Act 2019 states mandatory and default trustee duties. A trust deed cannot exclude the mandatory duties.",
+   "Family and succession — status and death create duties between relatives and over estates.",
+   "Under the Property (Relationships) Act 1976, relationship property is presumed to be shared equally on separation, subject to stated exceptions.",
+   "In decisions about a child's care, the child's welfare and best interests are the first and paramount consideration (Care of Children Act 2004).",
+   "Testamentary freedom is limited. Close family may claim against an estate that fails to make adequate provision for them (Family Protection Act 1955).",
+   "Tax duty — the liability to pay, set by statute. Incidence is EC and computation is BU.",
+   "No tax may be levied except by or under an Act of Parliament. A charge without statutory authority is unlawful.",
+   "A general anti-avoidance rule lets the revenue disregard arrangements with a more than merely incidental tax-avoidance purpose (Income Tax Act 2007 s BG 1). Its boundary with lawful tax planning is CONTESTED in each case."
   ],
   "find_out": [
    "State the rule (M1 Represent)",
@@ -118,11 +151,21 @@
   "id": "LA.O.A3",
   "field": "LA",
   "name": "Wrongs and remedies",
-  "question": "What does this subject show about wrongs and remedies?",
+  "question": "What counts as a legal wrong, and what follows from it?",
   "look_for": [
    "Torts — negligence requires a duty of care, breach, causation and damage. New Zealand's accident compensation scheme (ACC) bars most personal-injury suits.",
+   "Breach is measured against the reasonable person in the defendant's position. Expert evidence of common practice is relevant but not conclusive.",
+   "Factual causation is usually tested by the \"but for\" question. Departures for multiple or indeterminate causes are CONTESTED across common-law systems.",
+   "The ACC bar covers compensatory claims for personal injury covered by the Accident Compensation Act 2001. Claims for exemplary damages remain available in New Zealand.",
+   "Pure economic loss is recoverable in negligence only in limited classes. The scope of those classes differs between New Zealand, Australia and England.",
    "Crimes — liability needs the prohibited act and the fault element, unless the offence is strict.",
-   "Remedies — damages, injunctions, specific performance, sentences."
+   "The prosecution bears the burden of proving guilt beyond reasonable doubt. Reverse onus provisions are exceptions that must be justified against NZBORA s 25(c).",
+   "Courts presume that a statutory offence requires fault unless Parliament clearly excludes it. In New Zealand, public welfare offences are usually strict, with a defence of total absence of fault.",
+   "Defences such as self-defence, compulsion and insanity negate or excuse liability. Each has stated elements in the Crimes Act 1961.",
+   "Remedies — damages, injunctions, specific performance and sentences are the legal consequences of a proved wrong.",
+   "Contract damages aim to put the claimant where performance would have put them. Tort damages aim to restore the position before the wrong.",
+   "Specific performance and injunctions are discretionary. Courts grant them chiefly where damages would be inadequate.",
+   "Sentencing follows stated purposes and principles, including consistency and the least restrictive appropriate outcome (Sentencing Act 2002)."
   ],
   "find_out": [
    "State the rule (M1 Represent)",
@@ -147,12 +190,23 @@
   "id": "LA.O.A4",
   "field": "LA",
   "name": "Public power",
-  "question": "What may public power do?",
+  "question": "What may public power do, and what limits it?",
   "look_for": [
    "Constitutional law — New Zealand has no single entrenched constitution; it relies on statutes such as the Constitution Act 1986, conventions and Te Tiriti.",
-   "Administrative law — judicial review for illegality, irrationality and procedural impropriety.",
+   "A few electoral provisions are entrenched. Amending them requires 75 per cent of the House or a majority at a referendum (Electoral Act 1993 s 268).",
+   "Constitutional conventions bind politically but are not enforced by courts. A claim that a convention exists is tested by practice and by the actors' sense of obligation.",
+   "Whether Parliament can bind its successors by self-entrenchment is CONTESTED; the s 268 entrenchment is itself not entrenched.",
+   "Administrative law — judicial review tests public decisions for illegality, irrationality and procedural impropriety.",
+   "Review concerns the lawfulness of the decision process, not its merits. A court that substitutes its own view on the merits exceeds review.",
+   "A decision-maker who fails to give a fair hearing breaches natural justice. NZBORA s 27(1) states this right against public decision-makers.",
+   "A clear promise or settled practice can found a legitimate expectation. Whether such an expectation can bind substantively, not only procedurally, is CONTESTED.",
    "Human rights — NZ Bill of Rights Act 1990: rights may be subject to reasonable limits demonstrably justified in a free and democratic society (s 5).",
-   "Te Tiriti o Waitangi (1840) — its legal force depends on incorporation in statute. The Waitangi Tribunal (est. 1975) makes recommendations, mostly not binding."
+   "Courts must prefer a meaning consistent with the Act where one is available (s 6), but cannot invalidate an inconsistent enactment (s 4).",
+   "The Supreme Court has held that senior courts may declare an enactment inconsistent with the Act (Attorney-General v Taylor (2018)). The declaration does not affect the enactment's validity.",
+   "Justification under s 5 is tested by proportionality. The limit must serve a sufficiently important objective and impair the right no more than reasonably necessary.",
+   "Te Tiriti o Waitangi (1840) — its legal force depends on incorporation in statute. The Waitangi Tribunal (est. 1975) makes recommendations, mostly not binding.",
+   "Where a statute requires a decision-maker to give effect to, or take account of, the principles of the Treaty, failure to do so is reviewable as illegality.",
+   "The Tribunal's recommendations bind the Crown only in stated statutory cases, chiefly the resumption of certain Crown forest and former state enterprise land (UNVERIFIED scope)."
   ],
   "find_out": [
    "State the rule (M1 Represent)",
@@ -178,12 +232,24 @@
   "id": "LA.O.A5",
   "field": "LA",
   "name": "Forums and proof",
-  "question": "What forum decides, and how?",
+  "question": "What forum decides, by what procedure, on what proof?",
   "look_for": [
-   "Jurisdiction and courts — which forum may hear a claim. The NZ Supreme Court replaced Privy Council appeals from 2004.",
-   "Procedure — pleadings, appeal.",
+   "Jurisdiction and courts — jurisdiction states which forum may hear a claim. The NZ Supreme Court replaced Privy Council appeals from 2004.",
+   "New Zealand's general courts form a hierarchy: District Court, High Court, Court of Appeal and Supreme Court. Decisions of a higher court bind those below.",
+   "In cross-border civil claims a court may decline jurisdiction where another forum is clearly more appropriate (forum non conveniens).",
+   "Which system's law governs a cross-border claim is fixed by choice-of-law rules. The forum and the governing law may differ.",
+   "Procedure — pleadings, disclosure, trial and appeal follow the forum's rules.",
+   "Common-law trials are adversarial: parties lead the evidence and the judge decides on it. Civil-law trials give the judge a larger role in gathering evidence.",
+   "A final judgment bars the same parties from relitigating the same cause of action (res judicata). Issue estoppel extends this to issues already decided.",
+   "Appeals to the NZ Supreme Court require leave. Leave turns on matters of general or public importance or a substantial miscarriage of justice.",
    "Evidence and standards of proof — beyond reasonable doubt in criminal cases; balance of probabilities in civil cases.",
-   "Arbitration and alternative dispute resolution — awards are enforceable under the New York Convention (1958) in contracting states."
+   "Relevant evidence is admissible unless excluded (Evidence Act 2006 s 7). The judge must exclude evidence whose unfairly prejudicial effect outweighs its probative value (s 8).",
+   "Hearsay is admissible only where the circumstances give reasonable assurance of reliability and the maker is unavailable or undue expense would follow (s 18).",
+   "Improperly obtained evidence is excluded where exclusion is proportionate to the impropriety, on a balancing test (s 30).",
+   "Arbitration and alternative dispute resolution — awards are enforceable under the New York Convention (1958) in contracting states.",
+   "Grounds to refuse enforcement of a foreign award are limited to those in Convention art. V. A court may not review the award's merits.",
+   "An arbitral tribunal may rule on its own jurisdiction (competence-competence), subject to later court control. New Zealand's Arbitration Act 1996 adopts the UNCITRAL Model Law.",
+   "Mediation produces no binding decision unless the parties settle. A settlement then binds as a contract (uses LA.O.A2.1)."
   ],
   "find_out": [
    "State the rule (M1 Represent)",

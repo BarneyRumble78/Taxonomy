@@ -26,11 +26,17 @@
    "W11",
    "W12"
   ],
-  "breaks": [],
+  "breaks": [
+   "genotype-by-environment interaction",
+   "site specificity, weather years",
+   "under-reporting",
+   "sampling error",
+   "model scope"
+  ],
   "rules_of_thumb": [
    "\"Feed the soil, not the plant\"",
    "right product, right rate, right time, right place",
-   "farmer knowledge as a first guess."
+   "farmer knowledge as a first guess. Each is a prompt for a trial, not a result. \"Right rate\" depends on the response curve at the site (AG.O.A2.1.2), so the rule gives no number."
   ],
   "collisions": [
    "Place by the stage of production.",
@@ -46,7 +52,8 @@
    "food law → LA"
   ],
   "open": [
-   "veterinary medicine in AG vs MD (alternative: MD for all disorders)."
+   "prediction of zoonotic spillover (AG.O.A3.4.3).",
+   "veterinary medicine in AG vs MD (alternative: MD for all disorders), and the overlap with BI.O.A3.5. Also CONTESTED: heterosis mechanism (AG.O.A1.2.1), maximum sustainable yield as a target (AG.O.A2.5.1), the animal share of human antimicrobial resistance (AG.O.A3.2.3), and the home of food security measures (AG.O.A4.1.4)."
   ],
   "status": "draft",
   "source": "pyramids/AG.md"
@@ -55,11 +62,23 @@
   "id": "AG.O.A1",
   "field": "AG",
   "name": "Breeding",
-  "question": "How are they improved?",
+  "question": "How are production organisms improved, and how is their variation kept?",
   "look_for": [
-   "Selection — the breeder's equation R = h²S predicts response to selection, assuming additive inheritance and a stable environment. The genetics is BI.",
-   "Genetic improvement — hybrids, marker-assisted selection, gene editing. Regulation is LA.",
-   "Genetic resources — seed banks, landraces."
+   "Selection. Genetic gain from choosing parents is predicted from heritability, selection intensity and generation interval. The breeder's equation R = h²S predicts response to selection, assuming additive inheritance and a stable environment",
+   "Realised heritability. The ratio R/S from a selection experiment estimates h² for that population and environment. A different value in a new environment shows genotype-by-environment interaction or non-additive effects (uses BI.O.A4.2).",
+   "Annual genetic gain. Gain per year is accuracy times intensity times additive genetic standard deviation, divided by generation interval. Hypotheses: normally distributed breeding values, stable variance, selection on one criterion.",
+   "Selection index. The Smith–Hazel index weights several traits to maximise correlation with total merit. Hypotheses: known genetic and phenotypic covariances, set economic weights, additive effects. Wrong weights lower the gain in total meri",
+   "Breeding value prediction. Best linear unbiased prediction estimates breeding values from records and relationships. Hypotheses: known relationships, known or well-estimated variance components, a linear mixed model that fits. Accuracy is t",
+   "Genetic improvement. A technique that adds variation or speeds selection is judged by the performance of its products in the target environment. Hybrids, marker-assisted selection, gene editing. Regulation is LA.",
+   "Heterosis. F1 hybrids can outperform both parent lines, and the size of the gain depends on the parents and the trait. The advantage falls in later generations as heterozygosity falls. The genetic explanation (dominance, overdominance, epis",
+   "Marker-assisted and genomic selection. Marker-assisted selection tracks a major-effect locus and works while marker and locus stay associated in the breeding population (uses BI.O.A1.3). Genomic selection fits many markers jointly. Its accu",
+   "Gene editing. A targeted edit changes the trait only if it has the expected effect in the genetic background. Off-target changes are checked by sequencing. The mutation is BI; the legal status of edited organisms is LA (uses BI.O.A1.4, LA.O",
+   "Transgenic events. A genetically modified line is evaluated event by event, because insertion site and expression affect performance. Equivalence to the conventional line is shown by trial on stated traits and is not assumed.",
+   "Genetic resources. A collection keeps the variation of its source population only as far as sample size and effective population size allow. Seed banks, landraces.",
+   "Seed storage. Orthodox seeds survive drying and cold storage. Recalcitrant seeds do not and need other storage. Within a tested range, longevity falls as moisture and temperature rise, as in the Ellis–Roberts viability equations. Hypotheses",
+   "Effective population size and inbreeding. Inbreeding per generation is about 1/(2Ne) in an idealised population. Hypotheses: random mating, constant size, no selection. Real Ne is usually below the census count (uses BI.O.A4.1). Wright's co",
+   "Landraces. A landrace may hold alleles absent from modern cultivars. This is tested by genotyping and by trial, with the diversity measure named, such as allelic richness or expected heterozygosity.",
+   "Core collections. A core collection is a subset that represents a larger collection at a stated fraction. Representativeness is tested against the full collection with a named diversity measure on markers or traits."
   ],
   "find_out": [
    "Field trial (M4 Intervene)",
@@ -77,7 +96,9 @@
   ],
   "rules_of_thumb": [],
   "collisions": [],
-  "open": [],
+  "open": [
+   "veterinary medicine in AG vs MD (alternative: MD for all disorders), and the overlap with BI.O.A3.5. Also CONTESTED: heterosis mechanism (AG.O.A1.2.1), maximum sustainable yield as a target (AG.O.A2.5.1), the animal share of human antimicrobial resistance (AG.O.A3.2.3), and the home of food security measures (AG.O.A4.1.4)."
+  ],
   "status": "draft",
   "source": "pyramids/AG.md"
  },
@@ -85,13 +106,33 @@
   "id": "AG.O.A2",
   "field": "AG",
   "name": "Cultivation and husbandry",
-  "question": "What management gives what result?",
+  "question": "What management gives what result, under which stated conditions?",
   "look_for": [
-   "Soils and nutrients — fertiliser response. Liebig's law of the minimum holds as a first approximation, when one nutrient limits growth. The soil's state is EA.",
-   "Water and irrigation.",
-   "Crop management — rotation, tillage, sowing. A yield claim must state season, site and population.",
-   "Animal husbandry — pastoral and housed systems, nutrition, welfare. NZ pastoral dairying is a substrate.",
-   "Aquaculture, fisheries and forestry production."
+   "Soils and nutrients. Yield rises with nutrient supply at a falling rate until another factor limits. Fertiliser response. Liebig's law of the minimum holds as a first approximation, when one nutrient limits growth. The soil's state is EA.",
+   "Law of the minimum. Growth is set by the scarcest essential resource. Hypotheses: one factor limits at a time, factors do not substitute, factors do not interact. Interaction between nutrients is common, so the law is an approximation.",
+   "Response curves. Linear-plateau, quadratic-plateau and Mitscherlich forms fit the same trial data differently. The estimated optimum rate depends on the form chosen. Hypothesis for the Mitscherlich form: gain is proportional to the shortfal",
+   "Soil test calibration. A soil test value guides fertiliser only if calibrated against crop response for that soil group, crop and extraction method, such as Olsen phosphorus. Tissue ratio norms, as in DRIS, need a high-yielding reference po",
+   "Nutrient recovery. Apparent recovery is the extra uptake from fertiliser divided by the dose. It varies with soil, season and timing, and is not a constant. Legumes supply nitrogen through fixation, which falls when soil mineral nitrogen is",
+   "Water and irrigation. Crop water use is estimated from weather and crop stage. Yield loss from a shortfall depends on crop and stage.",
+   "Crop water requirement. Crop evapotranspiration is a weather-based reference value times a crop coefficient (FAO-56). Hypotheses: the weather data represent the field, and the coefficient fits the crop, stage and climate (uses EA.O.A4.2).",
+   "Yield response to water. Relative yield loss is taken as proportional to relative evapotranspiration deficit through a response factor. Hypotheses: the factor fits the crop and growth stage, and water is the only limit.",
+   "Irrigation scheduling. Water is applied when root-zone depletion reaches a chosen share of available water. Hypotheses: known root depth and soil water limits. Deficit irrigation raises water productivity only if stress falls in stages tole",
+   "Salinity and sodicity. Sodium adsorption ratio compares sodium with calcium and magnesium in milliequivalents per litre. High values harm soil structure. Yield falls linearly above a crop-specific salinity threshold in the Maas–Hoffman form",
+   "Crop management. A practice changes yield, and the claim holds only for the stated season, site and population. Rotation, tillage, sowing. A yield claim must state season, site and population.",
+   "Rotation. The rotation effect is yield after a given preceding crop compared with continuous cropping in the same long-term trial. Its sign depends on crop sequence, disease carry-over and nitrogen left by legumes.",
+   "Tillage. Pooled comparisons report a lower average yield under no-till than under conventional tillage. The gap narrows where residues are kept and crops are rotated. The size of the average gap is UNVERIFIED and depends on soil and climate",
+   "Intercropping. The land equivalent ratio sums each crop's mixture yield divided by its sole-crop yield. A value above one means the mixture uses land better. Hypotheses: sole crops at their own best density and management, same site and sea",
+   "Phenology and sowing date. Crop development is modelled by thermal time accumulated above a base temperature. Hypotheses: development is linear between base and upper thresholds, and the thresholds are known for the cultivar (uses EA.O.A4.3",
+   "Animal husbandry. Animal performance is set by feed intake and its use, within a husbandry system and a welfare standard. Pastoral and housed systems, nutrition, welfare. NZ pastoral dairying is a substrate.",
+   "Energy requirement. Requirement for metabolisable energy is summed over maintenance, growth, pregnancy and lactation. Hypotheses: feed energy is measured on representative samples, and the requirement equations fit the animal class. Feed va",
+   "Stocking rate. Over a moderate range and at a given pasture supply, output per animal falls and output per hectare rises as stocking rate rises. The range and the turning point are tested by farmlet trials.",
+   "Rumen digestion and methane. Rumen microbes ferment fibre and release methane. Enteric methane per animal rises with feed intake. Emission per unit of product falls as productivity per animal rises, which is UNVERIFIED across systems. The i",
+   "Welfare measurement. Welfare is assessed by animal-based measures such as body condition score, lameness score and behaviour. Hypotheses: the scale suits the species and breed, and assessors are trained. A framework such as the Five Freedom",
+   "Aquaculture, fisheries and forestry production. Harvest is sustainable only if removal does not exceed production. Stock and stand models state the assumptions that make this checkable.",
+   "Surplus production. Maximum sustainable yield follows from logistic growth. Hypotheses: logistic growth, equilibrium, catch per unit effort proportional to abundance (uses BI.O.A5.1). Maximum sustainable yield as a management target is CONT",
+   "Catch per unit effort. Catch per unit effort is an abundance index only if catchability is constant and effort is standardised. When fish aggregate, the index stays high as the stock falls, which is called hyperstability.",
+   "Forest stand growth. Stand volume follows a sigmoid curve. The age that maximises mean annual increment is where mean annual increment equals current annual increment. Hypotheses: a single stand, a growth curve for the site, and volume as t",
+   "Feed conversion in aquaculture. Feed conversion ratio is feed given divided by live weight gained. It varies with species, temperature, size and feeding rate. Hypothesis: weights are taken over the same period and mortality is accounted for"
   ],
   "find_out": [
    "Field trial (M4 Intervene)",
@@ -108,7 +149,9 @@
   ],
   "rules_of_thumb": [],
   "collisions": [],
-  "open": [],
+  "open": [
+   "veterinary medicine in AG vs MD (alternative: MD for all disorders), and the overlap with BI.O.A3.5. Also CONTESTED: heterosis mechanism (AG.O.A1.2.1), maximum sustainable yield as a target (AG.O.A2.5.1), the animal share of human antimicrobial resistance (AG.O.A3.2.3), and the home of food security measures (AG.O.A4.1.4)."
+  ],
   "status": "draft",
   "source": "pyramids/AG.md"
  },
@@ -116,12 +159,28 @@
   "id": "AG.O.A3",
   "field": "AG",
   "name": "Crop and animal health",
-  "question": "How is their health kept?",
+  "question": "How is the health of crops and animals kept, and what evidence shows that control works?",
   "look_for": [
-   "Plant protection — pests, weeds, pathogens; integrated pest management.",
-   "Veterinary medicine — diagnosis and treatment of animal disorders.",
-   "Biosecurity — border and incursion management (e.g. Mycoplasma bovis in NZ from 2017, UNVERIFIED date).",
-   "Zoonoses — the animal side is AG; human disease is MD (One Health is a bridge)."
+   "Plant protection. Control is justified when pest density passes the level at which control pays. Resistance to a control is a selection response. Pests, weeds, pathogens; integrated pest management.",
+   "Economic injury level. The injury level is control cost divided by crop value times damage per pest times control efficacy. The economic threshold is set below it to leave time to act. Hypotheses: damage is linear in density, and cost, valu",
+   "Resistance management. Resistance to a pesticide or a resistant cultivar evolves under selection (uses BI.O.A4.1). The high-dose and refuge strategy delays it. Hypotheses: resistance is recessive and rare, and survivors mate at random with ",
+   "Biological control. Classical biological control introduces a natural enemy from the pest's region of origin. Success is shown by lower pest density against a comparison site. Host specificity is tested before release (uses BI.O.A5.2).",
+   "Critical period of weed control. The critical period is the stage window in which weeds must be removed to keep yield loss within a set limit. Its length depends on crop, weed density and relative time of emergence.",
+   "Veterinary medicine. A veterinary claim states the species, the test or intervention, and its measured accuracy or effect. Diagnosis and treatment of animal disorders. CONTESTED: BI.O.A3.5 also claims animal disorder, diagnosis and treatmen",
+   "Test accuracy in animals. Sensitivity and specificity are measured against a reference standard, and predictive values change with prevalence (uses MD.O.A3.2). The Rogan–Gladen estimator corrects apparent prevalence. Hypothesis: sensitivity",
+   "Withholding periods. A withholding period is set so that residues in milk or meat fall below a limit after the last dose. It comes from depletion studies on the species and product. The safety limit is MD (uses MD.O.A4.4.1).",
+   "Antimicrobial use and resistance. Antimicrobial use in an animal group raises the frequency of resistance in its bacteria (uses MD.O.A2.1.1). The share of human resistance traced to animal use differs by organism and is CONTESTED.",
+   "Trials in veterinary practice. The herd, not the animal, is the unit of randomisation when infection spreads between animals. Hypotheses of the randomised trial: random assignment, no spillover between units, adequate sample size.",
+   "Biosecurity. Biosecurity lowers the chance and cost of an organism entering, establishing or spreading. Its measures are judged by detection and eradication outcomes. Border and incursion management (e.g. Mycoplasma bovis in NZ from 2017, U",
+   "Inspection and sampling. A clean sample of n units from a large lot gives only an upper bound of about 3/n on the infested fraction, at 95 per cent confidence (uses MA.O.A5). Hypotheses: random, independent sampling and a perfect test.",
+   "Surveillance sensitivity. For n units sampled at random, the chance of detecting disease at design prevalence p is 1 − (1 − Se·p)^n, with test sensitivity Se (uses MA.O.A5). A claim of freedom depends on the assumed design prevalence.",
+   "Eradication feasibility. Eradication needs the effective reproduction number held below one (uses MD.O.A5.2). Spread between farms follows movement networks, and heterogeneous contact can invalidate a homogeneous-mixing threshold (uses MD.O",
+   "Establishment of introduced pests. The chance of establishment rises with propagule pressure, the number of individuals and of release events. The harm to native ecosystems is EV (uses EV.O.A1.4). The harm to production is here.",
+   "Zoonoses. A zoonosis is an infection shared by animals and people, and AG owns the animal-host side of its maintenance and control. The animal side is AG; human disease is MD (One Health is a bridge).",
+   "Reservoirs. A reservoir is a population that maintains the pathogen without outside input. It is identified by infection data from the host and evidence that the host supplies transmission. Brushtail possums and bovine tuberculosis in NZ ar",
+   "Control at source. Vaccinating or culling animals lowers human cases only if the animal route dominates. This is tested by human incidence before and after control, against a comparison (uses MD.O.A5.1).",
+   "Spillover. Predicting which animal pathogens will spill over to people is an OPEN programme. Contact rate, prevalence and infection per contact are measured, but host traits predict emergence poorly (UNVERIFIED strength).",
+   "Foodborne zoonoses. On-farm control and processing control contribute separately to human foodborne cases. Source attribution apportions cases using stated model assumptions (uses MD.O.A5.1)."
   ],
   "find_out": [
    "Field trial (M4 Intervene)",
@@ -139,7 +198,10 @@
   ],
   "rules_of_thumb": [],
   "collisions": [],
-  "open": [],
+  "open": [
+   "prediction of zoonotic spillover (AG.O.A3.4.3).",
+   "veterinary medicine in AG vs MD (alternative: MD for all disorders), and the overlap with BI.O.A3.5. Also CONTESTED: heterosis mechanism (AG.O.A1.2.1), maximum sustainable yield as a target (AG.O.A2.5.1), the animal share of human antimicrobial resistance (AG.O.A3.2.3), and the home of food security measures (AG.O.A4.1.4)."
+  ],
   "status": "draft",
   "source": "pyramids/AG.md"
  },
@@ -147,12 +209,28 @@
   "id": "AG.O.A4",
   "field": "AG",
   "name": "Food",
-  "question": "What makes food safe, nutritious and stable?",
+  "question": "What makes food safe, nutritious and stable, and how is that stated so it can be checked?",
   "look_for": [
-   "Composition and nutrition — the molecule is CH; human nutritional need is MD.",
-   "Processing and preservation — fermentation, pasteurisation, drying.",
-   "Food safety — HACCP as a control system (W11); pathogen limits.",
-   "Food standards — Codex Alimentarius; FSANZ for Australia and NZ (W12; legal force LA)."
+   "Composition and nutrition. The composition of a food is a measured amount of components by a stated method. It varies with variety, season and processing. The molecule is CH; human nutritional need is MD.",
+   "Proximate analysis. Moisture, ash, protein, fat and carbohydrate by difference are reported by stated methods. Protein is Kjeldahl nitrogen times a conversion factor, commonly 6.25, which assumes a typical nitrogen share (uses CH.O.A5.3). O",
+   "Natural variation. A composition table gives a mean with variation. One sample does not equal the table value. A label claim must state its basis, such as per 100 g as sold or as eaten.",
+   "Retention in processing. Nutrient loss on cooking and storage is described by measured retention factors for a stated food, temperature and time. Hypothesis for a first-order model: loss rate is proportional to the amount present (uses CH.O",
+   "Food security measures. The Food Insecurity Experience Scale uses Rasch scaling, with one underlying dimension, equal item discrimination and independent responses. CONTESTED: alternative homes are EC and MD.O.A5.",
+   "Processing and preservation. Preservation keeps food safe and stable by lowering water activity, temperature or pH, or by killing or inhibiting microbes. Each effect is quantified. Fermentation, pasteurisation, drying.",
+   "Thermal death time. The D value is the time at a temperature for one tenfold reduction. The z value is the temperature change that changes D tenfold. Hypotheses: first-order death, known values for the target in that food, heat reaching the",
+   "Water activity. Growth is not possible below a limiting water activity that differs by organism. Drying and salting act by lowering it. The moisture sorption isotherm links water content to water activity and shows hysteresis.",
+   "Pasteurisation. Pasteurisation is a stated time and temperature that gives a set reduction of target pathogens without sterilising. Milk pasteurisation is verified with the alkaline phosphatase test. Hypothesis: target organism and D and z ",
+   "Fermentation yield and growth. Ethanol yield from glucose cannot exceed 0.511 g per g by stoichiometry (uses CH.O.A1.2). Real yields are lower. Monod kinetics assume one limiting substrate and balanced growth (uses BI.O.A2.3).",
+   "Food safety. A food is safe in a stated sense when hazards are controlled to the level a standard allows. This is shown by verified controls, not by end-product testing alone. HACCP as a control system (W11); pathogen limits.",
+   "HACCP principles. HACCP has seven principles: hazard analysis, critical control points, critical limits, monitoring, corrective action, verification and record keeping. Hypotheses: hazards are identified correctly, prerequisite programmes o",
+   "End-product testing. The chance of detecting a contaminated lot is one minus (1 − p)^n for n random samples at contamination proportion p (uses MA.O.A5). Hypothesis: random spread of the contaminant. Clustering makes a sampling plan oversta",
+   "Predictive microbiology. Primary models give growth over time. Secondary models give growth rate against temperature, pH and water activity. Hypotheses: conditions lie within the fitted range, and the strain behaves like the fitted strains.",
+   "Chemical hazards. Mycotoxins in grain are concentrated in few kernels, so sampling error dominates the measured concentration. Residues, allergens and mycotoxins are controlled by limits and by sampling plans with stated uncertainty.",
+   "Food standards. A food standard is a stipulated specification (W12). Its content is set by a standard-setting body, and its legal force is a legal claim. Codex Alimentarius; FSANZ for Australia and NZ (W12; legal force LA).",
+   "Codex Alimentarius. Codex texts are international standards, guidelines and codes of practice. They bind a state only when adopted. The WTO Agreement on the Application of Sanitary and Phytosanitary Measures refers to them (uses LA.O.A1.4).",
+   "Australia New Zealand Food Standards Code. FSANZ develops the Code. The Code has legal effect through legislation in each jurisdiction (uses LA.O.A1.1). The content of a limit is AG, and its enforcement is LA.",
+   "Maximum residue limits. A limit rests on supervised residue trials under good practice, then a check that estimated intake stays below a health-based reference value (uses MD). Compliance is tested by sampling and analysis with stated measu",
+   "Labelling and certification. Organic certification verifies a production process against a written standard and does not guarantee a residue-free product. Origin and nutrient claims are definitions (W12) checked by inspection."
   ],
   "find_out": [
    "Field trial (M4 Intervene)",
@@ -171,7 +249,9 @@
   ],
   "rules_of_thumb": [],
   "collisions": [],
-  "open": [],
+  "open": [
+   "veterinary medicine in AG vs MD (alternative: MD for all disorders), and the overlap with BI.O.A3.5. Also CONTESTED: heterosis mechanism (AG.O.A1.2.1), maximum sustainable yield as a target (AG.O.A2.5.1), the animal share of human antimicrobial resistance (AG.O.A3.2.3), and the home of food security measures (AG.O.A4.1.4)."
+  ],
   "status": "draft",
   "source": "pyramids/AG.md"
  },
@@ -179,11 +259,22 @@
   "id": "AG.O.A5",
   "field": "AG",
   "name": "Farming systems",
-  "question": "What does this subject show about farming systems?",
+  "question": "What does this subject show about farming systems, and what would settle it?",
   "look_for": [
-   "System productivity — total factor productivity of farms (measurement here; economics EC).",
-   "Farm management — decisions under weather and price risk.",
-   "Environmental effect of farming — nitrate leaching, methane. The impact claim is EV; AG owns the practice that changes it."
+   "System productivity. Farm productivity is a ratio of aggregate output to aggregate input. Measured change depends on the index and the inputs counted. Total factor productivity of farms (measurement here; economics EC).",
+   "Partial and total productivity. Yield per hectare and output per worker rise when other inputs substitute, so partial measures do not show efficiency. A total factor index weights inputs by cost share. Cost shares stand for output elasticit",
+   "Yield gap. The yield gap is potential yield from a validated crop model minus actual yield. Hypotheses: the model is validated for the site and cultivar, and the weather record represents the period. Part of the gap is not economically clos",
+   "Livestock system efficiency. Output per unit of feed or per hectare ranks systems differently when the system boundary changes, such as with or without imported feed. A comparison must state the boundary and the feed accounted for.",
+   "Farm management. A farm decision is evaluated by what changes in returns and costs, with risk stated. Decisions under weather and price risk.",
+   "Gross margin and partial budget. Gross margin is enterprise output minus variable costs. A partial budget counts only the costs and returns that change. Hypotheses: variable costs are allocable, fixed costs are unchanged, everything else st",
+   "Investment appraisal. Net present value discounts forecast cash flows. Hypotheses: the cash flows are forecast with stated error, and the discount rate reflects the risk. A positive value is a forecast, not a result.",
+   "Income risk. Diversification lowers income variance only if enterprise returns are not perfectly positively correlated (uses MA.O.A5). Insurance and forward contracts transfer risk and carry a cost. The claim is tested on farm records.",
+   "Whole-farm models. A whole-farm linear programme assumes linear constraints, known coefficients and one objective (uses MA). Its optimum is optimal for the model. It is a decision aid and is not evidence about the farm.",
+   "Environmental effect of farming. AG owns the practice and the farm-level load it produces, and EV owns the effect on the receiving environment. Nitrate leaching, methane. The impact claim is EV; AG owns the practice that changes it.",
+   "Nitrogen balance. Farm-gate nitrogen surplus is inputs minus nitrogen in products. It indicates loss potential and does not give the loss path. Hypotheses: the boundary is defined and all significant flows are counted. Urine patches in graz",
+   "Methane intensity and total. Emission per unit of product can fall while total emission rises if output rises. Both figures must be stated. Inventories use emission factors per animal class (uses EV.O.A1.1).",
+   "Mitigation effect. A mitigation practice, such as a nitrification inhibitor or riparian planting, has an effect size that depends on site. A plot-scale result need not hold at farm or catchment scale. Transfer is tested by trial at the larg",
+   "Soil carbon change. Practice changes soil organic carbon slowly compared with sampling error. Detection needs paired sampling on an equivalent soil mass basis, many samples and several years (uses EA.O.A4.5)."
   ],
   "find_out": [
    "Field trial (M4 Intervene)",

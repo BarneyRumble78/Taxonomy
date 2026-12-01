@@ -92,6 +92,8 @@ def build(code):
         })
     cards[0]["look_for"] = [f"{c['id']} {c['name']}" for c in cards[1:]]
     cards[0]["settles"] = sorted({w for c in cards[1:] for w in c["settles"]}, key=lambda x: int(x[1:]))
+    # The field card inherits its cells' defeaters, in cell order, each once.
+    cards[0]["breaks"] = list(dict.fromkeys(b for c in cards[1:] for b in c["breaks"]))
     for c in cards[1:]:
         # Questions written for filing ("which claims ... own", "placed once") are rewritten for applying.
         if re.search(r"\b(own|owns|placed|place|placement|home|classif)", c["question"], re.I):

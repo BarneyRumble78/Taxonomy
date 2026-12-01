@@ -25,7 +25,13 @@
    "W5",
    "W12"
   ],
-  "breaks": [],
+  "breaks": [
+   "low reliability; shifting thresholds",
+   "confounding, reverse causation",
+   "spectrum bias, verification bias",
+   "surrogate endpoints, publication bias, short follow-up",
+   "ecological fallacy, surveillance artefact"
+  ],
   "rules_of_thumb": [
    "Common things are common",
    "Occam's razor in diagnosis, with Hickam's dictum against it",
@@ -51,8 +57,8 @@
    "normal cognition → MS"
   ],
   "open": [
-   "mechanisms of many chronic diseases (e.g. Alzheimer's disease); the transportability of polygenic scores across ancestries.",
-   "the concept of mental disorder (MD vs PL vs MS); categorical vs dimensional classification; traditional medicine in ICD-11 chapter 26 and ANZSRC 4208."
+   "mechanisms of many chronic diseases (e.g. Alzheimer's disease); the transportability of polygenic scores across ancestries (A2.2.2); biomarker definition of psychiatric categories (A1.3.2).",
+   "the concept of mental disorder (MD vs PL vs MS); categorical vs dimensional classification; comorbidity as shared dimensions (A1.3.3); the amyloid hypothesis (A2.3.2); traditional medicine in ICD-11 chapter 26 and ANZSRC 4208."
   ],
   "status": "draft",
   "source": "pyramids/MD.md"
@@ -61,16 +67,24 @@
   "id": "MD.O.A1",
   "field": "MD",
   "name": "Disorders",
-  "question": "What is a disorder, and which ones are there?",
+  "question": "What does this subject show about disorders, and what would settle it?",
   "look_for": [
-   "Disease entities. A disorder is a departure from BI function that harms the person. The concept itself is debated in PL; MD uses a working definition.",
-   "Immune disorders: autoimmunity, immunodeficiency, allergy. Normal immune function is BI.",
+   "Disease entities. A disorder is a departure from normal function that harms the person. Normal function is owned by BI (uses BI.O.A3.1). The concept itself is debated in PL; MD uses a working definition.",
+   "Immune disorders: autoimmunity, immunodeficiency, allergy. Normal immune function is BI (uses BI.O.A3.3).",
    "Neoplasms: the clinical entity is here; the cell biology is BI.",
-   "Classification. ICD-11 (in effect from 1 January 2022) and DSM-5-TR (2022). Classification rules are W12.",
+   "A disease entity is individuated by at least one of aetiology, mechanism or clinical picture. A specialist can test which of the three a given name rests on.",
+   "Harm is part of the working definition. A biological variant without harm, such as a benign anatomical variant, is not a disorder here.",
+   "Classification. Disorders are named by published systems, ICD-11 (in effect from 1 January 2022) and DSM-5-TR (2022). Classification rules are W12.",
    "Diagnostic thresholds, such as HbA1c for diabetes, are conventions set by expert bodies.",
-   "Mental disorder. The diagnosis is MD; normal cognition is MS; the concept of mental disorder is PL (CONTESTED).",
+   "A change in a threshold changes measured prevalence without any change in the population. Prevalence trends across a threshold change are therefore not comparable without adjustment.",
+   "Inter-rater reliability, usually reported as Cohen's kappa, is a property of a diagnostic category in a stated setting. It is measured in field trials, not assumed from the text of the criteria.",
+   "Mental disorder. The diagnosis is MD; normal cognition is MS (uses MS.O.A1); the concept of mental disorder is PL (CONTESTED).",
    "Categorical against dimensional models (RDoC, HiTOP) as competing classification programmes.",
-   "Syndromes and multimorbidity. Co-occurring conditions; frailty."
+   "Most DSM categories are defined by symptom criteria, not by a known biological marker. A claim that a biomarker defines a psychiatric category is OPEN for most categories.",
+   "Comorbidity between psychiatric categories is common. Under the dimensional programme it is read as shared underlying dimensions (CONTESTED).",
+   "Syndromes and multimorbidity. Co-occurring conditions and frailty are handled as clinical objects in their own right.",
+   "A syndrome is a recurring cluster of signs and symptoms whose single cause is unknown or not required. When a cause is found, the syndrome may be renamed as a disease entity (A1.1).",
+   "Multimorbidity, two or more chronic conditions in one person, rises with age. Trials often exclude such patients, so single-disease evidence transfers to them with stated uncertainty."
   ],
   "find_out": [
    "Classify (M1 Represent)",
@@ -96,13 +110,23 @@
   "id": "MD.O.A2",
   "field": "MD",
   "name": "Causes and mechanisms",
-  "question": "Why does the disorder occur?",
+  "question": "What does this subject show about causes and mechanisms, and what would settle it?",
   "look_for": [
-   "Pathogens. Germ theory. Koch's postulates are a historical heuristic, not a test for all pathogens (asymptomatic carriers and unculturable agents fail them).",
-   "Antimicrobial resistance: selection under drug exposure (the evolutionary mechanism is BI).",
-   "Genetic causes. Monogenic disorders with Mendelian inheritance; polygenic risk scores, whose predictive power varies by ancestry.",
-   "Pathophysiology. The mechanism of a disordered process (e.g. atherosclerosis, insulin resistance).",
-   "Environmental and social determinants. Exposures (tobacco, air pollution); deprivation. The social structure is MS; the exposure source is EV."
+   "Pathogens. Germ theory holds that specific microorganisms cause specific infectious diseases. Koch's postulates are a historical heuristic, not a test for all pathogens (asymptomatic carriers and unculturable agents fail them).",
+   "Antimicrobial resistance: selection under drug exposure (the evolutionary mechanism is BI, uses BI.O.A4.1).",
+   "Molecular criteria, based on finding pathogen nucleic acid in diseased tissue, extend causal attribution to unculturable agents. Detection of nucleic acid alone does not show a viable or causal agent.",
+   "Host factors change the outcome of exposure to the same agent. The pathogen is necessary for an infectious disease but often not sufficient.",
+   "Genetic causes. Monogenic disorders follow Mendelian inheritance; polygenic risk scores sum many small effects, and their predictive power varies by ancestry.",
+   "Penetrance, the fraction of carriers who develop the disorder, is often below one. Recurrence risks from pedigrees state the penetrance assumed.",
+   "A polygenic score built in one ancestry group usually predicts less well in others. Transportability across ancestries is OPEN.",
+   "Mendelian randomisation uses genetic variants as instruments for an exposure. Hypotheses: the variant affects the exposure, has no path to the outcome except through it, and shares no confounder with the outcome.",
+   "Pathophysiology. Medicine owns the mechanism of a disordered process, such as atherosclerosis or insulin resistance. The normal process it departs from is BI.",
+   "A mechanism shown in cells or animals is a hypothesis about patients until shown in human data. Failure to transfer is a known defeater.",
+   "Many chronic disorders arise from several interacting mechanisms. A single-mechanism account of Alzheimer's disease, such as the amyloid hypothesis, is CONTESTED.",
+   "Environmental and social determinants. Exposures such as tobacco and air pollution, and deprivation, change disease risk. The social structure is MS (uses MS.O.A5); the exposure source is EV.",
+   "The link between smoking and lung cancer is a model case of causal inference from observational data. It rests on consistency, strength, dose–response and temporality across many studies.",
+   "Socioeconomic gradients in health hold across many conditions. The size of the gradient is stated for a named population and measure of deprivation.",
+   "Exposure–response functions for air pollutants are estimated in named cohorts. Extrapolation below the lowest observed level is a stated assumption."
   ],
   "find_out": [
    "Classify (M1 Represent)",
@@ -128,13 +152,22 @@
   "id": "MD.O.A3",
   "field": "MD",
   "name": "Diagnosis and prognosis",
-  "question": "How is the disorder recognised, and how will it go?",
+  "question": "What does this subject show about diagnosis and prognosis, and what would settle it?",
   "look_for": [
-   "Signs, symptoms and tests. Clinical examination, imaging, laboratory tests.",
-   "Test accuracy. Sensitivity and specificity. Predictive values depend on prevalence (Bayes' theorem, owned by MA.O.A5).",
+   "Signs, symptoms and tests. Clinical examination, imaging and laboratory tests are the sources of diagnostic information.",
+   "History taking supplies much of the information used in many primary-care diagnoses. The proportion varies by setting and is stated per study (UNVERIFIED as a general figure).",
+   "Laboratory reference intervals are usually the central 95 per cent of a healthy reference population. By construction about one healthy person in twenty falls outside a single interval.",
+   "Test accuracy. Sensitivity and specificity describe a test against a reference standard. Predictive values depend on prevalence (Bayes' theorem, owned by MA.O.A5).",
    "Likelihood ratios combine with pre-test odds to give post-test odds, assuming test independence.",
-   "Prognosis. Survival, course, prognostic models. A model's calibration and discrimination are stated in a named population.",
-   "Screening tests. Testing people without symptoms. The programme decision is A5.3."
+   "A receiver operating characteristic curve shows sensitivity against one minus specificity across cut-offs. Choosing a cut-off is a decision about the cost of each error, not a property of the test.",
+   "Spectrum bias arises when accuracy is measured in very sick cases and healthy controls. Such studies overstate accuracy in practice populations.",
+   "Prognosis. Survival, course and prognostic models are stated for a named population. A model's calibration and discrimination are stated in that population.",
+   "The Kaplan–Meier estimator gives survival over time. Hypothesis: censoring is unrelated to outcome.",
+   "A model with good discrimination can be poorly calibrated in a new setting. External validation and recalibration are needed before local use.",
+   "Cancer staging, such as TNM, is a prognostic classification. Its rules are W12; its prognostic value is an empirical claim here.",
+   "Screening tests. Testing people without symptoms is a diagnostic act. The programme decision is A5.3.",
+   "At low prevalence, even a highly specific test yields many false positives relative to true positives. This follows from Bayes' theorem (uses MA.O.A5).",
+   "Overdiagnosis is the detection of disease that would never have caused harm. It is estimated from excess incidence in screened groups, under stated assumptions about lead time."
   ],
   "find_out": [
    "Classify (M1 Represent)",
@@ -159,17 +192,27 @@
   "id": "MD.O.A4",
   "field": "MD",
   "name": "Treatment and drugs",
-  "question": "What changes the course of a disorder?",
+  "question": "What does this subject show about treatment and drugs, and what would settle it?",
   "look_for": [
-   "Pharmacology. Pharmacokinetics: absorption, distribution, metabolism and excretion. Pharmacodynamics: dose–response. The molecule is CH.",
+   "Pharmacology. Pharmacokinetics covers absorption, distribution, metabolism and excretion. Pharmacodynamics covers dose–response. The molecule is CH (uses CH.O.A3).",
    "First-order elimination: half-life t½ = ln 2 / k, for linear kinetics.",
    "Therapeutic index as the ratio of toxic to effective dose.",
    "Pharmacogenomics: genotype-dependent drug response.",
-   "Surgery and procedures.",
-   "Psychological and rehabilitative therapy. Cognitive behavioural therapy; physiotherapy. The mental mechanism is MS.",
-   "Drug safety. Adverse effects; pharmacovigilance after approval.",
+   "The Hill dose–response model fits effect as a saturating function of concentration. Hypotheses: reversible binding at equilibrium and one receptor population.",
+   "Surgery and procedures. Operations and procedures change anatomy or physiology by physical means. Their effects are claims of the same kind as drug effects.",
+   "Surgical outcomes depend on operator and centre volume for many procedures. The volume–outcome relation is stated per procedure.",
+   "Sham-controlled trials are possible for some procedures. Where they exist, they can show smaller effects than unblinded comparisons.",
+   "Psychological and rehabilitative therapy. Cognitive behavioural therapy and physiotherapy are treatments tested like others. The mental mechanism is MS.",
+   "Blinding of patients is rarely possible in psychological therapy. Expectancy effects are a stated defeater for effect sizes.",
+   "Rehabilitation outcomes are measured as function and participation, not only as disease markers. The measure is named with the claim.",
+   "Drug safety. Adverse effects are identified before and after approval. Pharmacovigilance continues after approval.",
    "Residues of veterinary drugs in human food: the safety limit is MD; the animal treatment is AG.",
-   "Drug development and regulation. Trial phases I–IV; approval by bodies such as Medsafe (NZ), the FDA and EMA. The legal authority is LA."
+   "Rare adverse effects are often undetectable in pre-approval trials. By the rule of three, zero events in n patients gives an approximate 95 per cent upper bound of 3/n (uses MA.O.A5).",
+   "Spontaneous reporting systems detect signals, not rates. A signal needs a comparative study before a causal claim.",
+   "Drug development and regulation. Trials run in phases I–IV; approval comes from bodies such as Medsafe (NZ), the FDA and EMA. The legal authority is LA.",
+   "Phase I establishes safety and dose, phase II early efficacy, phase III confirmatory efficacy, and phase IV post-approval effects.",
+   "Effects on a surrogate endpoint do not guarantee effects on patient outcomes. Antiarrhythmic drugs that suppressed arrhythmia yet raised mortality are a known case (CAST).",
+   "The randomised controlled trial estimates the average effect of a treatment. Hypotheses: random concealed allocation, adequate power and intention-to-treat analysis."
   ],
   "find_out": [
    "Classify (M1 Represent)",
@@ -194,13 +237,26 @@
   "id": "MD.O.A5",
   "field": "MD",
   "name": "Populations and prevention",
-  "question": "What is claimed?",
+  "question": "What does this subject show about populations and prevention, and what would settle it?",
   "look_for": [
-   "Epidemiology. Incidence, prevalence, relative and absolute risk.",
+   "Epidemiology. Disease frequency is measured as incidence and prevalence; association as relative and absolute risk.",
+   "Prevalence approximates incidence times mean duration in a steady state with low prevalence. The approximation fails when either assumption fails.",
+   "Relative risk alone does not convey benefit. The same relative risk reduction gives a smaller absolute reduction at lower baseline risk.",
+   "Direct age standardisation compares rates across populations of different age structure. Hypothesis: a chosen standard population and stable age-specific rates.",
    "Transmission. R0 holds for a fully susceptible population under a stated contact model. The herd-immunity threshold 1 − 1/R0 assumes homogeneous mixing.",
-   "Prevention and screening programmes. Vaccines; screening. Lead-time and length bias are stated defeaters for screening benefit.",
-   "Health systems. Delivery, access and quality. Price and finance are EC; law is LA; policy is PO.",
-   "Global and Māori health. Health inequities by population. Under the two-mode rule, the tradition-internal side of rongoā and hauora is IK. Its clinical efficacy for a named condition is MD under W3."
+   "The SIR compartmental model describes susceptible, infected and recovered fractions. Hypotheses: homogeneous mixing, fixed rates and lasting immunity (uses MA.O.A4).",
+   "The effective reproduction number Rt falls as immunity rises and contacts change. An epidemic declines while Rt stays below one.",
+   "Heterogeneous contact can lower the herd-immunity threshold below 1 − 1/R0. The size of the reduction depends on the contact structure assumed.",
+   "Prevention and screening programmes. Vaccines and screening prevent disease or its harm at population level. Lead-time and length bias are stated defeaters for screening benefit.",
+   "Vaccine efficacy is measured in trials; vaccine effectiveness is measured in routine use. The two can differ through population, strain and waning.",
+   "Screening benefit is shown by reduced disease-specific or all-cause mortality in a randomised comparison. Longer survival from diagnosis alone does not show benefit.",
+   "Programme criteria, such as those of Wilson and Jungner, are guides to whether screening is worthwhile. They are judgements, not tests.",
+   "Health systems. Medicine owns claims about delivery, access and quality of care. Price and finance are EC; law is LA; policy is PO.",
+   "The Donabedian framework assesses quality by structure, process and outcome. Hypothesis: the process measured is linked to the outcome.",
+   "Comparisons of providers need risk adjustment for patient mix. Small case numbers make rankings unstable.",
+   "Global and Māori health. Health inequities by population. Under the two-mode rule, the tradition-internal side of rongoā and hauora is IK. Its clinical efficacy for a named condition is MD under W3.",
+   "Inequity is stated as an absolute and a relative gap in a named measure, such as life expectancy or a disease rate. The two can move in opposite directions.",
+   "Differences in access, quality and outcome of care between population groups are measured with risk adjustment. Unadjusted gaps mix need with quality of care."
   ],
   "find_out": [
    "Classify (M1 Represent)",

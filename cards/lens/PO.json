@@ -27,7 +27,13 @@
    "W6",
    "W7"
   ],
-  "breaks": [],
+  "breaks": [
+   "coder bias, concept stretching",
+   "endogenous institutions",
+   "social desirability bias",
+   "selection on the dependent variable",
+   "few cases, rare events"
+  ],
   "rules_of_thumb": [
    "\"All politics is local\"",
    "follow the coalition",
@@ -50,8 +56,8 @@
    "policy outcomes in health, economy, education → MD, EC, ED"
   ],
   "open": [
-   "conditions of democratic backsliding.",
-   "international relations paradigms; causes of the democratic peace; political theory between PO and PL."
+   "conditions of democratic backsliding (A1.3.4).",
+   "international relations paradigms; causes of the democratic peace; political theory between PO and PL; bellicist thesis outside Europe; modernisation direction; presidentialism and breakdown; federalism and conflict; freezing hypothesis; cartel party; nature of party identification; divided government; measurement of W; income and civil war; hybrid regimes and civil war; nonviolent campaign success; Weberian bureaucracy and growth; balancing; hegemonic stability; audience costs; capitalist peace."
   ],
   "status": "draft",
   "source": "pyramids/PO.md"
@@ -60,11 +66,21 @@
   "id": "PO.O.A1",
   "field": "PO",
   "name": "Authority",
-  "question": "What is claimed about authority?",
+  "question": "Which claims about the right to rule can be tested against observation?",
   "look_for": [
-   "States and sovereignty — Weber's state: a community that successfully claims a monopoly of legitimate force in a territory.",
-   "Legitimacy as belief — measured acceptance of a ruler's right. Whether the rule is justified is PL.",
-   "Regimes — democracy, autocracy, hybrid regimes, classified by stated criteria (V-Dem, Polity: W12 for coding rules)."
+   "States and sovereignty — A state is a community whose claim to a monopoly of legitimate force in a territory largely succeeds. Weber's state: a community that successfully claims a monopoly of legitimate force in a territory.",
+   "State capacity is a matter of degree. Measures such as tax revenue as a share of output, census reach and control of territory rank states on a scale. A binary of state and failed state loses information.",
+   "Sovereignty has more than one component. Krasner separates domestic, interdependence, international legal and Westphalian sovereignty. A state can hold one component without another; recognition does not imply internal control.",
+   "War making built many states. Tilly's bellicist thesis holds that the cost of war drove European rulers to tax and to build administration. Its extension to post-colonial Africa and Latin America is CONTESTED.",
+   "Legitimacy as belief — Legitimacy in PO is the measured acceptance of a ruler's right, not its justification. Measured acceptance of a ruler's right. Whether the rule is justified is PL.",
+   "Legitimacy is measured by indicators of belief and compliance. Survey items on trust and on the duty to obey, and rates of voluntary tax compliance, are the usual measures. Each measure states its population and wording.",
+   "Weber's three grounds classify claims to legitimacy as traditional, charismatic or legal-rational. The scheme is ideal-typical. A real regime usually mixes grounds, so the test is the dominant ground in a stated period.",
+   "Support has diffuse and specific forms. Easton separates diffuse support for the regime from specific support for current office-holders. The claim to test is that diffuse support falls less than specific support after poor performance.",
+   "Regimes — Regimes are classified by stated criteria, and different criteria give different counts. Democracy, autocracy, hybrid regimes, classified by stated criteria (V-Dem, Polity: W12 for coding rules).",
+   "Minimal definitions classify a regime as democratic when office is filled by contested elections that incumbents can lose. Thicker definitions add civil liberties and rule of law. The share of democracies in a year depends on which definiti",
+   "Competitive authoritarian regimes hold real elections on an uneven field. Levitsky and Way define the type by abuse of state resources, media and law. Classification needs coding rules for when unevenness becomes decisive.",
+   "Income per head correlates with democracy across countries. Whether income causes transitions to democracy, or only makes existing democracies survive, is CONTESTED between endogenous and exogenous modernisation accounts.",
+   "Recent democratic erosion often proceeds by elected executives weakening checks, not by coups. The scale of erosion and its causes are OPEN; measured trends depend on the index and its expert coders."
   ],
   "find_out": [
    "Theorise and model (M1 Represent, M2 Derive)",
@@ -90,13 +106,29 @@
   "id": "PO.O.A2",
   "field": "PO",
   "name": "Institutions",
-  "question": "Which rules produce which outcomes?",
+  "question": "Which effects of rules on outcomes can be stated with their conditions?",
   "look_for": [
-   "Constitutional design — presidential and parliamentary systems, federalism. The legal text is LA; its political effect is PO.",
-   "Electoral systems — Duverger's law: plurality rule in single-member districts tends toward two-party competition. It is a tendency with known exceptions (e.g. India, Canada).",
-   "Parties — party systems, organisation, cleavages.",
-   "Legislatures and executives — veto players: policy stability rises with the number and ideological distance of veto players (Tsebelis).",
-   "Selectorate theory — leaders keep office by rewarding a winning coalition W drawn from a selectorate S. When W is small relative to S, leaders favour private goods over public ones (Bueno de Mesquita et al., 2003)."
+   "Constitutional design — The political effect of a constitution's form is owned here; its legal text is LA. Presidential and parliamentary systems, federalism. The legal text is LA; its political effect is PO (uses LA.O.A4.1).",
+   "Linz argued that presidential systems break down more often than parliamentary ones. Cheibub found the link largely explained by the military history of the countries that chose presidentialism. The claim is CONTESTED.",
+   "Federalism allows policy to differ across units. Whether it reduces or inflames conflict in ethnically divided states is CONTESTED; the result depends on whether unit borders follow group borders.",
+   "Judicial review constrains elected majorities only where courts are independent in practice. Measures of de facto independence and de jure independence diverge in many countries, so a claim must state which is used.",
+   "Electoral systems — Electoral formula and district size shape the number of parties. Duverger's law: plurality rule in single-member districts tends toward two-party competition. It is a tendency with known exceptions (e.g. India, Canada).",
+   "Duverger's law works through two effects. The mechanical effect under-rewards third parties in seats. The psychological effect leads voters and elites to desert parties that cannot win.",
+   "The effective number of parties (Laakso–Taagepera) counts parties weighted by their shares. Cox's M+1 rule states that, with strategic voting, district competition tends toward at most M+1 viable candidates, where M is district magnitude.",
+   "Proportional formulas with larger district magnitude reduce the gap between vote shares and seat shares. Disproportionality is measured by an index such as Gallagher's least-squares index.",
+   "New Zealand moved from plurality to mixed-member proportional rule in 1996. The effective number of parliamentary parties rose after the change. This case is a test of the mechanical effect within one polity.",
+   "Parties — Party systems follow social cleavages, though less tightly than first claimed. Party systems, organisation, cleavages.",
+   "Lipset and Rokkan held that European party systems reflected cleavages of centre–periphery, church–state, land–industry and owner–worker. Their freezing hypothesis, that these systems stayed stable for decades, is CONTESTED by later volatil",
+   "The cartel party thesis of Katz and Mair holds that major parties draw closer to the state and to state funding. Its fit varies by country and is CONTESTED.",
+   "Party identification predicts vote choice better than most measured issue positions in panel studies. Whether it acts as a social identity or as a running tally of performance is CONTESTED.",
+   "Legislatures and executives — More veto players and greater distance between them make policy harder to change. Veto players: policy stability rises with the number and ideological distance of veto players (Tsebelis).",
+   "In the veto-player model, an agenda setter can choose any point in the set that all veto players prefer to the status quo. The model predicts that agenda-setting power matters most when that set is large.",
+   "Riker's size principle predicts minimal winning coalitions in zero-sum settings. Oversized and minority cabinets are common in parliamentary systems, so the principle holds only under its stated conditions.",
+   "Mayhew found that divided government in the United States did not markedly reduce the passage of major laws. Later studies using other measures of output dispute the finding (CONTESTED).",
+   "Selectorate theory — Leaders choose private goods over public goods when the winning coalition is small relative to the selectorate. Leaders keep office by rewarding a winning coalition W drawn from a selectorate S. When W is small relative",
+   "The theory predicts that public goods provision rises with W. The prediction is tested against measures such as primary schooling and access to clean water.",
+   "The theory predicts that leaders with small W and large S survive longer in office, because coalition members fear exclusion from a new coalition. The mechanism is the loyalty norm.",
+   "Empirical tests often build W from regime-type indicators. Critics argue this makes W close to a democracy score, so its separate effect is CONTESTED."
   ],
   "find_out": [
    "Theorise and model (M1 Represent, M2 Derive)",
@@ -123,12 +155,26 @@
   "id": "PO.O.A3",
   "field": "PO",
   "name": "Political behaviour",
-  "question": "What explains their political action?",
+  "question": "What does this subject show about political behaviour, and what would settle it?",
   "look_for": [
-   "Voting — the median voter theorem: with one policy dimension, single-peaked preferences and majority rule, the median voter's ideal point beats any other. Theorem MA.B.C4; use PO.",
-   "Public opinion — attitudes measured by survey. The cognitive mechanism is MS.",
-   "Participation and social movements — turnout, collective action. Olson: large groups under-provide collective goods without selective incentives.",
-   "Conflict within states — civil war onset, coups, revolution. The conduct of the fighting is ST."
+   "Voting — Under one dimension and single-peaked preferences, the median voter's ideal point wins under majority rule. The median voter theorem: with one policy dimension, single-peaked preferences and majority rule, the median voter's ideal ",
+   "Downs applied the theorem to two-party competition and predicted platform convergence on the median. Observed platforms diverge, so at least one hypothesis fails in practice (for example turnout, activists or entry).",
+   "With two or more dimensions, majority rule generally has no stable winner, and an agenda setter can reach many outcomes (McKelvey). The theorem is MA (uses MA.B.C4). Arrow's result on aggregation is EC.O.A5.5 (uses EC.O.A5.5).",
+   "Retrospective voting: incumbents tend to lose vote share when the economy performs poorly before an election. The size of the effect varies with the clarity of responsibility for policy.",
+   "The paradox of voting: an instrumental model, where the chance of being decisive is tiny, predicts very low turnout. Observed turnout is far higher, so the model needs added terms such as duty or social benefit.",
+   "Public opinion — Survey answers are samples from a person's considerations, shaped by question wording and elite cues. Attitudes measured by survey. The cognitive mechanism is MS (uses MS.O.A1).",
+   "Zaller's receive–accept–sample model holds that answers reflect the considerations most accessible when asked. It predicts that the most politically aware are most responsive to elite cues from their own side.",
+   "The thermostatic model holds that public preference for more or less spending moves against the direction of recent policy. Tests use long series of spending preferences by domain.",
+   "Framing effects: the same policy described in different terms gets different levels of support in survey experiments. Effects are often smaller when respondents hear competing frames.",
+   "Participation and social movements — Collective action is under-supplied in large groups unless something changes individual incentives. Turnout, collective action. Olson: large groups under-provide collective goods without selective incent",
+   "Olson's claim predicts that durable large groups offer selective incentives or coercion. Counter-cases are taken as tests of whether social or expressive benefits act as selective incentives.",
+   "The resource model holds that time, money and civic skills predict who participates. Education is the strongest single correlate of participation in many surveys.",
+   "Field experiments find that social pressure, such as telling households that their turnout record may be shared, raises turnout. Effect sizes are larger for mailed pressure than for neutral reminders.",
+   "Chenoweth and Stephan report that nonviolent campaigns against regimes succeeded more often than violent ones in their dataset. The result and its causes are CONTESTED, partly on case selection.",
+   "Conflict within states — The onset of civil war, coups and revolutions is PO; the fighting is ST. Civil war onset, coups, revolution. The conduct of the fighting is ST.",
+   "Fearon and Laitin found that low income per head, large population and rough terrain predicted civil war onset better than ethnic diversity. Whether low income measures weak state capacity or grievance is CONTESTED.",
+   "Hybrid regimes appear more prone to civil war than full democracies or full autocracies. Part of the finding may be an artefact, because some Polity components code political violence (CONTESTED).",
+   "Coup-proofing: rulers who divide armed forces into rival units face fewer successful coups. The claimed cost is lower military effectiveness against external foes (UNVERIFIED as a general regularity)."
   ],
   "find_out": [
    "Theorise and model (M1 Represent, M2 Derive)",
@@ -155,12 +201,23 @@
   "id": "PO.O.A4",
   "field": "PO",
   "name": "Policy and administration",
-  "question": "How is policy made and delivered?",
+  "question": "Which claims about the making and delivery of policy are testable, and which belong to PO?",
   "look_for": [
-   "Agenda and decision — punctuated equilibrium; the multiple streams model (a framework, W9).",
-   "Bureaucracy — delegation, principal–agent control (theory EC.O.A2.3).",
-   "Implementation — the gap between decision and delivery.",
-   "Policy effects — the causal effect of a policy is owned by the field of the outcome (EC, MD, ED), and PO cites it. The political cause of the policy is PO."
+   "Agenda and decision — Policy change comes in long stable periods broken by rare large shifts. Punctuated equilibrium; the multiple streams model (a framework, W9).",
+   "Punctuated equilibrium predicts that the distribution of annual budget changes is leptokurtic: many small changes, few medium ones, and more large ones than a normal curve. Baumgartner and Jones report this across several countries.",
+   "The multiple streams framework holds that change happens when problem, policy and political streams join in a window. It organises cases but makes few predictions that could fail, so it is held as a framework (W9).",
+   "Lindblom's incrementalism holds that decisions proceed by small adjustments to existing policy. It predicts small year-on-year change and is challenged by the heavy tails in A4.1.1.",
+   "Bureaucracy — Delegation to agencies creates drift, and legislators design controls to limit it. Delegation, principal–agent control (theory EC.O.A2.3).",
+   "Agencies drift from the wishes of the legislature when they hold private information and their preferences differ. The model is EC (uses EC.O.A2.3); its use on agencies is PO.",
+   "McCubbins and Schwartz distinguish police-patrol oversight, which is direct, from fire-alarm oversight, which relies on complaints by affected groups. They predict that legislators prefer fire alarms because they cost less.",
+   "Evans and Rauch report that merit recruitment and career paths in core agencies are associated with faster growth. The causal direction is CONTESTED.",
+   "Implementation — The more steps a decision must pass, the more likely delivery falls short. The gap between decision and delivery.",
+   "Pressman and Wildavsky showed that if each of many clearance points has a high chance of agreement, the joint chance can still be low. The claim is arithmetic once clearances are independent.",
+   "Lipsky's street-level bureaucrats make policy in practice by using discretion under heavy caseloads. The claim predicts variation in delivery across front-line staff applying the same rule.",
+   "Policy effects — PO owns the political cause of a policy; the field of the outcome owns its effect. The causal effect of a policy is owned by the field of the outcome (EC, MD, ED), and PO cites it. The political cause of the policy is PO.",
+   "Partisan theory predicts that the party in office changes policy in the direction of its supporters. Tests compare policy before and after close elections, where the winner is near random.",
+   "Policy feedback: a policy, once in place, creates groups that defend it. The claim predicts that programmes with broad visible benefits are harder to cut.",
+   "Policy diffusion: governments adopt policies earlier when neighbours or peers have adopted them. Separating learning from competition and imitation is the open test."
   ],
   "find_out": [
    "Theorise and model (M1 Represent, M2 Derive)",
@@ -186,11 +243,21 @@
   "id": "PO.O.A5",
   "field": "PO",
   "name": "Relations among states",
-  "question": "What patterns hold among them?",
+  "question": "Which claims about the pattern of relations among states can be tested?",
   "look_for": [
-   "International order — anarchy, balance of power, hegemony. Realist, liberal and constructivist claims are competing programmes (CONTESTED).",
-   "Cooperation and international institutions — regimes, alliances, the UN. The treaty's legal force is LA.",
-   "War and peace — the democratic peace: pairs of democracies rarely fight each other. It is an empirical regularity; its causes are CONTESTED. The strategy of coercion and conduct is ST."
+   "International order — The distribution of power among states is claimed to shape stability, but the main programmes disagree on how. Anarchy, balance of power, hegemony. Realist, liberal and constructivist claims are competing programmes (C",
+   "Balance-of-power theory predicts that states balance against a rising power more often than they join it. Evidence on balancing against bandwagoning varies by region and period (CONTESTED).",
+   "Hegemonic stability theory holds that an open economic order needs a dominant state to supply it. Critics note open orders that outlasted the decline of the leading state (CONTESTED).",
+   "Power transition theory holds that war is most likely when a challenger nears parity with a dominant state and is dissatisfied with the order. Tests depend on how parity and dissatisfaction are measured.",
+   "Cooperation and international institutions — International institutions can sustain cooperation by lowering the cost of agreement and monitoring. Regimes, alliances, the UN. The treaty's legal force is LA (uses LA.O.A1.4).",
+   "Keohane's institutionalism holds that regimes reduce transaction costs and supply information among states. The economic theory of transaction costs is EC (uses EC.O.A3.3).",
+   "Repeated interaction with a long shadow of the future can sustain cooperation without enforcement. The game-theoretic result is EC (uses EC.O.A3.5); its use for states is PO.",
+   "Alliance commitments are honoured in a majority of cases where they are invoked, on one coding of alliance treaties (UNVERIFIED as to the exact share). Reliability falls when the allies' interests have changed since signing.",
+   "War and peace — Pairs of democracies rarely fight each other, and war usually needs some obstacle to a bargain. The democratic peace: pairs of democracies rarely fight each other. It is an empirical regularity; its causes are CONTESTED. The",
+   "The democratic peace is dyadic. Democracies as a group are not markedly less war-prone than other states; the regularity holds for pairs.",
+   "Fearon's bargaining model shows that, since war is costly, a settlement both sides prefer exists. War then needs private information with incentives to misrepresent, commitment problems, or indivisible stakes. Deterrence and the security di",
+   "Audience costs: leaders who make public threats and back down suffer at home, which makes threats more credible. Survey experiments support the domestic reaction; whether it shapes crises in practice is CONTESTED.",
+   "The capitalist peace holds that economic openness or development, not democracy, explains the low rate of war between some pairs. It is a rival to A5.3.1 and is CONTESTED."
   ],
   "find_out": [
    "Theorise and model (M1 Represent, M2 Derive)",

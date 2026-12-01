@@ -25,7 +25,13 @@
    "W4",
    "W11"
   ],
-  "breaks": [],
+  "breaks": [
+   "specification wrong, unsound tool, unmodelled environment",
+   "model mismatch with hardware, unrepresentative input; e.g. cache effects reversing an asymptotic ranking",
+   "failure model differs from assumed one",
+   "data leakage, benchmark overfitting, distribution shift; e.g. test items found in the training corpus",
+   "broken assumption, side channel, implementation flaw; e.g. a timing leak in a proved scheme"
+  ],
   "rules_of_thumb": [
    "Premature optimisation is the root of all evil",
    "worse is better",
@@ -52,8 +58,8 @@
    "ethics of AI as argument → PL"
   ],
   "open": [
-   "P vs NP (owned by MA.B.C3, cited); AI alignment methods (A4.5).",
-   "software engineering in EN vs CS (alternative: CS.O.A1); HCI as a CS bridge vs an MS cell."
+   "P vs NP (owned by MA.B.C3, cited); AI alignment methods (A4.5); generalisation of deep networks (A4.1.4); easiness of practical SAT (A4.3.2); interpretability at scale (A4.5.3); timing of fault-tolerant quantum computers (A5.4.3).",
+   "software engineering in EN vs CS (alternative: CS.O.A1); HCI as a CS bridge vs an MS cell; Church–Turing thesis in CS vs PL (A1.1.4); reach of the end-to-end argument (A3.4.2); reasoning ability of language models (A4.4.2)."
   ],
   "status": "draft",
   "source": "pyramids/CS.md"
@@ -62,13 +68,30 @@
   "id": "CS.O.A1",
   "field": "CS",
   "name": "Correctness",
-  "question": "What can be claimed about correctness, and how?",
+  "question": "What can be claimed about correctness, by what means, and where do such claims stop?",
   "look_for": [
-   "Semantics of languages — operational, denotational and axiomatic semantics. Lambda calculus and Turing machines are equivalent in power (the theorem is MA.O.A1).",
-   "Specification and verification — Hoare logic proves partial correctness; total correctness also needs termination. Model checking decides temporal properties of finite-state models.",
-   "Types — well-typed programs do not go wrong (progress and preservation), for languages whose type system is proved sound.",
-   "Testing — testing can show the presence of bugs, never their absence (Dijkstra), for any input space too large to exhaust.",
-   "Limits of correctness — Rice's theorem: every non-trivial semantic property of programs is undecidable, for Turing-complete languages. Uses MA.O.A1."
+   "Semantics of languages. A program has a meaning that can be stated independently of any one implementation. Operational, denotational and axiomatic semantics are three styles of stating it. Lambda calculus and Turing machines are equivalent",
+   "Operational semantics. A program's meaning can be given as a transition relation on configurations. Two implementations agree when they realise the same relation on observable steps.",
+   "Denotational semantics. A program's meaning can be given as a mathematical object, such as a continuous function on a domain. Recursion is then a least fixed point (the fixed-point theorem is MA.O.A2).",
+   "Adequacy. Operational and denotational accounts of one language agree on observable outcomes only when an adequacy result is proved for that language. Adequacy is a per-language claim, not a general one.",
+   "Church–Turing thesis. Every effectively calculable function is Turing-computable. It is a thesis about the informal notion, not a theorem. Its standing is CONTESTED between CS and PL (uses PL.O.A5).",
+   "Specification and verification. A program can be proved to meet a formal specification, given a sound logic and a correct specification. Hoare logic proves partial correctness; total correctness also needs termination. Model checking decide",
+   "Hoare triples. A triple {P} C {Q} states that if P holds before C and C terminates, Q holds after. Loops need an invariant supplied by a person or a tool.",
+   "Termination. Total correctness needs a variant: a quantity in a well-founded order that each loop iteration decreases. No algorithm finds a variant for every terminating program (uses MA.O.A1).",
+   "Model checking. Temporal-logic properties of a finite-state model are decidable. Practical limits come from state-space explosion, which grows exponentially with the number of concurrent components.",
+   "Separation logic. Programs that share heap memory can be reasoned about locally when assertions describe disjoint heap regions. The frame rule carries a proof past code that touches other regions.",
+   "Types. Well-typed programs do not go wrong, for languages whose type system is proved sound. Soundness is shown as progress and preservation.",
+   "Progress and preservation. A well-typed term is either a value or can take a step, and stepping keeps its type. Together these rule out stuck states under the stated semantics.",
+   "Type inference. For the Hindley–Milner fragment, every typable term has a principal type that an algorithm finds. Extensions such as higher-rank polymorphism lose decidable full inference.",
+   "Curry–Howard correspondence. Types correspond to propositions and terms to proofs, for stated pairs of type systems and logics. The correspondence itself is owned by MA (uses MA.O.A1); its use in proof assistants is CS.",
+   "Testing. Testing can show the presence of bugs, never their absence (Dijkstra), for any input space too large to exhaust. It samples behaviour; it does not prove.",
+   "Coverage criteria. Statement, branch and path coverage measure how much of a program a test suite exercises. High coverage does not imply a low residual defect rate. The size of the gap is an empirical claim (W4).",
+   "Property-based testing. Random inputs drawn against a stated property find counterexamples a fixed suite misses. A pass is evidence of absence only within the input distribution used.",
+   "Mutation testing. A suite's strength can be estimated by the fraction of seeded faults it detects. The estimate assumes that seeded faults resemble real ones; that assumption is (UNVERIFIED) in general.",
+   "Limits of correctness. No general procedure decides any non-trivial semantic property of programs. Rice's theorem holds for Turing-complete languages. Uses MA.O.A1.",
+   "Halting problem. No program decides, for every program and input, whether that program halts. The theorem is MA.O.A1; CS uses it as the root of verification limits.",
+   "Sound but incomplete analysis. Static analysers escape Rice's theorem by over-approximating: they may report false alarms but miss no error in the analysed class. Abstract interpretation is the general method.",
+   "Specification gap. A proof shows agreement with the specification, not with intent. Defects in the specification are outside what verification can catch."
   ],
   "find_out": [
    "Formalise (M1 Represent)",
@@ -87,7 +110,7 @@
   "rules_of_thumb": [],
   "collisions": [],
   "open": [
-   "software engineering in EN vs CS (alternative: CS.O.A1); HCI as a CS bridge vs an MS cell."
+   "software engineering in EN vs CS (alternative: CS.O.A1); HCI as a CS bridge vs an MS cell; Church–Turing thesis in CS vs PL (A1.1.4); reach of the end-to-end argument (A3.4.2); reasoning ability of language models (A4.4.2)."
   ],
   "status": "draft",
   "source": "pyramids/CS.md"
@@ -96,13 +119,31 @@
   "id": "CS.O.A2",
   "field": "CS",
   "name": "Cost",
-  "question": "Which costs can be bounded, and by what?",
+  "question": "Which costs can be bounded, on which model, and how far do the bounds carry to machines?",
   "look_for": [
-   "Algorithms — each algorithm has a stated cost on a stated model. Comparison sorting needs Ω(n log n) comparisons in the worst case (a decision-tree lower bound, uses MA.B.C3).",
-   "Data structures — amortised costs, e.g. union–find with path compression and union by rank runs in O(α(n)) per operation.",
-   "Complexity classes — P, NP, PSPACE. Whether P = NP is OPEN and owned by MA.B.C3; CS uses it.",
-   "Machines and architecture — memory hierarchy, pipelines, parallel speed-up. Amdahl's law bounds speed-up by 1/((1−p) + p/s) for a fixed workload whose fraction p is parallelisable by a factor s.",
-   "Physical limits of hardware — Moore's law is an empirical trend, now slowing; it is not a law. Transistor physics is PH."
+   "Algorithms. Each algorithm has a stated cost on a stated model. Comparison sorting needs Ω(n log n) comparisons in the worst case (a decision-tree lower bound, uses MA.B.C3).",
+   "Asymptotic cost. Big-O statements bound growth up to a constant factor and beyond some input size. They do not rank two algorithms at a given practical size.",
+   "Design paradigms. Divide and conquer, dynamic programming and greedy choice each apply when a stated structural property holds. Greedy choice is optimal only under a matroid-like exchange property.",
+   "Randomised algorithms. An algorithm with access to random bits may have lower expected cost or simpler structure. Its guarantee is a probability over its own coins, not over inputs (uses MA.O.A5).",
+   "Approximation. For some NP-hard optimisation problems, polynomial algorithms reach a stated ratio of the optimum. For others, no such ratio is reachable unless P = NP (uses MA.B.C3).",
+   "Data structures. A data structure trades the cost of one operation against another, and amortised analysis bounds the total over a sequence. Union–find with path compression and union by rank runs in O(α(n)) amortised time per operation.",
+   "Amortised analysis. A sequence of m operations can cost less than m times the worst single operation. The potential method makes the bound exact for a stated sequence model.",
+   "Hashing. Hash tables give expected constant-time lookup under a uniform-hashing or universal-family assumption. Adversarial keys defeat a fixed hash function.",
+   "Balanced search trees. Red–black and AVL trees keep height O(log n), so search, insert and delete run in O(log n) worst-case time.",
+   "External memory. When data exceed fast memory, cost is better counted in block transfers than in operations. B-trees are designed for that model.",
+   "Complexity classes. Problems fall into classes by the resources a solving machine needs. P, NP and PSPACE are the standard examples. Whether P = NP is OPEN and owned by MA.B.C3; CS uses it.",
+   "Reductions in practice. Showing a new problem NP-hard by reduction is evidence that no efficient exact algorithm is likely. CS uses this to redirect effort to heuristics or approximation.",
+   "Hardness assumptions as engineering inputs. Cryptography and fine-grained complexity rest on stated conjectures, such as the exponential-time hypothesis. Results built on them are conditional (uses MA.B.C3).",
+   "Parameterised complexity. Some NP-hard problems are fast when a stated parameter is small. Fixed-parameter tractability is a claim about that parameter, not about the problem in general.",
+   "Machines and architecture. Real cost depends on the memory hierarchy, pipelines and parallelism of the machine. Amdahl's law bounds speed-up by 1/((1−p) + p/s) for a fixed workload whose fraction p is parallelisable by a factor s.",
+   "Locality. Programs that reuse nearby data run faster on cached machines. The gap between cache and main-memory latency is large enough to reverse asymptotic rankings at practical sizes.",
+   "Gustafson's law. When the problem grows with the processor count, scaled speed-up is (1−p) + p·N. It does not contradict Amdahl's law; it changes the fixed quantity.",
+   "Instruction-level parallelism. Pipelines and out-of-order execution overlap instructions. Data dependencies and branch mispredictions bound the achievable overlap.",
+   "Accelerators. Specialised hardware such as GPUs gives large speed-ups for regular, data-parallel work. Irregular control flow loses most of that gain.",
+   "Physical limits of hardware. Hardware cost is bounded by engineering trends that are not laws. Moore's law is an empirical trend, now slowing. Transistor physics is PH.",
+   "End of Dennard scaling. Power density no longer stays constant as transistors shrink. Clock rates have therefore plateaued, and designers turned to many cores. Device causes are PH (uses PH.O.A4).",
+   "Landauer's bound. Erasing one bit dissipates at least kT ln 2 of energy. The principle is owned by PH (uses PH.O.A4); CS cites it as a floor far below current practice.",
+   "Energy as a cost measure. Energy per operation is now a first-class cost alongside time and space. Its measured values depend on the device and are W4 claims."
   ],
   "find_out": [
    "Formalise (M1 Represent)",
@@ -116,7 +157,7 @@
    "W2"
   ],
   "breaks": [
-   "model mismatch with hardware, unrepresentative input"
+   "model mismatch with hardware, unrepresentative input; e.g. cache effects reversing an asymptotic ranking"
   ],
   "rules_of_thumb": [],
   "collisions": [],
@@ -128,13 +169,32 @@
   "id": "CS.O.A3",
   "field": "CS",
   "name": "Coordination",
-  "question": "What can and cannot be coordinated?",
+  "question": "What can and cannot be coordinated, under which failure and timing models?",
   "look_for": [
-   "Concurrency — races, deadlock, linearisability.",
-   "Distributed agreement — FLP (Fischer, Lynch and Paterson, 1985): no deterministic protocol guarantees consensus in an asynchronous system if even one process may crash. This is a proved theorem, not an open problem. Byzantine agreement need",
-   "Consistency under partition — CAP (Gilbert and Lynch, 2002 proof): during a network partition, a system cannot provide both linearisable consistency and availability.",
-   "Networks — protocols, routing, congestion control.",
-   "Data systems — databases, transactions (ACID), query optimisation. Information retrieval as a claim about records is IS."
+   "Concurrency. Concurrent programs are correct only relative to a stated correctness condition, such as linearisability or freedom from deadlock. Races, deadlock and linearisability are the standard objects.",
+   "Coffman conditions. Deadlock requires mutual exclusion, hold and wait, no pre-emption and circular wait together. Breaking any one prevents it.",
+   "Linearisability. A concurrent object is linearisable when each operation appears to take effect at one instant between its call and return. Linearisability is composable across objects.",
+   "Memory models. Hardware and language memory models allow reorderings that sequential reasoning does not expect. Data-race-free programs observe sequential consistency under the models that promise it.",
+   "Wait-free hierarchy. Shared objects can be ranked by consensus number. Read–write registers alone cannot solve wait-free consensus for two processes (uses MA.B.C3).",
+   "Distributed agreement. Consensus is impossible or possible depending on the timing and failure model, and the boundary is proved. FLP (Fischer, Lynch and Paterson, 1985): no deterministic protocol guarantees consensus in an asynchronous sys",
+   "Partial synchrony. Consensus becomes solvable when message delays are eventually bounded, even if the bound is unknown. Practical protocols rely on this model.",
+   "Crash-fault consensus protocols. Paxos and Raft keep safety under asynchrony and give liveness under partial synchrony, with a majority of processes correct. Safety never depends on timing.",
+   "Randomised consensus. Allowing random choices sidesteps FLP: termination holds with probability one rather than deterministically.",
+   "Signed messages. With unforgeable signatures, synchronous Byzantine agreement tolerates any number of faulty processes for some problem variants. The bound n ≥ 3f + 1 applies to the unsigned case.",
+   "Consistency under partition. A replicated system must give up either linearisable consistency or availability while a partition lasts. CAP (Gilbert and Lynch, 2002 proof) states this.",
+   "Scope of CAP. CAP constrains behaviour only during a partition. Its popular \"pick two of three\" reading misstates it.",
+   "Latency trade-off. Even without partitions, stronger consistency costs latency. This trade-off is an engineering claim with measured magnitudes (W4).",
+   "Convergent replicated data types. CRDTs reach the same state on all replicas once all updates are delivered, without coordination. They require operations that commute or merges that form a semilattice.",
+   "Networks. Network protocols deliver stated guarantees over links that lose, reorder and delay packets. Protocols, routing and congestion control are the standard objects.",
+   "Layering. Protocol stacks separate concerns so that each layer offers a service to the one above. Cross-layer effects, such as loss read as congestion, are common defeaters.",
+   "End-to-end argument. A function that needs knowledge at the endpoints can be completely provided only there. Lower-layer versions are performance aids. Its reach is CONTESTED where networks carry security functions.",
+   "Congestion control. Additive-increase, multiplicative-decrease converges towards a fair, efficient share of a bottleneck under a stated feedback model.",
+   "Two Generals problem. Over a lossy link, no finite protocol guarantees that two parties both know they agree. Reliable delivery protocols therefore give probabilistic or eventual guarantees.",
+   "Data systems. A data system gives stated guarantees on stored records under concurrent access and failure. Databases, transactions (ACID) and query optimisation are the standard objects. Information retrieval as a claim about records is IS.",
+   "Relational model. Data held as relations can be queried by relational algebra. Relational algebra and safe relational calculus have equal expressive power (uses MA.O.A1).",
+   "Serialisability. Concurrent transactions are correct when their effect equals some serial order. Two-phase locking guarantees conflict-serialisability.",
+   "Weaker isolation. Snapshot isolation allows write-skew anomalies that serialisability forbids. Many deployed systems default to weaker levels.",
+   "Query optimisation. A declarative query has many equivalent plans, and cost-based optimisers choose among them by estimates. Estimate errors grow with the number of joins."
   ],
   "find_out": [
    "Formalise (M1 Represent)",
@@ -160,13 +220,32 @@
   "id": "CS.O.A4",
   "field": "CS",
   "name": "Learning",
-  "question": "What can such systems learn, and how well?",
+  "question": "What can such systems learn, how well, and how can that be checked?",
   "look_for": [
-   "Learning theory — a binary concept class is PAC-learnable if and only if its VC dimension is finite (uses MA.O.A5). No-free-lunch: averaged uniformly over all objective functions, every optimiser performs equally.",
-   "Models and training — neural networks; universal approximation holds for one-hidden-layer networks with a non-polynomial activation, approximating continuous functions on compact sets to any accuracy. It says nothing about learnability. Emp",
-   "Reasoning and planning — search, logic programming, planning. Many planning problems are PSPACE-complete (uses MA.B.C3).",
-   "Perception and language processing — vision, speech, NLP. Claims about language itself are LN.",
-   "Alignment and evaluation of AI systems — whether a trained system pursues its intended objective. Methods are immature; much is OPEN."
+   "Learning theory. What can be learned from samples is bounded by the capacity of the hypothesis class. A binary concept class is PAC-learnable if and only if its VC dimension is finite (uses MA.O.A5). No-free-lunch: averaged uniformly over a",
+   "Sample complexity. For a class of VC dimension d, the samples needed scale with d/ε, with a log(1/δ) term, up to logarithmic factors in the realisable case. The bound assumes i.i.d. samples.",
+   "Bias–variance trade-off. Expected squared error splits into bias, variance and noise. The classical U-shaped risk curve is not universal; double descent is reported in over-parameterised models (W4).",
+   "Online learning. Without distributional assumptions, regret against the best fixed expert can grow sublinearly in time. Multiplicative-weights methods achieve this.",
+   "Generalisation of deep networks. Why heavily over-parameterised networks generalise is not explained by VC bounds. This is OPEN.",
+   "Models and training. Trained models fit functions from data by optimisation, and expressive power does not imply learnability. Universal approximation holds for one-hidden-layer networks with a non-polynomial activation, approximating conti",
+   "Gradient-based training. Backpropagation computes exact gradients of a differentiable loss at cost proportional to one forward pass. Convergence to a global optimum is not guaranteed for non-convex losses (uses MA.O.A4).",
+   "Scaling laws. Loss falls as a power law in parameters, data and compute over measured ranges. Extrapolation beyond those ranges is (UNVERIFIED).",
+   "Architectures. Convolution encodes translation equivariance; attention computes data-dependent weighting over a sequence. Standard self-attention costs time quadratic in sequence length.",
+   "Regularisation. Weight penalties, dropout and early stopping reduce overfitting on held-out data. Their effect is measured per task, not guaranteed.",
+   "Reasoning and planning. Search and inference find solutions in spaces too large to enumerate, at stated worst-case cost. Many planning problems are PSPACE-complete (uses MA.B.C3).",
+   "Heuristic search. A* returns an optimal path when its heuristic is admissible. With a consistent heuristic it expands each node at most once.",
+   "SAT solving. Conflict-driven clause learning solves many large industrial instances quickly, though SAT is NP-complete. Why practical instances are easy is OPEN.",
+   "Markov decision processes. With known transitions and rewards, value iteration converges to an optimal policy for discounted problems. Reinforcement learning drops the known-model assumption.",
+   "Probabilistic inference. Exact inference in general Bayesian networks is NP-hard (uses MA.B.C3). Practice uses approximation, such as sampling or variational methods.",
+   "Perception and language processing. Systems map signals such as images, speech and text to structured outputs, and are judged by measured performance. Vision, speech and NLP are the standard areas. Claims about language itself are LN.",
+   "Benchmark performance. A reported accuracy holds for the test distribution used. Performance often drops under distribution shift.",
+   "Language models. Next-token prediction trained at scale yields models usable for many tasks without task-specific training. The extent of their reasoning ability is CONTESTED.",
+   "Adversarial examples. Small input perturbations can change a classifier's output while leaving human judgement unchanged. Robustness certificates hold only within a stated perturbation set.",
+   "Alignment and evaluation of AI systems. Whether a trained system pursues its intended objective cannot yet be reliably checked. Methods are immature; much is OPEN.",
+   "Specification gaming. Systems optimised on a proxy objective can satisfy the proxy while failing the intent. Documented cases exist; their frequency in deployed systems is (UNVERIFIED).",
+   "Learning from human feedback. Training on human preference judgements shifts model behaviour towards rated preferences. It inherits the raters' errors and the reward model's limits.",
+   "Interpretability. Methods that locate features or circuits inside trained networks give partial accounts of computation. Whether they scale to full explanations is OPEN.",
+   "Evaluation validity. A benchmark score supports a capability claim only if the test data were not in training. Contamination checks are a W4 defeater test."
   ],
   "find_out": [
    "Formalise (M1 Represent)",
@@ -180,7 +259,7 @@
    "W4"
   ],
   "breaks": [
-   "data leakage, benchmark overfitting, distribution shift"
+   "data leakage, benchmark overfitting, distribution shift; e.g. test items found in the training corpus"
   ],
   "rules_of_thumb": [],
   "collisions": [
@@ -196,10 +275,23 @@
   "name": "Protection",
   "question": "What can be protected, from whom, and on what assumptions?",
   "look_for": [
-   "Cryptography in use — protocols are secure relative to stated hardness assumptions (e.g. factoring). Security proofs are MA; the deployed protocol is CS.",
-   "Systems security — access control, memory safety, attack surfaces.",
-   "Privacy — differential privacy bounds how much one record changes an output distribution, by a stated ε.",
-   "Quantum threats — Shor's algorithm factors in polynomial time on a fault-tolerant quantum computer. Uses MA.B.C3 and PH.O.A2."
+   "Cryptography in use. A protocol is secure only relative to a stated adversary model and hardness assumption. Factoring is one such assumption. Security proofs are MA; the deployed protocol is CS.",
+   "Reduction-based security. A scheme is proved secure by showing that breaking it would solve an assumed-hard problem. The proof says nothing if the assumption fails (uses MA.B.C3).",
+   "Composition. A protocol secure in isolation can fail when composed with others. Universally composable security is one framework that preserves security under composition.",
+   "Implementation gap. Deployed cryptography is broken more often through implementation and key management than through its mathematics. This is an empirical claim (W4, UNVERIFIED as a proportion).",
+   "Systems security. A system is secure only against a stated threat model, and attack surface grows with complexity. Access control, memory safety and attack surfaces are the standard objects.",
+   "Memory safety. Languages with enforced memory safety remove whole classes of vulnerability, such as buffer overflows. Unsafe escape hatches reintroduce them.",
+   "Least privilege. Granting each component only the rights it needs limits the damage of a compromise. Its effect is measured as reduced blast radius, not as prevention.",
+   "Side channels. Timing, power and cache behaviour can leak secrets that a functional model of the system does not represent. Speculative-execution attacks are a hardware instance.",
+   "Information-flow control. Non-interference states that secret inputs do not affect public outputs. Type systems can enforce it for stated languages, excluding timing channels unless modelled.",
+   "Privacy. Some privacy guarantees can be stated as bounds on what an output reveals about one record. Differential privacy bounds how much one record changes an output distribution, by a stated ε.",
+   "Composition of privacy loss. Running several differentially private analyses adds their ε values in the basic theorem. Advanced composition gives tighter bounds at a small δ cost (uses MA.O.A5).",
+   "Failure of de-identification. Removing names does not prevent re-identification when other attributes can be linked. k-anonymity does not give the guarantee differential privacy gives.",
+   "Privacy–utility trade-off. Smaller ε means more noise and lower accuracy for a fixed sample size. No mechanism escapes this for all queries.",
+   "Quantum threats. A fault-tolerant quantum computer would break widely deployed public-key schemes. Shor's algorithm factors in polynomial time on such a machine. Uses MA.B.C3 and PH.O.A2.",
+   "Grover's speed-up. Unstructured search gains only a quadratic speed-up on a quantum computer. Doubling symmetric key lengths is the standard response.",
+   "Post-quantum cryptography. Schemes based on lattices, codes and hashes are designed to resist known quantum attacks. Their hardness assumptions are less studied than factoring.",
+   "Harvest now, decrypt later. Ciphertext recorded today could be decrypted when large quantum computers exist. When such machines will exist is OPEN."
   ],
   "find_out": [
    "Formalise (M1 Represent)",
@@ -213,7 +305,7 @@
    "W11"
   ],
   "breaks": [
-   "broken assumption, side channel, implementation flaw"
+   "broken assumption, side channel, implementation flaw; e.g. a timing leak in a proved scheme"
   ],
   "rules_of_thumb": [],
   "collisions": [

@@ -27,12 +27,18 @@
    "W11",
    "W12"
   ],
-  "breaks": [],
+  "breaks": [
+   "unrepresented users",
+   "taste presented as necessity",
+   "simulated vs actual use",
+   "context dependence",
+   "boundary choice"
+  ],
   "rules_of_thumb": [
-   "Form follows function (CONTESTED as a rule)",
-   "pattern languages (Alexander)",
-   "\"less is more\"",
-   "precedent study."
+   "Form follows function is read as a design rule. As a rule it fails where one form serves several functions over time (DE.O.A2.2.2).",
+   "A pattern language is a set of named design solutions to recurring problems. It is a heuristic. Whether following patterns improves measured outcomes is OPEN.",
+   "\"Less is more\" and precedent study guide choice and give no warrant. Precedent study supplies cases for comparison (W6) only.",
+   "Local rules of thumb, such as the daylight depth rule (DE.O.A2.1.3) and Blondel's rule (DE.O.A3.3.2), are labelled heuristic where they occur. They are outside the count."
   ],
   "collisions": [
    "Place by the aspect of the arrangement for use.",
@@ -40,6 +46,10 @@
    "A verdict on beauty with a stated criterion is AR; design rationale is DE.",
    "Planning law is LA; the planning decision is PO; land price is EC.",
    "Environmental impact is EV.",
+   "A measured physical quantity is owned by the science of the law (PH, EN, EA). The claim that an arrangement meets a stated criterion for it is DE.",
+   "A number from a standard is W12. A number from a simulation is a model output. A number from metering after occupation is W4. A claim must name which of the three it uses.",
+   "The existing spatial pattern of a settlement is EA.O.A5.3. A proposed or designed pattern, and its test, is DE.O.A4.",
+   "The significance of a heritage place as meaning is HI.O.A5.3. The decision to conserve or intervene, and its test against that significance, is DE.O.A5.3.",
    "structural and engineering adequacy → EN",
    "aesthetic verdict → AR",
    "planning law → LA",
@@ -47,7 +57,9 @@
    "environmental impact → EV"
   ],
   "open": [
-   "DE as a pyramid rather than an EN bridge (alternative: EN.O.A2.4 plus AR); form-follows-function."
+   "DE.O.A1.2.3 (effect of process models); DE.O.A2.1.4 (prospect–refuge); DE.O.A3.4.2 (shares of the performance gap); DE.O.A4.3.3 (corridor generality; vegetation and stress); DE.O.A4.4.3 (participation and plan quality); DE.O.A5.2.4 (reuse rates).",
+   "DE as a pyramid rather than an EN bridge (alternative: EN.O.A2.4 plus AR); form-follows-function.",
+   "placements: DE.O.A1.3.4 (home of disability models); DE.O.A2.2.3 (dominant design, alternative BU); DE.O.A4.4.4 (travel demand, alternative EN.B.C1)."
   ],
   "status": "draft",
   "source": "pyramids/DE.md"
@@ -56,11 +68,21 @@
   "id": "DE.O.A1",
   "field": "DE",
   "name": "Use and need",
-  "question": "What need does the arrangement serve?",
+  "question": "What does this subject show about use and need, and what would settle it?",
   "look_for": [
-   "Users and activities — who will use it and how. Human factors cite MS.",
-   "The brief — the stated programme of needs (W12 once agreed).",
-   "Accessibility and universal design — designing for the widest range of users."
+   "Users and activities. A claim about who will use an arrangement, and how, holds only for the population sampled and the activities observed. Human factors cite MS (uses MS).",
+   "User research samples. A design claim about users is supported only for users the sample represents. The Nielsen–Landauer model gives the share of problems found by n evaluators as 1 − (1 − p)ⁿ. It assumes every problem has the same indepen",
+   "Activities and behaviour settings. A behaviour setting is a recurring pattern of behaviour tied to a place and a time (uses MS.O.A4.4). The floor area an activity needs is measured by observing it in comparable settings (W4). Area allowance",
+   "Variation among users. Individuals are rarely near the mean on several body or ability dimensions at once. A design sized to the mean on each dimension therefore fits fewer people than its designers expect. The claim is testable on any mult",
+   "The brief. A brief is a hypothesis about need until the client agrees it, and a stipulation afterwards. The stated programme of needs (W12 once agreed).",
+   "Programme and adjacency. A functional programme lists spaces, their areas and the adjacencies they require. A required adjacency is met if the plan graph contains the required connection. The net-to-gross ratio is net room area divided by g",
+   "The agreed brief as stipulation. After agreement the brief is the standard against which a design is reviewed (DE.M.5). Review against a brief is not review against a specification, which is EN. The claim that the cost of change rises as de",
+   "Problem framing and process models. A wicked problem (Rittel and Webber) is one with no definitive formulation and no stopping rule. It is a characterisation, not a theorem. The double diamond (diverge, then converge, twice) is a heuristic ",
+   "Accessibility and universal design. An accessibility claim is tested against stated users and a stated standard, never against an assumed typical user. Designing for the widest range of users.",
+   "Universal design principles. Seven principles are stated. They are equitable use, flexibility in use, simple and intuitive use, perceptible information, tolerance for error, low physical effort, and size and space for approach. They are des",
+   "Dimensional envelopes and percentile design. Clear widths, turning spaces, reach ranges and ramp gradients are set by standards (W12), which differ between jurisdictions. Their legal force is LA (uses LA.O.A1.1). Percentile design sizes a f",
+   "Sensory and cognitive access. Luminance contrast between adjacent surfaces aids people with low vision, and the claim can be tested by detection distance. Evidence for specific layout rules that reduce cognitive load is thinner than for phy",
+   "Models of disability. The social model locates disablement in barriers in the environment. The medical model locates it in impairment. Accessibility practice usually adopts the first. The choice is a framing, and the claim that one model fi"
   ],
   "find_out": [
    "Draw and model (M1 Represent)",
@@ -78,7 +100,10 @@
   ],
   "rules_of_thumb": [],
   "collisions": [],
-  "open": [],
+  "open": [
+   "DE.O.A1.2.3 (effect of process models); DE.O.A2.1.4 (prospect–refuge); DE.O.A3.4.2 (shares of the performance gap); DE.O.A4.3.3 (corridor generality; vegetation and stress); DE.O.A4.4.3 (participation and plan quality); DE.O.A5.2.4 (reuse rates).",
+   "placements: DE.O.A1.3.4 (home of disability models); DE.O.A2.2.3 (dominant design, alternative BU); DE.O.A4.4.4 (travel demand, alternative EN.B.C1)."
+  ],
   "status": "draft",
   "source": "pyramids/DE.md"
  },
@@ -86,11 +111,22 @@
   "id": "DE.O.A2",
   "field": "DE",
   "name": "Form",
-  "question": "What form, and why?",
+  "question": "What does this subject show about form, and what would settle it?",
   "look_for": [
-   "Spatial organisation — plan, section, circulation.",
-   "Typology — building and product types.",
-   "Visual and material language — composition, colour, materials. An aesthetic verdict with a stated criterion is AR.O.A5."
+   "Spatial organisation. A spatial organisation is a describable structure of rooms, connections and sections that can be represented as a graph and measured. Plan, section, circulation.",
+   "Adjacency and plan graphs. A plan is represented as a graph: rooms are nodes and doors are edges. Graph measures such as degree and connectivity are mathematical (uses MA.O.A2). A required adjacency is met if the corresponding edge exists. ",
+   "Depth and circulation. In a justified graph, depth is the number of steps from a chosen root space. Relative asymmetry is RA = 2(MD − 1)/(k − 2), where MD is mean depth from the root and k is the number of spaces. It holds for a connected g",
+   "Section and plan depth. The section sets how far daylight and cross-ventilation reach. A rule of thumb puts useful daylight at about two to two and a half times the window head height. It is a heuristic, and it varies with glazing, sky and ",
+   "Visibility and enclosure. An isovist is the set of points visible from a viewpoint, given stated obstructions. It is computed from the plan (W2). The prospect–refuge hypothesis says people prefer places that give a view and cover. Its evide",
+   "Typology. A building or product type is a class of artefacts that share a stated schema, and membership can be tested against that schema. Building and product types.",
+   "Types as classes. A type is defined by a function, a plan schema or an organisational schema, for example the courtyard house or the atrium office. Membership is tested by checking for the defining features. Occupancy classes in a building ",
+   "Persistence and transformation. A type does not fix a use, because conversion of warehouses to housing is common. A claim that form constrains use must name the constraint, such as plan depth, structural grid or floor-to-floor height. The h",
+   "Product types and dominant designs. The dominant-design hypothesis (Utterback and Abernathy) says that after a period of variety one configuration becomes accepted and competition shifts to process. It rests on case comparison (W6). Its gen",
+   "Visual and material language. Composition, colour and material choices are described and justified by stated criteria, and whether they are beautiful is AR. Composition, colour, materials. An aesthetic verdict with a stated criterion is AR.",
+   "Composition and proportion. Proportion systems, such as the golden section and the Modulor, are rules for ratios. A designer may adopt one as a rule of the design, and compliance with the rule can be checked. The claim that observers prefer",
+   "Colour and light. Colour notation systems, such as the Munsell and NCS systems, are stipulations (W12). The perceived colour of a surface depends on the illuminant and the surround (uses MS.O.A1.1). A colour specification must name the syst",
+   "Material selection and expression. A material is chosen by stated criteria: performance, durability, appearance and embodied carbon. The properties are CH and EN claims (uses CH.O.A5.4). Selection by a performance index (uses EN.M.B3) assum",
+   "Visual communication and legibility. Legibility claims in graphic design are tested by reading speed or error rate (W3). The WCAG 2 level AA criterion sets a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text (W12). Tha"
   ],
   "find_out": [
    "Draw and model (M1 Represent)",
@@ -108,7 +144,10 @@
   ],
   "rules_of_thumb": [],
   "collisions": [],
-  "open": [],
+  "open": [
+   "DE.O.A1.2.3 (effect of process models); DE.O.A2.1.4 (prospect–refuge); DE.O.A3.4.2 (shares of the performance gap); DE.O.A4.3.3 (corridor generality; vegetation and stress); DE.O.A4.4.3 (participation and plan quality); DE.O.A5.2.4 (reuse rates).",
+   "placements: DE.O.A1.3.4 (home of disability models); DE.O.A2.2.3 (dominant design, alternative BU); DE.O.A4.4.4 (travel demand, alternative EN.B.C1)."
+  ],
   "status": "draft",
   "source": "pyramids/DE.md"
  },
@@ -116,12 +155,27 @@
   "id": "DE.O.A3",
   "field": "DE",
   "name": "Performance in use",
-  "question": "What does this subject show about performance in use?",
+  "question": "What does this subject show about performance in use, and what would settle it?",
   "look_for": [
-   "Comfort and indoor environment — thermal, acoustic, daylight. The physics is PH; structural adequacy is EN.",
-   "Wayfinding and usability.",
-   "Safety in use — building codes are W12; their legal force is LA.",
-   "Post-occupancy evaluation — measured performance after use begins (W4)."
+   "Comfort and indoor environment. A comfort claim names a person, a space, a period and a criterion. Thermal, acoustic, daylight. The physics is PH; structural adequacy is EN.",
+   "Thermal comfort. The Fanger model (PMV and PPD, ISO 7730) predicts a group's mean vote. Its inputs are air temperature, radiant temperature, air speed, humidity, metabolic rate and clothing. It assumes steady conditions in a conditioned spa",
+   "Heat, moisture and air through the envelope. The U-value gives heat flow as Q = U A ΔT. It assumes steady state, one-dimensional flow and negligible heat storage, so it omits thermal mass. The Glaser method checks interstitial condensation.",
+   "Acoustic comfort. The Sabine formula gives reverberation time as T = 0.161 V/A, with V in cubic metres and A the total absorption in square metres. It assumes a diffuse sound field and evenly spread, low absorption. It fails for flat or lon",
+   "Daylight and glare. The daylight factor is 100 × E_in/E_out under a standard overcast sky with fixed geometry. It excludes direct sun and gives no annual result. Climate-based metrics, such as useful daylight illuminance, use annual weather",
+   "Wayfinding and usability. People's success in finding a route or using a product is measured by task, not inferred from the plan or the product.",
+   "Wayfinding in buildings and cities. Lynch reported five element types in residents' mental images of cities: paths, edges, districts, nodes and landmarks. The sample was a few North American cities, so generality is CONTESTED. Wayfinding er",
+   "Usability evaluation methods. Usability testing observes representative users doing set tasks. It assumes the participants and tasks represent real use and that the moderator does not lead. Heuristic evaluation finds problems by expert insp",
+   "Usability measures. The System Usability Scale has ten items and scores from 0 to 100. A score is not a percentage. Task completion, time on task and error counts are W4 when the tasks are fixed in advance. A commonly quoted average of abou",
+   "Affordance and signifiers. An affordance is a possible action a thing offers, and a signifier is a cue that shows it. The claim that a flat plate invites pushing and a handle invites pulling is testable by the rate of wrong-way use on doors",
+   "Safety in use. A safety claim states the hazard, the occupants and the criterion, and code compliance does not by itself show safety. Building codes are W12; their legal force is LA.",
+   "Egress time. A design is safe for escape if the available safe egress time exceeds the required time with a margin. The available time runs until conditions become untenable. The required time is detection, alarm, pre-movement and travel. H",
+   "Falls and stairs. Fall risk on stairs depends on riser and going geometry, surface, lighting and handrails. Blondel's rule, 2R + G of about 600 to 650 mm, is a comfort heuristic and not a safety limit. Codes set limits (W12) that differ by ",
+   "Environmental crime prevention. The claim of defensible-space and crime-prevention design is that natural surveillance and territorial cues reduce opportunity for crime. Reported effects vary by setting, and the claim is CONTESTED. Crime as",
+   "Prescriptive and performance codes. A code can state a solution (prescriptive) or an outcome with a way to verify it (performance-based). The New Zealand Building Code is performance-based. Acceptable solutions and verification methods are ",
+   "Post-occupancy evaluation. Post-occupancy evaluation measures a building in use against its own brief and its own predictions (W4). Measured performance after use begins.",
+   "Occupant surveys. A standard occupant questionnaire, such as the Building Use Studies survey, gives scores that can be benchmarked across buildings. It assumes an adequate response rate and respondents who represent the occupants. Satisfact",
+   "Measured against predicted performance. The performance gap is the excess of measured operational energy over the design-stage prediction. Studies of new buildings often report a positive gap. Its size varies, and the shares due to modellin",
+   "Feedback into practice. Structured handover and aftercare processes aim to carry findings back into design. The claim that buildings with such a period use less energy than matched buildings without one is testable. It is UNVERIFIED. The cl"
   ],
   "find_out": [
    "Draw and model (M1 Represent)",
@@ -139,7 +193,9 @@
   ],
   "rules_of_thumb": [],
   "collisions": [],
-  "open": [],
+  "open": [
+   "DE.O.A1.2.3 (effect of process models); DE.O.A2.1.4 (prospect–refuge); DE.O.A3.4.2 (shares of the performance gap); DE.O.A4.3.3 (corridor generality; vegetation and stress); DE.O.A4.4.3 (participation and plan quality); DE.O.A5.2.4 (reuse rates)."
+  ],
   "status": "draft",
   "source": "pyramids/DE.md"
  },
@@ -149,10 +205,24 @@
   "name": "Place and settlement",
   "question": "What does this subject show about place and settlement, and what would settle it?",
   "look_for": [
-   "Site — the physical site claim uses EA.",
-   "Urban form — density, street networks, mixed use.",
-   "Landscape architecture.",
-   "Planning — zoning and land use. The legal instrument is LA; the political decision is PO."
+   "Site. A site claim states the measurable conditions of a plot and the response the design makes to them. The physical site claim uses EA (uses EA.O.A5.1).",
+   "Site analysis. Site analysis records topography, sun path, wind, drainage, access and neighbours. Each item is a measurement (W4) or a mapped data set. A design response is justified only if it names the condition it answers. The method is ",
+   "Orientation and solar access. In the southern hemisphere the equator-facing side is north, and at New Zealand latitudes it receives the most winter sun. The claim follows from sun-path geometry (uses PH). Neighbouring buildings and trees ch",
+   "Hazard-informed siting. Hazard maps for flood, slope failure and ground shaking are EV and EA claims (uses EV.O.A2.6). The design claim is that floor levels, setbacks or siting respond to the stated hazard at a stated return period. It assu",
+   "Urban form. Urban form claims describe the arrangement of buildings, streets and uses in a settlement, and are tested against measured pattern and use. Density, street networks, mixed use.",
+   "Density measures. A density is a ratio and must state its numerator (dwellings, people or floor area) and its denominator (net site or gross area). The same development gives different values on each basis. Floor area ratio is gross floor a",
+   "Street networks and connectivity. Connectivity is measured by intersection density, block size and the gamma index, e/(3(v − 2)) for a planar network (uses MA.O.A2). The claim that more connected networks raise walking is observational. It ",
+   "Mixed use and diversity. Jacobs proposed four conditions for urban diversity: mixed primary uses, short blocks, buildings of varied age, and a sufficient concentration of people. The conjunction has not been tested as a whole in a way that ",
+   "Urban morphology. The Conzen school divides urban form into three complexes: the town plan, the building fabric, and the land and building utilisation. The claim that plot patterns persist longer than the buildings on them is testable on hi",
+   "Landscape architecture. A landscape claim relates designed open space to its function for people, water and living things.",
+   "Landscape character and visual effect. Landscape assessment describes character areas and judges visual change from chosen viewpoints. Hypotheses: the viewpoints are representative and the visualisations are accurate. A predicted view can b",
+   "Green infrastructure and stormwater. Swales, rain gardens and permeable surfaces are claimed to cut peak runoff and volume for small storms, and this can be measured on site (W4). The rational method gives peak flow as Q = CiA. It assumes a",
+   "Planting and ecological function. A planting claim names species, spacing, site conditions and function, such as shade, screening or habitat. Canopy shade lowers surface temperature beneath it, and the design claim states the cover and the ",
+   "Planning. A planning claim states the intended pattern and the rules that would produce it, and its effect is tested against what follows. Zoning and land use. The legal instrument is LA; the political decision is PO.",
+   "Zoning and land-use control. A zone rule separates uses or limits height, coverage or floor area ratio. Rules may regulate by activity, by effect or by built form, and which applies is jurisdiction-specific (uses LA.O.A4.2). Claims that a r",
+   "Land suitability analysis. Map overlay combines mapped criteria to rank sites. It assumes the criteria can be put on a common scale, the weights are justified, and the criteria are independent. Otherwise the same factor is counted twice. A ",
+   "Participation. The IAP2 spectrum has five levels: inform, consult, involve, collaborate and empower. It assumes the decision-maker states in advance how input will be used. Arnstein's ladder has eight rungs and is a normative scheme. Whethe",
+   "Travel demand and land use. The four-step model forecasts trip generation, distribution, mode choice and route assignment. It assumes travel behaviour stays as surveyed, the area is zoned, and the model is calibrated to counts. Forecasts fo"
   ],
   "find_out": [
    "Draw and model (M1 Represent)",
@@ -169,8 +239,13 @@
    "context dependence"
   ],
   "rules_of_thumb": [],
-  "collisions": [],
-  "open": [],
+  "collisions": [
+   "The existing spatial pattern of a settlement is EA.O.A5.3. A proposed or designed pattern, and its test, is DE.O.A4."
+  ],
+  "open": [
+   "DE.O.A1.2.3 (effect of process models); DE.O.A2.1.4 (prospect–refuge); DE.O.A3.4.2 (shares of the performance gap); DE.O.A4.3.3 (corridor generality; vegetation and stress); DE.O.A4.4.3 (participation and plan quality); DE.O.A5.2.4 (reuse rates).",
+   "placements: DE.O.A1.3.4 (home of disability models); DE.O.A2.2.3 (dominant design, alternative BU); DE.O.A4.4.4 (travel demand, alternative EN.B.C1)."
+  ],
   "status": "draft",
   "source": "pyramids/DE.md"
  },
@@ -178,11 +253,23 @@
   "id": "DE.O.A5",
   "field": "DE",
   "name": "Life of the built thing",
-  "question": "What does this subject show about life of the built thing?",
+  "question": "What does this subject show about life of the built thing, and what would settle it?",
   "look_for": [
-   "Maintenance and adaptive reuse.",
-   "Sustainability — embodied and operational carbon. The environmental impact claim is EV.",
-   "Conservation of built heritage — the heritage meaning is HI.O.A5.3."
+   "Maintenance and adaptive reuse. A maintenance or adaptation claim states the layer of the building, the interval and the cost basis.",
+   "Layers of change. Brand's six layers are site, structure, skin, services, space plan and stuff, adapted from Duffy. The claim is that the layers change at different rates, with structure slowest. The rates are UNVERIFIED and can be tested f",
+   "Service life and maintenance. The factor method of ISO 15686 modifies a reference service life by seven factors. They are component quality, design level, work execution, indoor environment, outdoor environment, in-use conditions and mainte",
+   "Adaptive reuse. A building can take a new use if its structure, floor-to-floor height, plan depth and services can meet the new requirement. The code position must also be met, at acceptable cost. Elemental cost planning builds an estimate ",
+   "Weathertightness and moisture durability. A cladding system with a drained and ventilated cavity tolerates water entry better than a direct-fixed system. New Zealand's weathertightness failures are cited as evidence, but their magnitude by ",
+   "Sustainability. A carbon or resource claim about a building holds only for a stated boundary, period and data set. Embodied and operational carbon. The environmental impact claim is EV.",
+   "Operational energy and carbon. Operational carbon is energy use multiplied by the emission factor of the supply. The factor varies by grid and over time. A design that is efficient on one grid may not emit least on another. The emission inv",
+   "Embodied carbon and life cycle assessment. Life cycle assessment of a building totals the burdens of materials, use and disposal. It assumes the functional unit and study period are set and the system boundary is stated. The EN 15978 module",
+   "Standards and rating tools. The Passive House standard sets a heating demand limit of 15 kWh per square metre per year (W12). That figure is UNVERIFIED against the current edition. Rating tools award points by weightings that are convention",
+   "Circularity and disassembly. Design for disassembly claims that components can be recovered and reused at end of life. The reuse rate achieved in practice is OPEN. The evidence for working reuse markets for building components is limited (U",
+   "Conservation of built heritage. A conservation claim states the significance of a place and shows that an intervention keeps it. The heritage meaning is HI.O.A5.3.",
+   "Cultural significance. The Burra Charter process bases action on the place's stated significance. Its values are aesthetic, historic, scientific, social and spiritual. It assumes significance is assessed before decisions and change is kept ",
+   "Authenticity and principles of intervention. Common principles are minimum intervention, new work distinguishable from old, and reversibility. Reversibility is CONTESTED, because few interventions can be fully undone. The Nara document trea",
+   "Compatibility of repair materials. Repair materials should be compatible with the originals. A hard cement mortar on soft historic brick is commonly reported to concentrate moisture and stress in the brick and speed its decay. The claim can",
+   "Strengthening and significance. Seismic strengthening of a historic building trades safety, cost and loss of fabric. Whether the strengthening is adequate is EN. The legal trigger for strengthening is LA (uses LA.O.A4.2). Design owns whethe"
   ],
   "find_out": [
    "Draw and model (M1 Represent)",
@@ -199,8 +286,12 @@
    "boundary choice"
   ],
   "rules_of_thumb": [],
-  "collisions": [],
-  "open": [],
+  "collisions": [
+   "The significance of a heritage place as meaning is HI.O.A5.3. The decision to conserve or intervene, and its test against that significance, is DE.O.A5.3."
+  ],
+  "open": [
+   "DE.O.A1.2.3 (effect of process models); DE.O.A2.1.4 (prospect–refuge); DE.O.A3.4.2 (shares of the performance gap); DE.O.A4.3.3 (corridor generality; vegetation and stress); DE.O.A4.4.3 (participation and plan quality); DE.O.A5.2.4 (reuse rates)."
+  ],
   "status": "draft",
   "source": "pyramids/DE.md"
  }
