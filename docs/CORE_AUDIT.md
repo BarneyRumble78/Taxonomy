@@ -127,3 +127,65 @@ Every core claim has now been checked once: 58 claims. 116 of the 315 bindings h
 - 199 bindings have not been checked at all.
 - The drafter was the auditor, and the source was an encyclopaedia. A specialist reading against textbooks would find more.
 - The binding miss rate fell from 5% in audit 1 to 0% in audit 2. Audit 2 read less per binding, so part of that fall may reflect the shallower check.
+
+## Audit 3: the 30 object cores added on 1 December
+
+Date: 1 December 2026. Same auditor, source and rule as audits 1 and 2. **Not an independent review.**
+
+**Scope.** All 30 cores in `rosetta/cores_object_3.json` and `rosetta/cores_object_4.json`: each core claim and two bindings drawn at random (seed `20261205`). 90 items.
+
+**Depth.** One page and usually one passage per item, as in audit 2. After the page check found no misses, each core claim was re-read against its page for the error type the earlier audits found most often: a guarantee wider than its assumptions. That re-reading found the two misses below.
+
+### Result
+
+| | Core claims (30) | Bindings (60) | All (90) |
+|---|---:|---:|---:|
+| Confirmed | 26 | 51 | 77 |
+| Miss | 2 (7%, Wilson 95% 2% to 21%) | 0 (0%, 0% to 6%) | 2 (2%, 1% to 8%) |
+| Not confirmed | 2 | 9 | 11 |
+
+### Misses
+
+| Item | What was wrong | Page |
+|---|---|---|
+| `RC-dimensional-analysis` (core claim) | The count is n minus the number of independent dimensions, the rank of the dimension matrix. The guarantee said 'k base dimensions' without 'independent'. | Buckingham pi theorem |
+| `RC-discrete-choice` (core claim) | The logit form needs the unobserved parts to follow the extreme-value distribution. The assumption said only that they share a distribution; with normal errors the result is probit and the fixed-ratio property fails. | Discrete choice |
+
+### Not confirmed
+
+| Item | What the page did not settle | Page |
+|---|---|---|
+| `RC-error-detecting-codes` (core claim) | The passages read define minimum distance but did not reach the detect d − 1, correct half of d − 1 rule. | Block code; Hamming distance |
+| `RC-linear-allocation` (core claim) | Polynomial-time solvability is supported. An optimum at a corner of the feasible region was not found in the passages read. | Linear programming |
+| `RC-counting-under-symmetry` / AR: Enumeration of chords, scales and rhythms | Set classes under transposition and inversion are described. Counting them by this lemma is not. | Set theory (music) |
+| `RC-discrete-choice` / PO: Models of vote choice | No mention of vote choice. | Discrete choice |
+| `RC-error-detecting-codes` / BI: Redundancy of the genetic code and proofreading | The passage read does not discuss error tolerance. The binding is marked speculative. | Genetic code |
+| `RC-extreme-value` / EV: Extremes of pollution and heat | Earth sciences are listed; pollution and heat extremes are not. | Extreme value theory |
+| `RC-hidden-markov` / MS: State models of brain activity and behaviour | No mention of brain or behavioural state models. | Hidden Markov model |
+| `RC-latent-trait` / PO: Ideal-point estimation from roll-call votes | Roll-call scaling is described as multidimensional scaling, not as a latent-trait response model. | NOMINATE (scaling method) |
+| `RC-linear-allocation` / MD: Radiotherapy treatment planning | Inverse planning by optimisation is described; linear programming is not named. | Radiation treatment planning |
+| `RC-normal-error-law` / PH: Gaussian error analysis of measurements | No mention of the normal distribution in the passages read. | Observational error |
+| `RC-repeated-cooperation` / ST: Tacit bargaining and arms control | The passage read does not reach arms control or tacit restraint. | The Evolution of Cooperation |
+
+### What was done afterwards
+
+- `RC-discrete-choice`: the assumption now requires extreme-value (Gumbel) errors.
+- `RC-dimensional-analysis`: the guarantee now says independent base dimensions.
+
+**The figures describe the cores as drafted, before these corrections.**
+
+## All three audits together
+
+Every one of the 88 core claims has now been checked once. 176 of the 455 bindings have been checked.
+
+| | Core claims (88) | Bindings checked (176) |
+|---|---:|---:|
+| Confirmed | 75 | 151 |
+| Miss | 6 (7%, Wilson 95% 3% to 14%) | 2 (1%, 0% to 4%) |
+| Not confirmed | 7 | 23 |
+
+- All eight misses found are corrected.
+- The core-claim miss rate has been steady at about 7% across the three audits. Each miss was a guarantee stated more broadly than its assumptions allow, or a needed assumption left out.
+- The binding miss rate is probably understated. Audits 2 and 3 read one passage per binding and found none wrong; audit 1 read more and found 5%.
+- 279 bindings have not been checked. 30 items remain unsettled.
+- The drafter was the auditor throughout, and the source was an encyclopaedia.
