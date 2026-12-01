@@ -8,6 +8,7 @@
   python3 taxonomy.py check   "a single claim" --verdict      [--sources FILE] [--tool-outputs FILE]
   python3 taxonomy.py rosetta find|translate|holes|matrix|distance|links|bridge ...   (no model; see engine/v3/rosetta.py)
   python3 taxonomy.py transfer CORE FIELD [--fill] [--out FILE]         (--fill asks the local model)
+  python3 taxonomy.py study "question or method name" [--ask] [--out FILE] [--json] | --list   (readable report; --ask lets a local model pick)
   python3 taxonomy.py connect-all "problem" [--sig JSON] [--home EN] [--away] [--brief]   (all fields; no model)
 
 Backend: TAXONOMY_LLM=ollama (default, local) | manual | anthropic.
@@ -46,6 +47,9 @@ def main(argv=None):
     if args and args[0] == "connect-all":
         import connect_all
         sys.exit(connect_all.main(args[1:]))
+    if args and args[0] == "study":
+        import study
+        sys.exit(study.main(args[1:]))
     if args and args[0] == "transfer":
         import transfer
         sys.exit(transfer.main(args[1:]))

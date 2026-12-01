@@ -1,0 +1,258 @@
+{
+ "note": "Algorithm cores: twelve object cores and two method cores for the study of algorithms. Written 1 December 2026 after the independent audit, with each guarantee's hypotheses stated. Draft, written from general knowledge without reading bench answer files, by an author who has seen those files. Unverified against textbooks. assumptions_met codes: y = normally met, ~ = met approximately, n = normally violated, ? = not known.",
+ "generated_by": "claude-fable-5-2",
+ "date": "2026-12-01",
+ "cores": [
+  {
+   "id": "RC-divide-and-conquer", "face": "object", "ma_node": "MSC:68Wxx", "name": "Divide and conquer with a cost recurrence", "status": "draft",
+   "structure": "A problem is split into smaller problems of the same kind, each is solved the same way, and the answers are combined.",
+   "roles": {"problem": "the task at full size", "parts": "the smaller tasks it is split into", "combine": "the work of splitting and joining", "base": "the size at which the task is solved directly"},
+   "assumptions": [
+    {"id": "a1", "text": "Each part is the same kind of problem as the whole."},
+    {"id": "a2", "text": "The whole splits into a fixed number of parts, each a fixed fraction of its size."},
+    {"id": "a3", "text": "The parts can be solved without reference to one another."},
+    {"id": "a4", "text": "The combining work is a polynomial in the size, with or without a power of its logarithm."}
+   ],
+   "guarantee": "Total work is fixed by comparing the combining work with the number of base cases (master theorem). Whichever grows faster dominates. When they grow alike, the total gains one logarithmic factor.",
+   "bindings": [
+    {"field": "CS", "cell": "CS", "tool": "Merge sort and quicksort analysis", "maturity": "standard", "roles": {"problem": "sorting a list", "parts": "two half lists", "combine": "merging or partitioning", "base": "a list of one item"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["Quicksort's parts are unequal on bad inputs, so its worst case is quadratic.", "On real machines memory traffic, not comparisons, often sets the speed."]},
+    {"field": "MA", "cell": "MA", "tool": "Fast multiplication of integers and matrices", "maturity": "standard", "roles": {"problem": "one large product", "parts": "a fixed number of half-size products", "combine": "additions and shifts", "base": "machine-word products"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["The saving appears only above a crossover size.", "Fast matrix methods lose numerical accuracy."]},
+    {"field": "EN", "cell": "EN", "tool": "Fast Fourier transform", "maturity": "standard", "roles": {"problem": "a transform of length n", "parts": "two transforms of length n over two", "combine": "one pass of multiply and add", "base": "a transform of length one"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "y", "a4": "y"}, "breaks": ["Lengths with large prime factors need other methods."]},
+    {"field": "BU", "cell": "BU", "tool": "Work breakdown structure", "maturity": "standard", "roles": {"problem": "a project", "parts": "work packages", "combine": "integration and coordination", "base": "a task one person can do"}, "assumptions_met": {"a1": "~", "a2": "n", "a3": "~", "a4": "n"}, "breaks": ["Packages interact, so integration cost grows faster than planned.", "Packages differ in kind and size, so no recurrence applies."]}
+   ]
+  },
+  {
+   "id": "RC-greedy-exchange", "face": "object", "ma_node": "MSC:05Bxx", "name": "Greedy choice on a structure with the exchange property", "status": "draft",
+   "structure": "Items are taken one at a time in order of value, each kept if the collection stays allowed; no choice is revisited.",
+   "roles": {"items": "the things that may be chosen", "weight": "the value of each item", "allowed": "the rule saying which collections are permitted", "solution": "the collection built"},
+   "assumptions": [
+    {"id": "a1", "text": "Every part of an allowed collection is allowed."},
+    {"id": "a2", "text": "A smaller allowed collection can always be extended by some item from a larger one."},
+    {"id": "a3", "text": "The value of a collection is the sum of its items' values, none of which is negative."}
+   ],
+   "guarantee": "The greedy collection has the greatest total value among allowed collections. If the exchange property fails, some set of weights makes greedy choice fall short (Rado, Edmonds).",
+   "bindings": [
+    {"field": "CS", "cell": "CS", "tool": "Minimum spanning tree algorithms", "maturity": "standard", "roles": {"items": "links of a network", "weight": "link cost", "allowed": "no closed loop", "solution": "a spanning tree"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y"}, "breaks": ["Adding a requirement such as a degree limit destroys the exchange property."]},
+    {"field": "EN", "cell": "EN", "tool": "Least-cost layout of cable and pipe networks", "maturity": "standard", "roles": {"items": "candidate routes", "weight": "construction cost", "allowed": "no redundant loop", "solution": "the network built"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "~"}, "breaks": ["Capacity and reliability needs add loops, so the tree is not what is wanted.", "Junction points may be added, which makes the problem hard."]},
+    {"field": "BU", "cell": "BU", "tool": "Ranking projects by return and funding down the list", "maturity": "standard", "roles": {"items": "candidate projects", "weight": "return per dollar", "allowed": "total cost within budget", "solution": "the funded set"}, "assumptions_met": {"a1": "y", "a2": "n", "a3": "n"}, "breaks": ["A budget limit is not an exchange structure, so the ranked list can miss the best set.", "Projects interact, so values do not add."]},
+    {"field": "BI", "cell": "BI", "tool": "Stepwise selection of variables or features", "maturity": "standard", "roles": {"items": "candidate predictors", "weight": "gain in fit", "allowed": "a model of limited size", "solution": "the chosen predictors"}, "assumptions_met": {"a1": "y", "a2": "n", "a3": "n"}, "breaks": ["A predictor's worth depends on which others are in, so values do not add.", "Selection on the same data overstates the fit."]}
+   ]
+  },
+  {
+   "id": "RC-gradient-descent", "face": "object", "ma_node": "MSC:90Cxx", "name": "Descent along the gradient", "status": "draft",
+   "structure": "A quantity is reduced by repeatedly moving the current point a short step in the direction of steepest decrease.",
+   "roles": {"objective": "the quantity to be made small", "point": "the current values of the adjustable quantities", "gradient": "the direction and rate of steepest increase", "step": "how far to move each time"},
+   "assumptions": [
+    {"id": "a1", "text": "The objective is convex and attains a least value."},
+    {"id": "a2", "text": "Its gradient changes at a bounded rate (L-smooth)."},
+    {"id": "a3", "text": "The step is no longer than the reciprocal of that bound."},
+    {"id": "a4", "text": "The gradient is computed exactly."}
+   ],
+   "guarantee": "The gap to the least value shrinks in proportion to one over the number of steps. If the objective is also strongly convex, the gap shrinks geometrically.",
+   "bindings": [
+    {"field": "CS", "cell": "CS", "tool": "Training of neural networks", "maturity": "standard", "roles": {"objective": "average loss on the training data", "point": "the network's weights", "gradient": "computed by back-propagation", "step": "the learning rate"}, "assumptions_met": {"a1": "n", "a2": "~", "a3": "~", "a4": "n"}, "breaks": ["The loss is not convex, so only a stationary point is assured, not a best one.", "Gradients come from small random batches, so they are noisy."]},
+    {"field": "EN", "cell": "EN", "tool": "Least-mean-squares adaptive filter", "maturity": "standard", "roles": {"objective": "mean squared error of the filter output", "point": "filter coefficients", "gradient": "error times input", "step": "the adaptation gain"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "n"}, "breaks": ["The gradient is estimated from single samples.", "Too large a gain makes the filter unstable."]},
+    {"field": "CH", "cell": "CH", "tool": "Geometry optimisation of molecules", "maturity": "standard", "roles": {"objective": "potential energy", "point": "atomic positions", "gradient": "minus the forces on the atoms", "step": "a scaled displacement"}, "assumptions_met": {"a1": "n", "a2": "~", "a3": "~", "a4": "~"}, "breaks": ["The energy surface has many minima; the one found depends on the start."]},
+    {"field": "EC", "cell": "EC", "tool": "Price adjustment by excess demand (tâtonnement)", "maturity": "specialist", "roles": {"objective": "imbalance between supply and demand", "point": "the price vector", "gradient": "excess demand", "step": "speed of adjustment"}, "assumptions_met": {"a1": "n", "a2": "?", "a3": "~", "a4": "~"}, "breaks": ["Excess demand need not be the gradient of anything, and prices can cycle.", "No market is known to adjust this way."]}
+   ]
+  },
+  {
+   "id": "RC-monte-carlo", "face": "object", "ma_node": "MSC:65Cxx", "name": "Estimation by random sampling", "status": "draft",
+   "structure": "A quantity that is hard to compute is written as an average, and the average is estimated from random draws.",
+   "roles": {"target": "the quantity wanted", "draws": "random cases generated", "evaluation": "the value computed for each draw", "estimate": "the average of those values"},
+   "assumptions": [
+    {"id": "a1", "text": "The draws come from the intended distribution."},
+    {"id": "a2", "text": "The draws are independent."},
+    {"id": "a3", "text": "The evaluated values have finite variance."}
+   ],
+   "guarantee": "The estimate is unbiased, and its standard error is the standard deviation divided by the square root of the number of draws, whatever the number of dimensions.",
+   "bindings": [
+    {"field": "PH", "cell": "PH", "tool": "Monte Carlo simulation of particle transport and lattice models", "maturity": "standard", "roles": {"target": "an expectation over configurations", "draws": "sampled histories or configurations", "evaluation": "the observable for each", "estimate": "the sample mean"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "y"}, "breaks": ["Chains of configurations are correlated, most strongly near a phase transition."]},
+    {"field": "BU", "cell": "BU", "tool": "Simulation of portfolio loss and option value", "maturity": "standard", "roles": {"target": "an expected payoff or a loss quantile", "draws": "simulated market paths", "evaluation": "payoff along each path", "estimate": "the discounted mean"}, "assumptions_met": {"a1": "n", "a2": "~", "a3": "~"}, "breaks": ["The distribution of returns is assumed, and its tails are poorly known.", "Rare large losses need very many draws."]},
+    {"field": "EN", "cell": "EN", "tool": "Simulation of failure probability", "maturity": "standard", "roles": {"target": "the chance that load exceeds strength", "draws": "sampled loads and strengths", "evaluation": "pass or fail for each sample", "estimate": "the fraction that fail"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "y"}, "breaks": ["Small failure probabilities need importance sampling to be seen at all."]},
+    {"field": "CS", "cell": "CS", "tool": "Path tracing in rendering", "maturity": "standard", "roles": {"target": "light arriving at a pixel", "draws": "random light paths", "evaluation": "light carried by each path", "estimate": "the pixel value"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~"}, "breaks": ["Rare bright paths give speckle that fades slowly."]},
+    {"field": "EV", "cell": "EV", "tool": "Uncertainty propagation in environmental models", "maturity": "standard", "roles": {"target": "the spread of a model output", "draws": "sampled parameter sets", "evaluation": "one model run each", "estimate": "the output distribution"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "y"}, "breaks": ["Parameter distributions are judgement, and runs are too costly for many draws."]}
+   ]
+  },
+  {
+   "id": "RC-explore-exploit", "face": "object", "ma_node": "MSC:62Lxx", "name": "Trading exploration against exploitation", "status": "draft",
+   "structure": "A chooser repeatedly picks one of several options with unknown payoffs, learning from each result while trying to lose little.",
+   "roles": {"arms": "the options available", "reward": "what a choice returns", "rule": "how the next option is picked", "regret": "payoff lost against always picking the best option"},
+   "assumptions": [
+    {"id": "a1", "text": "Each option's rewards are independent draws from a fixed distribution."},
+    {"id": "a2", "text": "Rewards are bounded."},
+    {"id": "a3", "text": "Only the chosen option's reward is seen."},
+    {"id": "a4", "text": "The number of options is finite and small beside the number of rounds."}
+   ],
+   "guarantee": "A rule that favours options with high upper confidence limits loses an amount growing only with the logarithm of the rounds. No rule can do better in order (Lai and Robbins).",
+   "bindings": [
+    {"field": "MD", "cell": "MD", "tool": "Response-adaptive clinical trial", "maturity": "specialist", "roles": {"arms": "treatments", "reward": "patient outcome", "rule": "the allocation rule", "regret": "patients given the inferior treatment"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "y", "a4": "~"}, "breaks": ["Outcomes arrive late, so allocation lags behind the evidence.", "Patient mix drifts over the trial."]},
+    {"field": "BU", "cell": "BU", "tool": "Adaptive experiments in advertising and pricing", "maturity": "standard", "roles": {"arms": "versions of an advert or price", "reward": "a click or a sale", "rule": "the traffic allocation rule", "regret": "revenue forgone"}, "assumptions_met": {"a1": "n", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["Customer response shifts with season and competition.", "Customers who see several versions are not independent."]},
+    {"field": "CS", "cell": "CS", "tool": "Recommender systems and search in game trees", "maturity": "standard", "roles": {"arms": "items or moves", "reward": "engagement or game result", "rule": "the selection policy", "regret": "value lost to poor picks"}, "assumptions_met": {"a1": "n", "a2": "~", "a3": "y", "a4": "n"}, "breaks": ["The catalogue is huge, so most options are never tried.", "Recommendations change what users want."]},
+    {"field": "BI", "cell": "BI", "tool": "Foraging among food patches", "maturity": "speculative", "roles": {"arms": "patches", "reward": "energy gained", "rule": "the animal's choice rule", "regret": "energy forgone"}, "assumptions_met": {"a1": "n", "a2": "~", "a3": "y", "a4": "~"}, "breaks": ["Patches deplete as they are used.", "No evidence shows animals follow any optimal rule."]}
+   ]
+  },
+  {
+   "id": "RC-hardness-by-reduction", "face": "object", "ma_node": "MSC:68Qxx", "name": "Hardness shown by reduction", "status": "draft",
+   "structure": "A problem is shown to be at least as hard as a known hard problem, by translating every case of the hard one into it.",
+   "roles": {"known": "a problem already shown hard", "target": "the problem being assessed", "translation": "a quick conversion of cases of the known problem into cases of the target", "consequence": "what a fast method for the target would imply"},
+   "assumptions": [
+    {"id": "a1", "text": "The known problem is NP-hard."},
+    {"id": "a2", "text": "The translation runs in polynomial time and preserves yes and no answers."},
+    {"id": "a3", "text": "An exact answer is required for every case."},
+    {"id": "a4", "text": "Cost is measured on the worst case as size grows."}
+   ],
+   "guarantee": "No method solves every case of the target exactly in polynomial time, unless P equals NP. Nothing follows about typical cases, small cases or approximate answers.",
+   "bindings": [
+    {"field": "CS", "cell": "CS", "tool": "NP-completeness proofs", "maturity": "standard", "roles": {"known": "satisfiability and its relatives", "target": "the new problem", "translation": "a gadget construction", "consequence": "P would equal NP"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["Whether P equals NP is itself unproven.", "Solvers handle very large practical cases of hard problems."]},
+    {"field": "BU", "cell": "BU", "tool": "Scheduling, routing and timetabling", "maturity": "standard", "roles": {"known": "partition or the travelling salesman problem", "target": "the firm's scheduling problem", "translation": "a textbook reduction", "consequence": "no exact fast planner"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "~"}, "breaks": ["Good answers, not best ones, are needed, and heuristics give them.", "Real cases have structure the worst case lacks."]},
+    {"field": "BI", "cell": "BI", "tool": "Tree search in phylogenetics and structure prediction", "maturity": "standard", "roles": {"known": "Steiner tree and related problems", "target": "the most parsimonious tree", "translation": "a published reduction", "consequence": "exhaustive search is infeasible"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "~"}, "breaks": ["Biological cases are far from worst case; learned predictors do well on proteins."]},
+    {"field": "EC", "cell": "EC", "tool": "Winner determination in combinatorial auctions", "maturity": "specialist", "roles": {"known": "set packing", "target": "choosing the best set of bundle bids", "translation": "bids as sets", "consequence": "no fast exact clearing rule"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "~"}, "breaks": ["Auction designers restrict bids so that clearing becomes easy."]}
+   ]
+  },
+  {
+   "id": "RC-contraction-iteration", "face": "object", "ma_node": "MSC:47Hxx", "name": "Iteration of a contraction to its fixed point", "status": "draft",
+   "structure": "A rule is applied over and over to its own output; if each application shrinks distances, the outputs settle on one point.",
+   "roles": {"state": "the current guess", "map": "the rule applied at each step", "distance": "how far apart two guesses are", "fixed_point": "the guess the rule leaves unchanged"},
+   "assumptions": [
+    {"id": "a1", "text": "Every Cauchy sequence of states has a limit in the space (completeness)."},
+    {"id": "a2", "text": "The rule sends states to states."},
+    {"id": "a3", "text": "Each application shrinks every distance by a fixed factor below one."}
+   ],
+   "guarantee": "Exactly one fixed point exists. Iteration from any start reaches it, with error falling by at least that factor at each step (Banach).",
+   "bindings": [
+    {"field": "CS", "cell": "CS", "tool": "Value iteration and PageRank power iteration", "maturity": "standard", "roles": {"state": "a value or rank vector", "map": "the Bellman or damped link operator", "distance": "largest difference in any entry", "fixed_point": "the optimal values or the ranks"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y"}, "breaks": ["The factor is the discount or damping; near one, convergence is slow."]},
+    {"field": "EC", "cell": "EC", "tool": "Solving dynamic models by iterating the Bellman equation", "maturity": "standard", "roles": {"state": "a candidate value function", "map": "the Bellman operator", "distance": "largest gap between functions", "fixed_point": "the value function"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "~"}, "breaks": ["Unbounded payoffs break the contraction unless handled specially."]},
+    {"field": "EN", "cell": "EN", "tool": "Iterative solution of linear systems", "maturity": "standard", "roles": {"state": "an approximate solution", "map": "one Jacobi or Gauss–Seidel sweep", "distance": "a vector norm", "fixed_point": "the exact solution"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~"}, "breaks": ["The sweep contracts only for suitable matrices, such as diagonally dominant ones."]},
+    {"field": "CH", "cell": "CH", "tool": "Self-consistent field calculation", "maturity": "standard", "roles": {"state": "an electron density", "map": "solve for orbitals in the field of that density", "distance": "change in density or energy", "fixed_point": "the self-consistent density"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "n"}, "breaks": ["The plain iteration often oscillates; damping and mixing are added to make it settle.", "Several self-consistent solutions can exist."]}
+   ]
+  },
+  {
+   "id": "RC-generalisation-bound", "face": "object", "ma_node": "MSC:68Txx", "name": "Generalisation from training cases to new cases", "status": "draft",
+   "structure": "A rule is fitted to a sample of cases; its error on new cases exceeds its error on the sample by an amount that depends on the freedom of the fit.",
+   "roles": {"sample": "the cases used for fitting", "class": "the set of rules the fit may choose from", "training_error": "error on the sample", "true_error": "error on new cases"},
+   "assumptions": [
+    {"id": "a1", "text": "Cases are independent draws from one distribution."},
+    {"id": "a2", "text": "New cases come from that same distribution."},
+    {"id": "a3", "text": "The class of rules has finite capacity."},
+    {"id": "a4", "text": "The rule is chosen using the sample only."}
+   ],
+   "guarantee": "With high probability the gap between true and training error is at most of order the square root of capacity over sample size, for every rule in the class at once.",
+   "bindings": [
+    {"field": "CS", "cell": "CS", "tool": "Supervised machine learning", "maturity": "standard", "roles": {"sample": "the training set", "class": "the model family", "training_error": "training loss", "true_error": "loss in deployment"}, "assumptions_met": {"a1": "~", "a2": "n", "a3": "~", "a4": "~"}, "breaks": ["Deployment data drift away from the training data.", "For large networks the bound is far above what is observed."]},
+    {"field": "MD", "cell": "MD", "tool": "Validation of clinical prediction models", "maturity": "standard", "roles": {"sample": "the development cohort", "class": "candidate models and predictors", "training_error": "apparent performance", "true_error": "performance in other hospitals"}, "assumptions_met": {"a1": "~", "a2": "n", "a3": "~", "a4": "n"}, "breaks": ["Patients elsewhere differ, so external validation is needed.", "Predictors are often chosen after looking at the outcomes."]},
+    {"field": "BU", "cell": "BU", "tool": "Credit scoring", "maturity": "standard", "roles": {"sample": "past applicants with known outcomes", "class": "scorecard models", "training_error": "fit on past accounts", "true_error": "default rate on new accounts"}, "assumptions_met": {"a1": "n", "a2": "n", "a3": "~", "a4": "~"}, "breaks": ["Outcomes are known only for applicants who were accepted.", "The economy changes between fitting and use."]},
+    {"field": "EC", "cell": "EC", "tool": "Out-of-sample forecast evaluation", "maturity": "standard", "roles": {"sample": "the estimation period", "class": "candidate forecasting models", "training_error": "in-sample fit", "true_error": "forecast error later"}, "assumptions_met": {"a1": "n", "a2": "n", "a3": "~", "a4": "n"}, "breaks": ["Time series are dependent and regimes change.", "Models are respecified until the fit looks good."]}
+   ]
+  },
+  {
+   "id": "RC-conditioning-and-stability", "face": "object", "ma_node": "MSC:65Fxx", "name": "Conditioning of a problem and stability of a method", "status": "draft",
+   "structure": "Error in a computed answer has two sources: how much the problem magnifies small changes in its data, and how much error the method adds.",
+   "roles": {"data": "the numbers given", "answer": "the numbers wanted", "condition": "the factor by which relative changes in data are magnified", "backward_error": "the change in data that would make the computed answer exact"},
+   "assumptions": [
+    {"id": "a1", "text": "The answer depends smoothly on the data."},
+    {"id": "a2", "text": "Changes in the data are small."},
+    {"id": "a3", "text": "The method is backward stable: its answer is exact for slightly changed data."}
+   ],
+   "guarantee": "To first order, the relative error in the answer is at most the condition number times the relative backward error.",
+   "bindings": [
+    {"field": "EN", "cell": "EN", "tool": "Solution of structural and circuit equations", "maturity": "standard", "roles": {"data": "stiffness or admittance matrix and loads", "answer": "displacements or voltages", "condition": "condition number of the matrix", "backward_error": "residual scaled by the data"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y"}, "breaks": ["Very stiff members beside flexible ones give huge condition numbers."]},
+    {"field": "EA", "cell": "EA", "tool": "Sensitivity of weather forecasts to initial conditions", "maturity": "standard", "roles": {"data": "the analysed state of the atmosphere", "answer": "the forecast", "condition": "growth rate of small differences", "backward_error": "analysis error"}, "assumptions_met": {"a1": "~", "a2": "n", "a3": "~"}, "breaks": ["Errors grow exponentially, so the first-order bound fails after some days."]},
+    {"field": "EC", "cell": "EC", "tool": "Estimation with nearly collinear regressors", "maturity": "standard", "roles": {"data": "the data matrix", "answer": "estimated coefficients", "condition": "condition number of the regressors", "backward_error": "rounding and measurement error"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "y"}, "breaks": ["Measurement error in the data dwarfs rounding error."]},
+    {"field": "CS", "cell": "CS", "tool": "Floating-point error analysis", "maturity": "standard", "roles": {"data": "input numbers", "answer": "computed result", "condition": "condition number", "backward_error": "rounding error as a data change"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~"}, "breaks": ["Subtracting nearly equal numbers makes a stable-looking formula unstable."]}
+   ]
+  },
+  {
+   "id": "RC-quorum-agreement", "face": "object", "ma_node": "MSC:68Mxx", "name": "Agreement among replicas by overlapping quorums", "status": "draft",
+   "structure": "Several copies of a process each give an answer; a result is accepted when enough copies agree that any two such groups must share a sound member.",
+   "roles": {"replicas": "the copies", "fault": "how a copy may go wrong", "quorum": "how many must agree", "decision": "the result accepted"},
+   "assumptions": [
+    {"id": "a1", "text": "At most f copies are faulty."},
+    {"id": "a2", "text": "Faulty copies only stop: n is at least 2f + 1. If they may give arbitrary answers: n is at least 3f + 1."},
+    {"id": "a3", "text": "Copies fail independently of one another."},
+    {"id": "a4", "text": "Messages between sound copies arrive eventually."}
+   ],
+   "guarantee": "No two conflicting results are both accepted. A result is eventually accepted once messages arrive within a bounded time.",
+   "bindings": [
+    {"field": "CS", "cell": "CS", "tool": "Replicated databases and consensus protocols", "maturity": "standard", "roles": {"replicas": "servers", "fault": "crash or corrupted server", "quorum": "a majority", "decision": "the committed entry"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "~", "a4": "~"}, "breaks": ["Servers run the same software, so one bug can fail them all together."]},
+    {"field": "EN", "cell": "EN", "tool": "Voting among redundant flight-control channels", "maturity": "standard", "roles": {"replicas": "redundant computers and sensors", "fault": "a wrong or missing output", "quorum": "two of three, or three of four", "decision": "the command sent"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "~", "a4": "y"}, "breaks": ["A shared design assumption fails all channels at once.", "The voter itself is a single point of failure."]},
+    {"field": "MD", "cell": "MD", "tool": "Double reading of screening images", "maturity": "standard", "roles": {"replicas": "readers", "fault": "a missed or false finding", "quorum": "agreement of two, with a third to arbitrate", "decision": "the recall decision"}, "assumptions_met": {"a1": "?", "a2": "~", "a3": "n", "a4": "y"}, "breaks": ["Readers miss the same subtle cases, so their errors are correlated."]},
+    {"field": "LA", "cell": "LA", "tool": "Decision by a multi-member bench or jury", "maturity": "speculative", "roles": {"replicas": "judges or jurors", "fault": "an erroneous view", "quorum": "the majority or unanimity required", "decision": "the verdict"}, "assumptions_met": {"a1": "?", "a2": "n", "a3": "n", "a4": "y"}, "breaks": ["Members deliberate together and share evidence, so they are not independent.", "A legal decision has no error-free reference to compare with."]}
+   ]
+  },
+  {
+   "id": "RC-search-by-halving", "face": "object", "ma_node": "MSC:68Pxx", "name": "Search by questions that halve the candidates", "status": "draft",
+   "structure": "An unknown item among many is found by asking questions, each of which rules out about half of the remaining candidates.",
+   "roles": {"candidates": "the items it might be", "question": "a test with two outcomes", "answer": "the outcome observed", "count": "the number of questions used"},
+   "assumptions": [
+    {"id": "a1", "text": "The candidates are finite in number and known in advance."},
+    {"id": "a2", "text": "A question that splits any remaining set nearly in half is always available."},
+    {"id": "a3", "text": "Answers are correct."},
+    {"id": "a4", "text": "Each question has two outcomes."}
+   ],
+   "guarantee": "The item is found in about log to base two of the number of candidates. No method using two-outcome questions needs fewer in the worst case.",
+   "bindings": [
+    {"field": "CS", "cell": "CS", "tool": "Binary search and the lower bound for sorting by comparison", "maturity": "standard", "roles": {"candidates": "positions in a sorted list, or orderings of a list", "question": "one comparison", "answer": "less or greater", "count": "comparisons made"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["Methods that use the keys' digits, not comparisons, escape the bound."]},
+    {"field": "BI", "cell": "BI", "tool": "Dichotomous identification keys", "maturity": "standard", "roles": {"candidates": "the species it might be", "question": "a character with two states", "answer": "the state seen", "count": "couplets worked through"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "~", "a4": "y"}, "breaks": ["Specimens are damaged or atypical, so answers can be wrong.", "Characters rarely split the remaining species evenly."]},
+    {"field": "EN", "cell": "EN", "tool": "Half-split fault finding", "maturity": "standard", "roles": {"candidates": "stages where the fault may lie", "question": "a measurement at the midpoint", "answer": "signal good or bad", "count": "measurements taken"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "~", "a4": "y"}, "breaks": ["Intermittent faults give inconsistent answers.", "Feedback loops stop a single test point dividing the circuit."]},
+    {"field": "MD", "cell": "MD", "tool": "Pooled testing of samples", "maturity": "specialist", "roles": {"candidates": "samples that may be positive", "question": "a test on a pool", "answer": "pool positive or negative", "count": "tests run"}, "assumptions_met": {"a1": "y", "a2": "n", "a3": "~", "a4": "y"}, "breaks": ["Halving is efficient only when positives are rare.", "Dilution in a pool lowers sensitivity."]}
+   ]
+  },
+  {
+   "id": "RC-local-search-annealing", "face": "object", "ma_node": "MSC:90Cxx", "name": "Local search with occasional uphill moves", "status": "draft",
+   "structure": "A solution is improved by small changes; worse changes are accepted with a probability that is lowered over time.",
+   "roles": {"solution": "the current candidate", "neighbour": "a candidate one small change away", "cost": "the quantity to be made small", "temperature": "the willingness to accept a worse candidate"},
+   "assumptions": [
+    {"id": "a1", "text": "Any candidate can be reached from any other by small changes."},
+    {"id": "a2", "text": "The number of candidates is finite."},
+    {"id": "a3", "text": "Temperature falls no faster than a constant over the logarithm of the step number."},
+    {"id": "a4", "text": "The constant is at least the depth of the deepest non-global minimum."}
+   ],
+   "guarantee": "The search reaches a best solution with probability tending to one (Hajek). The schedule required is too slow to use, so practical schedules carry no guarantee.",
+   "bindings": [
+    {"field": "EN", "cell": "EN", "tool": "Placement and routing in chip design", "maturity": "standard", "roles": {"solution": "a layout", "neighbour": "a swap or move of cells", "cost": "wire length and congestion", "temperature": "the annealing parameter"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "n", "a4": "n"}, "breaks": ["Schedules are cooled far faster than the theorem allows.", "Quality is judged against other heuristics, not the optimum."]},
+    {"field": "PH", "cell": "PH", "tool": "Annealing of spin glasses and crystals", "maturity": "standard", "roles": {"solution": "a configuration of spins or atoms", "neighbour": "a single flip or displacement", "cost": "energy", "temperature": "physical temperature"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "n", "a4": "n"}, "breaks": ["Real cooling leaves defects; glasses never reach the ground state."]},
+    {"field": "BI", "cell": "BI", "tool": "Protein folding by energy minimisation", "maturity": "specialist", "roles": {"solution": "a conformation", "neighbour": "a small change of bond angles", "cost": "free energy", "temperature": "simulation temperature"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "n", "a4": "n"}, "breaks": ["The energy function is approximate, so its minimum may not be the native fold."]},
+    {"field": "BU", "cell": "BU", "tool": "Vehicle routing and rostering heuristics", "maturity": "standard", "roles": {"solution": "a set of routes or shifts", "neighbour": "moving one stop or one shift", "cost": "cost and rule violations", "temperature": "the acceptance parameter"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "n", "a4": "n"}, "breaks": ["Run time is fixed by the planning deadline, not by any schedule."]}
+   ]
+  },
+  {
+   "id": "RM-benchmark-on-held-out-cases", "face": "method", "anchor": "M4", "name": "Comparison on shared cases kept out of design", "status": "draft",
+   "structure": "Rival procedures are run on one fixed set of cases that none of them was designed or tuned on, and scored by one rule set in advance.",
+   "roles": {"procedures": "the methods compared", "cases": "the shared test set", "score": "the rule that marks each output", "ranking": "the order of the methods by score"},
+   "assumptions": [
+    {"id": "a1", "text": "No procedure, or its designer, has seen the test cases."},
+    {"id": "a2", "text": "The scoring rule was fixed before the results were seen."},
+    {"id": "a3", "text": "The cases resemble those the procedures will meet in use."},
+    {"id": "a4", "text": "There are enough cases for differences to exceed chance."}
+   ],
+   "guarantee": "A difference in score larger than chance variation is a difference in performance on cases of this kind. Each reuse of the same test set weakens the claim.",
+   "bindings": [
+    {"field": "CS", "cell": "CS", "tool": "Machine-learning benchmarks", "maturity": "standard", "roles": {"procedures": "models", "cases": "a held-out test split", "score": "accuracy or a task metric", "ranking": "the leaderboard"}, "assumptions_met": {"a1": "n", "a2": "~", "a3": "~", "a4": "~"}, "breaks": ["Test sets are reused for years, so methods become fitted to them.", "Test items leak into training data."]},
+    {"field": "MD", "cell": "MD", "tool": "Diagnostic accuracy study", "maturity": "standard", "roles": {"procedures": "index tests", "cases": "patients with a reference diagnosis", "score": "sensitivity and specificity", "ranking": "comparative accuracy"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "~", "a4": "~"}, "breaks": ["Study patients are sicker or clearer cases than those in practice."]},
+    {"field": "EN", "cell": "EN", "tool": "Round-robin and interlaboratory tests", "maturity": "standard", "roles": {"procedures": "laboratories or instruments", "cases": "identical reference specimens", "score": "deviation from the assigned value", "ranking": "performance scores"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "~"}, "breaks": ["Participants take extra care with test specimens."]},
+    {"field": "AG", "cell": "AG", "tool": "Cultivar evaluation trials", "maturity": "standard", "roles": {"procedures": "cultivars", "cases": "trial sites and seasons", "score": "yield and quality", "ranking": "the recommended list"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "~"}, "breaks": ["Trial plots are managed better than farms, and few seasons are sampled."]},
+    {"field": "ED", "cell": "ED", "tool": "Standardised examination of taught programmes", "maturity": "standard", "roles": {"procedures": "schools or programmes", "cases": "an unseen common paper", "score": "the marking scheme", "ranking": "league tables"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "~", "a4": "~"}, "breaks": ["Teaching to the test fits the programme to the paper.", "Intake differences confound the comparison."]}
+   ]
+  },
+  {
+   "id": "RM-disparity-audit", "face": "method", "anchor": "M7", "name": "Audit of a decision rule for unequal treatment of groups", "status": "draft",
+   "structure": "A rule's decisions are tabulated by group and compared against a stated standard of equal treatment.",
+   "roles": {"rule": "the scoring or decision procedure", "groups": "the categories of people compared", "outcome": "what the rule is meant to predict", "criterion": "the standard of equal treatment applied"},
+   "assumptions": [
+    {"id": "a1", "text": "Group membership is recorded for the cases audited."},
+    {"id": "a2", "text": "The criterion is chosen and stated before the audit."},
+    {"id": "a3", "text": "The recorded outcome is itself measured without group bias."},
+    {"id": "a4", "text": "The audited cases are those the rule is used on."}
+   ],
+   "guarantee": "The audit shows whether the stated criterion holds. If groups differ in outcome rate and the rule is imperfect, equal calibration and equal error rates cannot both hold (Chouldechova; Kleinberg and others).",
+   "bindings": [
+    {"field": "CS", "cell": "CS", "tool": "Fairness evaluation of machine-learning models", "maturity": "standard", "roles": {"rule": "a trained classifier", "groups": "protected attributes", "outcome": "the label predicted", "criterion": "parity of error rates or calibration"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "n", "a4": "~"}, "breaks": ["Labels such as arrest record past decisions, not behaviour.", "Dozens of criteria exist and they conflict."]},
+    {"field": "LA", "cell": "LA", "tool": "Indirect discrimination and disparate impact analysis", "maturity": "standard", "roles": {"rule": "an employment or lending practice", "groups": "groups protected by statute", "outcome": "selection or approval", "criterion": "a ratio of selection rates, with a justification defence"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "~", "a4": "y"}, "breaks": ["The law asks whether the practice is justified, which no table can answer.", "Jurisdictions set different tests."]},
+    {"field": "MD", "cell": "MD", "tool": "Subgroup validation of clinical risk scores", "maturity": "standard", "roles": {"rule": "a risk score", "groups": "sex, age and ethnic groups", "outcome": "the clinical event", "criterion": "calibration within each group"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "~", "a4": "~"}, "breaks": ["Small subgroups give wide intervals.", "Cost of care used as a proxy for need has encoded unequal access."]},
+    {"field": "BU", "cell": "BU", "tool": "Fair-lending review of credit models", "maturity": "standard", "roles": {"rule": "a credit scorecard", "groups": "groups protected by lending law", "outcome": "default", "criterion": "approval and pricing parity"}, "assumptions_met": {"a1": "n", "a2": "~", "a3": "~", "a4": "y"}, "breaks": ["Lenders are often barred from recording the group, so it is inferred."]},
+    {"field": "PO", "cell": "PO", "tool": "Review of automated decisions in public administration", "maturity": "specialist", "roles": {"rule": "an eligibility or risk-flagging system", "groups": "citizens by group and region", "outcome": "fraud or need", "criterion": "equal treatment under administrative law"}, "assumptions_met": {"a1": "~", "a2": "n", "a3": "~", "a4": "~"}, "breaks": ["Agencies rarely publish the rule or its error rates."]}
+   ]
+  }
+ ]
+}

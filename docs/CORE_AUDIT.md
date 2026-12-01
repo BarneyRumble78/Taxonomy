@@ -1,5 +1,12 @@
 # Core audit
 
+> **Read this first.** An independent audit on 1 December 2026 (`docs/audit/ANTIGRAVITY_AUDIT.md`) checked 25 cores against graduate textbooks.
+> It found 15 of 25 core claims missing a needed hypothesis (60%, Wilson 95% 41% to 77%), and 5 of 131 bindings wrong.
+> The 7% figure below came from the cores' own author checking against Wikipedia. It measures contradiction by an encyclopaedia page, not completeness of hypotheses. Do not quote it as the error rate.
+> The 21 core claims and 9 bindings the independent audit named are corrected (commit on branch `v4-mvp`). Its textbook citations have not been checked by the author.
+> The 63 cores outside its sample have had no textbook check and should be assumed to have a similar rate.
+> The 30 cores in `cores_object_3.json` and `cores_object_4.json` were written after their author had seen 14 rows of `bench/cross_connections.json`.
+
 ## Audit 1: random sample of 20 cores
 
 Date: 1 December 2026. Auditor: claude-fable-5-2, the same model that drafted the cores. **This is not an independent review.**
@@ -185,7 +192,38 @@ Every one of the 88 core claims has now been checked once. 176 of the 455 bindin
 | Not confirmed | 7 | 23 |
 
 - All eight misses found are corrected.
+- `RC-negative-feedback` / EV in audit 1 was scored "not confirmed" though its tool was renamed. Scored as a miss, audit 1 has 3 of 40 binding misses.
 - The core-claim miss rate has been steady at about 7% across the three audits. Each miss was a guarantee stated more broadly than its assumptions allow, or a needed assumption left out.
 - The binding miss rate is probably understated. Audits 2 and 3 read one passage per binding and found none wrong; audit 1 read more and found 5%.
 - 279 bindings have not been checked. 30 items remain unsettled.
 - The drafter was the auditor throughout, and the source was an encyclopaedia.
+
+## Audit 4: stricter re-read of the cores outside the independent sample
+
+Date: 1 December 2026. Reader: claude-fable-5-2, the cores' author. **This is not an independent review.** No source was opened; the check was made from the reader's knowledge of the standard results.
+
+**Scope.** The 49 object cores that the independent audit did not sample, and the 14 algorithm cores. All 63 were read, not a sample.
+
+**Rule.** The independent audit's rule: does the guarantee need a condition that the core does not state, or is it stated too broadly?
+
+**Result.**
+
+| | Older object cores (49) | Algorithm cores (14) |
+|---|---:|---:|
+| No fault found | 30 | 12 |
+| Changed | 19 | 2 |
+
+Of the 19, eleven had a guarantee that is false in some case the stated conditions allow:
+`RC-markov-stationary` (finite state set), `RC-convex-duality` (finite value; price reading needs a unique dual), `RC-maximum-entropy` (a maximiser may not exist),
+`RC-queueing` (Poisson arrivals, one server, finite service variance), `RC-percolation-threshold` (trivial in one dimension), `RC-survival-hazard` (consistent, not unbiased),
+`RC-dynamic-programming` (finite horizon or discounting), `RC-wave-propagation` (no dispersion), `RC-nash-equilibrium` (finitely many players),
+`RC-latent-trait` (item-free comparison holds for the Rasch form only), `RC-error-correction-learning` (shrinking steps; a stationary point, not a minimum).
+
+Eight were tightened: `RC-linear-gaussian-estimation`, `RC-replicator-dynamics`, `RC-network-laplacian`, `RC-bayes-update`, `RC-logistic-growth`,
+`RC-principal-components`, `RC-mass-action`, `RC-synchronisation`. The two algorithm cores changed were `RC-greedy-exchange` and `RC-gradient-descent`.
+
+**What this does and does not show.**
+- The rate found here, 19 of 49 (39%), is below the independent audit's 13 of 17 (76%) for object cores. The author is likely to have missed faults a second reader would find.
+- Bindings were not re-read. Where a condition was tightened, a binding's `y` code may now be too generous.
+- The 30 cores with no fault found are not confirmed. They remain `draft`.
+- A check against named textbooks by a second reader is still owed for every core.

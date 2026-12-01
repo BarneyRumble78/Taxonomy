@@ -8,6 +8,7 @@ Scoring is a separate step: bench/score.py.
     python3 -m bench.harness model_with_connect | model_with_placebo   # addendum 1 (slow)
 """
 import json
+import re
 import math
 import subprocess
 import sys
@@ -183,7 +184,7 @@ def parse_model_reply(reply):
             raise ValueError(f"'{key}' is not a list of strings")
         out[key] = [str(item).strip() for item in value]
     out["fields"] = first_unique([f.upper() for f in out["fields"] if f.upper() in FIELDS])
-    out["msc"] = first_unique([m.zfill(2)[:2] for m in out["msc"] if m[:2].strip().isdigit() or m.isdigit()])
+    out["msc"] = first_unique([m.group(1).zfill(2) for m in (re.match(r"\s*(?:MSC[:\s]*)?(\d{1,2})", item, re.I) for item in out["msc"]) if m])
     out["tools"] = first_unique(out["tools"])
     return out
 

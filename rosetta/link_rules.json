@@ -367,7 +367,7 @@
   "RM-test-against-specification": [
    "acceptance (test|sampling)",
    "unit test|software testing|regression testing",
-   "financial audit|audit sampling|compliance audit|\\baudit\\b",
+   "financial audit|audit sampling|compliance audit",
    "quality control",
    "conformance|conformity assessment",
    "certification",
@@ -413,7 +413,6 @@
    "cost.benefit",
    "net present value",
    "\\bnpv\\b",
-   "cost.effectiveness",
    "discounted cash flow",
    "life.cycle cost",
    "regulatory impact",
@@ -640,7 +639,6 @@
   "RC-series-parallel-reliability": [
    "fault tree",
    "reliability block",
-   "failure mode",
    "\\bfmea\\b",
    "swiss cheese",
    "redundancy (allocation|analysis)|modular redundancy"
@@ -734,6 +732,89 @@
    "temporal.difference",
    "adaptive expectations",
    "perceptron"
+  ],
+  "RC-divide-and-conquer": [
+   "divide.and.conquer",
+   "master theorem",
+   "merge ?sort",
+   "quicksort",
+   "karatsuba",
+   "strassen"
+  ],
+  "RC-greedy-exchange": [
+   "greedy algorithm",
+   "matroid",
+   "minimum spanning tree",
+   "kruskal",
+   "prim'?s algorithm"
+  ],
+  "RC-gradient-descent": [
+   "gradient descent",
+   "steepest descent",
+   "back.?propagation",
+   "least.mean.squares"
+  ],
+  "RC-monte-carlo": [
+   "monte carlo (simulation|integration|method|estimat)",
+   "^monte carlo$",
+   "importance sampling",
+   "path tracing"
+  ],
+  "RC-explore-exploit": [
+   "bandit",
+   "upper confidence bound",
+   "thompson sampling",
+   "explor\\w+.(and|versus|vs\\.?|/).exploit"
+  ],
+  "RC-hardness-by-reduction": [
+   "np.(hard|complete)",
+   "polynomial.time reduction",
+   "cook.levin"
+  ],
+  "RC-contraction-iteration": [
+   "contraction mapping",
+   "banach fixed.point",
+   "fixed.point iteration",
+   "value iteration",
+   "power iteration"
+  ],
+  "RC-generalisation-bound": [
+   "vc dimension",
+   "vapnik",
+   "pac learning|probably approximately correct",
+   "rademacher",
+   "generali[sz]ation (bound|error)",
+   "cross.validation"
+  ],
+  "RC-conditioning-and-stability": [
+   "condition number",
+   "backward (error|stability)",
+   "numerical stability"
+  ],
+  "RC-quorum-agreement": [
+   "paxos|\\braft\\b consensus|byzantine",
+   "quorum",
+   "majority voting|triple modular redundancy"
+  ],
+  "RC-search-by-halving": [
+   "binary search",
+   "bisection (method|search)",
+   "dichotomous key",
+   "group testing|pooled testing"
+  ],
+  "RC-local-search-annealing": [
+   "simulated annealing"
+  ],
+  "RM-benchmark-on-held-out-cases": [
+   "benchmark(ing)? (suite|dataset|evaluation)",
+   "held.out (test|evaluation)",
+   "interlaboratory|round.robin test",
+   "diagnostic accuracy study"
+  ],
+  "RM-disparity-audit": [
+   "disparate impact",
+   "algorithmic fairness|fairness (audit|metric|evaluation)",
+   "adverse impact"
   ]
  },
  "exclude": {
@@ -791,6 +872,15 @@
   ],
   "RC-extreme-value": [
    "extreme value theorem"
+  ],
+  "RC-linear-allocation": [
+   "electrodermal|mixed.integer"
+  ],
+  "RC-survival-hazard": [
+   "weibull breakdown"
+  ],
+  "RC-boolean-logic": [
+   "random boolean network"
   ]
  }
 }

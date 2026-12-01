@@ -394,6 +394,8 @@ class Graph:
 
     def path(self, a, b):
         """Shortest path as a list of nodes. Raises if either is unknown."""
+        if a == b and (a in self.links or a in self.index.cells or self.index.field_of(a) is not None):
+            return [a]
         for node in (a, b):
             if node not in self.links and self.index.field_of(node) is not None:
                 self._climb(node)

@@ -31,8 +31,8 @@ will fail differently?
   Code distance mostly lost its effect after allowing for assumption distance (partial rho -0.21). This check was not pre-registered.
 - **Failures were far from independent.** Both variants of a pair failed in 36.0% of scenarios, against 23.5% expected
   under independence. Mean phi was 0.52. This is Knight and Leveson's pattern in miniature.
-- **Some faults defeat every variant.** Sensor bias and slow drift caused failure in all ten, because all ten assume an
-  unbiased sensor. No amount of algorithmic diversity removes a shared assumption.
+- **Some faults defeat every variant.** Sensor bias and slow drift caused failures in all ten (43% to 84% of bias scenarios per variant, 68% to 100% of drift
+  scenarios), because all ten assume an unbiased sensor. No amount of algorithmic diversity removes a shared assumption.
 - **Diversity helped where assumptions differed.** Under model mismatch the Kalman and particle filters failed in 93% and 100% of trials;
   the model-free tracker failed in none. Under outliers the bounded-error estimator failed in every trial; the Huber filter in none.
 
@@ -61,6 +61,9 @@ variant sets to minimise it, including the assumptions every variant shares.
 ## Deviations from the pre-registration
 - The date in `SPEC.md` and `PREREGISTRATION.md` read 11 November; the commit was made on 10 November (NZDT). Corrected.
 - The partial-correlation check above was added after seeing the results and is labelled exploratory.
+- On 1 December, commit `75b7f23` changed `analysis.py` to read the two distance matrices from `results/distances.json`, frozen at commit `9054640`.
+  Before that it computed them from the live graph, which later work changes. `RESULTS.md` was byte-for-byte the same before and after (confirmed by the independent audit, F09).
+- The pre-registration says deviations are listed in `RESULTS.md`. They are listed here, because `RESULTS.md` is generated.
 - No other change. No scenario, threshold, variant or assumption set was altered after the campaign ran.
 
 ## Reproduce
