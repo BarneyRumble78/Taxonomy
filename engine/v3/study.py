@@ -1,0 +1,244 @@
+"""Study report: one question in, one readable report out. No model.
+
+Given a question, a method name or a core id, the report shows:
+  1. the shared structures (cores) that match, each with its conditions and what they guarantee;
+  2. where each structure is used in other fields, which conditions hold there, and where it breaks;
+  3. the toolkit cards that match, across all fields, with the checks each tool needs.
+
+Everything shown is draft material. The report says so, and says when nothing matches.
+Ranking is by shared words. Its quality has not been measured.
+
+    python3 taxonomy.py study "which estimators fail together under sensor bias"
+    python3 taxonomy.py study "simulated annealing" --out report.md
+    python3 taxonomy.py study "why do redundant systems fail together" --ask    (a local model picks the structures)
+    python3 taxonomy.py study --list
+"""
+import json
+import math
+import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import connect_all as ca  # noqa: E402
+import rosetta  # noqa: E402
+from rosetta import RosettaError  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+CODE_WORDS = {"y": "holds", "~": "roughly", "n": "fails", "?": "unknown"}
+MIN_NAME = 6          # shortest name counted as a mention in the question
+ROUGH = 5             # letters kept by the rough stem
+MIN_SHARED = 2        # rare words a core must share with the question
+FILLER = {w[:ROUGH] for w in "get gets need needs too different field fields why which what when where does this that these those much way ways work works use used using problem problems method methods".split()}
+MIN_SCORE = 0.25      # share of the question's weighted words a core must cover
+
+
+def named_in(text, cores):
+    """Cores the question mentions outright: by id, by name, or by the name of a tool bound to them."""
+    low = " ".join(text.lower().split())
+    found = []
+    for core in cores:
+        names = [core["id"].lower(), core["name"].lower()] + [b["tool"].lower() for b in core["bindings"]]
+        if any((len(name) >= MIN_NAME and name in low) or (len(low) >= MIN_NAME and low in name) for name in names):
+            found.append(core["id"])
+    return found
+
+
+def rough(word):
+    """A cruder stem than Connect's, so 'fairly' meets 'fairness' and 'treats' meets 'treatment'."""
+    return word[:ROUGH] if len(word) > ROUGH else word
+
+
+def by_own_words(text, cores):
+    """Cores ranked by rare words shared with the question. Returns [(score, core id, shared words)]."""
+    docs = {core["id"]: {rough(w) for w in ca.words(ca.core_text(core))} for core in cores}
+    seen_in = Counter(word for found in docs.values() for word in found)
+    asked = {rough(w) for w in ca.words(text)} - FILLER
+    weight = {w: math.log(1 + len(docs) / seen_in[w]) for w in asked if w in seen_in}
+    total = sum(weight.values())
+    ranked = []
+    for core_id, found in docs.items():
+        shared = sorted(w for w in weight if w in found)
+        if len(shared) >= MIN_SHARED:
+            ranked.append((sum(weight[w] for w in shared) / total, core_id, shared))
+    return sorted(ranked, key=lambda row: (-row[0], row[1]))
+
+
+def ask_prompt(text, cores, limit):
+    lines = "\n".join(f"{core['id']}: {core['name']}. {core['structure']}" for core in cores)
+    return (f"A researcher asks: {text}\n\nBelow is a catalogue of shared structures, one per line, as 'id: name. description'.\n"
+            f"Choose up to {limit} whose conditions and guarantee bear most directly on the question. Choose none if none fits.\n"
+            "Use ids exactly as written. Do not invent ids.\n\n"
+            f"{lines}\n\nReply with JSON only:\n"
+            '{"choices": [{"id": "an id from the catalogue", "reason": "one sentence on why it bears on the question"}]}')
+
+
+def ask_model(text, cores, llm, limit):
+    """A local model's choice of cores. Returns [(core id, reason)]. A malformed reply or an unknown id is an error."""
+    reply = llm(ask_prompt(text, cores, limit), max_tokens=600)
+    choices = reply.get("choices") if isinstance(reply, dict) else None
+    if not isinstance(choices, list):
+        raise RosettaError("the model's reply had no list of choices")
+    known = {core["id"] for core in cores}
+    picked = []
+    for choice in choices[:limit]:
+        if not isinstance(choice, dict) or choice.get("id") not in known:
+            raise RosettaError(f"the model named a structure that does not exist: {choice.get('id') if isinstance(choice, dict) else choice!r}")
+        if choice["id"] not in {c for c, _ in picked}:
+            picked.append((choice["id"], " ".join(str(choice.get("reason", "")).split())))
+    return picked
+
+
+def core_section(core, why):
+    """One core as plain data for the report."""
+    codes = Counter()
+    rows = []
+    for binding in core["bindings"]:
+        met = binding["assumptions_met"]
+        for key, code in met.items():
+            if code in ("n", "~"):
+                codes[key] += 1
+        rows.append({"field": binding["field"], "tool": binding["tool"], "maturity": binding["maturity"],
+                     "conditions": {key: met[key] for key in sorted(met)},
+                     "guarantee_carries": all(code == "y" for code in met.values()),
+                     "breaks": binding["breaks"]})
+    text = {a["id"]: a["text"] for a in core["assumptions"]}
+    weakest = [{"condition": key, "text": text[key], "fields_where_weak": count} for key, count in codes.most_common(2)]
+    return {"core": core["id"], "face": core["face"], "name": core["name"], "anchor": rosetta.anchor_of(core),
+            "why_shown": why, "structure": core["structure"],
+            "conditions": [{"id": a["id"], "text": a["text"]} for a in core["assumptions"]],
+            "guarantee": core["guarantee"], "uses": rows, "conditions_most_often_weak": weakest,
+            "status": core["status"]}
+
+
+def study(text, root=ROOT, max_cores=3, max_cards=6, llm=None, model_name=None):
+    """Build the report data for a question. Raises RosettaError when nothing matches.
+
+    With llm, a local model chooses the structures from the full catalogue; its choices are marked as such.
+    """
+    if not text or not text.strip():
+        raise RosettaError("give a question, a method name or a core id")
+    cores = rosetta.load(root)
+    by_id = {core["id"]: core for core in cores}
+    result = ca.connect_all(text, top=max_cards, max_cores=max_cores, root=root)
+    chosen = [(core_id, "named in the question") for core_id in named_in(text, cores)]
+    if llm is not None:
+        for core_id, reason in ask_model(text, cores, llm, max_cores):
+            if core_id not in {c for c, _ in chosen}:
+                chosen.append((core_id, f"chosen by {model_name or 'a local model'} (unverified): {reason}"))
+    for score, core_id, shared in by_own_words(text, cores):
+        if score >= MIN_SCORE and core_id not in {c for c, _ in chosen}:
+            chosen.append((core_id, f"shares the words: {', '.join(shared)}"))
+    for item in result["via_cores"]:
+        if item["core"] not in {c for c, _ in chosen}:
+            chosen.append((item["core"], "linked from a matching toolkit card"))
+    chosen = chosen[:max(max_cores, len(named_in(text, cores)))]
+    cards = [{"card": c["card"], "field": c["field"], "name": c["name"], "matched_words": c["matched_words"],
+              "tools": [{"name": t["name"], "does": t.get("does", ""), "check": t.get("check_conditions", [])} for t in c["tools"]]}
+             for c in result["candidates"]]
+    if not chosen and not cards:
+        raise RosettaError("nothing in the cores or cards matches that question; try naming a method or using other words")
+    return {"kind": "study", "question": text.strip(), "chosen_by": model_name if llm is not None else "shared words",
+            "structures": [core_section(by_id[core_id], why) for core_id, why in chosen],
+            "cards": cards, "cards_searched": result["cards_searched"], "cores_searched": len(cores),
+            "status": "draft",
+            "note": "Leads, not findings. Cores and cards are drafts written by a model. An independent audit found most core "
+                    "claims it sampled were missing a condition. Check each condition against a textbook before relying on it."}
+
+
+def render(report):
+    """The report as Markdown."""
+    out = [f"# Study: {report['question']}", "",
+           f"*Draft. {report['note']}*", "",
+           f"Searched {report['cores_searched']} shared structures and {report['cards_searched']} toolkit cards. "
+           + ("No model was used." if report["chosen_by"] == "shared words" else f"Structures were chosen by the local model {report['chosen_by']}; its choices are unverified."), ""]
+    if not report["structures"]:
+        out += ["## Shared structures", "", "None matched. The cards below are the only leads.", ""]
+    for number, s in enumerate(report["structures"], 1):
+        out += [f"## {number}. {s['name']}", "",
+                f"`{s['core']}` · {s['face']} core · anchor {s['anchor']} · {s['why_shown']}", "",
+                s["structure"], "", "**It holds when:**", ""]
+        out += [f"- **{c['id']}** {c['text']}" for c in s["conditions"]]
+        out += ["", f"**Then:** {s['guarantee']}", "", "**Where it is used, and which conditions hold there:**", ""]
+        ids = [c["id"] for c in s["conditions"]]
+        out += ["| Field | Tool | " + " | ".join(ids) + " | All hold? |", "|---|---|" + "---|" * (len(ids) + 1)]
+        for use in s["uses"]:
+            cells = " | ".join(CODE_WORDS[use["conditions"][key]] for key in ids)
+            out.append(f"| {use['field']} | {use['tool']} ({use['maturity']}) | {cells} | {'yes' if use['guarantee_carries'] else 'no'} |")
+        out += ["", "**Where it breaks:**", ""]
+        out += [f"- {use['field']}, {use['tool']}: {' '.join(use['breaks'])}" for use in s["uses"]]
+        if s["conditions_most_often_weak"]:
+            out += ["", "**Conditions that most often fail or hold only roughly:**", ""]
+            out += [f"- {w['condition']} ({w['fields_where_weak']} of {len(s['uses'])} uses): {w['text']}" for w in s["conditions_most_often_weak"]]
+        out.append("")
+    if report["cards"]:
+        out += ["## Toolkit cards that match", ""]
+        for card in report["cards"]:
+            out += [f"### {card['field']}: {card['name']}", f"`{card['card']}` · matched on: {', '.join(card['matched_words']) or 'signature'}", ""]
+            for tool in card["tools"]:
+                check = f" Check: {'; '.join(tool['check'])}." if tool["check"] else ""
+                out.append(f"- **{tool['name']}**: {tool['does']}.{check}".replace("..", "."))
+            out.append("")
+    out += ["## Next steps", "",
+            "- `python3 taxonomy.py rosetta translate <core> <from field> <to field>` restates a structure in another field's terms.",
+            "- `python3 taxonomy.py rosetta holes --core <core>` lists fields where the structure has no recorded use.",
+            "- `python3 taxonomy.py transfer <core> <field>` writes a brief for carrying it into a new field.", ""]
+    return "\n".join(out)
+
+
+def listing(root=ROOT):
+    """Every core, grouped by face, as Markdown."""
+    out = ["# Shared structures available", ""]
+    cores = rosetta.load(root)
+    for face, title in (("object", "Mathematical structures"), ("method", "Shared procedures"), ("warrant", "Standards of acceptance")):
+        out += [f"## {title}", ""]
+        out += [f"- `{c['id']}`: {c['name']} ({len(c['bindings'])} fields)" for c in cores if c["face"] == face]
+        out.append("")
+    return "\n".join(out)
+
+
+def main(argv=None):
+    args = list(sys.argv[1:] if argv is None else argv)
+    try:
+        if "--list" in args:
+            print(listing())
+            return 0
+        as_json = "--json" in args
+        llm = name = None
+        if "--ask" in args:
+            from llm import LLMError, get_llm
+            try:
+                llm = get_llm()
+            except LLMError as exc:
+                raise RosettaError(str(exc))
+            name = getattr(llm, "model", type(llm).__name__)
+        out_path = None
+        if "--out" in args:
+            position = args.index("--out")
+            if position + 1 >= len(args):
+                raise RosettaError("--out needs a file name")
+            out_path = args[position + 1]
+            del args[position:position + 2]
+        text = " ".join(a for a in args if not a.startswith("--"))
+        try:
+            report = study(text, llm=llm, model_name=name)
+        except RosettaError:
+            raise
+        except Exception as exc:
+            if llm is None:
+                raise
+            raise RosettaError(f"the local model failed ({exc}). Is Ollama running? Run again without --ask for the word-based report.")
+        body = json.dumps(report, indent=1, ensure_ascii=False) if as_json else render(report)
+        if out_path:
+            Path(out_path).write_text(body + "\n", encoding="utf-8")
+            print(f"wrote {out_path}")
+        else:
+            print(body)
+        return 0
+    except RosettaError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
