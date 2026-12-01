@@ -197,3 +197,33 @@ Every one of the 88 core claims has now been checked once. 176 of the 455 bindin
 - The binding miss rate is probably understated. Audits 2 and 3 read one passage per binding and found none wrong; audit 1 read more and found 5%.
 - 279 bindings have not been checked. 30 items remain unsettled.
 - The drafter was the auditor throughout, and the source was an encyclopaedia.
+
+## Audit 4: stricter re-read of the cores outside the independent sample
+
+Date: 1 December 2026. Reader: claude-fable-5-2, the cores' author. **This is not an independent review.** No source was opened; the check was made from the reader's knowledge of the standard results.
+
+**Scope.** The 49 object cores that the independent audit did not sample, and the 14 algorithm cores. All 63 were read, not a sample.
+
+**Rule.** The independent audit's rule: does the guarantee need a condition that the core does not state, or is it stated too broadly?
+
+**Result.**
+
+| | Older object cores (49) | Algorithm cores (14) |
+|---|---:|---:|
+| No fault found | 30 | 12 |
+| Changed | 19 | 2 |
+
+Of the 19, eleven had a guarantee that is false in some case the stated conditions allow:
+`RC-markov-stationary` (finite state set), `RC-convex-duality` (finite value; price reading needs a unique dual), `RC-maximum-entropy` (a maximiser may not exist),
+`RC-queueing` (Poisson arrivals, one server, finite service variance), `RC-percolation-threshold` (trivial in one dimension), `RC-survival-hazard` (consistent, not unbiased),
+`RC-dynamic-programming` (finite horizon or discounting), `RC-wave-propagation` (no dispersion), `RC-nash-equilibrium` (finitely many players),
+`RC-latent-trait` (item-free comparison holds for the Rasch form only), `RC-error-correction-learning` (shrinking steps; a stationary point, not a minimum).
+
+Eight were tightened: `RC-linear-gaussian-estimation`, `RC-replicator-dynamics`, `RC-network-laplacian`, `RC-bayes-update`, `RC-logistic-growth`,
+`RC-principal-components`, `RC-mass-action`, `RC-synchronisation`. The two algorithm cores changed were `RC-greedy-exchange` and `RC-gradient-descent`.
+
+**What this does and does not show.**
+- The rate found here, 19 of 49 (39%), is below the independent audit's 13 of 17 (76%) for object cores. The author is likely to have missed faults a second reader would find.
+- Bindings were not re-read. Where a condition was tightened, a binding's `y` code may now be too generous.
+- The 30 cores with no fault found are not confirmed. They remain `draft`.
+- A check against named textbooks by a second reader is still owed for every core.

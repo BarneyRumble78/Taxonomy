@@ -28,7 +28,7 @@
    "assumptions": [
     {"id": "a1", "text": "Every part of an allowed collection is allowed."},
     {"id": "a2", "text": "A smaller allowed collection can always be extended by some item from a larger one."},
-    {"id": "a3", "text": "The value of a collection is the sum of its items' values."}
+    {"id": "a3", "text": "The value of a collection is the sum of its items' values, none of which is negative."}
    ],
    "guarantee": "The greedy collection has the greatest total value among allowed collections. If the exchange property fails, some set of weights makes greedy choice fall short (Rado, Edmonds).",
    "bindings": [
@@ -43,7 +43,7 @@
    "structure": "A quantity is reduced by repeatedly moving the current point a short step in the direction of steepest decrease.",
    "roles": {"objective": "the quantity to be made small", "point": "the current values of the adjustable quantities", "gradient": "the direction and rate of steepest increase", "step": "how far to move each time"},
    "assumptions": [
-    {"id": "a1", "text": "The objective is convex."},
+    {"id": "a1", "text": "The objective is convex and attains a least value."},
     {"id": "a2", "text": "Its gradient changes at a bounded rate (L-smooth)."},
     {"id": "a3", "text": "The step is no longer than the reciprocal of that bound."},
     {"id": "a4", "text": "The gradient is computed exactly."}

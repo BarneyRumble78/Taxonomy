@@ -573,7 +573,7 @@
    "breaks_where": [
     "Links are present independently of one another. (EA: n; PH: ~)",
     "The chance of a link is the same everywhere. (EA: n; PH: ~)",
-    "The system is very large. (EA: ~; PH: y)",
+    "The system is very large, and its links form a lattice of two or more dimensions or a random graph. (EA: ~; PH: y)",
     "EA: Fractures cluster along faults and bedding.",
     "EA: A few large fractures dominate flow.",
     "PH: Particles attract or repel, so contacts are correlated.",
@@ -1282,7 +1282,7 @@
     "warrants": []
    },
    "holds_under": [
-    "Each player has finitely many actions, or a compact convex set of them with continuous payoffs."
+    "There are finitely many players. Each has finitely many actions, or a compact convex set of them with continuous payoffs."
    ],
    "breaks_where": [
     "Players may randomise. (EC: ~; PO: ~)",
@@ -1700,8 +1700,8 @@
    },
    "holds_under": [
     "Flow on an edge is linear in the potential difference.",
-    "Edge weights are symmetric.",
-    "The network is connected."
+    "Edge weights are symmetric and positive.",
+    "The network is finite and connected, and at least one node has a fixed potential."
    ],
    "breaks_where": [
     "Flow is conserved at every interior node. (CH: ?; EN: y)",
@@ -2353,8 +2353,8 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "Arrivals occur at random at a steady average rate. (CS: n; EN: ~)",
-    "Service times are independent with a known distribution. (CS: ~; EN: ~)",
+    "Arrivals occur at random, independently of one another, at a steady average rate (a Poisson stream). (CS: n; EN: ~)",
+    "Service times are independent with a known distribution of finite variance. (CS: ~; EN: ~)",
     "The average arrival rate is below service capacity. (CS: ~; EN: y)",
     "Items do not leave or change behaviour because of the queue. (CS: n; EN: ~)",
     "CS: Network traffic is bursty over many time scales.",
@@ -3548,7 +3548,7 @@
    "holds_under": [],
    "breaks_where": [
     "Dynamics and observation are linear in the state. (EC: ~; EN: ~)",
-    "Noises are zero-mean, white and Gaussian with known covariances. (EC: ~; EN: ~)",
+    "Noises are zero-mean, white and Gaussian with known covariances, and the starting state is Gaussian with known mean and covariance. (EC: ~; EN: ~)",
     "The model is correct: no unmodelled bias or drift. (EC: n; EN: ~)",
     "The state is detectable from the observations. (EC: ~; EN: y)",
     "EC: The model itself is contested, so a3 is the weak point.",
@@ -4023,7 +4023,7 @@
    "breaks_where": [
     "Each unit oscillates on its own. (MS: ~; PH: y)",
     "Coupling is weak and depends on phase differences. (MS: n; PH: ~)",
-    "Natural frequencies are spread around one central value. (MS: ~; PH: y)",
+    "There are very many units, and their natural frequencies follow a symmetric, single-peaked distribution. (MS: ~; PH: y)",
     "Every unit is coupled to every other, or the network is well connected. (MS: n; PH: ~)",
     "MS: Neurons are not simple phase oscillators.",
     "MS: What synchrony does for cognition is debated.",
@@ -4551,7 +4551,7 @@
     "The chain is aperiodic."
    ],
    "breaks_where": [
-    "Every state can be reached from every other state. (BI: y; PH: ~)",
+    "The set of states is finite, and every state can be reached from every other state. (BI: y; PH: ~)",
     "Transition probabilities do not change over time. (BI: ~; PH: y)",
     "BI: Rates vary across sites and lineages.",
     "BI: Sites are not independent of one another.",
@@ -4844,7 +4844,7 @@
     "warrants": []
    },
    "holds_under": [
-    "The system is very large."
+    "The system is very large, and its links form a lattice of two or more dimensions or a random graph."
    ],
    "breaks_where": [
     "Links are present independently of one another. (MD: n; PH: ~)",
@@ -5439,7 +5439,7 @@
    },
    "holds_under": [
     "The error is a smooth function of the weights.",
-    "The step size is small enough."
+    "The step size shrinks over trials, slowly enough that the steps still sum without limit."
    ],
    "breaks_where": [
     "Examples are drawn from a stable source. (BI: ~; MS: ~)",
@@ -6268,8 +6268,8 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "Arrivals occur at random at a steady average rate. (EA: ~; EN: ~)",
-    "Service times are independent with a known distribution. (EA: ~; EN: ~)",
+    "Arrivals occur at random, independently of one another, at a steady average rate (a Poisson stream). (EA: ~; EN: ~)",
+    "Service times are independent with a known distribution of finite variance. (EA: ~; EN: ~)",
     "The average arrival rate is below service capacity. (EA: n; EN: y)",
     "Items do not leave or change behaviour because of the queue. (EA: n; EN: ~)",
     "EA: Demand exceeds capacity in peak hours.",
@@ -6386,7 +6386,7 @@
     "warrants": []
    },
    "holds_under": [
-    "A constraint qualification holds (for example a strictly feasible point exists)."
+    "A constraint qualification holds (for example a strictly feasible point exists), and the best value is finite."
    ],
    "breaks_where": [
     "The objective and the feasible set are convex. (EC: ~; EN: y)",
@@ -6919,7 +6919,7 @@
    "holds_under": [],
    "breaks_where": [
     "The medium responds linearly to small disturbances. (EA: ~; EN: y)",
-    "The medium is uniform between boundaries. (EA: n; EN: ~)",
+    "The medium is uniform between boundaries, and waves of every frequency travel at the same speed. (EA: n; EN: ~)",
     "Energy loss in the medium is small. (EA: ~; EN: ~)",
     "EA: The Earth varies in three dimensions.",
     "EA: The inversion for structure is not unique.",
@@ -7034,7 +7034,7 @@
     "The error surface is convex, for the convergence result."
    ],
    "breaks_where": [
-    "The step size is small enough. (EN: ~; MS: y)",
+    "The step size shrinks over trials, slowly enough that the steps still sum without limit. (EN: ~; MS: y)",
     "Examples are drawn from a stable source. (EN: n; MS: ~)",
     "EN: The signal's statistics drift, so the filter chases a moving target.",
     "EN: Too large a step makes it unstable.",
@@ -7262,8 +7262,8 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "Arrivals occur at random at a steady average rate. (CS: n; EA: ~)",
-    "Service times are independent with a known distribution. (CS: ~; EA: ~)",
+    "Arrivals occur at random, independently of one another, at a steady average rate (a Poisson stream). (CS: n; EA: ~)",
+    "Service times are independent with a known distribution of finite variance. (CS: ~; EA: ~)",
     "The average arrival rate is below service capacity. (CS: ~; EA: n)",
     "Items do not leave or change behaviour because of the queue. (CS: n; EA: n)",
     "CS: Network traffic is bursty over many time scales.",
@@ -8207,7 +8207,7 @@
    ],
    "breaks_where": [
     "A smaller allowed collection can always be extended by some item from a larger one. (BI: n; BU: n)",
-    "The value of a collection is the sum of its items' values. (BI: n; BU: n)",
+    "The value of a collection is the sum of its items' values, none of which is negative. (BI: n; BU: n)",
     "BI: A predictor's worth depends on which others are in, so values do not add.",
     "BI: Selection on the same data overstates the fit.",
     "BU: A budget limit is not an exchange structure, so the ranked list can miss the best set.",
@@ -8501,7 +8501,7 @@
    "holds_under": [],
    "breaks_where": [
     "Dynamics and observation are linear in the state. (EA: n; EC: ~)",
-    "Noises are zero-mean, white and Gaussian with known covariances. (EA: ~; EC: ~)",
+    "Noises are zero-mean, white and Gaussian with known covariances, and the starting state is Gaussian with known mean and covariance. (EA: ~; EC: ~)",
     "The model is correct: no unmodelled bias or drift. (EA: ~; EC: n)",
     "The state is detectable from the observations. (EA: ~; EC: ~)",
     "EA: The dynamics are strongly nonlinear.",
@@ -8620,7 +8620,7 @@
     "The error is a smooth function of the weights."
    ],
    "breaks_where": [
-    "The step size is small enough. (CS: ~; EC: y)",
+    "The step size shrinks over trials, slowly enough that the steps still sum without limit. (CS: ~; EC: y)",
     "Examples are drawn from a stable source. (CS: ~; EC: n)",
     "The error surface is convex, for the convergence result. (CS: n; EC: y)",
     "CS: Deep networks are far from convex.",
@@ -8738,8 +8738,8 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "Arrivals occur at random at a steady average rate. (CS: n; MD: ~)",
-    "Service times are independent with a known distribution. (CS: ~; MD: ~)",
+    "Arrivals occur at random, independently of one another, at a steady average rate (a Poisson stream). (CS: n; MD: ~)",
+    "Service times are independent with a known distribution of finite variance. (CS: ~; MD: ~)",
     "The average arrival rate is below service capacity. (CS: ~; MD: ~)",
     "Items do not leave or change behaviour because of the queue. (CS: n; MD: n)",
     "CS: Network traffic is bursty over many time scales.",
@@ -9036,7 +9036,7 @@
    "holds_under": [],
    "breaks_where": [
     "The state summarises everything about the past that matters for the future. (BI: ~; CS: ~)",
-    "Rewards add up over time, possibly discounted. (BI: ~; CS: y)",
+    "Rewards add up over time, over a fixed number of steps or with discounting and bounded rewards. (BI: ~; CS: y)",
     "How states change, and with what probabilities, is known. (BI: ?; CS: n)",
     "The set of states is small enough to compute over. (BI: y; CS: n)",
     "BI: Animals do not compute; selection only approximates the rule.",
@@ -9448,8 +9448,8 @@
    },
    "holds_under": [
     "Flow is conserved at every interior node.",
-    "Edge weights are symmetric.",
-    "The network is connected."
+    "Edge weights are symmetric and positive.",
+    "The network is finite and connected, and at least one node has a fixed potential."
    ],
    "breaks_where": [
     "Flow on an edge is linear in the potential difference. (EN: n; EN: y)",
@@ -10091,7 +10091,7 @@
     "warrants": []
    },
    "holds_under": [
-    "Each player has finitely many actions, or a compact convex set of them with continuous payoffs.",
+    "There are finitely many players. Each has finitely many actions, or a compact convex set of them with continuous payoffs.",
     "Players act independently, with no binding agreements."
    ],
    "breaks_where": [
@@ -10150,7 +10150,7 @@
     "The chain is aperiodic."
    ],
    "breaks_where": [
-    "Every state can be reached from every other state. (CH: ~; IS: ~)",
+    "The set of states is finite, and every state can be reached from every other state. (CH: ~; IS: ~)",
     "Transition probabilities do not change over time. (CH: ~; IS: n)",
     "CH: Higher-order reactions make the kernel depend on concentrations.",
     "CH: Rate constants change with temperature.",
@@ -10207,11 +10207,11 @@
    },
    "holds_under": [
     "Flow is conserved at every interior node.",
-    "Edge weights are symmetric."
+    "Edge weights are symmetric and positive."
    ],
    "breaks_where": [
     "Flow on an edge is linear in the potential difference. (CS: y; EN: n)",
-    "The network is connected. (CS: ~; EN: y)",
+    "The network is finite and connected, and at least one node has a fixed potential. (CS: ~; EN: y)",
     "CS: The similarity graph is a modelling choice.",
     "CS: Directed relations do not fit symmetric weights.",
     "EN: Turbulent head loss grows roughly with the square of flow.",
@@ -10683,7 +10683,7 @@
    },
    "holds_under": [
     "The error is a smooth function of the weights.",
-    "The step size is small enough."
+    "The step size shrinks over trials, slowly enough that the steps still sum without limit."
    ],
    "breaks_where": [
     "Examples are drawn from a stable source. (BI: ~; EC: n)",
@@ -10804,7 +10804,7 @@
    "breaks_where": [
     "Links are present independently of one another. (EA: n; MD: n)",
     "The chance of a link is the same everywhere. (EA: n; MD: n)",
-    "The system is very large. (EA: ~; MD: y)",
+    "The system is very large, and its links form a lattice of two or more dimensions or a random graph. (EA: ~; MD: y)",
     "EA: Fractures cluster along faults and bedding.",
     "EA: A few large fractures dominate flow.",
     "MD: Unvaccinated people cluster in communities.",
@@ -12223,7 +12223,7 @@
    "holds_under": [],
    "breaks_where": [
     "The medium responds linearly to small disturbances. (EA: ~; MD: ~)",
-    "The medium is uniform between boundaries. (EA: n; MD: n)",
+    "The medium is uniform between boundaries, and waves of every frequency travel at the same speed. (EA: n; MD: n)",
     "Energy loss in the medium is small. (EA: ~; MD: n)",
     "EA: The Earth varies in three dimensions.",
     "EA: The inversion for structure is not unique.",
@@ -13584,7 +13584,7 @@
    ],
    "breaks_where": [
     "A smaller allowed collection can always be extended by some item from a larger one. (BI: n; CS: y)",
-    "The value of a collection is the sum of its items' values. (BI: n; CS: y)",
+    "The value of a collection is the sum of its items' values, none of which is negative. (BI: n; CS: y)",
     "BI: A predictor's worth depends on which others are in, so values do not add.",
     "BI: Selection on the same data overstates the fit.",
     "CS: Adding a requirement such as a degree limit destroys the exchange property."
@@ -14180,7 +14180,7 @@
    "holds_under": [],
    "breaks_where": [
     "The state summarises everything about the past that matters for the future. (BI: ~; EN: y)",
-    "Rewards add up over time, possibly discounted. (BI: ~; EN: y)",
+    "Rewards add up over time, over a fixed number of steps or with discounting and bounded rewards. (BI: ~; EN: y)",
     "How states change, and with what probabilities, is known. (BI: ?; EN: ~)",
     "The set of states is small enough to compute over. (BI: y; EN: ~)",
     "BI: Animals do not compute; selection only approximates the rule.",
@@ -14357,7 +14357,7 @@
    },
    "holds_under": [
     "Each unit oscillates on its own.",
-    "Natural frequencies are spread around one central value."
+    "There are very many units, and their natural frequencies follow a symmetric, single-peaked distribution."
    ],
    "breaks_where": [
     "Coupling is weak and depends on phase differences. (BI: ~; PH: ~)",
@@ -15074,7 +15074,7 @@
    "holds_under": [],
    "breaks_where": [
     "Dynamics and observation are linear in the state. (EN: ~; MS: ~)",
-    "Noises are zero-mean, white and Gaussian with known covariances. (EN: ~; MS: ~)",
+    "Noises are zero-mean, white and Gaussian with known covariances, and the starting state is Gaussian with known mean and covariance. (EN: ~; MS: ~)",
     "The model is correct: no unmodelled bias or drift. (EN: ~; MS: ?)",
     "The state is detectable from the observations. (EN: y; MS: ?)",
     "EN: Sensor bias and outliers violate the noise model.",
@@ -15131,12 +15131,12 @@
     "warrants": []
    },
    "holds_under": [
-    "The network is connected."
+    "The network is finite and connected, and at least one node has a fixed potential."
    ],
    "breaks_where": [
     "Flow on an edge is linear in the potential difference. (BI: ~; CH: y)",
     "Flow is conserved at every interior node. (BI: ~; CH: ?)",
-    "Edge weights are symmetric. (BI: ~; CH: y)",
+    "Edge weights are symmetric and positive. (BI: ~; CH: y)",
     "BI: Animals do not move as memoryless random walkers.",
     "BI: Movement is often easier one way than the other.",
     "CH: The shared structure is the adjacency spectrum, not conserved flow.",
@@ -15843,7 +15843,7 @@
     "warrants": []
    },
    "holds_under": [
-    "Each player has finitely many actions, or a compact convex set of them with continuous payoffs."
+    "There are finitely many players. Each has finitely many actions, or a compact convex set of them with continuous payoffs."
    ],
    "breaks_where": [
     "Players may randomise. (EC: ~; ST: ~)",
@@ -15905,7 +15905,7 @@
    "holds_under": [],
    "breaks_where": [
     "The state summarises everything about the past that matters for the future. (BI: ~; BU: ~)",
-    "Rewards add up over time, possibly discounted. (BI: ~; BU: y)",
+    "Rewards add up over time, over a fixed number of steps or with discounting and bounded rewards. (BI: ~; BU: y)",
     "How states change, and with what probabilities, is known. (BI: ?; BU: ~)",
     "The set of states is small enough to compute over. (BI: y; BU: ~)",
     "BI: Animals do not compute; selection only approximates the rule.",
@@ -16079,7 +16079,7 @@
     "warrants": []
    },
    "holds_under": [
-    "Rewards add up over time, possibly discounted."
+    "Rewards add up over time, over a fixed number of steps or with discounting and bounded rewards."
    ],
    "breaks_where": [
     "The state summarises everything about the past that matters for the future. (CS: ~; EC: ~)",
@@ -17096,7 +17096,7 @@
     "warrants": []
    },
    "holds_under": [
-    "Rewards add up over time, possibly discounted."
+    "Rewards add up over time, over a fixed number of steps or with discounting and bounded rewards."
    ],
    "breaks_where": [
     "The state summarises everything about the past that matters for the future. (CS: ~; EN: y)",
@@ -17337,7 +17337,7 @@
    "holds_under": [],
    "breaks_where": [
     "The medium responds linearly to small disturbances. (AR: ~; EA: ~)",
-    "The medium is uniform between boundaries. (AR: ~; EA: n)",
+    "The medium is uniform between boundaries, and waves of every frequency travel at the same speed. (AR: ~; EA: n)",
     "Energy loss in the medium is small. (AR: ~; EA: ~)",
     "AR: Loud brass playing is audibly nonlinear.",
     "AR: Preference for a sound is not settled by physics.",
@@ -17455,7 +17455,7 @@
    "holds_under": [],
    "breaks_where": [
     "The medium responds linearly to small disturbances. (AR: ~; EN: y)",
-    "The medium is uniform between boundaries. (AR: ~; EN: ~)",
+    "The medium is uniform between boundaries, and waves of every frequency travel at the same speed. (AR: ~; EN: ~)",
     "Energy loss in the medium is small. (AR: ~; EN: ~)",
     "AR: Loud brass playing is audibly nonlinear.",
     "AR: Preference for a sound is not settled by physics.",
@@ -17510,7 +17510,7 @@
     "The chain is aperiodic."
    ],
    "breaks_where": [
-    "Every state can be reached from every other state. (IS: ~; PH: ~)",
+    "The set of states is finite, and every state can be reached from every other state. (IS: ~; PH: ~)",
     "Transition probabilities do not change over time. (IS: n; PH: y)",
     "IS: Citation practice differs between fields and changes over time.",
     "IS: The score measures attention, not quality.",
@@ -17566,7 +17566,7 @@
     "warrants": []
    },
    "holds_under": [
-    "Each player has finitely many actions, or a compact convex set of them with continuous payoffs."
+    "There are finitely many players. Each has finitely many actions, or a compact convex set of them with continuous payoffs."
    ],
    "breaks_where": [
     "Players may randomise. (BI: y; EC: ~)",
@@ -17627,8 +17627,8 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "Arrivals occur at random at a steady average rate. (BU: ~; MD: ~)",
-    "Service times are independent with a known distribution. (BU: ~; MD: ~)",
+    "Arrivals occur at random, independently of one another, at a steady average rate (a Poisson stream). (BU: ~; MD: ~)",
+    "Service times are independent with a known distribution of finite variance. (BU: ~; MD: ~)",
     "The average arrival rate is below service capacity. (BU: y; MD: ~)",
     "Items do not leave or change behaviour because of the queue. (BU: n; MD: n)",
     "BU: Customers walk away from long lines.",
@@ -18807,7 +18807,7 @@
     "The medium responds linearly to small disturbances."
    ],
    "breaks_where": [
-    "The medium is uniform between boundaries. (EN: ~; PH: ~)",
+    "The medium is uniform between boundaries, and waves of every frequency travel at the same speed. (EN: ~; PH: ~)",
     "Energy loss in the medium is small. (EN: ~; PH: ~)",
     "EN: Connectors and bends add reflections.",
     "EN: Losses rise with frequency.",
@@ -18866,7 +18866,7 @@
    "breaks_where": [
     "Links are present independently of one another. (CS: n; EA: n)",
     "The chance of a link is the same everywhere. (CS: n; EA: n)",
-    "The system is very large. (CS: y; EA: ~)",
+    "The system is very large, and its links form a lattice of two or more dimensions or a random graph. (CS: y; EA: ~)",
     "CS: Failures cascade and attacks target hubs.",
     "CS: Real networks are far from uniform.",
     "EA: Fractures cluster along faults and bedding.",
@@ -19034,7 +19034,7 @@
     "warrants": []
    },
    "holds_under": [
-    "Rewards add up over time, possibly discounted."
+    "Rewards add up over time, over a fixed number of steps or with discounting and bounded rewards."
    ],
    "breaks_where": [
     "The state summarises everything about the past that matters for the future. (EC: ~; EN: y)",
@@ -20217,7 +20217,7 @@
     "warrants": []
    },
    "holds_under": [
-    "The system is very large."
+    "The system is very large, and its links form a lattice of two or more dimensions or a random graph."
    ],
    "breaks_where": [
     "Links are present independently of one another. (CS: n; MD: n)",
@@ -20923,7 +20923,7 @@
    },
    "holds_under": [
     "Each unit oscillates on its own.",
-    "Natural frequencies are spread around one central value."
+    "There are very many units, and their natural frequencies follow a symmetric, single-peaked distribution."
    ],
    "breaks_where": [
     "Coupling is weak and depends on phase differences. (BI: ~; EN: ~)",
@@ -21096,7 +21096,7 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The objective is convex. (EC: n; EN: y)",
+    "The objective is convex and attains a least value. (EC: n; EN: y)",
     "Its gradient changes at a bounded rate (L-smooth). (EC: ?; EN: y)",
     "The step is no longer than the reciprocal of that bound. (EC: ~; EN: ~)",
     "The gradient is computed exactly. (EC: ~; EN: n)",
@@ -21742,7 +21742,7 @@
    "holds_under": [],
    "breaks_where": [
     "The medium responds linearly to small disturbances. (EN: y; MD: ~)",
-    "The medium is uniform between boundaries. (EN: ~; MD: n)",
+    "The medium is uniform between boundaries, and waves of every frequency travel at the same speed. (EN: ~; MD: n)",
     "Energy loss in the medium is small. (EN: ~; MD: n)",
     "EN: Connectors and bends add reflections.",
     "EN: Losses rise with frequency.",
@@ -21860,7 +21860,7 @@
     "The error is a smooth function of the weights."
    ],
    "breaks_where": [
-    "The step size is small enough. (CS: ~; MS: y)",
+    "The step size shrinks over trials, slowly enough that the steps still sum without limit. (CS: ~; MS: y)",
     "Examples are drawn from a stable source. (CS: ~; MS: ~)",
     "The error surface is convex, for the convergence result. (CS: n; MS: y)",
     "CS: Deep networks are far from convex.",
@@ -22214,10 +22214,10 @@
    "holds_under": [
     "Flow on an edge is linear in the potential difference.",
     "Flow is conserved at every interior node.",
-    "Edge weights are symmetric."
+    "Edge weights are symmetric and positive."
    ],
    "breaks_where": [
-    "The network is connected. (CS: ~; EN: y)",
+    "The network is finite and connected, and at least one node has a fixed potential. (CS: ~; EN: y)",
     "CS: The similarity graph is a modelling choice.",
     "CS: Directed relations do not fit symmetric weights.",
     "EN: Diodes and transistors are nonlinear and one-way.",
@@ -22684,7 +22684,7 @@
     "warrants": []
    },
    "holds_under": [
-    "A constraint qualification holds (for example a strictly feasible point exists)."
+    "A constraint qualification holds (for example a strictly feasible point exists), and the best value is finite."
    ],
    "breaks_where": [
     "The objective and the feasible set are convex. (EN: y; PH: ~)",
@@ -22977,7 +22977,7 @@
     "warrants": []
    },
    "holds_under": [
-    "Rewards add up over time, possibly discounted."
+    "Rewards add up over time, over a fixed number of steps or with discounting and bounded rewards."
    ],
    "breaks_where": [
     "The state summarises everything about the past that matters for the future. (BU: ~; CS: ~)",
@@ -23105,7 +23105,7 @@
    "breaks_where": [
     "Links are present independently of one another. (CS: n; EV: n)",
     "The chance of a link is the same everywhere. (CS: n; EV: n)",
-    "The system is very large. (CS: y; EV: ~)",
+    "The system is very large, and its links form a lattice of two or more dimensions or a random graph. (CS: y; EV: ~)",
     "CS: Failures cascade and attacks target hubs.",
     "CS: Real networks are far from uniform.",
     "EV: Clearing follows roads and soils, not chance.",
@@ -23278,7 +23278,7 @@
     "warrants": []
    },
    "holds_under": [
-    "Each player has finitely many actions, or a compact convex set of them with continuous payoffs.",
+    "There are finitely many players. Each has finitely many actions, or a compact convex set of them with continuous payoffs.",
     "Players act independently, with no binding agreements."
    ],
    "breaks_where": [
@@ -23450,7 +23450,7 @@
     "The chain is aperiodic."
    ],
    "breaks_where": [
-    "Every state can be reached from every other state. (CH: ~; CS: y)",
+    "The set of states is finite, and every state can be reached from every other state. (CH: ~; CS: y)",
     "Transition probabilities do not change over time. (CH: ~; CS: ~)",
     "CH: Higher-order reactions make the kernel depend on concentrations.",
     "CH: Rate constants change with temperature.",
@@ -23502,7 +23502,7 @@
    },
    "holds_under": [
     "The next state depends only on the current state.",
-    "Every state can be reached from every other state.",
+    "The set of states is finite, and every state can be reached from every other state.",
     "The chain is aperiodic."
    ],
    "breaks_where": [
@@ -24037,7 +24037,7 @@
    "breaks_where": [
     "Each unit oscillates on its own. (EN: y; MS: ~)",
     "Coupling is weak and depends on phase differences. (EN: ~; MS: n)",
-    "Natural frequencies are spread around one central value. (EN: y; MS: ~)",
+    "There are very many units, and their natural frequencies follow a symmetric, single-peaked distribution. (EN: y; MS: ~)",
     "Every unit is coupled to every other, or the network is well connected. (EN: ~; MS: n)",
     "EN: Rotors have inertia, which gives second-order dynamics.",
     "EN: Losing a line can split the grid into islands.",
@@ -24271,8 +24271,8 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "Arrivals occur at random at a steady average rate. (BU: ~; CS: n)",
-    "Service times are independent with a known distribution. (BU: ~; CS: ~)",
+    "Arrivals occur at random, independently of one another, at a steady average rate (a Poisson stream). (BU: ~; CS: n)",
+    "Service times are independent with a known distribution of finite variance. (BU: ~; CS: ~)",
     "The average arrival rate is below service capacity. (BU: y; CS: ~)",
     "Items do not leave or change behaviour because of the queue. (BU: n; CS: n)",
     "BU: Customers walk away from long lines.",
@@ -24627,7 +24627,7 @@
    },
    "holds_under": [
     "The error is a smooth function of the weights.",
-    "The step size is small enough.",
+    "The step size shrinks over trials, slowly enough that the steps still sum without limit.",
     "The error surface is convex, for the convergence result."
    ],
    "breaks_where": [
@@ -25334,7 +25334,7 @@
     "The chain is aperiodic."
    ],
    "breaks_where": [
-    "Every state can be reached from every other state. (CS: y; PH: ~)",
+    "The set of states is finite, and every state can be reached from every other state. (CS: y; PH: ~)",
     "Transition probabilities do not change over time. (CS: ~; PH: y)",
     "CS: The random jump is added to force a2 and a3.",
     "CS: Real readers are not memoryless.",
@@ -26161,7 +26161,7 @@
    ],
    "breaks_where": [
     "A smaller allowed collection can always be extended by some item from a larger one. (BI: n; EN: ~)",
-    "The value of a collection is the sum of its items' values. (BI: n; EN: ~)",
+    "The value of a collection is the sum of its items' values, none of which is negative. (BI: n; EN: ~)",
     "BI: A predictor's worth depends on which others are in, so values do not add.",
     "BI: Selection on the same data overstates the fit.",
     "EN: Capacity and reliability needs add loops, so the tree is not what is wanted.",
@@ -26395,8 +26395,8 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "Arrivals occur at random at a steady average rate. (EA: ~; MD: ~)",
-    "Service times are independent with a known distribution. (EA: ~; MD: ~)",
+    "Arrivals occur at random, independently of one another, at a steady average rate (a Poisson stream). (EA: ~; MD: ~)",
+    "Service times are independent with a known distribution of finite variance. (EA: ~; MD: ~)",
     "The average arrival rate is below service capacity. (EA: n; MD: ~)",
     "Items do not leave or change behaviour because of the queue. (EA: n; MD: n)",
     "EA: Demand exceeds capacity in peak hours.",
@@ -27585,7 +27585,7 @@
    "holds_under": [],
    "breaks_where": [
     "Dynamics and observation are linear in the state. (EC: ~; MS: ~)",
-    "Noises are zero-mean, white and Gaussian with known covariances. (EC: ~; MS: ~)",
+    "Noises are zero-mean, white and Gaussian with known covariances, and the starting state is Gaussian with known mean and covariance. (EC: ~; MS: ~)",
     "The model is correct: no unmodelled bias or drift. (EC: n; MS: ?)",
     "The state is detectable from the observations. (EC: ~; MS: ?)",
     "EC: The model itself is contested, so a3 is the weak point.",
@@ -28114,7 +28114,7 @@
     "warrants": []
    },
    "holds_under": [
-    "A constraint qualification holds (for example a strictly feasible point exists).",
+    "A constraint qualification holds (for example a strictly feasible point exists), and the best value is finite.",
     "The problem data are known."
    ],
    "breaks_where": [
@@ -28239,7 +28239,7 @@
    "holds_under": [],
    "breaks_where": [
     "Dynamics and observation are linear in the state. (EA: n; EN: ~)",
-    "Noises are zero-mean, white and Gaussian with known covariances. (EA: ~; EN: ~)",
+    "Noises are zero-mean, white and Gaussian with known covariances, and the starting state is Gaussian with known mean and covariance. (EA: ~; EN: ~)",
     "The model is correct: no unmodelled bias or drift. (EA: ~; EN: ~)",
     "The state is detectable from the observations. (EA: ~; EN: y)",
     "EA: The dynamics are strongly nonlinear.",
@@ -29055,7 +29055,7 @@
     "warrants": []
    },
    "holds_under": [
-    "The system is very large."
+    "The system is very large, and its links form a lattice of two or more dimensions or a random graph."
    ],
    "breaks_where": [
     "Links are present independently of one another. (CS: n; PH: ~)",
@@ -29880,11 +29880,11 @@
    },
    "holds_under": [
     "Flow on an edge is linear in the potential difference.",
-    "Edge weights are symmetric."
+    "Edge weights are symmetric and positive."
    ],
    "breaks_where": [
     "Flow is conserved at every interior node. (CH: ?; CS: y)",
-    "The network is connected. (CH: y; CS: ~)",
+    "The network is finite and connected, and at least one node has a fixed potential. (CH: y; CS: ~)",
     "CH: The shared structure is the adjacency spectrum, not conserved flow.",
     "CH: Electron repulsion is ignored.",
     "CS: The similarity graph is a modelling choice.",
@@ -30121,8 +30121,8 @@
    "breaks_where": [
     "Flow on an edge is linear in the potential difference. (BI: ~; CS: y)",
     "Flow is conserved at every interior node. (BI: ~; CS: y)",
-    "Edge weights are symmetric. (BI: ~; CS: y)",
-    "The network is connected. (BI: y; CS: ~)",
+    "Edge weights are symmetric and positive. (BI: ~; CS: y)",
+    "The network is finite and connected, and at least one node has a fixed potential. (BI: y; CS: ~)",
     "BI: Animals do not move as memoryless random walkers.",
     "BI: Movement is often easier one way than the other.",
     "CS: The similarity graph is a modelling choice.",
@@ -30179,7 +30179,7 @@
    "holds_under": [],
    "breaks_where": [
     "The medium responds linearly to small disturbances. (MD: ~; PH: y)",
-    "The medium is uniform between boundaries. (MD: n; PH: ~)",
+    "The medium is uniform between boundaries, and waves of every frequency travel at the same speed. (MD: n; PH: ~)",
     "Energy loss in the medium is small. (MD: n; PH: ~)",
     "MD: One sound speed is assumed, so depths are slightly wrong.",
     "MD: Bone and gas block the beam.",
@@ -34431,7 +34431,7 @@
    "breaks_where": [
     "Links are present independently of one another. (EV: n; PH: ~)",
     "The chance of a link is the same everywhere. (EV: n; PH: ~)",
-    "The system is very large. (EV: ~; PH: y)",
+    "The system is very large, and its links form a lattice of two or more dimensions or a random graph. (EV: ~; PH: y)",
     "EV: Clearing follows roads and soils, not chance.",
     "EV: Species differ in how far they can cross gaps.",
     "PH: Particles attract or repel, so contacts are correlated.",
@@ -34485,7 +34485,7 @@
     "The chain is aperiodic."
    ],
    "breaks_where": [
-    "Every state can be reached from every other state. (CS: y; IS: ~)",
+    "The set of states is finite, and every state can be reached from every other state. (CS: y; IS: ~)",
     "Transition probabilities do not change over time. (CS: ~; IS: n)",
     "CS: The random jump is added to force a2 and a3.",
     "CS: Real readers are not memoryless.",
@@ -34950,7 +34950,7 @@
     "warrants": []
    },
    "holds_under": [
-    "Each player has finitely many actions, or a compact convex set of them with continuous payoffs."
+    "There are finitely many players. Each has finitely many actions, or a compact convex set of them with continuous payoffs."
    ],
    "breaks_where": [
     "Players may randomise. (CS: y; EC: ~)",
@@ -35069,7 +35069,7 @@
     "warrants": []
    },
    "holds_under": [
-    "Each player has finitely many actions, or a compact convex set of them with continuous payoffs.",
+    "There are finitely many players. Each has finitely many actions, or a compact convex set of them with continuous payoffs.",
     "Players act independently, with no binding agreements."
    ],
    "breaks_where": [
@@ -35308,7 +35308,7 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The objective is convex. (CS: n; EC: n)",
+    "The objective is convex and attains a least value. (CS: n; EC: n)",
     "Its gradient changes at a bounded rate (L-smooth). (CS: ~; EC: ?)",
     "The step is no longer than the reciprocal of that bound. (CS: ~; EC: ~)",
     "The gradient is computed exactly. (CS: n; EC: ~)",
@@ -36186,12 +36186,12 @@
     "warrants": []
    },
    "holds_under": [
-    "The network is connected."
+    "The network is finite and connected, and at least one node has a fixed potential."
    ],
    "breaks_where": [
     "Flow on an edge is linear in the potential difference. (BI: ~; EN: y)",
     "Flow is conserved at every interior node. (BI: ~; EN: y)",
-    "Edge weights are symmetric. (BI: ~; EN: y)",
+    "Edge weights are symmetric and positive. (BI: ~; EN: y)",
     "BI: Animals do not move as memoryless random walkers.",
     "BI: Movement is often easier one way than the other.",
     "EN: Diodes and transistors are nonlinear and one-way.",
@@ -36312,7 +36312,7 @@
    "holds_under": [],
    "breaks_where": [
     "Dynamics and observation are linear in the state. (EA: n; MS: ~)",
-    "Noises are zero-mean, white and Gaussian with known covariances. (EA: ~; MS: ~)",
+    "Noises are zero-mean, white and Gaussian with known covariances, and the starting state is Gaussian with known mean and covariance. (EA: ~; MS: ~)",
     "The model is correct: no unmodelled bias or drift. (EA: ~; MS: ?)",
     "The state is detectable from the observations. (EA: ~; MS: ?)",
     "EA: The dynamics are strongly nonlinear.",
@@ -37264,7 +37264,7 @@
    },
    "holds_under": [
     "Each unit oscillates on its own.",
-    "Natural frequencies are spread around one central value."
+    "There are very many units, and their natural frequencies follow a symmetric, single-peaked distribution."
    ],
    "breaks_where": [
     "Coupling is weak and depends on phase differences. (EN: ~; PH: ~)",
@@ -38212,7 +38212,7 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The objective is convex. (CH: n; CS: n)",
+    "The objective is convex and attains a least value. (CH: n; CS: n)",
     "Its gradient changes at a bounded rate (L-smooth). (CH: ~; CS: ~)",
     "The step is no longer than the reciprocal of that bound. (CH: ~; CS: ~)",
     "The gradient is computed exactly. (CH: ~; CS: n)",
@@ -38269,7 +38269,7 @@
     "warrants": []
    },
    "holds_under": [
-    "A constraint qualification holds (for example a strictly feasible point exists)."
+    "A constraint qualification holds (for example a strictly feasible point exists), and the best value is finite."
    ],
    "breaks_where": [
     "The objective and the feasible set are convex. (EC: ~; PH: ~)",
@@ -40147,7 +40147,7 @@
    "breaks_where": [
     "Links are present independently of one another. (EV: n; MD: n)",
     "The chance of a link is the same everywhere. (EV: n; MD: n)",
-    "The system is very large. (EV: ~; MD: y)",
+    "The system is very large, and its links form a lattice of two or more dimensions or a random graph. (EV: ~; MD: y)",
     "EV: Clearing follows roads and soils, not chance.",
     "EV: Species differ in how far they can cross gaps.",
     "MD: Unvaccinated people cluster in communities.",
@@ -40561,7 +40561,7 @@
    "holds_under": [],
    "breaks_where": [
     "The medium responds linearly to small disturbances. (AR: ~; PH: y)",
-    "The medium is uniform between boundaries. (AR: ~; PH: ~)",
+    "The medium is uniform between boundaries, and waves of every frequency travel at the same speed. (AR: ~; PH: ~)",
     "Energy loss in the medium is small. (AR: ~; PH: ~)",
     "AR: Loud brass playing is audibly nonlinear.",
     "AR: Preference for a sound is not settled by physics.",
@@ -40851,8 +40851,8 @@
     "warrants": []
    },
    "holds_under": [
-    "Edge weights are symmetric.",
-    "The network is connected."
+    "Edge weights are symmetric and positive.",
+    "The network is finite and connected, and at least one node has a fixed potential."
    ],
    "breaks_where": [
     "Flow on an edge is linear in the potential difference. (CH: y; EN: n)",
@@ -41091,8 +41091,8 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "Arrivals occur at random at a steady average rate. (BU: ~; EA: ~)",
-    "Service times are independent with a known distribution. (BU: ~; EA: ~)",
+    "Arrivals occur at random, independently of one another, at a steady average rate (a Poisson stream). (BU: ~; EA: ~)",
+    "Service times are independent with a known distribution of finite variance. (BU: ~; EA: ~)",
     "The average arrival rate is below service capacity. (BU: y; EA: n)",
     "Items do not leave or change behaviour because of the queue. (BU: n; EA: n)",
     "BU: Customers walk away from long lines.",
@@ -41209,7 +41209,7 @@
     "warrants": []
    },
    "holds_under": [
-    "A constraint qualification holds (for example a strictly feasible point exists)."
+    "A constraint qualification holds (for example a strictly feasible point exists), and the best value is finite."
    ],
    "breaks_where": [
     "The objective and the feasible set are convex. (CS: ~; EN: y)",
@@ -41267,7 +41267,7 @@
     "The chain is aperiodic."
    ],
    "breaks_where": [
-    "Every state can be reached from every other state. (BI: y; IS: ~)",
+    "The set of states is finite, and every state can be reached from every other state. (BI: y; IS: ~)",
     "Transition probabilities do not change over time. (BI: ~; IS: n)",
     "BI: Rates vary across sites and lineages.",
     "BI: Sites are not independent of one another.",
@@ -41920,7 +41920,7 @@
     "warrants": []
    },
    "holds_under": [
-    "Each player has finitely many actions, or a compact convex set of them with continuous payoffs.",
+    "There are finitely many players. Each has finitely many actions, or a compact convex set of them with continuous payoffs.",
     "Players may randomise.",
     "Players act independently, with no binding agreements."
    ],
@@ -42094,7 +42094,7 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The objective is convex. (CH: n; EC: n)",
+    "The objective is convex and attains a least value. (CH: n; EC: n)",
     "Its gradient changes at a bounded rate (L-smooth). (CH: ~; EC: ?)",
     "The step is no longer than the reciprocal of that bound. (CH: ~; EC: ~)",
     "The gradient is computed exactly. (CH: ~; EC: ~)",
@@ -42504,7 +42504,7 @@
     "warrants": []
    },
    "holds_under": [
-    "Each player has finitely many actions, or a compact convex set of them with continuous payoffs.",
+    "There are finitely many players. Each has finitely many actions, or a compact convex set of them with continuous payoffs.",
     "Players act independently, with no binding agreements."
    ],
    "breaks_where": [
@@ -43329,7 +43329,7 @@
     "warrants": []
    },
    "holds_under": [
-    "A constraint qualification holds (for example a strictly feasible point exists)."
+    "A constraint qualification holds (for example a strictly feasible point exists), and the best value is finite."
    ],
    "breaks_where": [
     "The objective and the feasible set are convex. (CS: ~; EC: ~)",
@@ -43984,12 +43984,12 @@
     "warrants": []
    },
    "holds_under": [
-    "The network is connected."
+    "The network is finite and connected, and at least one node has a fixed potential."
    ],
    "breaks_where": [
     "Flow on an edge is linear in the potential difference. (BI: ~; EN: n)",
     "Flow is conserved at every interior node. (BI: ~; EN: y)",
-    "Edge weights are symmetric. (BI: ~; EN: y)",
+    "Edge weights are symmetric and positive. (BI: ~; EN: y)",
     "BI: Animals do not move as memoryless random walkers.",
     "BI: Movement is often easier one way than the other.",
     "EN: Turbulent head loss grows roughly with the square of flow.",
@@ -44163,8 +44163,8 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "Arrivals occur at random at a steady average rate. (EN: ~; MD: ~)",
-    "Service times are independent with a known distribution. (EN: ~; MD: ~)",
+    "Arrivals occur at random, independently of one another, at a steady average rate (a Poisson stream). (EN: ~; MD: ~)",
+    "Service times are independent with a known distribution of finite variance. (EN: ~; MD: ~)",
     "The average arrival rate is below service capacity. (EN: y; MD: ~)",
     "Items do not leave or change behaviour because of the queue. (EN: ~; MD: n)",
     "EN: Demand peaks at certain hours, so the rate is not steady.",
@@ -44224,7 +44224,7 @@
     "The error is a smooth function of the weights."
    ],
    "breaks_where": [
-    "The step size is small enough. (BI: y; CS: ~)",
+    "The step size shrinks over trials, slowly enough that the steps still sum without limit. (BI: y; CS: ~)",
     "Examples are drawn from a stable source. (BI: ~; CS: ~)",
     "The error surface is convex, for the convergence result. (BI: ?; CS: n)",
     "BI: Dopamine signals more than reward prediction error.",
@@ -44281,7 +44281,7 @@
     "warrants": []
    },
    "holds_under": [
-    "Rewards add up over time, possibly discounted."
+    "Rewards add up over time, over a fixed number of steps or with discounting and bounded rewards."
    ],
    "breaks_where": [
     "The state summarises everything about the past that matters for the future. (BU: ~; EC: ~)",
@@ -44520,7 +44520,7 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The objective is convex. (CH: n; EN: y)",
+    "The objective is convex and attains a least value. (CH: n; EN: y)",
     "Its gradient changes at a bounded rate (L-smooth). (CH: ~; EN: y)",
     "The step is no longer than the reciprocal of that bound. (CH: ~; EN: ~)",
     "The gradient is computed exactly. (CH: ~; EN: n)",
@@ -44817,7 +44817,7 @@
    "holds_under": [],
    "breaks_where": [
     "The state summarises everything about the past that matters for the future. (BI: ~; EC: ~)",
-    "Rewards add up over time, possibly discounted. (BI: ~; EC: y)",
+    "Rewards add up over time, over a fixed number of steps or with discounting and bounded rewards. (BI: ~; EC: y)",
     "How states change, and with what probabilities, is known. (BI: ?; EC: n)",
     "The set of states is small enough to compute over. (BI: y; EC: ~)",
     "BI: Animals do not compute; selection only approximates the rule.",
@@ -45298,7 +45298,7 @@
    "holds_under": [],
    "breaks_where": [
     "The medium responds linearly to small disturbances. (AR: ~; MD: ~)",
-    "The medium is uniform between boundaries. (AR: ~; MD: n)",
+    "The medium is uniform between boundaries, and waves of every frequency travel at the same speed. (AR: ~; MD: n)",
     "Energy loss in the medium is small. (AR: ~; MD: n)",
     "AR: Loud brass playing is audibly nonlinear.",
     "AR: Preference for a sound is not settled by physics.",
@@ -45645,7 +45645,7 @@
     "The chain is aperiodic."
    ],
    "breaks_where": [
-    "Every state can be reached from every other state. (BI: y; CH: ~)",
+    "The set of states is finite, and every state can be reached from every other state. (BI: y; CH: ~)",
     "Transition probabilities do not change over time. (BI: ~; CH: ~)",
     "BI: Rates vary across sites and lineages.",
     "BI: Sites are not independent of one another.",
@@ -46581,7 +46581,7 @@
     "The chain is aperiodic."
    ],
    "breaks_where": [
-    "Every state can be reached from every other state. (CH: ~; PH: ~)",
+    "The set of states is finite, and every state can be reached from every other state. (CH: ~; PH: ~)",
     "Transition probabilities do not change over time. (CH: ~; PH: y)",
     "CH: Higher-order reactions make the kernel depend on concentrations.",
     "CH: Rate constants change with temperature.",
@@ -46637,7 +46637,7 @@
     "warrants": []
    },
    "holds_under": [
-    "Each player has finitely many actions, or a compact convex set of them with continuous payoffs.",
+    "There are finitely many players. Each has finitely many actions, or a compact convex set of them with continuous payoffs.",
     "Players act independently, with no binding agreements."
    ],
    "breaks_where": [
@@ -47826,7 +47826,7 @@
    "breaks_where": [
     "Links are present independently of one another. (EA: n; EV: n)",
     "The chance of a link is the same everywhere. (EA: n; EV: n)",
-    "The system is very large. (EA: ~; EV: ~)",
+    "The system is very large, and its links form a lattice of two or more dimensions or a random graph. (EA: ~; EV: ~)",
     "EA: Fractures cluster along faults and bedding.",
     "EA: A few large fractures dominate flow.",
     "EV: Clearing follows roads and soils, not chance.",
