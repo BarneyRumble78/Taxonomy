@@ -50,6 +50,9 @@ def main(argv=None):
     if args and args[0] == "study":
         import study
         sys.exit(study.main(args[1:]))
+    if args and args[0] == "pyramid":
+        import pyramid_index
+        sys.exit(pyramid_index.main(args[1:]))
     if args and args[0] == "transfer":
         import transfer
         sys.exit(transfer.main(args[1:]))

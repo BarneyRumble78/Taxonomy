@@ -307,7 +307,13 @@ def pyramid_chunks(root=None, words=90):
     """Sections 2, 3 and 4 of each field pyramid, in 90-word windows."""
     root = Path(root) if root else ROOT
     chunks = []
+    frozen_path = root / "engine" / "retrieval_frozen.json"
+    frozen = json.loads(frozen_path.read_text(encoding="utf-8"))["fields"] if frozen_path.exists() else {}
     for code in FIELD_CODES:
+        if code in frozen:
+            # Text the index was evaluated with; see the note in engine/retrieval_frozen.json.
+            chunks.extend({"field": code, "text": piece} for piece in frozen[code])
+            continue
         text = (root / "pyramids" / f"{code}.md").read_text(encoding="utf-8")
         parts = []
         for n in (2, 3, 4):

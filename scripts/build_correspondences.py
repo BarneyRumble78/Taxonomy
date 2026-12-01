@@ -117,9 +117,9 @@ def build_ma(index):
     rel = "pyramids/MA.md"
     lines = (ROOT / rel).read_text(encoding="utf-8").splitlines()
     try:
-        start = next(i for i, line in enumerate(lines) if line.startswith("## Correspondences"))
+        start = next(i for i, line in enumerate(lines) if line.lstrip("#").strip().startswith("Correspondences") and line.startswith("#"))
     except StopIteration:
-        raise SystemExit("MA.md has no '## Correspondences' section; nothing was written.")
+        raise SystemExit("MA.md has no 'Correspondences' heading; nothing was written.")
     edges, skipped = [], []
     for offset, line in enumerate(lines[start + 1:], start + 2):
         if line.startswith("## "):

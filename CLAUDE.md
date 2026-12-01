@@ -16,6 +16,7 @@ Taxonomy is a standard classification of human knowledge: 25 fields, each a Mint
 ```
 python3 scripts/check.py            # R1/R2/R7 checks: dangling IDs, sub-cell counts, key-line agreement
 python3 scripts/build_registry.py   # regenerate registry/
+python3 scripts/build_pyramid_index.py   # regenerate registry/pyramid_index.json
 python3 scripts/build_site.py       # regenerate site/dist/ (company home, Minerva, divisions)
 python3 -m pytest -q tests          # engine tests
 python3 engine/taxonomy_engine.py "a sentence"      # classify
@@ -69,6 +70,7 @@ Run check, registry, tests and site build after any change to a pyramid, the lex
 - `engine/v3/abstract.py`: abstraction step. A model restates a problem with its subject matter removed and gives a signature; `connect-all --abstract` then searches on that restatement, not the original wording. Word matching on the original stays in the problem's own field (`bench/DIAGNOSIS.md`). The restatement is `generated-unverified`; a restatement that keeps more than half of the original's content words carries a warning.
 - `engine/v3/study.py`: study report. `python3 taxonomy.py study "question" [--ask] [--out FILE]` gives one readable report: matching cores with conditions, uses by field and breaks, then matching cards. `--ask` lets a local model pick the cores from a word shortlist of 15; ids are validated. `rosetta/asked_as.json` holds model-written phrases the word ranking indexes (regenerate with `eval/study/make.py asked_as MODEL` after adding cores). Ranking figures: `eval/study/README.md`; do not tune on `eval/study/questions.json`. Start at `docs/MVP.md`.
 - `rosetta/cores_algorithms.json`: 14 cores for the study of algorithms. Independent audit and what was corrected: `docs/audit/ANTIGRAVITY_AUDIT.md`, `docs/CORE_AUDIT.md`.
+- `registry/pyramid_index.json`: every pyramid cell joined to its cards, tools and cores, built by `python3 scripts/build_pyramid_index.py` (engine `engine/v3/pyramid_index.py`, no model). `python3 taxonomy.py pyramid <FIELD|CELL>` walks it. `pyramids/XX.md` is the canonical pyramid; `pyramids/XX.json` and `XX_minto.md` are catalogue pyramids over the subfield maps, and seven of them use a different key line. Read `docs/PYRAMIDS.md`. `engine/retrieval_frozen.json` holds the v2 classifier's mathematics text fixed; do not remove it without the owner's say-so.
 - Design: `docs/ROSETTA_DESIGN.md`. Plans: `docs/PLAN_V4.md`, `docs/COMPLETION_PLAN.md`.
 - Starting numbers: `docs/BASELINE_2026-11.md`.
 

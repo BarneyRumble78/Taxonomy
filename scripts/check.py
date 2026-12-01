@@ -10,7 +10,7 @@ for f in sorted((ROOT / "pyramids").glob("*.md")):
     for m in IDRE.finditer(s):
         i = m.group(0)
         (defined.add(i) if m.group(1) == code else refs.append((code, i)))
-    if code in ("MA", "ANZSRC45"):
+    if code == "ANZSRC45":
         continue
     sec3 = re.search(r"## 3\..*?\n(.*?)\n## 4", s, re.S)
     mem = re.findall(r"^\d+\.\s+\*{0,2}(?:[A-Z]{2}\.O\.A\d\s*)?([^*\n(]+?)\*{0,2}(?:\s*\(.*)?\s*$", sec3.group(1), re.M) if sec3 else []
@@ -40,6 +40,13 @@ if ev_path.exists():
     for name, count in counts.items():
         if count:
             problems.append(f"Minto EV: {name} {count}")
+# The pyramid index must match what the pyramids, cards and cores now say.
+import pyramid_index
+index_path = ROOT / pyramid_index.INDEX
+if not index_path.exists():
+    problems.append("Pyramid index: registry/pyramid_index.json is missing; run scripts/build_pyramid_index.py")
+elif json.loads(index_path.read_text(encoding="utf-8")) != json.loads(json.dumps(pyramid_index.build(ROOT))):
+    problems.append("Pyramid index: registry/pyramid_index.json is out of date; run scripts/build_pyramid_index.py")
 found = cross_check(ROOT)
 for item in found["dangling"]:
     problems.append(f"Cross-link: {item}")
