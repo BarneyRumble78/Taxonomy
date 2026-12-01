@@ -53,3 +53,49 @@ What follows is a reading of a development run.
 - The local model ran at temperature 0 with seed 1, as registered. The harness calls Ollama directly to set those options.
 - The breakdown in finding 6 was added after the results were seen. It uses output shapes and hit ranks only, with no answer read.
 - No system, rule, weight or threshold was changed after the pre-registration.
+
+---
+
+# Addendum 1: the model with the engine against the model without
+
+1 December 2026. Registered in `bench/PREREGISTRATION.md` (commit `f8fb93d`) before either new condition was run.
+
+## Headline
+
+**Giving the local model the engine's output made no detectable difference. The real leads did no better than leads for a different problem.**
+
+Top-5 hits:
+
+| Target | Unaided | With Connect | With placebo |
+|---|---|---|---|
+| Source field | 41/50 | 44/50 | 44/50 |
+| Mathematics area | 26/29 | 24/29 | 25/29 |
+| Tool, by word overlap | 31/50 | 28/50 | 29/50 |
+
+| Comparison | Target | Connect only | Other only | Exact McNemar p |
+|---|---|---|---|---|
+| With Connect against unaided | field | 5 | 2 | 0.45 |
+| | mathematics area | 1 | 3 | 0.63 |
+| | tool | 2 | 5 | 0.45 |
+| With Connect against placebo | field | 2 | 2 | 1.00 |
+| | mathematics area | 1 | 2 | 1.00 |
+| | tool | 2 | 3 | 1.00 |
+
+No reply from the model failed to parse in either condition.
+
+## Reading
+
+1. **The engine's content added nothing measurable.** On every target, real leads and placebo leads gave the same result within one or two problems.
+2. **The small gain on the source field came from having extra text, not from the engine.** The placebo produced the same gain.
+3. **The leads did not clearly hurt either.** The falls on the mathematics area and the tool are within noise.
+4. **Both stated expectations held.** There was little room to improve, and the context did not help.
+
+## What this does and does not show
+
+- On famous historical cases that the model already knows, the engine as it stood (58 cores, word matching, no signature) does not help a 27-billion-parameter local model.
+- With n = 50 and a ceiling near 90% on one target, a small real effect in either direction could not have been detected.
+- It does not test the case the engine is for: a problem whose answer the model has not memorised.
+- It was run on the frozen 58-core system. The 30 cores added since were not used, and rerunning on them would not be a fair test because their author had seen some answers.
+
+## Deviations
+None. No system, rule, weight or threshold was changed.

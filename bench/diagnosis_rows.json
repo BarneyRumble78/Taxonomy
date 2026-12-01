@@ -1,0 +1,2051 @@
+[
+ {
+  "id": "R01",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": 1,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": 1,
+  "lead_in_context": true,
+  "class_in_context": true,
+  "matched_cards": 567,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 21,
+  "answer_tool": "l1 compressed sensing",
+  "answer_field": "MA 42 90",
+  "problem": "MRI scans are slow because the Nyquist rate seems to demand many Fourier samples. Can a sparse image be recovered exactly from far fewer, randomly chosen frequency measurements, and under what conditions?",
+  "top_cards": [
+   "MA: Harmonic analysis on Euclidean spaces",
+   "EN: Signal processing",
+   "EN: Engineering in medicine and biology"
+  ],
+  "top_cores": [
+   "RC-fourier-diagonalisation",
+   "RM-probability-sampling",
+   "RC-channel-capacity"
+  ],
+  "model_tools_with": [
+   "Compressed sensing",
+   "Convex optimization",
+   "Random matrix theory"
+  ],
+  "model_tools_unaided": [
+   "Compressed Sensing",
+   "L1 minimization",
+   "Restricted Isometry Property"
+  ]
+ },
+ {
+  "id": "R02",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": 1,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": 1,
+  "lead_in_context": true,
+  "class_in_context": true,
+  "matched_cards": 485,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 14,
+  "answer_tool": "Persistent homology",
+  "answer_field": "MA 55",
+  "problem": "Point-cloud data in high dimensions seem to have loops and voids. How can one robustly measure the shape of noisy data at every scale at once?",
+  "top_cards": [
+   "MA: Algebraic topology",
+   "BI: Gene expression (incl. microarray and other genome-wide approaches)",
+   "MA: Differential topology"
+  ],
+  "top_cores": [
+   "RC-principal-components",
+   "RC-linear-gaussian-estimation",
+   "RW-measurement-with-uncertainty"
+  ],
+  "model_tools_with": [
+   "Persistent homology",
+   "Algebraic topology",
+   "Topological data analysis"
+  ],
+  "model_tools_unaided": [
+   "Persistent Homology",
+   "Topological Data Analysis",
+   "Vietoris-Rips Complex"
+  ]
+ },
+ {
+  "id": "R03",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": 74,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": 156,
+  "lead_in_context": false,
+  "class_in_context": false,
+  "matched_cards": 708,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": true,
+  "msc_with": false,
+  "problem_words": 16,
+  "answer_tool": "Wasserstein distance",
+  "answer_field": "MA 49",
+  "problem": "Generative adversarial networks train unstably and collapse to a few modes. The divergence they minimise gives no useful gradient when distributions do not overlap. What distance between distributions would?",
+  "top_cards": [
+   "BU: Retail",
+   "BU: Intelligent mobility",
+   "BU: Public transport"
+  ],
+  "top_cores": [
+   "RC-diffusion",
+   "RC-shortest-path",
+   "RC-percolation-threshold"
+  ],
+  "model_tools_with": [
+   "Wasserstein distance",
+   "Optimal transport",
+   "Earth Mover's distance"
+  ],
+  "model_tools_unaided": [
+   "Wasserstein distance",
+   "Earth Mover's distance",
+   "Optimal transport"
+  ]
+ },
+ {
+  "id": "R04",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": 25,
+  "lead_in_context": false,
+  "class_in_context": false,
+  "matched_cards": 531,
+  "tool_unaided": false,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 8,
+  "answer_tool": "Modular forms, magic function and LP bound",
+  "answer_field": "MA 11",
+  "problem": "What is the densest packing of equal spheres in 8-dimensional space, and can it be proved optimal?",
+  "top_cards": [
+   "PH: Packing & jamming problems",
+   "MA: Discrete geometry",
+   "MA: Geometry"
+  ],
+  "top_cores": [
+   "RC-variational-control",
+   "RC-dynamic-programming",
+   "RC-lyapunov-stability"
+  ],
+  "model_tools_with": [
+   "Cohn-Kumar method",
+   "Linear programming bounds",
+   "Modular forms"
+  ],
+  "model_tools_unaided": [
+   "linear programming",
+   "modular forms",
+   "sphere packing bounds"
+  ]
+ },
+ {
+  "id": "R05",
+  "card_has": true,
+  "core_has": true,
+  "card_rank": 28,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": 67,
+  "lead_in_context": false,
+  "class_in_context": false,
+  "matched_cards": 248,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 8,
+  "answer_tool": "Circle method",
+  "answer_field": "MA 30 42",
+  "problem": "Find an asymptotic formula for p(n), the number of ways to write n as a sum of positive integers.",
+  "top_cards": [
+   "MA: Additive number theory; partitions",
+   "MA: Abelian groups",
+   "MA: Sequences and sets"
+  ],
+  "top_cores": [
+   "RC-queueing",
+   "RC-branching-threshold",
+   "RC-exponential-change"
+  ],
+  "model_tools_with": [
+   "Circle method",
+   "Saddle point method",
+   "Hardy-Ramanujan asymptotic formula"
+  ],
+  "model_tools_unaided": [
+   "Circle method",
+   "Hardy-Ramanujan asymptotic formula",
+   "Saddle point method"
+  ]
+ },
+ {
+  "id": "R06",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": false,
+  "matched_cards": 21,
+  "tool_unaided": false,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 13,
+  "answer_tool": "ESS",
+  "answer_field": "EC MA 91",
+  "problem": "Why do animals with lethal weapons usually fight ritualised contests instead of escalating? Group-selection explanations seem inadequate.",
+  "top_cards": [
+   "PL: General Philosophy of Science",
+   "PL: Philosophy of Neuroscience",
+   "PL: Philosophy of Psychiatry"
+  ],
+  "top_cores": [
+   "RC-diffusion",
+   "RC-bayes-update",
+   "RC-elasticity"
+  ],
+  "model_tools_with": [
+   "Game theory",
+   "Evolutionary stable strategy",
+   "Bayesian updating"
+  ],
+  "model_tools_unaided": [
+   "Game theory",
+   "Evolutionary game theory",
+   "Prisoner's dilemma"
+  ]
+ },
+ {
+  "id": "R07",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": true,
+  "matched_cards": 220,
+  "tool_unaided": false,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": false,
+  "msc_with": true,
+  "problem_words": 12,
+  "answer_tool": "Heat equation, replicating portfolio",
+  "answer_field": "PH MA 35",
+  "problem": "What is the rational price of a call option, given that the stock follows a random walk and investors' risk preferences are unknown?",
+  "top_cards": [
+   "BU: Financial institutions (incl. banking)",
+   "EC: Financial Economics",
+   "EC: General Financial Markets"
+  ],
+  "top_cores": [
+   "RC-diffusion",
+   "RC-markov-stationary",
+   "RM-discounted-net-benefit"
+  ],
+  "model_tools_with": [
+   "Diffusion equation",
+   "Black-Scholes partial differential equation",
+   "Risk-neutral valuation"
+  ],
+  "model_tools_unaided": [
+   "Black-Scholes-Merton model",
+   "Itô's lemma",
+   "Risk-neutral valuation"
+  ]
+ },
+ {
+  "id": "R08",
+  "card_has": true,
+  "core_has": true,
+  "card_rank": 3,
+  "core_rank": 1,
+  "msc": true,
+  "msc_card_rank": 334,
+  "lead_in_context": true,
+  "class_in_context": true,
+  "matched_cards": 387,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 16,
+  "answer_tool": "PageRank eigenvector",
+  "answer_field": "MA 60 15",
+  "problem": "Keyword search engines return huge, poorly ordered result lists. How can pages be ranked by importance using only the link structure of the Web?",
+  "top_cards": [
+   "IS: Information retrieval and web search",
+   "BI: Biological network analysis",
+   "IS: Graph, social and multimedia data"
+  ],
+  "top_cores": [
+   "RC-markov-stationary",
+   "RC-percolation-threshold",
+   "RC-preference-aggregation"
+  ],
+  "model_tools_with": [
+   "PageRank",
+   "Markov chain stationary distribution",
+   "Random walk on graphs"
+  ],
+  "model_tools_unaided": [
+   "PageRank",
+   "Markov chains",
+   "Eigenvalue computation"
+  ]
+ },
+ {
+  "id": "R09",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": false,
+  "matched_cards": 480,
+  "tool_unaided": false,
+  "tool_with": true,
+  "tool_placebo": false,
+  "msc_unaided": false,
+  "msc_with": false,
+  "problem_words": 13,
+  "answer_tool": "SU(3) eightfold way",
+  "answer_field": "MA 22",
+  "problem": "Dozens of hadrons and resonances have been discovered with assorted charges and strangeness. Is there an organising principle that predicts missing particles?",
+  "top_cards": [
+   "EA: Sun-Earth Interactions",
+   "PH: Nuclear Physics",
+   "PH: Plasma kinetic theory"
+  ],
+  "top_cores": [
+   "RC-diffusion",
+   "RC-harmonic-oscillator",
+   "RC-exponential-change"
+  ],
+  "model_tools_with": [
+   "Group theory",
+   "SU(3) symmetry",
+   "Eightfold way"
+  ],
+  "model_tools_unaided": [
+   "group theory",
+   "SU(3) symmetry",
+   "representation theory"
+  ]
+ },
+ {
+  "id": "R10",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": 100,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": false,
+  "matched_cards": 701,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": true,
+  "msc_with": false,
+  "problem_words": 16,
+  "answer_tool": "Radon inversion",
+  "answer_field": "MA 44",
+  "problem": "Radiologists want the 2-D distribution of X-ray absorption inside a body, but each measurement gives only total attenuation along a line. Can the distribution be recovered?",
+  "top_cards": [
+   "EN: Radiography",
+   "EN: Engineering in medicine and biology",
+   "PH: Composition of astronomical objects"
+  ],
+  "top_cores": [
+   "RC-fourier-diagonalisation",
+   "RC-markov-stationary",
+   "RC-convex-duality"
+  ],
+  "model_tools_with": [
+   "Filtered back-projection",
+   "Radon transform inversion",
+   "Fourier slice theorem"
+  ],
+  "model_tools_unaided": [
+   "Radon transform",
+   "Filtered back projection",
+   "Fourier slice theorem"
+  ]
+ },
+ {
+  "id": "R11",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": 307,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": 15,
+  "lead_in_context": false,
+  "class_in_context": false,
+  "matched_cards": 355,
+  "tool_unaided": false,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 13,
+  "answer_tool": "Tangle calculus",
+  "answer_field": "MA 57",
+  "problem": "Enzymes such as recombinases change DNA topology. From the knotted or linked products seen under the electron microscope, can one infer the enzyme's mechanism?",
+  "top_cards": [
+   "CH: Molecular imaging (incl. electron microscopy and neutron diffraction)",
+   "BI: Evolution of developmental systems",
+   "MS: Behavioural neuroscience"
+  ],
+  "top_cores": [
+   "RC-mass-action",
+   "RC-elasticity",
+   "RM-descent-reconstruction"
+  ],
+  "model_tools_with": [
+   "Knot theory",
+   "Topological invariants",
+   "DNA topology modeling"
+  ],
+  "model_tools_unaided": [
+   "Knot theory",
+   "Topological invariants",
+   "Alexander polynomial"
+  ]
+ },
+ {
+  "id": "R12",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": 123,
+  "core_rank": null,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": null,
+  "matched_cards": 388,
+  "tool_unaided": false,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 12,
+  "answer_tool": "Scale-free mean field",
+  "answer_field": "PH",
+  "problem": "Computer viruses survive for very long times at low prevalence, contradicting classical epidemic thresholds. Why?",
+  "top_cards": [
+   "MD: Viruses",
+   "PH: Quantum algorithms & computation",
+   "PH: Quantum Information, Science & Technology"
+  ],
+  "top_cores": [
+   "RC-branching-threshold",
+   "RC-survival-hazard",
+   "RC-percolation-threshold"
+  ],
+  "model_tools_with": [
+   "Percolation threshold",
+   "Branching-process threshold",
+   "Simulation of a stated model"
+  ],
+  "model_tools_unaided": [
+   "Scale-free network theory",
+   "Percolation theory",
+   "Mean-field approximation"
+  ]
+ },
+ {
+  "id": "R13",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": null,
+  "matched_cards": 416,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 14,
+  "answer_tool": "Max-entropy Ising",
+  "answer_field": "PH",
+  "problem": "Neurons in a retina patch have weak pairwise correlations. Does the population nonetheless behave collectively, and how can its states be modelled from limited data?",
+  "top_cards": [
+   "AG: prevalence of undernourishment",
+   "MA: Set functions, measures and integrals with values in abstract spaces",
+   "MA: Elliptic equations and elliptic systems"
+  ],
+  "top_cores": [
+   "RM-probability-sampling",
+   "RC-channel-capacity",
+   "RC-least-squares-regression"
+  ],
+  "model_tools_with": [
+   "Maximum entropy inference",
+   "Ising model",
+   "Boltzmann machine"
+  ],
+  "model_tools_unaided": [
+   "Maximum Entropy Model",
+   "Ising Model",
+   "Boltzmann Machine"
+  ]
+ },
+ {
+  "id": "R14",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": null,
+  "matched_cards": 210,
+  "tool_unaided": true,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 12,
+  "answer_tool": "Hopfield energy (spin glass)",
+  "answer_field": "PH",
+  "problem": "How can a network of simple neuron-like units store memories retrievable from partial cues, robustly and without a central address?",
+  "top_cards": [
+   "MS: Cognition",
+   "IS: Stream and sensor data",
+   "MA: Associative algebras and orders"
+  ],
+  "top_cores": [
+   "RC-signal-detection",
+   "RC-fourier-diagonalisation",
+   "RC-markov-stationary"
+  ],
+  "model_tools_with": [
+   "Hopfield network",
+   "Energy function minimization",
+   "Associative memory"
+  ],
+  "model_tools_unaided": [
+   "Hopfield network",
+   "Associative memory",
+   "Spin glass theory"
+  ]
+ },
+ {
+  "id": "R15",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": null,
+  "matched_cards": 183,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 12,
+  "answer_tool": "Simulated annealing",
+  "answer_field": "PH",
+  "problem": "Chip placement and wiring involve astronomically many configurations with many local optima. Is there a general heuristic that escapes local minima?",
+  "top_cards": [
+   "ST: Armies: Organization, distribution, military situation",
+   "ST: Armies: Organization, distribution, military situation",
+   "EC: General Regional Economics"
+  ],
+  "top_cores": [
+   "RC-convex-duality",
+   "RM-simulation-of-a-model",
+   "RC-queueing"
+  ],
+  "model_tools_with": [
+   "Simulated annealing",
+   "Genetic algorithms",
+   "Monte Carlo methods"
+  ],
+  "model_tools_unaided": [
+   "Simulated Annealing",
+   "Genetic Algorithms",
+   "Tabu Search"
+  ]
+ },
+ {
+  "id": "R16",
+  "card_has": false,
+  "core_has": true,
+  "card_rank": null,
+  "core_rank": 4,
+  "msc": true,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": true,
+  "matched_cards": 225,
+  "tool_unaided": false,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 12,
+  "answer_tool": "Bayesian calibration, MCMC",
+  "answer_field": "MA 62",
+  "problem": "Radiocarbon dates have irregular calibration errors. How should archaeologists combine many dates with stratigraphic order to get the tightest chronology?",
+  "top_cards": [
+   "HI: Archaeology",
+   "HI: Archaeology",
+   "HI: Technical Chronology. Calendar"
+  ],
+  "top_cores": [
+   "RM-sequence-by-superposition",
+   "RW-measurement-with-uncertainty",
+   "RC-exponential-change"
+  ],
+  "model_tools_with": [
+   "Bayesian inference",
+   "Markov chain Monte Carlo",
+   "Bayesian chronological modeling"
+  ],
+  "model_tools_unaided": [
+   "Bayesian statistical modeling",
+   "Markov chain Monte Carlo",
+   "OxCal"
+  ]
+ },
+ {
+  "id": "R17",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": null,
+  "matched_cards": 198,
+  "tool_unaided": false,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 13,
+  "answer_tool": "Simultaneous ascending auction",
+  "answer_field": "EC",
+  "problem": "Governments allocate interdependent radio spectrum licences by hearings or lotteries, which is slow and leaves value with speculators. How should licences be allocated efficiently?",
+  "top_cards": [
+   "PH: Self-organized systems",
+   "BU: Marketing technology",
+   "BU: Public sector organisation and management"
+  ],
+  "top_cores": [
+   "RC-optimal-stopping",
+   "RC-stock-flow-balance",
+   "RC-replicator-dynamics"
+  ],
+  "model_tools_with": [
+   "Spectrum auction",
+   "Combinatorial auction",
+   "Vickrey-Clarke-Groves mechanism"
+  ],
+  "model_tools_unaided": [
+   "Auction theory",
+   "Combinatorial auctions",
+   "Vickrey-Clarke-Groves mechanism"
+  ]
+ },
+ {
+  "id": "R18",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": null,
+  "matched_cards": 192,
+  "tool_unaided": false,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 14,
+  "answer_tool": "Bayesian relaxed-clock trees",
+  "answer_field": "BI",
+  "problem": "The Indo-European homeland is disputed (Kurgan steppe c. 6,000 years ago vs Anatolian farming c. 8,000-9,500 years ago). Can lexical data date the split independently?",
+  "top_cards": [
+   "EA: Paleoclimate",
+   "EA: Land Records",
+   "HI: Technical Chronology. Calendar"
+  ],
+  "top_cores": [
+   "RM-source-triangulation",
+   "RC-exponential-change",
+   "RM-discounted-net-benefit"
+  ],
+  "model_tools_with": [
+   "Bayesian phylogenetic analysis",
+   "Computational phylogenetics",
+   "Bayesian inference"
+  ],
+  "model_tools_unaided": [
+   "Bayesian phylogenetic analysis",
+   "Computational phylogenetics",
+   "Bayesian inference"
+  ]
+ },
+ {
+  "id": "R19",
+  "card_has": true,
+  "core_has": true,
+  "card_rank": null,
+  "core_rank": 1,
+  "msc": true,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": true,
+  "matched_cards": 210,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 14,
+  "answer_tool": "Deferred acceptance",
+  "answer_field": "MA EC 91",
+  "problem": "Hospitals and medical graduates face chaotic, unravelling offer timing for internships. Is there a centralised procedure that participants will not want to circumvent?",
+  "top_cards": [
+   "ED: Attrition (Research Studies)",
+   "EC: Structure and Scope of Government",
+   "BI: Proteomics and intermolecular interactions (excl. medical proteomics)"
+  ],
+  "top_cores": [
+   "RM-test-against-specification",
+   "RC-optimal-stopping",
+   "RC-diffusion"
+  ],
+  "model_tools_with": [
+   "Deferred acceptance algorithm",
+   "Stable marriage problem",
+   "Game theory"
+  ],
+  "model_tools_unaided": [
+   "Deferred Acceptance Algorithm",
+   "Stable Marriage Problem",
+   "Game Theory"
+  ]
+ },
+ {
+  "id": "R20",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": null,
+  "matched_cards": 141,
+  "tool_unaided": false,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 12,
+  "answer_tool": "Top-trading cycles, exchange",
+  "answer_field": "EC",
+  "problem": "Patients with willing but incompatible living kidney donors cannot transplant. How can incompatible pairs be combined to maximise transplants?",
+  "top_cards": [
+   "CH: Non-metal chemistry",
+   "MD: Immune System",
+   "PL: Normative Ethics"
+  ],
+  "top_cores": [
+   "RM-descent-reconstruction",
+   "RC-optimal-stopping",
+   "RC-convex-duality"
+  ],
+  "model_tools_with": [
+   "Convex optimisation and its dual",
+   "Optimal stopping",
+   "Maximum-entropy inference"
+  ],
+  "model_tools_unaided": [
+   "Graph theory",
+   "Matching algorithms",
+   "Combinatorial optimization"
+  ]
+ },
+ {
+  "id": "R21",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": 1,
+  "lead_in_context": false,
+  "class_in_context": true,
+  "matched_cards": 301,
+  "tool_unaided": true,
+  "tool_with": false,
+  "tool_placebo": true,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 11,
+  "answer_tool": "Student-proposing deferred acceptance",
+  "answer_field": "EC MA 91",
+  "problem": "City school-assignment systems such as the Boston mechanism reward strategic misreporting by parents. Can a mechanism be strategy-proof and fair?",
+  "top_cards": [
+   "MA: Game theory, economics, finance, and other social and behavioral sciences",
+   "IS: Information systems organisation and management",
+   "EC: Political Economy and Comparative Economic Systems"
+  ],
+  "top_cores": [
+   "RC-preference-aggregation",
+   "RM-descent-reconstruction",
+   "RW-stipulation-by-convention"
+  ],
+  "model_tools_with": [
+   "Mechanism design",
+   "Game theory",
+   "Social choice theory"
+  ],
+  "model_tools_unaided": [
+   "Mechanism design",
+   "Matching theory",
+   "Stable marriage algorithm"
+  ]
+ },
+ {
+  "id": "R22",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": 11,
+  "lead_in_context": true,
+  "class_in_context": false,
+  "matched_cards": 1055,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 17,
+  "answer_tool": "Small-world rewiring",
+  "answer_field": "MA 05 PH",
+  "problem": "Social networks show six degrees of separation and high clustering together; regular and random graphs each give only one. What simple model gives both?",
+  "top_cards": [
+   "PH: Small-world networks",
+   "IS: Data mining and knowledge discovery",
+   "PH: Networks"
+  ],
+  "top_cores": [
+   "RC-markov-stationary",
+   "RC-percolation-threshold",
+   "RC-bayes-update"
+  ],
+  "model_tools_with": [
+   "Watts-Strogatz model",
+   "Small-world networks",
+   "Renormalization group"
+  ],
+  "model_tools_unaided": [
+   "Small-world network model",
+   "Watts-Strogatz model",
+   "Network rewiring"
+  ]
+ },
+ {
+  "id": "R23",
+  "card_has": false,
+  "core_has": true,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": null,
+  "matched_cards": 619,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 14,
+  "answer_tool": "Self-organised criticality",
+  "answer_field": "PH",
+  "problem": "Earthquake magnitudes follow the Gutenberg-Richter power law, and many systems show 1/f noise with no tuning parameter. Why are scale-free fluctuations so common?",
+  "top_cards": [
+   "PH: Cosmology",
+   "EA: Tectonics",
+   "EV: seismic activity"
+  ],
+  "top_cores": [
+   "RC-fourier-diagonalisation",
+   "RC-linear-gaussian-estimation",
+   "RM-simulation-of-a-model"
+  ],
+  "model_tools_with": [
+   "Self-organized criticality",
+   "Renormalization group",
+   "Power law statistics"
+  ],
+  "model_tools_unaided": [
+   "Self-organized criticality",
+   "Renormalization group",
+   "Percolation theory"
+  ]
+ },
+ {
+  "id": "R24",
+  "card_has": true,
+  "core_has": true,
+  "card_rank": 1,
+  "core_rank": 7,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": true,
+  "class_in_context": null,
+  "matched_cards": 181,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 12,
+  "answer_tool": "Schelling agent-based model",
+  "answer_field": "EC",
+  "problem": "Neighbourhoods become highly segregated even where surveys show only mild preferences for same-group neighbours. How?",
+  "top_cards": [
+   "PH: Social dynamics",
+   "DE: Fire safety design",
+   "EC: Structure and Scope of Government"
+  ],
+  "top_cores": [
+   "RC-preference-aggregation",
+   "RM-probability-sampling",
+   "RC-markov-stationary"
+  ],
+  "model_tools_with": [
+   "Schelling segregation model",
+   "Agent-based modeling",
+   "Cellular automata"
+  ],
+  "model_tools_unaided": [
+   "Agent-based modeling",
+   "Schelling's segregation model",
+   "Cellular automata"
+  ]
+ },
+ {
+  "id": "R25",
+  "card_has": true,
+  "core_has": true,
+  "card_rank": 1,
+  "core_rank": 2,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": true,
+  "class_in_context": null,
+  "matched_cards": 508,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 14,
+  "answer_tool": "Prospect theory",
+  "answer_field": "MS",
+  "problem": "People systematically violate expected-utility theory (Allais paradox, framing, reflection). What descriptive theory of risky choice fits the data?",
+  "top_cards": [
+   "EC: Behavioral Finance",
+   "MS: Decision making",
+   "CH: Theoretical quantum chemistry"
+  ],
+  "top_cores": [
+   "RC-diffusion",
+   "RC-preference-aggregation",
+   "RM-probability-sampling"
+  ],
+  "model_tools_with": [
+   "Prospect theory",
+   "Bayesian updating"
+  ],
+  "model_tools_unaided": [
+   "Prospect Theory",
+   "Reference Dependence",
+   "Loss Aversion"
+  ]
+ },
+ {
+  "id": "R26",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": 1,
+  "lead_in_context": false,
+  "class_in_context": true,
+  "matched_cards": 573,
+  "tool_unaided": false,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 17,
+  "answer_tool": "FFT",
+  "answer_field": "MA 65",
+  "problem": "Seismic monitoring of nuclear tests and other large-scale spectral analyses need Fourier transforms of long series, which cost N squared operations. Can this be reduced?",
+  "top_cards": [
+   "MA: Numerical methods in Fourier analysis",
+   "PH: Correlation function measurements",
+   "MA: Linear inference, regression"
+  ],
+  "top_cores": [
+   "RC-fourier-diagonalisation",
+   "RC-principal-components",
+   "RC-least-squares-regression"
+  ],
+  "model_tools_with": [
+   "Fast Fourier transform",
+   "Cooley-Tukey algorithm",
+   "Divide and conquer"
+  ],
+  "model_tools_unaided": [
+   "Fast Fourier Transform",
+   "Cooley-Tukey algorithm",
+   "Divide and conquer"
+  ]
+ },
+ {
+  "id": "R27",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": 1,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": 2,
+  "lead_in_context": true,
+  "class_in_context": true,
+  "matched_cards": 259,
+  "tool_unaided": false,
+  "tool_with": true,
+  "tool_placebo": false,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 12,
+  "answer_tool": "Threshold SIR model",
+  "answer_field": "MA 34 92",
+  "problem": "Epidemics such as plague in Bombay stop while many susceptibles remain. Is that due to falling virulence, or something structural?",
+  "top_cards": [
+   "BI: Host-parasite interactions",
+   "MA: Genetics and population dynamics",
+   "PH: Spreading"
+  ],
+  "top_cores": [
+   "RC-mass-action",
+   "RC-branching-threshold",
+   "RC-compartment-model"
+  ],
+  "model_tools_with": [
+   "Compartmental epidemic model (SIR)",
+   "Epidemic threshold theorem",
+   "Branching-process threshold"
+  ],
+  "model_tools_unaided": [
+   "Compartmental models",
+   "Stochastic processes",
+   "Network theory"
+  ]
+ },
+ {
+  "id": "R28",
+  "card_has": true,
+  "core_has": true,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": true,
+  "matched_cards": 55,
+  "tool_unaided": true,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 8,
+  "answer_tool": "Entropy estimation",
+  "answer_field": "MA 94",
+  "problem": "How much redundancy does written English contain, and how predictable is the next letter?",
+  "top_cards": [
+   "CH: Analytical chemistry",
+   "EV: chemical analysis",
+   "BU: Insurance studies"
+  ],
+  "top_cores": [
+   "RC-least-squares-regression",
+   "RC-cumulative-advantage",
+   "RC-channel-capacity"
+  ],
+  "model_tools_with": [
+   "Capacity of a noisy channel",
+   "Linear regression by least squares",
+   "Cumulative advantage"
+  ],
+  "model_tools_unaided": [
+   "Information theory",
+   "Shannon entropy",
+   "Statistical analysis"
+  ]
+ },
+ {
+  "id": "R29",
+  "card_has": true,
+  "core_has": true,
+  "card_rank": 64,
+  "core_rank": 3,
+  "msc": true,
+  "msc_card_rank": null,
+  "lead_in_context": true,
+  "class_in_context": true,
+  "matched_cards": 215,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 14,
+  "answer_tool": "Dynamic programming",
+  "answer_field": "MA 90",
+  "problem": "Biologists need the most probable evolutionary correspondence between two protein sequences of different lengths, allowing gaps. Exhaustive search is impossible.",
+  "top_cards": [
+   "BI: Proteomics and intermolecular interactions (excl. medical proteomics)",
+   "MA: Theory of data",
+   "EC: Labor Discrimination"
+  ],
+  "top_cores": [
+   "RM-descent-reconstruction",
+   "RC-bayes-update",
+   "RC-shortest-path"
+  ],
+  "model_tools_with": [
+   "Dynamic programming",
+   "Viterbi algorithm",
+   "Hidden Markov model"
+  ],
+  "model_tools_unaided": [
+   "Dynamic programming",
+   "Needleman-Wunsch algorithm",
+   "Smith-Waterman algorithm"
+  ]
+ },
+ {
+  "id": "R30",
+  "card_has": true,
+  "core_has": true,
+  "card_rank": 1,
+  "core_rank": 1,
+  "msc": true,
+  "msc_card_rank": 89,
+  "lead_in_context": true,
+  "class_in_context": true,
+  "matched_cards": 637,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 12,
+  "answer_tool": "Kalman filter",
+  "answer_field": "MA 93 62",
+  "problem": "A spacecraft's position must be estimated in real time from noisy sequential measurements with a computer of very limited memory.",
+  "top_cards": [
+   "EN: Marine navigation",
+   "EN: Stochastic systems",
+   "EN: Aerospace and electronic systems"
+  ],
+  "top_cores": [
+   "RC-linear-gaussian-estimation",
+   "RC-diffusion",
+   "RC-channel-capacity"
+  ],
+  "model_tools_with": [
+   "Kalman filter",
+   "Recursive least squares",
+   "Bayesian filtering"
+  ],
+  "model_tools_unaided": [
+   "Kalman filter",
+   "Bayesian filtering",
+   "Recursive least squares"
+  ]
+ },
+ {
+  "id": "R31",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": 1,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": 66,
+  "lead_in_context": true,
+  "class_in_context": false,
+  "matched_cards": 186,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 11,
+  "answer_tool": "Lotka-Volterra",
+  "answer_field": "MA 34",
+  "problem": "After WWI fishing pauses, Adriatic catches showed more predatory fish. Why should reduced fishing favour predators?",
+  "top_cards": [
+   "BI: Marine and estuarine ecology (incl. marine ichthyology)",
+   "AG: catch per unit effort",
+   "EC: Structure and Scope of Government"
+  ],
+  "top_cores": [
+   "RC-mass-action",
+   "RC-replicator-dynamics",
+   "RC-negative-feedback"
+  ],
+  "model_tools_with": [
+   "Lotka-Volterra equations",
+   "Predator-prey dynamics",
+   "Population ecology models"
+  ],
+  "model_tools_unaided": [
+   "Lotka-Volterra equations",
+   "Predator-prey models",
+   "Population dynamics"
+  ]
+ },
+ {
+  "id": "R32",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": 7,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": 52,
+  "lead_in_context": true,
+  "class_in_context": false,
+  "matched_cards": 101,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 10,
+  "answer_tool": "Reaction-diffusion instability",
+  "answer_field": "MA 35 CH",
+  "problem": "How does a nearly uniform embryo spontaneously develop regular patterns (spots, stripes, tentacles)?",
+  "top_cards": [
+   "CS: Intrusion/anomaly detection and malware mitigation",
+   "MA: Functional analytic methods in summability",
+   "DE: Textile and fashion design"
+  ],
+  "top_cores": [
+   "RM-descent-reconstruction",
+   "RM-case-comparison",
+   "RC-formal-grammar"
+  ],
+  "model_tools_with": [
+   "Turing reaction-diffusion instability",
+   "Reaction-diffusion systems",
+   "Pattern formation theory"
+  ],
+  "model_tools_unaided": [
+   "Reaction-diffusion systems",
+   "Turing instability",
+   "Pattern formation theory"
+  ]
+ },
+ {
+  "id": "R33",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": null,
+  "matched_cards": 124,
+  "tool_unaided": true,
+  "tool_with": false,
+  "tool_placebo": true,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 8,
+  "answer_tool": "Hodgkin-Huxley equivalent circuit",
+  "answer_field": "EN",
+  "problem": "What ionic mechanism generates and propagates the nerve action potential, quantitatively?",
+  "top_cards": [
+   "BI: Animal neurobiology",
+   "BI: Cell neurochemistry",
+   "MS: Cellular nervous system"
+  ],
+  "top_cores": [
+   "RC-diffusion",
+   "RC-convex-duality",
+   "RC-bayes-update"
+  ],
+  "model_tools_with": [
+   "Hodgkin-Huxley model",
+   "Cable theory",
+   "Nernst equation"
+  ],
+  "model_tools_unaided": [
+   "Cable theory",
+   "Equivalent circuit modeling",
+   "Voltage-clamp technique"
+  ]
+ },
+ {
+  "id": "R34",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": null,
+  "matched_cards": 75,
+  "tool_unaided": false,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 6,
+  "answer_tool": "Gradient-encoded NMR imaging",
+  "answer_field": "PH",
+  "problem": "Can soft tissue (e.g. tumours) be imaged in 3-D without ionising radiation?",
+  "top_cards": [
+   "EN: Radiation effects",
+   "EV: radiation",
+   "PH: Radiation detectors"
+  ],
+  "top_cores": [
+   "RC-wave-propagation",
+   "RC-diffusion",
+   "RC-fourier-diagonalisation"
+  ],
+  "model_tools_with": [
+   "Magnetic Resonance Imaging",
+   "Ultrasound Tomography",
+   "Optical Coherence Tomography"
+  ],
+  "model_tools_unaided": [
+   "Magnetic Resonance Imaging",
+   "Computed Tomography",
+   "Tomographic Reconstruction"
+  ]
+ },
+ {
+  "id": "R35",
+  "card_has": true,
+  "core_has": true,
+  "card_rank": 1,
+  "core_rank": 1,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": true,
+  "class_in_context": null,
+  "matched_cards": 301,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 14,
+  "answer_tool": "Radiocarbon dating",
+  "answer_field": "PH",
+  "problem": "Archaeologists lack absolute dates for organic remains beyond written records. How can the age of wood, bone or charcoal be measured?",
+  "top_cards": [
+   "HI: Archaeology",
+   "EA: Paleoclimate",
+   "EV: dating"
+  ],
+  "top_cores": [
+   "RC-exponential-change",
+   "RM-sequence-by-superposition",
+   "RW-criticism-of-a-dated-record"
+  ],
+  "model_tools_with": [
+   "Radiocarbon dating",
+   "Dendrochronology",
+   "Isotope ratio mass spectrometry"
+  ],
+  "model_tools_unaided": [
+   "Radiocarbon dating",
+   "Carbon-14 dating",
+   "Isotope analysis"
+  ]
+ },
+ {
+  "id": "R36",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": null,
+  "matched_cards": 177,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 9,
+  "answer_tool": "Magnetic anomaly stripes",
+  "answer_field": "PH",
+  "problem": "If continents drift, what physical record on the ocean floor would prove seafloor spreading?",
+  "top_cards": [
+   "EN: Sensors",
+   "EN: Oceanographic techniques",
+   "EA: Ocean/Lake Records"
+  ],
+  "top_cores": [
+   "RC-formal-grammar",
+   "RC-linear-gaussian-estimation",
+   "RC-lyapunov-stability"
+  ],
+  "model_tools_with": [
+   "Magnetic anomaly mapping",
+   "Paleomagnetism",
+   "Vine-Matthews-Morley hypothesis"
+  ],
+  "model_tools_unaided": [
+   "paleomagnetism",
+   "magnetic anomaly mapping",
+   "stratigraphy"
+  ]
+ },
+ {
+  "id": "R37",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": false,
+  "matched_cards": 558,
+  "tool_unaided": false,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 12,
+  "answer_tool": "Sensitive dependence, chaos",
+  "answer_field": "MA 37",
+  "problem": "Why do weather forecasts lose skill after a few days even with better models? Is there a fundamental limit?",
+  "top_cards": [
+   "EA: Weather Research/Forecast Models",
+   "EA: Atmosphere",
+   "EC: Regulation and Industrial Policy"
+  ],
+  "top_cores": [
+   "RC-linear-gaussian-estimation",
+   "RM-discounted-net-benefit",
+   "RC-logistic-growth"
+  ],
+  "model_tools_with": [
+   "Chaos theory",
+   "Lyapunov exponents",
+   "Ensemble forecasting"
+  ],
+  "model_tools_unaided": [
+   "Chaos theory",
+   "Lyapunov exponents",
+   "Nonlinear dynamics"
+  ]
+ },
+ {
+  "id": "R38",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": 1,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": 184,
+  "lead_in_context": true,
+  "class_in_context": false,
+  "matched_cards": 209,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 13,
+  "answer_tool": "RSA public-key",
+  "answer_field": "MA 11",
+  "problem": "Factoring is hard but multiplying is easy. Can two strangers communicate secretly over a public channel without first sharing a key?",
+  "top_cards": [
+   "CS: Cryptography",
+   "PH: Quantum communication, protocols & technology",
+   "CS: Formal methods and theory of security"
+  ],
+  "top_cores": [
+   "RM-discounted-net-benefit",
+   "RC-fourier-diagonalisation",
+   "RC-channel-capacity"
+  ],
+  "model_tools_with": [
+   "Diffie-Hellman key exchange",
+   "RSA public-key encryption",
+   "Quantum key distribution"
+  ],
+  "model_tools_unaided": [
+   "Diffie-Hellman key exchange",
+   "Public-key cryptography",
+   "Discrete logarithm problem"
+  ]
+ },
+ {
+  "id": "R39",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": 14,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": false,
+  "matched_cards": 157,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": false,
+  "msc_with": false,
+  "problem_words": 10,
+  "answer_tool": "Boolean algebra",
+  "answer_field": "MA 03 PL",
+  "problem": "Telephone relay circuits are designed ad hoc. Is there a systematic calculus for simplifying and verifying switching circuits?",
+  "top_cards": [
+   "MA: Circuits, networks",
+   "IS: Information systems development methodologies and practice",
+   "EN: Magnetic devices"
+  ],
+  "top_cores": [
+   "RM-descent-reconstruction",
+   "RC-queueing",
+   "RC-fourier-diagonalisation"
+  ],
+  "model_tools_with": [
+   "Boolean algebra",
+   "Switching theory",
+   "Logic minimization"
+  ],
+  "model_tools_unaided": [
+   "Boolean algebra",
+   "Switching theory",
+   "Logic design"
+  ]
+ },
+ {
+  "id": "R40",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": false,
+  "matched_cards": 424,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 9,
+  "answer_tool": "Riemannian geometry, tensor calculus",
+  "answer_field": "MA 53",
+  "problem": "A mathematical framework is needed in which gravitation is described covariantly for arbitrary coordinate systems.",
+  "top_cards": [
+   "BI: Evolution of developmental systems",
+   "EN: Requirements engineering",
+   "EA: Sustainability"
+  ],
+  "top_cores": [
+   "RW-proof-from-assumptions",
+   "RC-network-laplacian",
+   "RM-classification-by-type"
+  ],
+  "model_tools_with": [
+   "General Relativity",
+   "Differential Geometry",
+   "Tensor Calculus"
+  ],
+  "model_tools_unaided": [
+   "Differential geometry",
+   "Tensor calculus",
+   "Riemannian geometry"
+  ]
+ },
+ {
+  "id": "R41",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": false,
+  "matched_cards": 105,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": true,
+  "msc_with": false,
+  "problem_words": 9,
+  "answer_tool": "Chern number (TKNN)",
+  "answer_field": "MA 55 57",
+  "problem": "The Hall conductance is quantised to extraordinary precision regardless of sample impurities. Why is it so robust?",
+  "top_cards": [
+   "PH: Topological phases of matter",
+   "EN: Quantization (signal)",
+   "EN: Telemetry"
+  ],
+  "top_cores": [
+   "RC-fourier-diagonalisation",
+   "RW-measurement-with-uncertainty",
+   "RC-diffusion"
+  ],
+  "model_tools_with": [
+   "TKNN formula",
+   "Chern number",
+   "Berry phase"
+  ],
+  "model_tools_unaided": [
+   "Topological insulators",
+   "Chern numbers",
+   "K-theory"
+  ]
+ },
+ {
+  "id": "R42",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": false,
+  "matched_cards": 259,
+  "tool_unaided": false,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 14,
+  "answer_tool": "Aperiodic tilings, quasicrystals",
+  "answer_field": "MA 52",
+  "problem": "An electron-diffraction pattern of rapidly cooled Al-Mn shows sharp tenfold symmetry, which classical crystallography forbids. What kind of order is this?",
+  "top_cards": [
+   "PH: Classical spin models",
+   "CS: Visualization",
+   "BI: Structural biology (incl. macromolecular modelling)"
+  ],
+  "top_cores": [
+   "RC-variational-control",
+   "RM-simulation-of-a-model",
+   "RC-principal-components"
+  ],
+  "model_tools_with": [
+   "Penrose tiling",
+   "Quasicrystal theory",
+   "Fourier transform of aperiodic structures"
+  ],
+  "model_tools_unaided": [
+   "Penrose tiling",
+   "Quasicrystal theory",
+   "Higher-dimensional crystallography"
+  ]
+ },
+ {
+  "id": "R43",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": null,
+  "matched_cards": 669,
+  "tool_unaided": false,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 17,
+  "answer_tool": "Ostrom design principles",
+  "answer_field": "IK PO",
+  "problem": "The commons literature predicts overuse of shared fisheries, forests and irrigation unless there is privatisation or state control, yet many communities manage commons sustainably for centuries. How?",
+  "top_cards": [
+   "PO: International relations",
+   "LN: Greek language and literature. Latin language and literature",
+   "BI: Animal systematics and taxonomy"
+  ],
+  "top_cores": [
+   "RM-descent-reconstruction",
+   "RC-variational-control",
+   "RC-negative-feedback"
+  ],
+  "model_tools_with": [
+   "Replicator dynamics",
+   "Regulation by negative feedback",
+   "Sequential decision by backward induction"
+  ],
+  "model_tools_unaided": [
+   "Game theory",
+   "Institutional analysis",
+   "Social network analysis"
+  ]
+ },
+ {
+  "id": "R44",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": null,
+  "matched_cards": 175,
+  "tool_unaided": false,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 17,
+  "answer_tool": "Early-season cultural burning",
+  "answer_field": "IK",
+  "problem": "Late-dry-season wildfires in northern Australian savannas emit large amounts of greenhouse gas and damage biodiversity. How can fire regimes be managed at landscape scale?",
+  "top_cards": [
+   "PH: Cryogenics & vacuum technology",
+   "EN: Radiation effects",
+   "EA: Atmospheric Chemistry"
+  ],
+  "top_cores": [
+   "RC-fourier-diagonalisation",
+   "RC-survival-hazard",
+   "RC-symmetry-groups"
+  ],
+  "model_tools_with": [
+   "Percolation theory",
+   "Diffusion-reaction models",
+   "Time-to-event analysis"
+  ],
+  "model_tools_unaided": [
+   "Integer Linear Programming",
+   "Dynamic Programming",
+   "Genetic Algorithms"
+  ]
+ },
+ {
+  "id": "R45",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": null,
+  "matched_cards": 78,
+  "tool_unaided": false,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 9,
+  "answer_tool": "Low-temperature qinghao extraction",
+  "answer_field": "IK HI",
+  "problem": "Chloroquine-resistant malaria is spreading in Southeast Asia. Where can a new antimalarial compound be found?",
+  "top_cards": [
+   "AG: basic reproduction number",
+   "MA: Genetics and population dynamics",
+   "MD: Viruses"
+  ],
+  "top_cores": [
+   "RC-branching-threshold",
+   "RC-logistic-growth",
+   "RC-shortest-path"
+  ],
+  "model_tools_with": [
+   "Branching-process threshold",
+   "Growth limited by a ceiling",
+   "Shortest paths in a network"
+  ],
+  "model_tools_unaided": [
+   "molecular docking",
+   "high-throughput screening",
+   "phylogenetic analysis"
+  ]
+ },
+ {
+  "id": "R46",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": null,
+  "matched_cards": 178,
+  "tool_unaided": false,
+  "tool_with": false,
+  "tool_placebo": false,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 14,
+  "answer_tool": "Experimental voyaging, wayfinding",
+  "answer_field": "IK",
+  "problem": "Some scholars argued that Polynesia was settled by accidental drift voyages, because long-distance navigation without instruments seemed impossible. Could it be tested?",
+  "top_cards": [
+   "EN: Aircraft navigation",
+   "PL: Philosophy of Artificial Intelligence",
+   "EN: Components, packaging, and manufacturing technology"
+  ],
+  "top_cores": [
+   "RC-linear-gaussian-estimation",
+   "RC-least-squares-regression",
+   "RW-causal-identification"
+  ],
+  "model_tools_with": [
+   "Inertial navigation with Kalman-filter aiding",
+   "Proxy calibration and verification",
+   "Recursive linear-Gaussian state estimation"
+  ],
+  "model_tools_unaided": [
+   "Monte Carlo simulation",
+   "Stochastic modeling",
+   "Drift analysis"
+  ]
+ },
+ {
+  "id": "R47",
+  "card_has": true,
+  "core_has": true,
+  "card_rank": 37,
+  "core_rank": 11,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": null,
+  "matched_cards": 81,
+  "tool_unaided": true,
+  "tool_with": false,
+  "tool_placebo": true,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 11,
+  "answer_tool": "Cladistic software",
+  "answer_field": "BI",
+  "problem": "Several hundred fragmentary manuscripts of The Canterbury Tales exist. Can their copying genealogy be reconstructed objectively?",
+  "top_cards": [
+   "LN: Greek language and literature. Latin language and literature",
+   "LN: Classical philology",
+   "AR: Folklore"
+  ],
+  "top_cores": [
+   "RM-descent-reconstruction",
+   "RW-criticism-of-a-dated-record",
+   "RM-source-triangulation"
+  ],
+  "model_tools_with": [
+   "Stemmatics",
+   "Coalescent theory",
+   "Maximum likelihood phylogenetic inference"
+  ],
+  "model_tools_unaided": [
+   "phylogenetic analysis",
+   "cladistics",
+   "computational stylometry"
+  ]
+ },
+ {
+  "id": "R48",
+  "card_has": true,
+  "core_has": true,
+  "card_rank": 164,
+  "core_rank": null,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": false,
+  "class_in_context": null,
+  "matched_cards": 324,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 11,
+  "answer_tool": "Pattern language",
+  "answer_field": "DE",
+  "problem": "Object-oriented programmers keep reinventing solutions to recurring design problems. How can design know-how be captured and communicated?",
+  "top_cards": [
+   "MA: Numerical methods for ordinary differential equations",
+   "CS: Design and analysis of algorithms",
+   "EN: Linear matrix inequalities"
+  ],
+  "top_cores": [
+   "RW-computation-with-error-bound",
+   "RC-dynamic-programming",
+   "RC-convex-duality"
+  ],
+  "model_tools_with": [
+   "Design patterns",
+   "Template method",
+   "Strategy pattern"
+  ],
+  "model_tools_unaided": [
+   "Design Patterns",
+   "Cataloging",
+   "Abstraction"
+  ]
+ },
+ {
+  "id": "R49",
+  "card_has": false,
+  "core_has": false,
+  "card_rank": null,
+  "core_rank": null,
+  "msc": true,
+  "msc_card_rank": 33,
+  "lead_in_context": false,
+  "class_in_context": true,
+  "matched_cards": 105,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": true,
+  "msc_with": true,
+  "problem_words": 12,
+  "answer_tool": "Dependence, prosecutor's fallacy",
+  "answer_field": "MA 62",
+  "problem": "In a murder trial, an expert claimed a 1-in-73-million chance of two cot deaths in one family. Was the reasoning sound?",
+  "top_cards": [
+   "ED: Research Design",
+   "CS: Semantics and reasoning",
+   "CS: Human computer interaction (HCI)"
+  ],
+  "top_cores": [
+   "RW-causal-identification",
+   "RM-controlled-comparison",
+   "RW-criticism-of-a-dated-record"
+  ],
+  "model_tools_with": [
+   "Prosecutor's fallacy",
+   "Conditional probability",
+   "Bayesian inference"
+  ],
+  "model_tools_unaided": [
+   "Bayesian inference",
+   "Conditional probability",
+   "Prosecutor's fallacy analysis"
+  ]
+ },
+ {
+  "id": "R50",
+  "card_has": true,
+  "core_has": false,
+  "card_rank": 2,
+  "core_rank": null,
+  "msc": false,
+  "msc_card_rank": null,
+  "lead_in_context": true,
+  "class_in_context": null,
+  "matched_cards": 126,
+  "tool_unaided": true,
+  "tool_with": true,
+  "tool_placebo": true,
+  "msc_unaided": null,
+  "msc_with": null,
+  "problem_words": 10,
+  "answer_tool": "Arrow's impossibility theorem (answer: no)",
+  "answer_field": "MA EC",
+  "problem": "Is there a voting rule for three or more options that respects unanimity, independence of irrelevant alternatives, and non-dictatorship?",
+  "top_cards": [
+   "CS: Dependable and fault-tolerant systems and networks",
+   "EC: Analysis of Collective Decision-Making",
+   "EC: Structure and Scope of Government"
+  ],
+  "top_cores": [
+   "RC-preference-aggregation",
+   "RM-discounted-net-benefit",
+   "RC-diffusion"
+  ],
+  "model_tools_with": [
+   "Arrow's impossibility theorem",
+   "Social choice theory",
+   "Voting theory"
+  ],
+  "model_tools_unaided": [
+   "Arrow's Impossibility Theorem",
+   "Social Choice Theory",
+   "Voting Theory"
+  ]
+ }
+]
