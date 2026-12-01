@@ -175,3 +175,40 @@ def test_z3_proves_the_invariant_and_refutes_a_tighter_one():
 
 def test_z3_finds_a_counterexample_for_a_false_claim():
     assert verify.prove_invariant(0.95, 0.2, 0.15, 1.5, 0.1) is False
+
+
+# ---- frozen predictors (the pre-registered result must not move as the knowledge graph grows)
+
+def test_frozen_predictors_reproduce_the_logged_result():
+    import json
+    from scipy.stats import spearmanr
+    logged = json.loads((ROOT / "flash_demo" / "results" / "results.json").read_text(encoding="utf-8"))
+    frozen = analysis.load_distances()
+    fails, _ = analysis.load()
+    phi = analysis.pair_values(analysis.phi_matrix(np.hstack([fails[plant] for plant in PLANTS])))
+    for name in analysis.PREDICTORS:
+        rho = spearmanr(analysis.pair_values(frozen[name]), phi).statistic
+        assert rho == pytest.approx(logged["pooled"]["tests"][name]["rho"], abs=1e-12), name
+
+
+def test_analysis_reads_the_frozen_file_not_the_live_graph(monkeypatch):
+    def live_graph_must_not_be_used():
+        raise AssertionError("the analysis recomputed distances from the live knowledge graph")
+    monkeypatch.setattr(analysis, "distance_matrices", live_graph_must_not_be_used)
+    frozen = analysis.load_distances()
+    assert set(frozen) == set(analysis.PREDICTORS)
+    assert all(matrix.shape == (10, 10) for matrix in frozen.values())
+
+
+def test_graph_independent_predictors_still_match_the_frozen_file():
+    """Tree, assumption and code distances do not depend on cores or edges, so they must never drift."""
+    live, frozen = analysis.distance_matrices(), analysis.load_distances()
+    for name in ("lineage_tree", "assumption", "code"):
+        assert np.array_equal(live[name], frozen[name]), name
+
+
+def test_frozen_file_cannot_be_overwritten_and_must_exist(tmp_path):
+    with pytest.raises(SystemExit, match="already exists"):
+        analysis.freeze_distances()
+    with pytest.raises(SystemExit, match="not found"):
+        analysis.load_distances(tmp_path / "missing.json")
