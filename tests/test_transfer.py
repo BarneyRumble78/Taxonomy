@@ -63,7 +63,7 @@ def test_brief_lists_most_distant_sources_first(doc):
 
 def test_brief_refuses_bound_fields_mathematics_and_unknowns(cores, graph):
     core = rosetta.core_by_id(cores, "RC-branching-threshold")
-    for field, message in (("MD", "already bound"), ("MA", "owns the cores"), ("ZZ", "unknown field")):
+    for field, message in (("MD", "already bound"), ("MA", "owns the object cores"), ("ZZ", "unknown field")):
         with pytest.raises(rosetta.RosettaError, match=message):
             transfer.brief(core, field, graph)
 

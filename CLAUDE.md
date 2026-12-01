@@ -63,7 +63,8 @@ Run check, registry, tests and site build after any change to a pyramid, the lex
 - `rosetta/cores.json`: formal cores (one mathematical structure, many field bindings; schema `schemas/formal_core.schema.json`). Engine `engine/v3/rosetta.py`, no model calls. CLI: `python3 taxonomy.py rosetta find|translate|holes|matrix|distance`. After editing cores run `python3 scripts/build_rosetta_edges.py`. Every binding must state where it breaks. Cores stay `draft` until reviewed against sources. Never draft cores from bench answer files.
 - `engine/v3/transfer.py`: transfer operator. `python3 taxonomy.py transfer CORE FIELD` gives a brief with no model; `--fill` asks the local model and validates the answer. Output is always `generated-unverified`. The `qwen3.6` models refuse JSON-format requests: set `TAXONOMY_OLLAMA_FORMAT=none`.
 - `flash_demo/`: FLASH demonstrator. Read `SUMMARY.md` first. `PREREGISTRATION.md` was committed before the fault campaign; do not change scenarios, thresholds, variants or assumption sets. `make reproduce` rebuilds `RESULTS.md` from `results/campaign.csv`.
-- Design: `docs/ROSETTA_DESIGN.md`. Plan: `docs/PLAN_V4.md`.
+- Cores come in three faces. Object cores (`RC-`, `rosetta/cores.json`) are mathematical structures anchored to an MA node. Method cores (`RM-`, `rosetta/cores_method.json`) are shared procedures anchored to a method role M1 to M7. Warrant cores (`RW-`, `rosetta/cores_warrant.json`) are shared standards of acceptance anchored to a warrant type W1 to W12. W13 never has a core: tradition-internal authority does not transfer. Do not force a humanities field into a mathematical core.
+- Design: `docs/ROSETTA_DESIGN.md`. Plans: `docs/PLAN_V4.md`, `docs/COMPLETION_PLAN.md`.
 - Starting numbers: `docs/BASELINE_2026-11.md`.
 
 ## Known open work

@@ -50,8 +50,8 @@ def brief(core, field, graph, root=ROOT):
     """What a transfer of this core into this field would have to show."""
     if field not in FIELDS:
         raise RosettaError(f"unknown field {field}")
-    if field == "MA":
-        raise RosettaError("mathematics owns the cores; it is not a transfer target")
+    if field == "MA" and core["face"] == "object":
+        raise RosettaError("mathematics owns the object cores; it is not a transfer target for them")
     if rosetta.bindings_in(core, field):
         raise RosettaError(f"{core['id']} is already bound in {field}; use translate")
     card = field_card(field, root)
@@ -65,7 +65,7 @@ def brief(core, field, graph, root=ROOT):
     sources.sort(key=lambda s: (-s["lineage_distance"], s["field"], s["tool"]))
     return {
         "kind": "transfer-brief", "core": core["id"], "name": core["name"],
-        "structure": core["structure"], "ma_node": core["ma_node"],
+        "structure": core["structure"], "face": core["face"], "anchor": rosetta.anchor_of(core),
         "target": {"field": field, "name": card["name"], "question": card["question"]},
         "provisional": field == "IK",
         "sources": sources,
@@ -163,7 +163,7 @@ def fill(doc, llm, model_name="unknown", max_tokens=1500):
     met = {key: value["met"] for key, value in answer["assumptions"].items()}
     unfilled = [role for role, value in answer["roles"].items() if value is None]
     return {
-        "kind": "transfer-run", "core": doc["core"], "name": doc["name"], "ma_node": doc["ma_node"],
+        "kind": "transfer-run", "core": doc["core"], "name": doc["name"], "face": doc["face"], "anchor": doc["anchor"],
         "target": doc["target"], "provisional": doc["provisional"],
         "proposal": {
             "candidate_tool": answer["candidate_tool"].strip(),

@@ -209,3 +209,71 @@ def test_cli_exit_codes(capsys):
     assert json.loads(capsys.readouterr().out)["core"] == "RC-diffusion"
     assert rosetta.main(["translate", "RC-nope", "PH", "EC"]) == 2
     assert "unknown core" in capsys.readouterr().err
+
+
+# ---- three faces: object, method and warrant cores
+
+def test_three_faces_are_present_and_anchored(cores):
+    faces = {}
+    for core in cores:
+        faces.setdefault(core["face"], []).append(core)
+    assert set(faces) == {"object", "method", "warrant"}
+    assert all(core["id"].startswith("RC-") and "ma_node" in core for core in faces["object"])
+    assert all(core["id"].startswith("RM-") and core["anchor"] in {f"M{i}" for i in range(1, 8)} for core in faces["method"])
+    assert all(core["id"].startswith("RW-") and core["anchor"] in {f"W{i}" for i in range(1, 13)} for core in faces["warrant"])
+
+
+def test_anchor_of_and_label(cores):
+    diffusion = rosetta.core_by_id(cores, "RC-diffusion")
+    triangulation = rosetta.core_by_id(cores, "RM-source-triangulation")
+    record = rosetta.core_by_id(cores, "RW-criticism-of-a-dated-record")
+    assert rosetta.anchor_of(diffusion) == "MSC:35Kxx"
+    assert rosetta.anchor_of(triangulation) == "STD:M6"
+    assert rosetta.anchor_label(record) == "warrant type W7"
+
+
+def test_method_cores_join_fields_that_share_no_mathematics(graph, cores):
+    bare = rosetta.Graph(ROOT, cores=cores, use_cores=False, use_edges=False)
+    assert bare.distance("HI", "LA") == 2                      # field, root, field
+    steps = graph.explain("LN", "BI.M.3")                      # comparative method and phylogenetics
+    assert [s["via"] for s in steps] == ["binding", "binding"]
+    assert steps[0]["to"] == "RM-descent-reconstruction"
+
+
+def test_translate_works_for_a_method_core(cores):
+    core = rosetta.core_by_id(cores, "RM-descent-reconstruction")
+    view = rosetta.translate(core, rosetta.one_binding(core, "LN"), rosetta.one_binding(core, "BI"))
+    by_role = {r["role"]: r for r in view["roles"]}
+    assert by_role["ancestor"]["source"] == "the reconstructed proto-language"
+    assert view["face"] == "method" and view["anchor"] == "STD:M6"
+    assert view["guarantee_carries"] is False                  # borrowing violates a3 in languages
+
+
+def test_no_core_transfers_tradition_internal_authority(cores):
+    assert not [core["id"] for core in cores if core.get("anchor") == "W13"]
+    for core in cores:
+        for binding in core["bindings"]:
+            if binding["field"] == "RE":
+                assert any("W13" in text or "authorit" in text or "doctrin" in text or "Contested" in text
+                           for text in binding["breaks"]) or core["face"] == "object", (core["id"], binding["tool"])
+
+
+@pytest.mark.parametrize("change, expect", [
+    (lambda c: c[-1].update(anchor="W13"), "schema"),                       # W13 never transfers
+    (lambda c: c[-1].update(id="RC-wrong-prefix"), "schema"),
+    (lambda c: c[-1].update(ma_node="MSC:35Kxx"), "schema"),                # a warrant core has no mathematics node
+    (lambda c: c[0].pop("ma_node"), "schema"),                              # an object core must have one
+    (lambda c: c[0].update(anchor="M1"), "schema"),
+    (lambda c: c[0].pop("face"), "schema"),
+])
+def test_face_rules_are_enforced(tmp_path, cores, change, expect):
+    altered = copy.deepcopy(cores)
+    change(altered)
+    problems = rosetta.check(write_cores(tmp_path, altered))
+    assert any(expect in p for p in problems), problems
+
+
+def test_mathematics_is_a_hole_for_method_cores_only(cores):
+    object_holes = {h["field"] for h in rosetta.holes(cores, core_id="RC-diffusion")}
+    method_holes = {h["field"] for h in rosetta.holes(cores, core_id="RM-source-triangulation")}
+    assert "MA" not in object_holes and "MA" in method_holes

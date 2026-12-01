@@ -1,7 +1,9 @@
 """Rosetta layer: formal cores and their bindings in each field. No model calls.
 
-A formal core is one mathematical structure with named roles, assumptions and
-a guarantee. A binding says what plays each role in one field, which
+A formal core is one shared structure with named roles, assumptions and a
+guarantee. Object cores (RC-) are mathematical structures. Method cores (RM-)
+are shared procedures under a method role M1 to M7. Warrant cores (RW-) are
+shared standards of acceptance under a warrant type W1 to W12. A binding says what plays each role in one field, which
 assumptions that field meets, and where the analogy breaks.
 
 Operations:
@@ -35,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_FILE = "rosetta/cores.json"
 MET = ("y", "~", "n", "?")
 MATURITY = ("standard", "specialist", "speculative")
-CORE_ID_RE = re.compile(r"^RC-[a-z0-9-]+$")
+CORE_ID_RE = re.compile(r"^R[CMW]-[a-z0-9-]+$")
 SEED_DATE = "2026-11-10"
 
 
@@ -43,16 +45,39 @@ class RosettaError(Exception):
     """The Rosetta data is missing or malformed, or a query names nothing."""
 
 
-def load(root=ROOT):
-    """All formal cores. Raises RosettaError if the file is missing or bad."""
-    path = Path(root) / DATA_FILE
+def _read(path, label):
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as error:
-        raise RosettaError(f"{DATA_FILE}: cannot read: {error}") from error
+        raise RosettaError(f"{label}: cannot read: {error}") from error
     if not isinstance(data, dict) or not isinstance(data.get("cores"), list):
-        raise RosettaError(f"{DATA_FILE}: expected an object with a 'cores' list")
+        raise RosettaError(f"{label}: expected an object with a 'cores' list")
     return data["cores"]
+
+
+def load(root=ROOT):
+    """All formal cores: rosetta/cores.json, then any rosetta/cores_*.json.
+
+    Raises RosettaError if cores.json is missing or any file is malformed.
+    """
+    folder = Path(root) / "rosetta"
+    cores = _read(Path(root) / DATA_FILE, DATA_FILE)
+    for path in sorted(folder.glob("cores_*.json")):
+        cores += _read(path, f"rosetta/{path.name}")
+    return cores
+
+
+def anchor_of(core):
+    """Graph node a core hangs from: its mathematics node, or its method role or warrant type."""
+    return core["ma_node"] if core["face"] == "object" else f"STD:{core['anchor']}"
+
+
+def anchor_label(core):
+    """Plain-words name for a core's anchor."""
+    if core["face"] == "object":
+        return f"mathematics node {core['ma_node']}"
+    kind = "shared method role" if core["face"] == "method" else "warrant type"
+    return f"{kind} {core['anchor']}"
 
 
 def core_by_id(cores, core_id):
@@ -107,7 +132,7 @@ def check(root=ROOT):
         if label in seen:
             problems.append(f"{label}: duplicate core id")
         seen.add(label)
-        if index.field_of(core["ma_node"]) != "MA":
+        if core["face"] == "object" and index.field_of(core["ma_node"]) != "MA":
             problems.append(f"{label}: ma_node {core['ma_node']} is not a mathematics node")
         roles = set(core["roles"])
         assumption_ids = [a["id"] for a in core["assumptions"]]
@@ -179,7 +204,7 @@ def translate(core, source, target):
         assumptions.append({"id": item["id"], "text": item["text"], "source": s, "target": t, "verdict": verdict})
     return {
         "core": core["id"], "name": core["name"], "structure": core["structure"],
-        "ma_node": core["ma_node"], "guarantee": core["guarantee"],
+        "face": core["face"], "anchor": anchor_of(core), "guarantee": core["guarantee"],
         "source": {"field": source["field"], "cell": source["cell"], "tool": source["tool"], "maturity": source["maturity"]},
         "target": {"field": target["field"], "cell": target["cell"], "tool": target["tool"], "maturity": target["maturity"]},
         "roles": [{"role": role, "meaning": meaning, "source": source["roles"][role], "target": target["roles"][role]}
@@ -206,10 +231,10 @@ def holes(cores=None, core_id=None, field=None):
     for core in cores:
         bound = {b["field"] for b in core["bindings"]}
         for code in FIELDS:
-            if code in bound or code == "MA" or (field and code != field):
+            if code in bound or (code == "MA" and core["face"] == "object") or (field and code != field):
                 continue
             out.append({
-                "core": core["id"], "name": core["name"], "field": code,
+                "core": core["id"], "face": core["face"], "name": core["name"], "field": code,
                 "known_in": sorted(bound),
                 "ask_roles": [f"In {code}, what would play the role of '{role}' ({meaning})?"
                               for role, meaning in core["roles"].items()],
@@ -280,7 +305,7 @@ class Graph:
         cores = load(root) if cores is None else cores
         if use_cores:
             for core in cores:
-                self._link(core["id"], core["ma_node"], "core-to-mathematics")
+                self._link(core["id"], anchor_of(core), "core-to-anchor")
                 for binding in core["bindings"]:
                     self._link(core["id"], binding["cell"], "binding")
         if use_edges:
@@ -389,7 +414,7 @@ def derived_edges(cores=None):
                     "origin": "formal-core", "date": SEED_DATE,
                     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
                     "name": core["name"], "group": core["id"],
-                    "note": f"Both cells bind {core['id']} (mathematics node {core['ma_node']}).",
+                    "note": f"Both cells bind {core['id']} ({anchor_label(core)}).",
                     "locators": []}}
     return sorted(edges.values(), key=lambda e: e["id"])
 

@@ -4,7 +4,7 @@
  "date": "2026-11-10",
  "cores": [
   {
-   "id": "RC-linear-gaussian-estimation", "name": "Recursive linear-Gaussian state estimation", "ma_node": "MSC:93Exx", "status": "draft",
+   "id": "RC-linear-gaussian-estimation", "face": "object", "name": "Recursive linear-Gaussian state estimation", "ma_node": "MSC:93Exx", "status": "draft",
    "structure": "A hidden state evolves linearly with Gaussian noise and is observed linearly with Gaussian noise; the posterior stays Gaussian and is updated recursively.",
    "roles": {"state": "hidden quantity to estimate", "dynamics": "rule that moves the state forward", "observation": "measured quantity and its relation to the state", "noise": "process and measurement noise covariances", "gain": "weight given to the new measurement"},
    "assumptions": [{"id": "a1", "text": "Dynamics and observation are linear in the state."}, {"id": "a2", "text": "Noises are zero-mean, white and Gaussian with known covariances."}, {"id": "a3", "text": "The model is correct: no unmodelled bias or drift."}, {"id": "a4", "text": "The state is detectable from the observations."}],
@@ -17,7 +17,7 @@
    ]
   },
   {
-   "id": "RC-diffusion", "name": "Diffusion (parabolic transport)", "ma_node": "MSC:35Kxx", "status": "draft",
+   "id": "RC-diffusion", "face": "object", "name": "Diffusion (parabolic transport)", "ma_node": "MSC:35Kxx", "status": "draft",
    "structure": "A conserved density spreads with flux proportional to its gradient; equivalently, the density of many independent small random steps.",
    "roles": {"density": "quantity that spreads", "diffusivity": "rate of spreading", "flux_law": "rule tying flux to gradient", "boundary": "what happens at the edges"},
    "assumptions": [{"id": "a1", "text": "Flux is proportional to the gradient of the density."}, {"id": "a2", "text": "The underlying steps are many, independent and of finite variance."}, {"id": "a3", "text": "Diffusivity is constant or varies smoothly and does not depend on the density."}, {"id": "a4", "text": "The quantity is conserved in the interior."}],
@@ -32,7 +32,7 @@
    ]
   },
   {
-   "id": "RC-markov-stationary", "name": "Convergence of a Markov chain to its stationary distribution", "ma_node": "MSC:60Jxx", "status": "draft",
+   "id": "RC-markov-stationary", "face": "object", "name": "Convergence of a Markov chain to its stationary distribution", "ma_node": "MSC:60Jxx", "status": "draft",
    "structure": "A memoryless random process on a set of states settles to one long-run distribution, whatever its starting point.",
    "roles": {"states": "set of possible conditions", "kernel": "probabilities of moving between states", "stationary": "long-run share of time in each state"},
    "assumptions": [{"id": "a1", "text": "The next state depends only on the current state."}, {"id": "a2", "text": "Every state can be reached from every other state."}, {"id": "a3", "text": "The chain is aperiodic."}, {"id": "a4", "text": "Transition probabilities do not change over time."}],
@@ -46,7 +46,7 @@
    ]
   },
   {
-   "id": "RC-convex-duality", "name": "Convex optimisation and its dual", "ma_node": "MSC:90Cxx", "status": "draft",
+   "id": "RC-convex-duality", "face": "object", "name": "Convex optimisation and its dual", "ma_node": "MSC:90Cxx", "status": "draft",
    "structure": "A convex problem has a paired dual problem; under a constraint qualification both have the same value, and dual variables price the constraints.",
    "roles": {"primal": "quantities chosen", "objective": "what is minimised or maximised", "constraints": "limits on the choice", "dual": "marginal value of relaxing each constraint"},
    "assumptions": [{"id": "a1", "text": "The objective and the feasible set are convex."}, {"id": "a2", "text": "A constraint qualification holds (for example a strictly feasible point exists)."}, {"id": "a3", "text": "The problem data are known."}],
@@ -59,7 +59,7 @@
    ]
   },
   {
-   "id": "RC-fourier-diagonalisation", "name": "Fourier analysis of shift-invariant linear systems", "ma_node": "MSC:42Axx", "status": "draft",
+   "id": "RC-fourier-diagonalisation", "face": "object", "name": "Fourier analysis of shift-invariant linear systems", "ma_node": "MSC:42Axx", "status": "draft",
    "structure": "Complex exponentials are eigenfunctions of every linear shift-invariant operator, so convolution becomes multiplication in the frequency domain.",
    "roles": {"signal": "function of time or space", "basis": "sinusoids of each frequency", "spectrum": "amount of each frequency", "system": "operator acting on the signal"},
    "assumptions": [{"id": "a1", "text": "The system is linear."}, {"id": "a2", "text": "The system is invariant under shifts in time or space."}, {"id": "a3", "text": "The signal has finite energy, or is sampled above twice its highest frequency."}],
@@ -73,7 +73,7 @@
    ]
   },
   {
-   "id": "RC-replicator-dynamics", "name": "Replicator dynamics", "ma_node": "MSC:91Axx", "status": "draft",
+   "id": "RC-replicator-dynamics", "face": "object", "name": "Replicator dynamics", "ma_node": "MSC:91Axx", "status": "draft",
    "structure": "The share of each type grows at a rate equal to its fitness minus the population's mean fitness.",
    "roles": {"types": "variants that compete", "shares": "relative frequency of each type", "fitness": "growth rate of a type given the current shares", "mean_fitness": "average growth rate"},
    "assumptions": [{"id": "a1", "text": "The population is large and well mixed."}, {"id": "a2", "text": "Fitness depends only on the current shares."}, {"id": "a3", "text": "No new types appear by mutation or innovation."}, {"id": "a4", "text": "Change is continuous in time."}],
@@ -87,7 +87,7 @@
    ]
   },
   {
-   "id": "RC-maximum-entropy", "name": "Maximum-entropy inference", "ma_node": "MSC:94Axx", "status": "draft",
+   "id": "RC-maximum-entropy", "face": "object", "name": "Maximum-entropy inference", "ma_node": "MSC:94Axx", "status": "draft",
    "structure": "Among all distributions that match stated averages, the one with greatest entropy has exponential-family form.",
    "roles": {"states": "possible configurations", "constraints": "averages that are known", "distribution": "probabilities assigned to states", "multipliers": "one parameter per constraint"},
    "assumptions": [{"id": "a1", "text": "The stated constraints are the only relevant information."}, {"id": "a2", "text": "The state space and its base measure are well defined."}, {"id": "a3", "text": "The constrained averages are known accurately."}],
@@ -100,7 +100,7 @@
    ]
   },
   {
-   "id": "RC-network-laplacian", "name": "Linear flow on a network (graph Laplacian)", "ma_node": "MSC:05Cxx", "status": "draft",
+   "id": "RC-network-laplacian", "face": "object", "name": "Linear flow on a network (graph Laplacian)", "ma_node": "MSC:05Cxx", "status": "draft",
    "structure": "Flow on each edge is proportional to a potential difference and is conserved at nodes; potentials solve a Laplacian system.",
    "roles": {"nodes": "junctions", "weights": "ease of flow on each edge", "potential": "driving quantity at each node", "flow": "quantity moving along each edge"},
    "assumptions": [{"id": "a1", "text": "Flow on an edge is linear in the potential difference."}, {"id": "a2", "text": "Flow is conserved at every interior node."}, {"id": "a3", "text": "Edge weights are symmetric."}, {"id": "a4", "text": "The network is connected."}],
@@ -114,7 +114,7 @@
    ]
   },
   {
-   "id": "RC-lyapunov-stability", "name": "Stability by a Lyapunov function", "ma_node": "MSC:93Dxx", "status": "draft",
+   "id": "RC-lyapunov-stability", "face": "object", "name": "Stability by a Lyapunov function", "ma_node": "MSC:93Dxx", "status": "draft",
    "structure": "If an energy-like function is positive away from an equilibrium and never increases along trajectories, the equilibrium is stable.",
    "roles": {"state": "variables describing the system", "equilibrium": "rest point of interest", "function": "energy-like quantity", "dynamics": "rule of motion"},
    "assumptions": [{"id": "a1", "text": "A function exists that is positive away from the equilibrium and zero at it."}, {"id": "a2", "text": "The function does not increase along any trajectory."}, {"id": "a3", "text": "The dynamics are well posed (locally Lipschitz)."}, {"id": "a4", "text": "The model matches the real system."}],
@@ -128,7 +128,7 @@
    ]
   },
   {
-   "id": "RC-variational-control", "name": "Variational principle and optimal control", "ma_node": "MSC:49-XX", "status": "draft",
+   "id": "RC-variational-control", "face": "object", "name": "Variational principle and optimal control", "ma_node": "MSC:49-XX", "status": "draft",
    "structure": "A path that makes an integral stationary satisfies local differential conditions, with a costate variable conjugate to the state.",
    "roles": {"path": "state as a function of time", "control": "quantity chosen along the path", "running_cost": "integrand to be made stationary", "costate": "variable conjugate to the state", "hamiltonian": "function combining cost and dynamics"},
    "assumptions": [{"id": "a1", "text": "Dynamics and cost are smooth."}, {"id": "a2", "text": "End conditions are specified."}, {"id": "a3", "text": "The system is deterministic."}, {"id": "a4", "text": "Enough convexity holds for the stationary path to be a minimum."}],
@@ -141,7 +141,7 @@
    ]
   },
   {
-   "id": "RC-branching-threshold", "name": "Branching-process threshold", "ma_node": "MSC:60Jxx", "status": "draft",
+   "id": "RC-branching-threshold", "face": "object", "name": "Branching-process threshold", "ma_node": "MSC:60Jxx", "status": "draft",
    "structure": "Each individual independently leaves a random number of successors; the line dies out with certainty unless the mean number exceeds one.",
    "roles": {"individuals": "units that reproduce", "offspring": "successors left by one unit", "mean": "average number of successors"},
    "assumptions": [{"id": "a1", "text": "Units reproduce independently of one another."}, {"id": "a2", "text": "All units share one offspring distribution."}, {"id": "a3", "text": "Nothing limits growth in the phase considered."}],
@@ -154,7 +154,7 @@
    ]
   },
   {
-   "id": "RC-bayes-update", "name": "Bayesian updating", "ma_node": "MSC:62Fxx", "status": "draft",
+   "id": "RC-bayes-update", "face": "object", "name": "Bayesian updating", "ma_node": "MSC:62Fxx", "status": "draft",
    "structure": "Belief in each hypothesis after evidence is proportional to prior belief times the probability of the evidence under that hypothesis.",
    "roles": {"hypotheses": "candidate states of affairs", "prior": "belief before the evidence", "likelihood": "probability of the evidence under each hypothesis", "posterior": "belief after the evidence"},
    "assumptions": [{"id": "a1", "text": "The hypotheses are mutually exclusive and exhaustive."}, {"id": "a2", "text": "The likelihood model is correct."}, {"id": "a3", "text": "The prior is stated."}, {"id": "a4", "text": "Items of evidence multiplied together are conditionally independent."}],
