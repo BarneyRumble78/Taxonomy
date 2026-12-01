@@ -5,6 +5,7 @@ Scoring is a separate step: bench/score.py.
 
     python3 -m bench.harness                 # every system except the local model
     python3 -m bench.harness local_model     # the local-model baseline (slow)
+    python3 -m bench.harness model_with_connect | model_with_placebo   # addendum 1 (slow)
 """
 import json
 import math
@@ -147,6 +148,30 @@ def model_prompt(text, names):
         '{"fields": ["two-letter codes"], "msc": ["two-digit Mathematics Subject Classification numbers"], "tools": ["method names"]}')
 
 
+CONTEXT_CARDS, CONTEXT_CORES = 8, 6
+
+
+def connect_context(connect, text):
+    """The engine's leads for one problem, as plain text for a model prompt."""
+    out = ca.connect_all(text, root=ROOT, **connect.data, **CONNECT_SETTINGS)
+    lines = ["Cards:"]
+    for item in out["candidates"][:CONTEXT_CARDS]:
+        tools = "; ".join(tool["name"] for tool in item["tools"][:3])
+        lines.append(f"- {item['field']} | {item['name']} | {tools}")
+    lines.append("Shared structures:")
+    for core in out["via_cores"][:CONTEXT_CORES]:
+        node = connect.core_of[core["core"]].get("ma_node")
+        lines.append(f"- {core['name']}: {core['structure']}" + (f" ({node})" if node else ""))
+    return "\n".join(lines)
+
+
+def model_prompt_with_context(text, names, context):
+    base = model_prompt(text, names)
+    head, tail = base.split("Name the fields", 1)
+    return (head + "A knowledge tool returned the leads below. They may be wrong or irrelevant. Use them only if they help.\n"
+            + context + "\n\nName the fields" + tail)
+
+
 def parse_model_reply(reply):
     """Validated ranked lists from a model reply. Raises ValueError when malformed."""
     if not isinstance(reply, dict):
@@ -220,10 +245,33 @@ def run_local_model():
         save("local_model", outputs, {"model": MODEL, "temperature": 0, "seed": 1, "context": "none"})
 
 
+def run_model_with_context(placebo=False):
+    """The local model given Connect's leads for the problem, or (placebo) for the next problem in file order."""
+    name = "model_with_placebo" if placebo else "model_with_connect"
+    names, outputs, connect, todo = field_names(), {}, Connect(), problems()
+    contexts = [connect_context(connect, p["problem"]) for p in todo]
+    if placebo:
+        contexts = contexts[1:] + contexts[:1]
+    for number, (p, context) in enumerate(zip(todo, contexts), 1):
+        prompt_for = lambda text, _names, _context=context: model_prompt_with_context(text, names, _context)
+        try:
+            outputs[p["id"]] = parse_model_reply(ollama(prompt_for(p["problem"], names), max_tokens=600))
+        except Exception as error:                  # logged and scored as a miss; never hidden
+            outputs[p["id"]] = {"fields": [], "msc": [], "tools": [], "error": f"{type(error).__name__}: {error}"[:200]}
+        print(f"  {name} {number}/{len(todo)} {p['id']} {'ERROR' if 'error' in outputs[p['id']] else 'ok'}", flush=True)
+        save(name, outputs, {"model": MODEL, "temperature": 0, "seed": 1,
+                             "context": "connect_all for the next problem" if placebo else "connect_all for this problem",
+                             "context_cards": CONTEXT_CARDS, "context_cores": CONTEXT_CORES})
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["local_model"]:
         run_local_model()
+    elif sys.argv[1:] == ["model_with_connect"]:
+        run_model_with_context()
+    elif sys.argv[1:] == ["model_with_placebo"]:
+        run_model_with_context(placebo=True)
     elif not sys.argv[1:]:
         run_deterministic()
     else:
-        sys.exit("usage: python3 -m bench.harness [local_model]")
+        sys.exit("usage: python3 -m bench.harness [local_model | model_with_connect | model_with_placebo]")

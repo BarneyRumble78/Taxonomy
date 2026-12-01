@@ -100,3 +100,16 @@ def test_connect_systems_return_ranked_lists():
         assert set(out) == {"fields", "msc", "tools"} and all(len(v) <= 10 for v in out.values())
     assert "Waiting lines" in cores["tools"] and "Waiting lines" not in cards["tools"]
     assert cores["fields"] in (["MA"], [])
+
+
+def test_context_prompt_adds_leads_and_keeps_the_question():
+    connect = harness.Connect()
+    context = harness.connect_context(connect, "customers arrive at random and wait for a free server")
+    assert context.startswith("Cards:") and "Shared structures:" in context
+    assert len([l for l in context.splitlines() if l.startswith("- ")]) <= harness.CONTEXT_CARDS + harness.CONTEXT_CORES
+    names = {"MA": "Mathematics"}
+    plain = harness.model_prompt("How do things spread?", names)
+    with_context = harness.model_prompt_with_context("How do things spread?", names, context)
+    assert context in with_context and "may be wrong or irrelevant" in with_context
+    assert with_context.replace(context, "").count("Reply with JSON only") == plain.count("Reply with JSON only") == 1
+    assert with_context.endswith(plain[plain.index("Name the fields"):])

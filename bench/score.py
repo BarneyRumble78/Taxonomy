@@ -19,9 +19,10 @@ from crosslinks import FIELDS  # noqa: E402
 ANSWERS = ROOT / "bench" / "retrodiction_answers.json"
 RUNS = ROOT / "bench" / "runs"
 TARGETS = ("field", "msc", "tool")
-ORDER = ("connect_full", "connect_cards_only", "connect_cores_only", "local_model",
-         "pyramid_embedding", "pyramid_keyword", "fixed_prior")
-COMPARE = (("connect_full", "local_model"), ("connect_full", "connect_cards_only"), ("connect_full", "pyramid_embedding"))
+ORDER = ("connect_full", "connect_cards_only", "connect_cores_only", "local_model", "model_with_connect",
+         "model_with_placebo", "pyramid_embedding", "pyramid_keyword", "fixed_prior")
+COMPARE = (("connect_full", "local_model"), ("connect_full", "connect_cards_only"), ("connect_full", "pyramid_embedding"),
+           ("model_with_connect", "local_model"), ("model_with_connect", "model_with_placebo"))
 TOOL_COVERAGE = 0.5
 
 

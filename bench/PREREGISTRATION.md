@@ -80,3 +80,48 @@ this run does not test a hypothesis.
 4. `connect_all` gets no signature, because framing a signature needs a model. Its signature scoring is not exercised.
 5. Scoring weights in `connect_all` were tried on six problems written by the author before this run. None was a benchmark problem.
 6. One author wrote the system, the harness and the hit rules.
+
+---
+
+# Addendum 1: the model with the engine against the model without
+
+Committed 1 December 2026, after the first development run was scored and before either new condition was run.
+
+## Why
+The first run compared the engine alone with a local model alone. The engine is meant to be called by a model.
+The question here is whether the same model does better when given the engine's output.
+
+## Conditions
+All use `qwen3.6:27b` on local Ollama, temperature 0, seed 1, and the same instructions and reply format as `local_model`.
+
+| Name | Extra context in the prompt |
+|---|---|
+| `local_model` | None. Already run; its logged output is reused unchanged. |
+| `model_with_connect` | The `connect_all` output for the same problem |
+| `model_with_placebo` | The `connect_all` output for a *different* problem: the next one in file order, wrapping at the end |
+
+The placebo has the same form and length as the real context but is unrelated to the problem.
+It separates the effect of the engine's content from the effect of having extra text in the prompt.
+
+## Context given to the model
+Built by `bench.harness.connect_context` from `connect_all` with the registered settings:
+- the top 8 cards: field code, card name and up to three tool names each;
+- the top 6 cores: name, one-sentence structure, and the mathematics node for object cores.
+
+The prompt says the leads come from a tool, may be wrong or irrelevant, and should be used only if they help.
+The system under test remains frozen at `a770838`.
+
+## Comparisons
+Exact McNemar tests on top-5 hits, for each of the three targets:
+1. `model_with_connect` against `local_model`.
+2. `model_with_connect` against `model_with_placebo`.
+
+## Expectations, stated in advance
+- **Little room to improve.** The unaided model already scores 26/29 on the mathematics area and 41/50 on the source field. Any gain there must be small.
+  The tool target (31/50) has the most room.
+- **The context may hurt.** The first run showed the engine's lists often lack the right entry. Wrong leads can pull a model away from an answer it knew.
+- The result is reported whichever way it falls, including no difference.
+
+## Limits carried over
+The set is contaminated and rewards recall. One author. The tool rule is crude. n = 50.
+The scorer gains two system names and two comparisons for this addendum; its rules are unchanged.
