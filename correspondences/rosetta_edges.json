@@ -6142,8 +6142,8 @@
     "Holders do not differ in intrinsic quality. (IS: n; LN: n)",
     "IS: Papers differ in quality and age out.",
     "IS: Fields differ in citation habits.",
-    "LN: Words differ in meaning and usefulness, which also drives frequency.",
-    "LN: Several different mechanisms give the same distribution."
+    "LN: Contested: the cause of the word-frequency pattern is not settled, and this is one candidate among several.",
+    "LN: Words differ in meaning and usefulness, which also drives frequency."
    ],
    "status": "generated-unverified",
    "provenance": {
@@ -8192,7 +8192,7 @@
     "methods": [
      {
       "source": "Homeostasis",
-      "target": "Adaptive management of harvested populations"
+      "target": "Harvest control rules for fish stocks"
      }
     ],
     "warrants": []
@@ -8915,8 +8915,8 @@
     "Holders do not differ in intrinsic quality. (CS: n; LN: n)",
     "CS: Contested: whether real networks have true power-law tails.",
     "CS: Search engines and platforms shape who gets linked.",
-    "LN: Words differ in meaning and usefulness, which also drives frequency.",
-    "LN: Several different mechanisms give the same distribution."
+    "LN: Contested: the cause of the word-frequency pattern is not settled, and this is one candidate among several.",
+    "LN: Words differ in meaning and usefulness, which also drives frequency."
    ],
    "status": "generated-unverified",
    "provenance": {
@@ -14144,8 +14144,8 @@
     "Holders do not differ in intrinsic quality. (EC: n; LN: n)",
     "EC: Taxes, inheritance rules and antitrust law reshape the tail.",
     "EC: Growth rates vary with size.",
-    "LN: Words differ in meaning and usefulness, which also drives frequency.",
-    "LN: Several different mechanisms give the same distribution."
+    "LN: Contested: the cause of the word-frequency pattern is not settled, and this is one candidate among several.",
+    "LN: Words differ in meaning and usefulness, which also drives frequency."
    ],
    "status": "generated-unverified",
    "provenance": {
@@ -15248,7 +15248,7 @@
     "methods": [
      {
       "source": "Monetary policy rules",
-      "target": "Adaptive management of harvested populations"
+      "target": "Harvest control rules for fish stocks"
      }
     ],
     "warrants": []
@@ -20109,64 +20109,6 @@
    }
   },
   {
-   "id": "CE-907ab31da7",
-   "source": "BI.O.A2.3",
-   "target": "EA.O.A4.3",
-   "kind": "shared-formalism",
-   "directed": false,
-   "mapping": {
-    "objects": [
-     {
-      "source": "activity of one enzyme",
-      "target": "radiative forcing",
-      "note": "driver"
-     },
-     {
-      "source": "flux through the pathway",
-      "target": "global mean temperature",
-      "note": "response"
-     },
-     {
-      "source": "the flux control coefficient",
-      "target": "the climate sensitivity parameter",
-      "note": "elasticity"
-     },
-     {
-      "source": "near the current steady state",
-      "target": "forcings near the present",
-      "note": "range"
-     }
-    ],
-    "methods": [
-     {
-      "source": "Metabolic control analysis",
-      "target": "Climate sensitivity and feedback factors"
-     }
-    ],
-    "warrants": []
-   },
-   "holds_under": [],
-   "breaks_where": [
-    "The response is a smooth function of the driver. (BI: y; EA: ~)",
-    "Other influences are held fixed. (BI: ~; EA: ~)",
-    "The change considered is small. (BI: y; EA: n)",
-    "BI: Coefficients hold only near the state measured.",
-    "BI: Large changes in an enzyme shift control elsewhere.",
-    "EA: Feedbacks change with the state of the climate.",
-    "EA: The forcing considered is not small."
-   ],
-   "status": "generated-unverified",
-   "provenance": {
-    "origin": "formal-core",
-    "date": "2026-11-10",
-    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Proportional sensitivity",
-    "group": "RC-elasticity",
-    "note": "Both cells bind RC-elasticity (mathematics node MSC:26Bxx).",
-    "locators": []
-   }
-  },
-  {
    "id": "CE-9122a569df",
    "source": "BI.O.A2.3",
    "target": "EN",
@@ -21594,7 +21536,7 @@
     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
     "name": "Recursive linear-Gaussian state estimation",
     "group": "RC-linear-gaussian-estimation",
-    "note": "Both cells bind RC-linear-gaussian-estimation (mathematics node MSC:93Exx). Also linked through RC-elasticity.",
+    "note": "Both cells bind RC-linear-gaussian-estimation (mathematics node MSC:93Exx).",
     "locators": []
    }
   },
@@ -22347,8 +22289,8 @@
     "Holders do not differ in intrinsic quality. (EA: n; LN: n)",
     "EA: Geography and capital-city status favour particular places.",
     "EA: The result depends on how a city is bounded.",
-    "LN: Words differ in meaning and usefulness, which also drives frequency.",
-    "LN: Several different mechanisms give the same distribution."
+    "LN: Contested: the cause of the word-frequency pattern is not settled, and this is one candidate among several.",
+    "LN: Words differ in meaning and usefulness, which also drives frequency."
    ],
    "status": "generated-unverified",
    "provenance": {
@@ -26195,64 +26137,6 @@
     "name": "Testing a claim by organised opposition",
     "group": "RM-adversarial-review",
     "note": "Both cells bind RM-adversarial-review (shared method role M7).",
-    "locators": []
-   }
-  },
-  {
-   "id": "CE-b8e7a47c8f",
-   "source": "BI",
-   "target": "EA.O.A4.3",
-   "kind": "shared-formalism",
-   "directed": false,
-   "mapping": {
-    "objects": [
-     {
-      "source": "body mass",
-      "target": "radiative forcing",
-      "note": "driver"
-     },
-     {
-      "source": "metabolic rate, lifespan or organ size",
-      "target": "global mean temperature",
-      "note": "response"
-     },
-     {
-      "source": "the scaling exponent",
-      "target": "the climate sensitivity parameter",
-      "note": "elasticity"
-     },
-     {
-      "source": "the size range of the group studied",
-      "target": "forcings near the present",
-      "note": "range"
-     }
-    ],
-    "methods": [
-     {
-      "source": "Allometric scaling",
-      "target": "Climate sensitivity and feedback factors"
-     }
-    ],
-    "warrants": []
-   },
-   "holds_under": [],
-   "breaks_where": [
-    "The response is a smooth function of the driver. (BI: ~; EA: ~)",
-    "Other influences are held fixed. (BI: ~; EA: ~)",
-    "The change considered is small. (BI: n; EA: n)",
-    "BI: Contested: the value and universality of the exponents.",
-    "BI: The relation is fitted across species spanning huge size ranges.",
-    "EA: Feedbacks change with the state of the climate.",
-    "EA: The forcing considered is not small."
-   ],
-   "status": "generated-unverified",
-   "provenance": {
-    "origin": "formal-core",
-    "date": "2026-11-10",
-    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Proportional sensitivity",
-    "group": "RC-elasticity",
-    "note": "Both cells bind RC-elasticity (mathematics node MSC:26Bxx).",
     "locators": []
    }
   },
@@ -32693,64 +32577,6 @@
    }
   },
   {
-   "id": "CE-e54643d2e7",
-   "source": "EA.O.A4.3",
-   "target": "EC.O.A1.1",
-   "kind": "shared-formalism",
-   "directed": false,
-   "mapping": {
-    "objects": [
-     {
-      "source": "radiative forcing",
-      "target": "price or income",
-      "note": "driver"
-     },
-     {
-      "source": "global mean temperature",
-      "target": "quantity demanded",
-      "note": "response"
-     },
-     {
-      "source": "the climate sensitivity parameter",
-      "target": "the elasticity of demand",
-      "note": "elasticity"
-     },
-     {
-      "source": "forcings near the present",
-      "target": "prices near those observed",
-      "note": "range"
-     }
-    ],
-    "methods": [
-     {
-      "source": "Climate sensitivity and feedback factors",
-      "target": "Price and income elasticities of demand"
-     }
-    ],
-    "warrants": []
-   },
-   "holds_under": [],
-   "breaks_where": [
-    "The response is a smooth function of the driver. (EA: ~; EC: ~)",
-    "Other influences are held fixed. (EA: ~; EC: n)",
-    "The change considered is small. (EA: n; EC: ~)",
-    "EA: Feedbacks change with the state of the climate.",
-    "EA: The forcing considered is not small.",
-    "EC: Other things are never held fixed in market data.",
-    "EC: Elasticities differ between the short and the long run."
-   ],
-   "status": "generated-unverified",
-   "provenance": {
-    "origin": "formal-core",
-    "date": "2026-11-10",
-    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Proportional sensitivity",
-    "group": "RC-elasticity",
-    "note": "Both cells bind RC-elasticity (mathematics node MSC:26Bxx).",
-    "locators": []
-   }
-  },
-  {
    "id": "CE-e546b62ac5",
    "source": "EV",
    "target": "MD.O.A5.1",
@@ -34102,8 +33928,8 @@
     "A holder's chance of the next item is proportional to its current share. (LN: ~; MS: ~)",
     "New holders keep entering at a steady rate. (LN: ~; MS: y)",
     "Holders do not differ in intrinsic quality. (LN: n; MS: n)",
+    "LN: Contested: the cause of the word-frequency pattern is not settled, and this is one candidate among several.",
     "LN: Words differ in meaning and usefulness, which also drives frequency.",
-    "LN: Several different mechanisms give the same distribution.",
     "MS: Talent and effort differ and are hard to separate from early luck.",
     "MS: Institutions can cap or redistribute advantage."
    ],
@@ -36275,7 +36101,7 @@
     ],
     "methods": [
      {
-      "source": "Adaptive management of harvested populations",
+      "source": "Harvest control rules for fish stocks",
       "target": "Closed-loop therapy and endocrine feedback"
      }
     ],

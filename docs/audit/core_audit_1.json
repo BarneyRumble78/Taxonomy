@@ -1,0 +1,584 @@
+{
+ "date_read": "2026-12-01",
+ "seed": 20261201,
+ "auditor": "claude-fable-5-2 (also the drafter; not an independent review)",
+ "source": "English Wikipedia, plain-text extracts via the MediaWiki API",
+ "core_claims": [
+  {
+   "core": "RC-channel-capacity",
+   "verdict": "confirmed",
+   "pages": [
+    "Noisy-channel coding theorem"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-convex-duality",
+   "verdict": "confirmed",
+   "pages": [
+    "Strong duality",
+    "Shadow price"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-cumulative-advantage",
+   "verdict": "confirmed",
+   "pages": [
+    "Preferential attachment"
+   ],
+   "note": "The page says power laws arise 'under suitable circumstances'."
+  },
+  {
+   "core": "RC-diffusion",
+   "verdict": "confirmed",
+   "pages": [
+    "Heat equation",
+    "Brownian motion"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-elasticity",
+   "verdict": "confirmed",
+   "pages": [
+    "Elasticity of a function",
+    "Elasticity (economics)"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-exponential-change",
+   "verdict": "confirmed",
+   "pages": [
+    "Exponential decay"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-formal-grammar",
+   "verdict": "confirmed",
+   "pages": [
+    "Chomsky hierarchy",
+    "CYK algorithm"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-fourier-diagonalisation",
+   "verdict": "confirmed",
+   "pages": [
+    "Linear time-invariant system",
+    "Parseval's theorem"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-harmonic-oscillator",
+   "verdict": "miss",
+   "pages": [
+    "Harmonic oscillator"
+   ],
+   "note": "The guarantee ignored damping: a damped oscillation decays, and a resonance peak exists only when damping is light."
+  },
+  {
+   "core": "RC-linear-gaussian-estimation",
+   "verdict": "confirmed",
+   "pages": [
+    "Kalman filter"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-logistic-growth",
+   "verdict": "confirmed",
+   "pages": [
+    "Logistic function"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-maximum-entropy",
+   "verdict": "not confirmed",
+   "pages": [
+    "Principle of maximum entropy"
+   ],
+   "note": "Exponential form with one multiplier per constraint is supported. Uniqueness of the maximiser was not found on the page."
+  },
+  {
+   "core": "RC-negative-feedback",
+   "verdict": "confirmed",
+   "pages": [
+    "Negative feedback"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-shortest-path",
+   "verdict": "confirmed",
+   "pages": [
+    "Dijkstra's algorithm"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-variational-control",
+   "verdict": "confirmed",
+   "pages": [
+    "Noether's theorem",
+    "Pontryagin's maximum principle"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RM-controlled-comparison",
+   "verdict": "confirmed",
+   "pages": [
+    "Randomized controlled trial",
+    "Rubin causal model"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RM-interpretation-part-and-whole",
+   "verdict": "not confirmed",
+   "pages": [
+    "Hermeneutic circle"
+   ],
+   "note": "The part-and-whole structure is supported. The guarantee is a methodological norm the page does not state."
+  },
+  {
+   "core": "RW-computation-with-error-bound",
+   "verdict": "confirmed",
+   "pages": [
+    "Approximation algorithm",
+    "Verification and validation of computer simulation models"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RW-measurement-with-uncertainty",
+   "verdict": "confirmed",
+   "pages": [
+    "Measurement uncertainty"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RW-stipulation-by-convention",
+   "verdict": "miss",
+   "pages": [
+    "Stipulative definition"
+   ],
+   "note": "The guarantee called a stipulation 'correct by definition'. The page says a stipulative definition cannot be correct or incorrect."
+  }
+ ],
+ "bindings": [
+  {
+   "core": "RC-channel-capacity",
+   "field": "MS",
+   "tool": "Information-theoretic analysis of neural coding",
+   "verdict": "confirmed",
+   "pages": [
+    "Efficient coding hypothesis",
+    "Neural coding"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-channel-capacity",
+   "field": "EN",
+   "tool": "Communication link design",
+   "verdict": "confirmed",
+   "pages": [
+    "Shannon–Hartley theorem"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-convex-duality",
+   "field": "EN",
+   "tool": "Limit analysis of structures",
+   "verdict": "not confirmed",
+   "pages": [
+    "Limit analysis"
+   ],
+   "note": "Lower- and upper-bound theorems and perfect plasticity are supported. The page does not frame them as a dual pair."
+  },
+  {
+   "core": "RC-convex-duality",
+   "field": "EC",
+   "tool": "Shadow prices and competitive equilibrium prices",
+   "verdict": "confirmed",
+   "pages": [
+    "Shadow price",
+    "Fundamental theorems of welfare economics"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-cumulative-advantage",
+   "field": "IS",
+   "tool": "Citation and productivity distributions",
+   "verdict": "confirmed",
+   "pages": [
+    "Price's model"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-cumulative-advantage",
+   "field": "LN",
+   "tool": "Word-frequency distributions",
+   "verdict": "miss",
+   "pages": [
+    "Zipf's law"
+   ],
+   "note": "Marked 'standard'. The page gives preferential attachment as one possible cause and says the reason is not well understood."
+  },
+  {
+   "core": "RC-diffusion",
+   "field": "MS",
+   "tool": "Drift-diffusion model of two-choice decisions",
+   "verdict": "confirmed",
+   "pages": [
+    "Two-alternative forced choice"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-diffusion",
+   "field": "PH",
+   "tool": "Heat conduction and Brownian motion",
+   "verdict": "confirmed",
+   "pages": [
+    "Fick's laws of diffusion",
+    "Brownian motion"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-elasticity",
+   "field": "BI",
+   "tool": "Allometric scaling",
+   "verdict": "confirmed",
+   "pages": [
+    "Allometry"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-elasticity",
+   "field": "EA",
+   "tool": "Climate sensitivity and feedback factors",
+   "verdict": "miss",
+   "pages": [
+    "Climate sensitivity"
+   ],
+   "note": "A category error. Climate sensitivity is warming per unit forcing, with units. It is a sensitivity, not a ratio of proportional changes."
+  },
+  {
+   "core": "RC-exponential-change",
+   "field": "MD",
+   "tool": "First-order drug elimination",
+   "verdict": "confirmed",
+   "pages": [
+    "Biological half-life"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-exponential-change",
+   "field": "EC",
+   "tool": "Compound interest and discounting",
+   "verdict": "confirmed",
+   "pages": [
+    "Compound interest",
+    "Hyperbolic discounting"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-formal-grammar",
+   "field": "AR",
+   "tool": "Generative theories of musical structure",
+   "verdict": "confirmed",
+   "pages": [
+    "Generative theory of tonal music"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-formal-grammar",
+   "field": "CS",
+   "tool": "Programming-language syntax and parsing",
+   "verdict": "confirmed",
+   "pages": [
+    "Chomsky hierarchy"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-fourier-diagonalisation",
+   "field": "EA",
+   "tool": "Spectral analysis of seismic records",
+   "verdict": "confirmed",
+   "pages": [
+    "Seismic noise"
+   ],
+   "note": "Supported only in outline: seismic records are described by frequency content."
+  },
+  {
+   "core": "RC-fourier-diagonalisation",
+   "field": "PH",
+   "tool": "Normal modes and wave superposition",
+   "verdict": "confirmed",
+   "pages": [
+    "Normal mode"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-harmonic-oscillator",
+   "field": "EA",
+   "tool": "Seismometer response",
+   "verdict": "confirmed",
+   "pages": [
+    "Seismometer"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-harmonic-oscillator",
+   "field": "EN",
+   "tool": "Single-degree-of-freedom vibration model",
+   "verdict": "confirmed",
+   "pages": [
+    "Vibration"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-linear-gaussian-estimation",
+   "field": "EA",
+   "tool": "Data assimilation in weather and ocean forecasting",
+   "verdict": "confirmed",
+   "pages": [
+    "Data assimilation"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-linear-gaussian-estimation",
+   "field": "EC",
+   "tool": "State-space models of economic fluctuations",
+   "verdict": "not confirmed",
+   "pages": [
+    "Dynamic stochastic general equilibrium"
+   ],
+   "note": "The page read does not mention filtering or state-space estimation."
+  },
+  {
+   "core": "RC-logistic-growth",
+   "field": "MD",
+   "tool": "Epidemic growth curve",
+   "verdict": "confirmed",
+   "pages": [
+    "Logistic function"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-logistic-growth",
+   "field": "BU",
+   "tool": "Product adoption S-curve",
+   "verdict": "confirmed",
+   "pages": [
+    "Bass diffusion model"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-maximum-entropy",
+   "field": "CS",
+   "tool": "Logistic and softmax models",
+   "verdict": "confirmed",
+   "pages": [
+    "Multinomial logistic regression"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-maximum-entropy",
+   "field": "PH",
+   "tool": "Canonical ensemble",
+   "verdict": "confirmed",
+   "pages": [
+    "Maximum entropy thermodynamics"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-negative-feedback",
+   "field": "EV",
+   "tool": "Adaptive management of harvested populations",
+   "verdict": "not confirmed",
+   "pages": [
+    "Adaptive management"
+   ],
+   "note": "The page describes learning under uncertainty, not regulation towards a target. The tool was renamed 'Harvest control rules for fish stocks'."
+  },
+  {
+   "core": "RC-negative-feedback",
+   "field": "BI",
+   "tool": "Homeostasis",
+   "verdict": "confirmed",
+   "pages": [
+    "Homeostasis"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-shortest-path",
+   "field": "BU",
+   "tool": "Logistics routing",
+   "verdict": "confirmed",
+   "pages": [
+    "Vehicle routing problem"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-shortest-path",
+   "field": "CS",
+   "tool": "Shortest-path algorithms",
+   "verdict": "confirmed",
+   "pages": [
+    "Dijkstra's algorithm"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-variational-control",
+   "field": "EN",
+   "tool": "Optimal control (linear-quadratic regulator)",
+   "verdict": "confirmed",
+   "pages": [
+    "Linear–quadratic regulator"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RC-variational-control",
+   "field": "PH",
+   "tool": "Principle of stationary action",
+   "verdict": "confirmed",
+   "pages": [
+    "Action principles"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RM-controlled-comparison",
+   "field": "MS",
+   "tool": "Laboratory experiment with random assignment",
+   "verdict": "confirmed",
+   "pages": [
+    "Replication crisis"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RM-controlled-comparison",
+   "field": "ED",
+   "tool": "Randomised trial of a teaching programme",
+   "verdict": "confirmed",
+   "pages": [
+    "Cluster-randomised controlled trial"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RM-interpretation-part-and-whole",
+   "field": "HI",
+   "tool": "Contextual reading of sources",
+   "verdict": "confirmed",
+   "pages": [
+    "Historical method"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RM-interpretation-part-and-whole",
+   "field": "RE",
+   "tool": "Exegesis",
+   "verdict": "confirmed",
+   "pages": [
+    "Exegesis"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RW-computation-with-error-bound",
+   "field": "EN",
+   "tool": "Verified and validated simulation",
+   "verdict": "confirmed",
+   "pages": [
+    "Uncertainty quantification",
+    "Verification and validation of computer simulation models"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RW-computation-with-error-bound",
+   "field": "CS",
+   "tool": "Approximation algorithms with guarantees",
+   "verdict": "confirmed",
+   "pages": [
+    "Approximation algorithm"
+   ],
+   "note": ""
+  },
+  {
+   "core": "RW-measurement-with-uncertainty",
+   "field": "EV",
+   "tool": "Environmental monitoring",
+   "verdict": "not confirmed",
+   "pages": [
+    "Air pollution measurement"
+   ],
+   "note": "The page read does not cover calibration, drift or representativeness."
+  },
+  {
+   "core": "RW-measurement-with-uncertainty",
+   "field": "MD",
+   "tool": "Clinical laboratory measurement",
+   "verdict": "not confirmed",
+   "pages": [
+    "Reference range"
+   ],
+   "note": "The page read does not cover assay traceability or biological variation."
+  },
+  {
+   "core": "RW-stipulation-by-convention",
+   "field": "LA",
+   "tool": "Statutory definitions",
+   "verdict": "not confirmed",
+   "pages": [
+    "Statutory interpretation"
+   ],
+   "note": "The page read does not discuss definition sections."
+  },
+  {
+   "core": "RW-stipulation-by-convention",
+   "field": "PH",
+   "tool": "The International System of Units",
+   "verdict": "confirmed",
+   "pages": [
+    "International System of Units",
+    "Mars Climate Orbiter"
+   ],
+   "note": ""
+  }
+ ]
+}
