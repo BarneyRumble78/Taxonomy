@@ -1,7 +1,9 @@
 """Rosetta layer: formal cores and their bindings in each field. No model calls.
 
-A formal core is one mathematical structure with named roles, assumptions and
-a guarantee. A binding says what plays each role in one field, which
+A formal core is one shared structure with named roles, assumptions and a
+guarantee. Object cores (RC-) are mathematical structures. Method cores (RM-)
+are shared procedures under a method role M1 to M7. Warrant cores (RW-) are
+shared standards of acceptance under a warrant type W1 to W12. A binding says what plays each role in one field, which
 assumptions that field meets, and where the analogy breaks.
 
 Operations:
@@ -11,6 +13,8 @@ Operations:
   lineage_distance(x, y)     shortest path through pyramid tree, cores and edges
   assumption_distance(p, q)  1 - Jaccard overlap of the assumptions two bindings meet
   derived_edges()            correspondence edges implied by shared cores
+  tools_for(core, links)     toolkit tools linked to a core, by field
+  bridge(card, links, cores) from one card's tools to the same structures elsewhere
 
 Every output is a lead to check, not a finding. Data: rosetta/cores.json.
 
@@ -35,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_FILE = "rosetta/cores.json"
 MET = ("y", "~", "n", "?")
 MATURITY = ("standard", "specialist", "speculative")
-CORE_ID_RE = re.compile(r"^RC-[a-z0-9-]+$")
+CORE_ID_RE = re.compile(r"^R[CMW]-[a-z0-9-]+$")
 SEED_DATE = "2026-11-10"
 
 
@@ -43,16 +47,39 @@ class RosettaError(Exception):
     """The Rosetta data is missing or malformed, or a query names nothing."""
 
 
-def load(root=ROOT):
-    """All formal cores. Raises RosettaError if the file is missing or bad."""
-    path = Path(root) / DATA_FILE
+def _read(path, label):
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as error:
-        raise RosettaError(f"{DATA_FILE}: cannot read: {error}") from error
+        raise RosettaError(f"{label}: cannot read: {error}") from error
     if not isinstance(data, dict) or not isinstance(data.get("cores"), list):
-        raise RosettaError(f"{DATA_FILE}: expected an object with a 'cores' list")
+        raise RosettaError(f"{label}: expected an object with a 'cores' list")
     return data["cores"]
+
+
+def load(root=ROOT):
+    """All formal cores: rosetta/cores.json, then any rosetta/cores_*.json.
+
+    Raises RosettaError if cores.json is missing or any file is malformed.
+    """
+    folder = Path(root) / "rosetta"
+    cores = _read(Path(root) / DATA_FILE, DATA_FILE)
+    for path in sorted(folder.glob("cores_*.json")):
+        cores += _read(path, f"rosetta/{path.name}")
+    return cores
+
+
+def anchor_of(core):
+    """Graph node a core hangs from: its mathematics node, or its method role or warrant type."""
+    return core["ma_node"] if core["face"] == "object" else f"STD:{core['anchor']}"
+
+
+def anchor_label(core):
+    """Plain-words name for a core's anchor."""
+    if core["face"] == "object":
+        return f"mathematics node {core['ma_node']}"
+    kind = "shared method role" if core["face"] == "method" else "warrant type"
+    return f"{kind} {core['anchor']}"
 
 
 def core_by_id(cores, core_id):
@@ -107,7 +134,7 @@ def check(root=ROOT):
         if label in seen:
             problems.append(f"{label}: duplicate core id")
         seen.add(label)
-        if index.field_of(core["ma_node"]) != "MA":
+        if core["face"] == "object" and index.field_of(core["ma_node"]) != "MA":
             problems.append(f"{label}: ma_node {core['ma_node']} is not a mathematics node")
         roles = set(core["roles"])
         assumption_ids = [a["id"] for a in core["assumptions"]]
@@ -179,7 +206,7 @@ def translate(core, source, target):
         assumptions.append({"id": item["id"], "text": item["text"], "source": s, "target": t, "verdict": verdict})
     return {
         "core": core["id"], "name": core["name"], "structure": core["structure"],
-        "ma_node": core["ma_node"], "guarantee": core["guarantee"],
+        "face": core["face"], "anchor": anchor_of(core), "guarantee": core["guarantee"],
         "source": {"field": source["field"], "cell": source["cell"], "tool": source["tool"], "maturity": source["maturity"]},
         "target": {"field": target["field"], "cell": target["cell"], "tool": target["tool"], "maturity": target["maturity"]},
         "roles": [{"role": role, "meaning": meaning, "source": source["roles"][role], "target": target["roles"][role]}
@@ -206,10 +233,10 @@ def holes(cores=None, core_id=None, field=None):
     for core in cores:
         bound = {b["field"] for b in core["bindings"]}
         for code in FIELDS:
-            if code in bound or code == "MA" or (field and code != field):
+            if code in bound or (code == "MA" and core["face"] == "object") or (field and code != field):
                 continue
             out.append({
-                "core": core["id"], "name": core["name"], "field": code,
+                "core": core["id"], "face": core["face"], "name": core["name"], "field": code,
                 "known_in": sorted(bound),
                 "ask_roles": [f"In {code}, what would play the role of '{role}' ({meaning})?"
                               for role, meaning in core["roles"].items()],
@@ -230,6 +257,63 @@ def matrix(cores=None):
             row[binding["field"]] = row.get(binding["field"], 0) + 1
         table[core["id"]] = row
     return table
+
+
+# ------------------------------------------------------- card links (bridge)
+
+LINKS_FILE = "rosetta/card_links.json"
+
+
+def load_links(root=ROOT):
+    """Links from toolkit-card tools to cores. Raises if the file is missing or bad."""
+    path = Path(root) / LINKS_FILE
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise RosettaError(f"{LINKS_FILE}: cannot read: {error}. Run scripts/build_card_links.py") from error
+    if not isinstance(data, dict) or not isinstance(data.get("links"), list):
+        raise RosettaError(f"{LINKS_FILE}: expected an object with a 'links' list")
+    return data["links"]
+
+
+def tools_for(core_id, links, cores=None):
+    """Toolkit tools linked to one core, grouped by field."""
+    if cores is not None:
+        core_by_id(cores, core_id)
+    by_field = {}
+    for link in links:
+        if link["core"] == core_id:
+            by_field.setdefault(link["field"], []).append({"card": link["card"], "card_name": link["card_name"], "tool": link["tool"]})
+    return by_field
+
+
+def bridge(card_id, links, cores, tool=None):
+    """From one card's tools to the same structures in other fields.
+
+    For each linked tool on the card: the core it instantiates, the tools in
+    other fields linked to that core, and the fields that bind the core with
+    their stated breaks. Every item is a lead to check, not a finding.
+    """
+    mine = [link for link in links if link["card"] == card_id]
+    if tool:
+        mine = [link for link in mine if tool.lower() in link["tool"].lower()]
+    if not mine:
+        known = any(link["card"] == card_id for link in links)
+        raise RosettaError(f"{card_id} has no linked tool" + (f" matching '{tool}'" if tool and known else "")
+                           + ". Either the card has no tools, or none of them matches a core.")
+    out = []
+    for link in mine:
+        core = core_by_id(cores, link["core"])
+        elsewhere = {field: items for field, items in tools_for(core["id"], links).items() if field != link["field"]}
+        out.append({
+            "tool": link["tool"], "field": link["field"], "card": card_id,
+            "core": core["id"], "face": core["face"], "name": core["name"], "structure": core["structure"],
+            "assumptions": [a["text"] for a in core["assumptions"]], "guarantee": core["guarantee"],
+            "same_structure_in_other_fields": elsewhere,
+            "bindings_elsewhere": [{"field": b["field"], "tool": b["tool"], "maturity": b["maturity"], "breaks": b["breaks"]}
+                                   for b in core["bindings"] if b["field"] != link["field"]],
+            "status": "generated-unverified"})
+    return out
 
 
 # ----------------------------------------------------------------- distances
@@ -280,7 +364,7 @@ class Graph:
         cores = load(root) if cores is None else cores
         if use_cores:
             for core in cores:
-                self._link(core["id"], core["ma_node"], "core-to-mathematics")
+                self._link(core["id"], anchor_of(core), "core-to-anchor")
                 for binding in core["bindings"]:
                     self._link(core["id"], binding["cell"], "binding")
         if use_edges:
@@ -389,7 +473,7 @@ def derived_edges(cores=None):
                     "origin": "formal-core", "date": SEED_DATE,
                     "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
                     "name": core["name"], "group": core["id"],
-                    "note": f"Both cells bind {core['id']} (mathematics node {core['ma_node']}).",
+                    "note": f"Both cells bind {core['id']} ({anchor_label(core)}).",
                     "locators": []}}
     return sorted(edges.values(), key=lambda e: e["id"])
 
@@ -407,6 +491,10 @@ def main(argv=None):
     p = sub.add_parser("holes", help="fields where a core is not yet bound")
     p.add_argument("--core"), p.add_argument("--field")
     sub.add_parser("matrix", help="bindings per core and field")
+    p = sub.add_parser("links", help="toolkit tools linked to a core, by field")
+    p.add_argument("core")
+    p = sub.add_parser("bridge", help="from one card's tools to the same structures in other fields")
+    p.add_argument("card"), p.add_argument("--tool")
     p = sub.add_parser("distance", help="lineage distance between two nodes")
     p.add_argument("a"), p.add_argument("b")
     args = parser.parse_args(argv)
@@ -422,6 +510,10 @@ def main(argv=None):
             out = holes(cores, args.core, args.field)
         elif args.command == "matrix":
             out = matrix(cores)
+        elif args.command == "links":
+            out = tools_for(args.core, load_links(), cores)
+        elif args.command == "bridge":
+            out = bridge(args.card, load_links(), cores, args.tool)
         else:
             graph = Graph(cores=cores)
             out = {"a": args.a, "b": args.b, "distance": graph.distance(args.a, args.b),

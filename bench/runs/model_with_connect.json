@@ -1,0 +1,928 @@
+{
+ "system": "model_with_connect",
+ "commit": "f8fb93d",
+ "date": "2026-12-01",
+ "config": {
+  "model": "qwen3.6:27b",
+  "temperature": 0,
+  "seed": 1,
+  "context": "connect_all for this problem",
+  "context_cards": 8,
+  "context_cores": 6
+ },
+ "outputs": {
+  "R01": {
+   "fields": [
+    "MA",
+    "CS",
+    "EN"
+   ],
+   "msc": [
+    "94",
+    "42",
+    "62"
+   ],
+   "tools": [
+    "Compressed sensing",
+    "Convex optimization",
+    "Random matrix theory",
+    "Sparse recovery",
+    "Restricted isometry property"
+   ]
+  },
+  "R02": {
+   "fields": [
+    "MA",
+    "CS"
+   ],
+   "msc": [
+    "55",
+    "62"
+   ],
+   "tools": [
+    "Persistent homology",
+    "Algebraic topology",
+    "Topological data analysis"
+   ]
+  },
+  "R03": {
+   "fields": [
+    "PH",
+    "EN",
+    "CS"
+   ],
+   "msc": [
+    "35",
+    "82",
+    "93"
+   ],
+   "tools": [
+    "Wasserstein distance",
+    "Optimal transport",
+    "Earth Mover's distance"
+   ]
+  },
+  "R04": {
+   "fields": [
+    "MA",
+    "CS",
+    "PH"
+   ],
+   "msc": [
+    "11",
+    "52"
+   ],
+   "tools": [
+    "Cohn-Kumar method",
+    "Linear programming bounds",
+    "Modular forms",
+    "Sphere packing bounds",
+    "Analytic number theory"
+   ]
+  },
+  "R05": {
+   "fields": [
+    "MA",
+    "PH"
+   ],
+   "msc": [
+    "11",
+    "30"
+   ],
+   "tools": [
+    "Circle method",
+    "Saddle point method",
+    "Hardy-Ramanujan asymptotic formula",
+    "Generating functions",
+    "Complex analysis"
+   ]
+  },
+  "R06": {
+   "fields": [
+    "EC",
+    "MS",
+    "ST"
+   ],
+   "msc": [
+    "91",
+    "62"
+   ],
+   "tools": [
+    "Game theory",
+    "Evolutionary stable strategy",
+    "Bayesian updating"
+   ]
+  },
+  "R07": {
+   "fields": [
+    "PH",
+    "MA",
+    "EC"
+   ],
+   "msc": [
+    "35",
+    "60",
+    "91"
+   ],
+   "tools": [
+    "Diffusion equation",
+    "Black-Scholes partial differential equation",
+    "Risk-neutral valuation"
+   ]
+  },
+  "R08": {
+   "fields": [
+    "CS",
+    "MA",
+    "PH",
+    "IS",
+    "EC"
+   ],
+   "msc": [
+    "60",
+    "05",
+    "94",
+    "91",
+    "82"
+   ],
+   "tools": [
+    "PageRank",
+    "Markov chain stationary distribution",
+    "Random walk on graphs",
+    "Eigenvalue computation",
+    "Network centrality"
+   ]
+  },
+  "R09": {
+   "fields": [
+    "PH",
+    "MA"
+   ],
+   "msc": [
+    "17",
+    "20",
+    "81"
+   ],
+   "tools": [
+    "Group theory",
+    "SU(3) symmetry",
+    "Eightfold way",
+    "Isospin symmetry",
+    "Quantum chromodynamics"
+   ]
+  },
+  "R10": {
+   "fields": [
+    "MA",
+    "EN",
+    "CS"
+   ],
+   "msc": [
+    "42",
+    "90",
+    "65"
+   ],
+   "tools": [
+    "Filtered back-projection",
+    "Radon transform inversion",
+    "Fourier slice theorem",
+    "Algebraic reconstruction techniques",
+    "Maximum-likelihood expectation-maximization"
+   ]
+  },
+  "R11": {
+   "fields": [
+    "MA",
+    "BI",
+    "PH"
+   ],
+   "msc": [
+    "57",
+    "92",
+    "82"
+   ],
+   "tools": [
+    "Knot theory",
+    "Topological invariants",
+    "DNA topology modeling"
+   ]
+  },
+  "R12": {
+   "fields": [
+    "PH",
+    "CS",
+    "EN"
+   ],
+   "msc": [
+    "82",
+    "60",
+    "34"
+   ],
+   "tools": [
+    "Percolation threshold",
+    "Branching-process threshold",
+    "Simulation of a stated model"
+   ]
+  },
+  "R13": {
+   "fields": [
+    "PH",
+    "CS",
+    "MA",
+    "MS",
+    "BI"
+   ],
+   "msc": [
+    "82",
+    "60",
+    "62",
+    "94",
+    "15"
+   ],
+   "tools": [
+    "Maximum entropy inference",
+    "Ising model",
+    "Boltzmann machine",
+    "Principal component analysis",
+    "Mean-field theory"
+   ]
+  },
+  "R14": {
+   "fields": [
+    "PH",
+    "CS",
+    "MS"
+   ],
+   "msc": [
+    "82",
+    "94",
+    "60"
+   ],
+   "tools": [
+    "Hopfield network",
+    "Energy function minimization",
+    "Associative memory"
+   ]
+  },
+  "R15": {
+   "fields": [
+    "PH",
+    "CS",
+    "EN"
+   ],
+   "msc": [
+    "82",
+    "68",
+    "90"
+   ],
+   "tools": [
+    "Simulated annealing",
+    "Genetic algorithms",
+    "Monte Carlo methods"
+   ]
+  },
+  "R16": {
+   "fields": [
+    "MA",
+    "CS",
+    "PH"
+   ],
+   "msc": [
+    "62",
+    "60"
+   ],
+   "tools": [
+    "Bayesian inference",
+    "Markov chain Monte Carlo",
+    "Bayesian chronological modeling",
+    "Statistical calibration",
+    "Probability density estimation"
+   ]
+  },
+  "R17": {
+   "fields": [
+    "EC",
+    "CS",
+    "MA",
+    "BU",
+    "EN"
+   ],
+   "msc": [
+    "91",
+    "68",
+    "90",
+    "60"
+   ],
+   "tools": [
+    "Spectrum auction",
+    "Combinatorial auction",
+    "Vickrey-Clarke-Groves mechanism",
+    "Generalized second-price auction",
+    "Simulated annealing"
+   ]
+  },
+  "R18": {
+   "fields": [
+    "LN",
+    "CS",
+    "BI",
+    "HI",
+    "MA"
+   ],
+   "msc": [
+    "62",
+    "60"
+   ],
+   "tools": [
+    "Bayesian phylogenetic analysis",
+    "Computational phylogenetics",
+    "Bayesian inference",
+    "Molecular clock dating",
+    "Phylogenetic comparative methods"
+   ]
+  },
+  "R19": {
+   "fields": [
+    "EC",
+    "CS",
+    "ST",
+    "BU",
+    "MS"
+   ],
+   "msc": [
+    "91",
+    "60",
+    "05",
+    "62",
+    "90"
+   ],
+   "tools": [
+    "Deferred acceptance algorithm",
+    "Stable marriage problem",
+    "Game theory",
+    "Mechanism design",
+    "Optimal stopping"
+   ]
+  },
+  "R20": {
+   "fields": [
+    "MA",
+    "CS",
+    "EC"
+   ],
+   "msc": [
+    "90",
+    "05"
+   ],
+   "tools": [
+    "Convex optimisation and its dual",
+    "Optimal stopping",
+    "Maximum-entropy inference"
+   ]
+  },
+  "R21": {
+   "fields": [
+    "EC",
+    "MA",
+    "CS"
+   ],
+   "msc": [
+    "91",
+    "68"
+   ],
+   "tools": [
+    "Mechanism design",
+    "Game theory",
+    "Social choice theory"
+   ]
+  },
+  "R22": {
+   "fields": [
+    "PH",
+    "CS",
+    "MS"
+   ],
+   "msc": [
+    "82",
+    "05",
+    "90"
+   ],
+   "tools": [
+    "Watts-Strogatz model",
+    "Small-world networks",
+    "Renormalization group",
+    "Percolation theory",
+    "Statistical mechanics"
+   ]
+  },
+  "R23": {
+   "fields": [
+    "PH",
+    "MA",
+    "CS"
+   ],
+   "msc": [
+    "60",
+    "82",
+    "37"
+   ],
+   "tools": [
+    "Self-organized criticality",
+    "Renormalization group",
+    "Power law statistics"
+   ]
+  },
+  "R24": {
+   "fields": [
+    "PH",
+    "EC",
+    "MS"
+   ],
+   "msc": [
+    "60",
+    "91",
+    "82"
+   ],
+   "tools": [
+    "Schelling segregation model",
+    "Agent-based modeling",
+    "Cellular automata"
+   ]
+  },
+  "R25": {
+   "fields": [
+    "MS",
+    "EC"
+   ],
+   "msc": [
+    "91",
+    "62"
+   ],
+   "tools": [
+    "Prospect theory",
+    "Bayesian updating"
+   ]
+  },
+  "R26": {
+   "fields": [
+    "CS",
+    "MA",
+    "EN"
+   ],
+   "msc": [
+    "42",
+    "65",
+    "94"
+   ],
+   "tools": [
+    "Fast Fourier transform",
+    "Cooley-Tukey algorithm",
+    "Divide and conquer",
+    "Discrete Fourier transform",
+    "Polynomial multiplication"
+   ]
+  },
+  "R27": {
+   "fields": [
+    "MA",
+    "BI",
+    "MD"
+   ],
+   "msc": [
+    "92",
+    "60"
+   ],
+   "tools": [
+    "Compartmental epidemic model (SIR)",
+    "Epidemic threshold theorem",
+    "Branching-process threshold"
+   ]
+  },
+  "R28": {
+   "fields": [
+    "CS",
+    "MA",
+    "LN"
+   ],
+   "msc": [
+    "94",
+    "62",
+    "91"
+   ],
+   "tools": [
+    "Capacity of a noisy channel",
+    "Linear regression by least squares",
+    "Cumulative advantage"
+   ]
+  },
+  "R29": {
+   "fields": [
+    "CS",
+    "MA",
+    "EN"
+   ],
+   "msc": [
+    "68",
+    "90",
+    "60"
+   ],
+   "tools": [
+    "Dynamic programming",
+    "Viterbi algorithm",
+    "Hidden Markov model"
+   ]
+  },
+  "R30": {
+   "fields": [
+    "EN",
+    "CS",
+    "MA"
+   ],
+   "msc": [
+    "93",
+    "62",
+    "60"
+   ],
+   "tools": [
+    "Kalman filter",
+    "Recursive least squares",
+    "Bayesian filtering"
+   ]
+  },
+  "R31": {
+   "fields": [
+    "MA",
+    "BI"
+   ],
+   "msc": [
+    "92",
+    "34"
+   ],
+   "tools": [
+    "Lotka-Volterra equations",
+    "Predator-prey dynamics",
+    "Population ecology models"
+   ]
+  },
+  "R32": {
+   "fields": [
+    "PH",
+    "MA",
+    "CH",
+    "BI",
+    "CS"
+   ],
+   "msc": [
+    "35",
+    "92",
+    "37"
+   ],
+   "tools": [
+    "Turing reaction-diffusion instability",
+    "Reaction-diffusion systems",
+    "Pattern formation theory",
+    "Nonlinear dynamics",
+    "Instability analysis"
+   ]
+  },
+  "R33": {
+   "fields": [
+    "PH",
+    "EN",
+    "MA"
+   ],
+   "msc": [
+    "35",
+    "93",
+    "34"
+   ],
+   "tools": [
+    "Hodgkin-Huxley model",
+    "Cable theory",
+    "Nernst equation"
+   ]
+  },
+  "R34": {
+   "fields": [
+    "PH",
+    "EN",
+    "MD",
+    "CS",
+    "BI"
+   ],
+   "msc": [
+    "42",
+    "35",
+    "92",
+    "65"
+   ],
+   "tools": [
+    "Magnetic Resonance Imaging",
+    "Ultrasound Tomography",
+    "Optical Coherence Tomography",
+    "Photoacoustic Imaging",
+    "Diffuse Optical Tomography"
+   ]
+  },
+  "R35": {
+   "fields": [
+    "PH",
+    "CH",
+    "EA"
+   ],
+   "msc": [
+    "86",
+    "81",
+    "49"
+   ],
+   "tools": [
+    "Radiocarbon dating",
+    "Dendrochronology",
+    "Isotope ratio mass spectrometry"
+   ]
+  },
+  "R36": {
+   "fields": [
+    "EN",
+    "EA",
+    "PH"
+   ],
+   "msc": [
+    "86",
+    "70",
+    "93"
+   ],
+   "tools": [
+    "Magnetic anomaly mapping",
+    "Paleomagnetism",
+    "Vine-Matthews-Morley hypothesis",
+    "Seafloor spreading evidence via magnetic stripes",
+    "Symmetrical magnetic anomaly patterns"
+   ]
+  },
+  "R37": {
+   "fields": [
+    "PH",
+    "EA",
+    "CS"
+   ],
+   "msc": [
+    "37",
+    "34",
+    "93"
+   ],
+   "tools": [
+    "Chaos theory",
+    "Lyapunov exponents",
+    "Ensemble forecasting"
+   ]
+  },
+  "R38": {
+   "fields": [
+    "CS",
+    "PH",
+    "MA"
+   ],
+   "msc": [
+    "94",
+    "11",
+    "81"
+   ],
+   "tools": [
+    "Diffie-Hellman key exchange",
+    "RSA public-key encryption",
+    "Quantum key distribution"
+   ]
+  },
+  "R39": {
+   "fields": [
+    "MA",
+    "EN",
+    "CS"
+   ],
+   "msc": [
+    "06",
+    "94",
+    "68"
+   ],
+   "tools": [
+    "Boolean algebra",
+    "Switching theory",
+    "Logic minimization"
+   ]
+  },
+  "R40": {
+   "fields": [
+    "PH",
+    "MA"
+   ],
+   "msc": [
+    "83",
+    "53"
+   ],
+   "tools": [
+    "General Relativity",
+    "Differential Geometry",
+    "Tensor Calculus",
+    "Riemannian Geometry",
+    "Equivalence Principle"
+   ]
+  },
+  "R41": {
+   "fields": [
+    "PH",
+    "MA"
+   ],
+   "msc": [
+    "81",
+    "58"
+   ],
+   "tools": [
+    "TKNN formula",
+    "Chern number",
+    "Berry phase",
+    "Topological invariant",
+    "Index theorem"
+   ]
+  },
+  "R42": {
+   "fields": [
+    "PH",
+    "MA",
+    "EN"
+   ],
+   "msc": [
+    "52",
+    "82",
+    "20"
+   ],
+   "tools": [
+    "Penrose tiling",
+    "Quasicrystal theory",
+    "Fourier transform of aperiodic structures"
+   ]
+  },
+  "R43": {
+   "fields": [
+    "MS",
+    "EC",
+    "PO",
+    "EV",
+    "AG"
+   ],
+   "msc": [
+    "91",
+    "93",
+    "90",
+    "49"
+   ],
+   "tools": [
+    "Replicator dynamics",
+    "Regulation by negative feedback",
+    "Sequential decision by backward induction",
+    "Variational principle and optimal control",
+    "Recursive linear-Gaussian state estimation"
+   ]
+  },
+  "R44": {
+   "fields": [
+    "EV",
+    "EA",
+    "EN",
+    "AG",
+    "CS"
+   ],
+   "msc": [
+    "82",
+    "35",
+    "62",
+    "42",
+    "91"
+   ],
+   "tools": [
+    "Percolation theory",
+    "Diffusion-reaction models",
+    "Time-to-event analysis",
+    "Fourier analysis",
+    "Replicator dynamics"
+   ]
+  },
+  "R45": {
+   "fields": [
+    "MA",
+    "MD",
+    "CH",
+    "BI",
+    "EV"
+   ],
+   "msc": [
+    "60",
+    "34",
+    "90",
+    "35",
+    "62"
+   ],
+   "tools": [
+    "Branching-process threshold",
+    "Growth limited by a ceiling",
+    "Shortest paths in a network",
+    "Classification by defined types",
+    "Bayesian updating"
+   ]
+  },
+  "R46": {
+   "fields": [
+    "EN",
+    "EA",
+    "HI"
+   ],
+   "msc": [
+    "93",
+    "62"
+   ],
+   "tools": [
+    "Inertial navigation with Kalman-filter aiding",
+    "Proxy calibration and verification",
+    "Recursive linear-Gaussian state estimation"
+   ]
+  },
+  "R47": {
+   "fields": [
+    "LN",
+    "HI",
+    "CS",
+    "BI",
+    "MA"
+   ],
+   "msc": [
+    "01",
+    "62",
+    "94",
+    "05",
+    "68"
+   ],
+   "tools": [
+    "Stemmatics",
+    "Coalescent theory",
+    "Maximum likelihood phylogenetic inference",
+    "Source criticism",
+    "Palaeographic dating"
+   ]
+  },
+  "R48": {
+   "fields": [
+    "CS",
+    "EN",
+    "BU"
+   ],
+   "msc": [
+    "68",
+    "90",
+    "03"
+   ],
+   "tools": [
+    "Design patterns",
+    "Template method",
+    "Strategy pattern",
+    "Observer pattern",
+    "Factory method"
+   ]
+  },
+  "R49": {
+   "fields": [
+    "MA",
+    "LA",
+    "MS"
+   ],
+   "msc": [
+    "62"
+   ],
+   "tools": [
+    "Prosecutor's fallacy",
+    "Conditional probability",
+    "Bayesian inference",
+    "Independence assumption critique",
+    "Likelihood ratio"
+   ]
+  },
+  "R50": {
+   "fields": [
+    "EC",
+    "PL",
+    "PO"
+   ],
+   "msc": [
+    "91",
+    "03",
+    "06"
+   ],
+   "tools": [
+    "Arrow's impossibility theorem",
+    "Social choice theory",
+    "Voting theory",
+    "Order theory",
+    "Combinatorial analysis"
+   ]
+  }
+ }
+}

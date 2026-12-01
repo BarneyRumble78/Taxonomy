@@ -1,0 +1,574 @@
+{
+ "note": "Matching rules that link toolkit-card tools to formal cores. Each rule is a case-insensitive regular expression tested against the tool's name only. A link says the tool is an instance or direct application of the core. Rules are written by hand and reviewed by sampling; see docs/CARD_LINKS.md. 'exclude' removes names that match a core's rules by accident.",
+ "rules": {
+  "RC-linear-gaussian-estimation": [
+   "kalman",
+   "data assimilation",
+   "optimal interpolation"
+  ],
+  "RC-diffusion": [
+   "diffusion equation",
+   "heat equation",
+   "fick'?s",
+   "brownian motion",
+   "black.scholes",
+   "drift.diffusion",
+   "fokker.planck",
+   "diffusion approximation",
+   "diffusion (generative )?model",
+   "fourier'?s law"
+  ],
+  "RC-markov-stationary": [
+   "markov chain",
+   "pagerank",
+   "metropolis",
+   "\\bmcmc\\b",
+   "gibbs sampl",
+   "master equation",
+   "substitution model",
+   "ergodic theorem for markov"
+  ],
+  "RC-convex-duality": [
+   "convex dualit|lagrang(e|ian) dualit|strong dualit|duality (theorem|gap)|linear programming dualit|minimi[sz]ation and duality|optimi[sz]ation and duality",
+   "lagrange multiplier",
+   "shadow price",
+   "legendre transform",
+   "linear programming",
+   "karush|\\bkkt\\b",
+   "slater'?s condition",
+   "convex optimi[sz]ation"
+  ],
+  "RC-fourier-diagonalisation": [
+   "fourier",
+   "frequency response",
+   "transfer function",
+   "bode",
+   "power spectr",
+   "spectral (analysis|density)",
+   "parseval|plancherel",
+   "convolution theorem",
+   "tidal harmonic analysis",
+   "sampling theorem"
+  ],
+  "RC-replicator-dynamics": [
+   "replicator",
+   "lotka.volterra",
+   "evolutionary game",
+   "quasispecies",
+   "multiplicative weights",
+   "evolutionarily stable"
+  ],
+  "RC-maximum-entropy": [
+   "maximum.entropy",
+   "\\bmaxent\\b",
+   "boltzmann distribution",
+   "canonical ensemble",
+   "softmax",
+   "gibbs (distribution|measure)"
+  ],
+  "RC-network-laplacian": [
+   "laplacian",
+   "kirchhoff'?s (circuit |current |voltage )?laws?",
+   "nodal analysis",
+   "spectral clustering",
+   "effective resistance",
+   "circuit theory",
+   "hardy cross",
+   "h[uü]ckel (molecular|method|theory)|^h[uü]ckel"
+  ],
+  "RC-lyapunov-stability": [
+   "lyapunov"
+  ],
+  "RC-variational-control": [
+   "euler.lagrange",
+   "least action",
+   "stationary action",
+   "pontryagin",
+   "optimal control",
+   "\\blqr\\b|linear.quadratic (regulator|gaussian|control)",
+   "calculus of variations",
+   "hamilton'?s principle",
+   "noether'?s theorem"
+  ],
+  "RC-branching-threshold": [
+   "branching process",
+   "basic reproduction",
+   "galton.watson",
+   "reactor criticality|criticality (condition|calculation)",
+   "fixation probability",
+   "extinction probability"
+  ],
+  "RC-bayes-update": [
+   "bayes",
+   "posterior"
+  ],
+  "RC-exponential-change": [
+   "exponential (growth|decay)",
+   "half-life",
+   "radioactive decay",
+   "first-order (kinetics|elimination|decay|reaction)",
+   "radiometric|radiocarbon dating",
+   "compound interest",
+   "decay law"
+  ],
+  "RC-logistic-growth": [
+   "logistic (growth|curve|equation|map)",
+   "verhulst",
+   "bass (diffusion )?model",
+   "s-curve",
+   "carrying capacity"
+  ],
+  "RC-harmonic-oscillator": [
+   "harmonic oscillator",
+   "simple harmonic",
+   "mass.spring",
+   "resonant (circuit|frequency)|mechanical resonance",
+   "\\brlc\\b",
+   "natural frequenc",
+   "single.degree.of.freedom",
+   "normal mode"
+  ],
+  "RC-least-squares-regression": [
+   "least squares",
+   "linear regression",
+   "\\bols\\b",
+   "multiple regression",
+   "regression analysis",
+   "gauss.markov",
+   "calibration curve",
+   "response surface"
+  ],
+  "RC-signal-detection": [
+   "signal detection",
+   "\\broc\\b",
+   "receiver operating",
+   "neyman.pearson",
+   "sensitivity and specificity",
+   "detection theory",
+   "matched filter"
+  ],
+  "RC-queueing": [
+   "queue",
+   "queuing",
+   "erlang",
+   "waiting line",
+   "little'?s (law|formula)",
+   "pollaczek"
+  ],
+  "RC-shortest-path": [
+   "shortest path",
+   "dijkstra",
+   "bellman.ford",
+   "a\\* search",
+   "least.cost path",
+   "needleman",
+   "smith.waterman",
+   "sequence alignment",
+   "dynamic time warping"
+  ],
+  "RC-channel-capacity": [
+   "channel capacity",
+   "shannon (channel )?capacity|shannon.hartley|shannon'?s (noisy|channel)",
+   "noisy.channel",
+   "error.correcting",
+   "channel coding"
+  ],
+  "RC-negative-feedback": [
+   "\\bpid\\b",
+   "feedback control",
+   "negative feedback",
+   "homeostasis",
+   "proportional.integral",
+   "taylor rule",
+   "harvest control",
+   "feedback (loop|linearization|amplifier)",
+   "nyquist stability|root locus"
+  ],
+  "RC-percolation-threshold": [
+   "percolation",
+   "herd immunity"
+  ],
+  "RC-principal-components": [
+   "principal component",
+   "\\bpca\\b",
+   "(confirmatory|exploratory) factor analysis|^factor analysis",
+   "empirical orthogonal",
+   "singular value decomposition",
+   "eckart.young"
+  ],
+  "RC-survival-hazard": [
+   "survival analysis",
+   "kaplan.meier",
+   "cox (proportional|regression|model)",
+   "hazard (model|rate|function)",
+   "life table",
+   "weibull",
+   "event.history",
+   "duration model",
+   "proportional hazards"
+  ],
+  "RC-dynamic-programming": [
+   "dynamic programming",
+   "bellman equation|bellman'?s",
+   "reinforcement learning",
+   "q-learning",
+   "value iteration",
+   "markov decision",
+   "backward induction",
+   "hamilton.jacobi.bellman"
+  ],
+  "RC-stock-flow-balance": [
+   "mass balance",
+   "energy balance",
+   "material balance|material and energy balances",
+   "water (budget|balance)",
+   "double.entry",
+   "material flow analysis",
+   "stoichiometr",
+   "control.volume",
+   "national accounts",
+   "carbon budget",
+   "balance sheet",
+   "population balance"
+  ],
+  "RC-cumulative-advantage": [
+   "preferential attachment",
+   "zipf'?s law",
+   "pareto (distribution|law)|power.law distribution",
+   "matthew effect",
+   "lotka'?s law",
+   "bradford'?s law",
+   "gibrat",
+   "scale-free",
+   "cumulative advantage"
+  ],
+  "RC-mass-action": [
+   "mass action",
+   "michaelis",
+   "rate law",
+   "\\bsir\\b|\\bseir\\b",
+   "compartmental epidemic",
+   "predator.prey",
+   "matching function"
+  ],
+  "RC-wave-propagation": [
+   "wave equation",
+   "ultrasound",
+   "seismic (reflection|refraction|tomography)",
+   "snell",
+   "huygens",
+   "transmission line",
+   "d'alembert"
+  ],
+  "RC-symmetry-groups": [
+   "space group",
+   "point group",
+   "wallpaper",
+   "crystallographic",
+   "selection rule",
+   "symmetry (analysis|classification|group)",
+   "frieze",
+   "character table",
+   "bravais",
+   "crystal (system|class)"
+  ],
+  "RC-formal-grammar": [
+   "context.free",
+   "formal grammar",
+   "chomsky",
+   "parsing|parser",
+   "phrase.structure",
+   "generative grammar",
+   "pumping lemma",
+   "finite.state automat|finite automat"
+  ],
+  "RC-preference-aggregation": [
+   "arrow'?s (impossibility|theorem)",
+   "social choice",
+   "condorcet",
+   "borda",
+   "voting (rule|system|method)",
+   "rank aggregation",
+   "gibbard"
+  ],
+  "RC-optimal-stopping": [
+   "optimal stopping",
+   "secretary problem",
+   "reservation wage",
+   "real options",
+   "sequential probability ratio",
+   "search theory|job.search",
+   "marginal value theorem"
+  ],
+  "RC-compartment-model": [
+   "compartment",
+   "pharmacokinetic",
+   "(?<!-)\\bbox model",
+   "\\bpbpk\\b",
+   "fate model",
+   "\\bcstr\\b|stirred.tank"
+  ],
+  "RC-positive-matrix-growth": [
+   "leslie",
+   "input.output (analysis|model|table)",
+   "leontief",
+   "perron.frobenius",
+   "matrix population",
+   "cohort.component"
+  ],
+  "RC-elasticity": [
+   "elasticit(y|ies) of",
+   "price elasticity|income elasticity",
+   "allometr",
+   "scaling exponent",
+   "control coefficient|metabolic control analysis"
+  ],
+  "RM-controlled-comparison": [
+   "randomi[sz]ed (controlled |field |block )?(trial|experiment|design)",
+   "\\brct\\b",
+   "a/b test",
+   "field experiment",
+   "random assignment",
+   "controlled experiment",
+   "randomi[sz]ed complete block"
+  ],
+  "RM-source-triangulation": [
+   "^triangulation$|triangulation of (independent|sources|records|data|methods|evidence)|methodological triangulation",
+   "corroborat",
+   "multi-?proxy",
+   "all-source"
+  ],
+  "RM-descent-reconstruction": [
+   "phylogen",
+   "cladistic",
+   "comparative method",
+   "stemma",
+   "textual criticism",
+   "maximum parsimony",
+   "ancestral (state )?reconstruction",
+   "comparative reconstruction"
+  ],
+  "RM-case-comparison": [
+   "mill'?s method",
+   "most.similar",
+   "case comparison|comparative case",
+   "qualitative comparative analysis",
+   "cross-cultural comparison",
+   "comparative (law|politics|education|history)",
+   "structured, focused comparison"
+  ],
+  "RM-sequence-by-superposition": [
+   "superposition.*(strat|layer)|law of superposition",
+   "stratigraph",
+   "cross-cutting",
+   "harris matrix",
+   "relative dating"
+  ],
+  "RM-test-against-specification": [
+   "acceptance (test|sampling)",
+   "unit test|software testing|regression testing",
+   "financial audit|audit sampling|compliance audit|\\baudit\\b",
+   "quality control",
+   "conformance|conformity assessment",
+   "certification",
+   "verification against"
+  ],
+  "RM-prototype-and-iterate": [
+   "prototyp",
+   "iterative design",
+   "\\bagile\\b|scrum",
+   "design thinking",
+   "minimum viable",
+   "design-based research",
+   "build.measure.learn"
+  ],
+  "RM-interpretation-part-and-whole": [
+   "hermeneutic",
+   "exegesis",
+   "close reading",
+   "statutory interpretation",
+   "canons of (construction|interpretation)",
+   "purposive interpretation"
+  ],
+  "RM-classification-by-type": [
+   "taxonom",
+   "classification (scheme|system)",
+   "nomenclature",
+   "typolog",
+   "nosolog",
+   "type specimen",
+   "diagnostic (criteria|classification)",
+   "faceted classification"
+  ],
+  "RM-probability-sampling": [
+   "(random|probability|stratified|cluster|survey) sampl",
+   "opinion poll",
+   "sample survey",
+   "\\bquadrats?\\b",
+   "transect",
+   "sampling design",
+   "horvitz"
+  ],
+  "RM-discounted-net-benefit": [
+   "cost.benefit",
+   "net present value",
+   "\\bnpv\\b",
+   "cost.effectiveness",
+   "discounted cash flow",
+   "life.cycle cost",
+   "regulatory impact",
+   "benefit.cost",
+   "gross margin"
+  ],
+  "RM-thought-experiment": [
+   "thought experiment",
+   "counterexample",
+   "gedanken",
+   "war.?gam"
+  ],
+  "RM-simulation-of-a-model": [
+   "simulation",
+   "agent.based",
+   "general circulation model",
+   "system dynamics",
+   "microsimulation",
+   "finite.element",
+   "computational fluid dynamics",
+   "molecular dynamics",
+   "integrated assessment model"
+  ],
+  "RM-adversarial-review": [
+   "peer review",
+   "red team",
+   "cross-examination",
+   "devil'?s advocate",
+   "disputation",
+   "adversarial (trial|system|collaboration)"
+  ],
+  "RW-proof-from-assumptions": [
+   "formal verification",
+   "proof assistant",
+   "model checking",
+   "theorem prov",
+   "hoare logic",
+   "natural deduction|sequent calculus"
+  ],
+  "RW-computation-with-error-bound": [
+   "error (bound|estimate)",
+   "a posteriori",
+   "convergence (study|analysis|order)",
+   "approximation ratio",
+   "verification and validation",
+   "interval arithmetic",
+   "richardson extrapolation",
+   "condition number"
+  ],
+  "RW-measurement-with-uncertainty": [
+   "uncertainty (budget|analysis|propagation|evaluation)",
+   "measurement uncertainty",
+   "metrological traceab|traceable (standard|calibration)",
+   "metrolog",
+   "error propagation",
+   "calibration against|instrument calibration",
+   "reference material"
+  ],
+  "RW-causal-identification": [
+   "instrumental variable",
+   "difference.in.differences",
+   "regression discontinuity",
+   "natural experiment",
+   "propensity score",
+   "mendelian randomi",
+   "synthetic control",
+   "interrupted time series",
+   "bradford hill"
+  ],
+  "RW-criticism-of-a-dated-record": [
+   "source criticism",
+   "provenance",
+   "authentication of|document authentication",
+   "diplomatics",
+   "pal(a)?eograph",
+   "chain of custody",
+   "archival appraisal",
+   "authorship attribution|attribution of (works|authorship)",
+   "watermark dating"
+  ],
+  "RW-argument-with-replies": [
+   "argumentation",
+   "dialectic",
+   "toulmin",
+   "reflective equilibrium",
+   "\\birac\\b",
+   "argument (map|analysis|reconstruction)"
+  ],
+  "RW-proof-to-a-standard-before-a-forum": [
+   "standard of proof",
+   "burden of proof",
+   "reasonable doubt",
+   "balance of probabilities",
+   "marketing authori[sz]ation",
+   "safety case",
+   "type certification",
+   "audit opinion",
+   "election (certification|petition)"
+  ],
+  "RW-stipulation-by-convention": [
+   "international system of units|\\bsi units\\b",
+   "iupac",
+   "accounting standards|\\bgaap\\b|\\bifrs\\b",
+   "controlled vocabular",
+   "standard(i[sz]ed)? terminology",
+   "cataloguing rules|metadata standard",
+   "geological time scale|chronostratigraphic",
+   "\\(ias \\d+|\\bias \\d+"
+  ]
+ },
+ "exclude": {
+  "RC-bayes-update": [
+   "bayes(ian)? (nash|game)",
+   "empirical bayes shrinkage of"
+  ],
+  "RC-harmonic-oscillator": [
+   "magnetic resonance|resonance (structure|imaging|energy transfer)|nuclear magnetic"
+  ],
+  "RC-logistic-growth": [
+   "logistic regression"
+  ],
+  "RM-simulation-of-a-model": [
+   "simulation.based (training|learning)|simulated annealing",
+   "error estimate"
+  ],
+  "RC-compartment-model": [
+   "compartment syndrome|fire compartment"
+  ],
+  "RC-elasticity": [
+   "theory of elasticity|linear elasticity|elasticity theory"
+  ],
+  "RC-diffusion": [
+   "bass (diffusion )?model"
+  ],
+  "RC-lyapunov-stability": [
+   "exponent"
+  ],
+  "RC-markov-stationary": [
+   "lindblad"
+  ],
+  "RC-variational-control": [
+   "lasker"
+  ],
+  "RM-descent-reconstruction": [
+   "study of religion",
+   "independent contrasts"
+  ],
+  "RM-test-against-specification": [
+   "audit\\) study|audit study"
+  ],
+  "RC-linear-gaussian-estimation": [
+   "rank condition"
+  ],
+  "RC-fourier-diagonalisation": [
+   "fourier'?s law|heat conduction"
+  ]
+ }
+}

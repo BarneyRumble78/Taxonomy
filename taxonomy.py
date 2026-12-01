@@ -6,8 +6,9 @@
   python3 taxonomy.py connect "problem" --field MA            [--top 8]
   python3 taxonomy.py check   "a single claim"                (v2 classifier)
   python3 taxonomy.py check   "a single claim" --verdict      [--sources FILE] [--tool-outputs FILE]
-  python3 taxonomy.py rosetta find|translate|holes|matrix|distance ...   (no model; see engine/v3/rosetta.py)
+  python3 taxonomy.py rosetta find|translate|holes|matrix|distance|links|bridge ...   (no model; see engine/v3/rosetta.py)
   python3 taxonomy.py transfer CORE FIELD [--fill] [--out FILE]         (--fill asks the local model)
+  python3 taxonomy.py connect-all "problem" [--sig JSON] [--home EN] [--away] [--brief]   (all fields; no model)
 
 Backend: TAXONOMY_LLM=ollama (default, local) | manual | anthropic.
 Anthropic also needs TAXONOMY_ADJUDICATE_PAID=1 (see engine/v3/llm.py).
@@ -42,6 +43,9 @@ def main(argv=None):
     if args and args[0] == "rosetta":
         import rosetta
         sys.exit(rosetta.main(args[1:]))
+    if args and args[0] == "connect-all":
+        import connect_all
+        sys.exit(connect_all.main(args[1:]))
     if args and args[0] == "transfer":
         import transfer
         sys.exit(transfer.main(args[1:]))

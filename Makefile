@@ -1,6 +1,6 @@
 PY ?= .venv/bin/python
 
-.PHONY: check test reproduce flash-campaign flash-verify
+.PHONY: check test reproduce flash-campaign flash-verify bench bench-score
 
 check:
 	$(PY) scripts/check.py
@@ -17,3 +17,10 @@ flash-campaign:
 
 flash-verify:
 	$(PY) -m flash_demo.verify
+
+bench:
+	$(PY) -m bench.harness
+	$(PY) -m bench.score
+
+bench-score:
+	$(PY) -m bench.score
