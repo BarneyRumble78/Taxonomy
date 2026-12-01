@@ -70,3 +70,41 @@ python3 taxonomy.py rosetta links RC-diffusion           # tools linked to a cor
 python3 taxonomy.py rosetta bridge <card id>             # from a card's tools to the same structure elsewhere
 python3 scripts/build_card_links.py --report             # rebuild and list what each core matched
 ```
+
+## Update after the third and fourth batches of object cores (1 December 2026)
+
+Rules were added for 30 new object cores. The counts are now:
+
+- 716 links, covering 701 of 4023 tool entries (17%).
+- 85 of 88 cores have at least one linked tool. 53 cores have linked tools in three or more fields.
+
+| Field | Tool entries | Linked | Share |
+|---|---:|---:|---:|
+| RE | 8 | 5 | 62% |
+| HI | 39 | 18 | 46% |
+| LN | 10 | 4 | 40% |
+| EN | 453 | 140 | 31% |
+| AG | 80 | 23 | 29% |
+| EV | 105 | 30 | 29% |
+| MD | 53 | 14 | 26% |
+| LA | 19 | 5 | 26% |
+| PL | 72 | 18 | 25% |
+| CS | 140 | 31 | 22% |
+| ED | 122 | 27 | 22% |
+| BI | 213 | 44 | 21% |
+| AR | 30 | 6 | 20% |
+| EC | 259 | 49 | 19% |
+| BU | 183 | 34 | 19% |
+| EA | 153 | 24 | 16% |
+| PO | 22 | 3 | 14% |
+| MS | 178 | 24 | 13% |
+| PH | 506 | 67 | 13% |
+| IS | 75 | 9 | 12% |
+| MA | 1045 | 106 | 10% |
+| CH | 141 | 12 | 9% |
+| ST | 27 | 2 | 7% |
+| DE | 90 | 6 | 7% |
+
+**The precision and recall figures above were measured before this update and have not been re-measured.**
+The new rules were checked by reading what each matched. Five false matches were found and removed, among them
+"Hotelling's T-squared test" under game equilibrium and "Extreme value theorem" under the statistics of extremes.
