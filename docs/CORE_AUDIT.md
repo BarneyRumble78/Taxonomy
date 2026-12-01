@@ -1,5 +1,12 @@
 # Core audit
 
+> **Read this first.** An independent audit on 1 December 2026 (`docs/audit/ANTIGRAVITY_AUDIT.md`) checked 25 cores against graduate textbooks.
+> It found 15 of 25 core claims missing a needed hypothesis (60%, Wilson 95% 41% to 77%), and 5 of 131 bindings wrong.
+> The 7% figure below came from the cores' own author checking against Wikipedia. It measures contradiction by an encyclopaedia page, not completeness of hypotheses. Do not quote it as the error rate.
+> The 21 core claims and 9 bindings the independent audit named are corrected (commit on branch `v4-mvp`). Its textbook citations have not been checked by the author.
+> The 63 cores outside its sample have had no textbook check and should be assumed to have a similar rate.
+> The 30 cores in `cores_object_3.json` and `cores_object_4.json` were written after their author had seen 14 rows of `bench/cross_connections.json`.
+
 ## Audit 1: random sample of 20 cores
 
 Date: 1 December 2026. Auditor: claude-fable-5-2, the same model that drafted the cores. **This is not an independent review.**
@@ -185,6 +192,7 @@ Every one of the 88 core claims has now been checked once. 176 of the 455 bindin
 | Not confirmed | 7 | 23 |
 
 - All eight misses found are corrected.
+- `RC-negative-feedback` / EV in audit 1 was scored "not confirmed" though its tool was renamed. Scored as a miss, audit 1 has 3 of 40 binding misses.
 - The core-claim miss rate has been steady at about 7% across the three audits. Each miss was a guarantee stated more broadly than its assumptions allow, or a needed assumption left out.
 - The binding miss rate is probably understated. Audits 2 and 3 read one passage per binding and found none wrong; audit 1 read more and found 5%.
 - 279 bindings have not been checked. 30 items remain unsettled.

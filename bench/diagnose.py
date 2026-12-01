@@ -77,6 +77,8 @@ def analyse():
 def count(rows, test):
     return sum(1 for r in rows if test(r))
 
+FROZEN_CORES = 58   # cores in the system the logged runs used (commit a770838)
+
 
 def main():
     rows = analyse()
@@ -111,6 +113,13 @@ def main():
     print(f"  lost with Connect (hit unaided, missed with):   {[r['id'] for r in rows if r['tool_unaided'] and not r['tool_with']]}")
     print(f"  unaided model already hits:                     {count(rows, lambda r: r['tool_unaided'])}/{n}")
     print(f"\n  median content words per problem statement:     {statistics.median(r['problem_words'] for r in rows):.0f}")
+    import rosetta
+    cores = len(rosetta.load(ROOT))
+    if cores != FROZEN_CORES:
+        print(f"\nNOT SAVED. The logged runs used {FROZEN_CORES} cores (commit a770838); this tree has {cores}.\n"
+              "The contexts above were rebuilt from this tree, so they are not what the model saw.\n"
+              "bench/diagnosis_rows.json is left as it was.")
+        return
     (ROOT / "bench" / "diagnosis_rows.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 

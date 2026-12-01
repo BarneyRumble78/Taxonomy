@@ -24,7 +24,9 @@ What follows is a reading of a development run.
    The model has read about these famous cases. The engine has 58 cores and name-matching rules.
 3. **On the tool, the engine is weak.** Part of this is the scoring rule: a core named "Waiting lines" shares no words with an answer that says "queueing".
    Part is real: the right tool was often not in the list at all.
-4. **The cores help the engine, compared with cards alone.** Adding cores raised top-5 on the field target from 32 to 42 (p = 0.002) and on the mathematics area from 7 to 15 of 29 (p = 0.021).
+4. **The cores help the engine on the mathematics area only.** Adding cores raised that target from 7 to 15 of 29 (p = 0.021).
+   The rise on the field target, from 32 to 42, is an artefact and is withdrawn. The harness returned "MA" for every object core, and 30 of 50 answers include MA.
+   All ten gains were problems whose answer includes MA (independent audit, finding F03).
    On the tool target they did not help (8 against 11; p = 0.25), because core names push tool names down the list.
 5. **Retrieval over the pyramids is poor at this task**: 16/50 and 13/50 on the field target. The pyramids hold little mathematics text in the indexed sections.
 6. **Where the engine missed the mathematics area**, it had returned classes every time; in 13 of 29 the right one was simply not among them. The failure is in ranking and coverage, not in returning nothing.
@@ -53,6 +55,9 @@ What follows is a reading of a development run.
 - The local model ran at temperature 0 with seed 1, as registered. The harness calls Ollama directly to set those options.
 - The breakdown in finding 6 was added after the results were seen. It uses output shapes and hit ranks only, with no answer read.
 - No system, rule, weight or threshold was changed after the pre-registration.
+- **Found by the independent audit (F05):** the prompt asked the local model for at most five items of each kind. The pre-registration says up to 10.
+  Top-1 and top-5 figures are unaffected. Reciprocal-rank figures are biased against the three local-model conditions.
+- **Found by the independent audit (F03):** the two tool hits scored for the cores-only run are word-overlap accidents. Its true count is 0 of 50.
 
 ---
 
@@ -98,4 +103,4 @@ No reply from the model failed to parse in either condition.
 - It was run on the frozen 58-core system. The 30 cores added since were not used, and rerunning on them would not be a fair test because their author had seen some answers.
 
 ## Deviations
-None. No system, rule, weight or threshold was changed.
+No system, rule, weight or threshold was changed. The five-item prompt deviation listed above applies here too.

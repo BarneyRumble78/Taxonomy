@@ -2,6 +2,10 @@
 
 1 December 2026. Code: `bench/diagnose.py`. Per-problem data: `bench/diagnosis_rows.json`. Judgements by meaning: `bench/semantic_judgement.json`.
 
+**Reproduction.** The figures here were produced on the 58-core system the runs used (commit `a770838`). `bench/diagnose.py` rebuilds contexts from the current tree.
+On a tree with more cores it prints different counts, and it now refuses to overwrite `bench/diagnosis_rows.json` (independent audit, finding F02).
+In the engine runs the word rule did pass wrong answers: "Replicator dynamics" for dynamic programming and "Criticism of a dated record" for radiocarbon dating.
+
 **This analysis read the answer key in full.** The owner approved that. The 50-problem set is now fully seen by the harness author and can never serve as evidence. Any change made after this is fitted to it.
 
 ## Governing thought
@@ -26,7 +30,7 @@ The engine holds nothing on those, by design, and the model did not name them ei
 
 ## 2. The scoring rule was wrong in one direction
 
-The rule required half the answer's words to appear in a tool name. It never passed a wrong answer, but it failed a right one in 10 to 12 problems per condition.
+The rule required half the answer's words to appear in a tool name. In the three local-model runs it never passed a wrong answer, but it failed a right one in 10 to 12 problems per condition.
 
 Examples it marked wrong: "Fast Fourier Transform" against the key's "FFT"; "SU(3) symmetry" against "SU(3) eightfold way";
 "Bayesian phylogenetic analysis" against "Bayesian relaxed-clock trees"; "Hodgkin-Huxley model" against "Hodgkin-Huxley equivalent circuit".
