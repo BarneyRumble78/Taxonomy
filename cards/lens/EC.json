@@ -28,7 +28,13 @@
    "W6",
    "W9"
   ],
-  "breaks": [],
+  "breaks": [
+   "framing effects, hypothetical bias",
+   "omitted variables, misspecified market definition",
+   "hypotheses not met in the field",
+   "Lucas critique, small samples, revisions",
+   "contested welfare weights"
+  ],
   "rules_of_thumb": [
    "Ceteris paribus",
    "\"follow the money\"",
@@ -54,8 +60,8 @@
    "dated economic events → HI"
   ],
   "open": [
-   "microfoundations of aggregate fluctuations; the cause of the productivity slowdown.",
-   "financial economics split between EC and BU (alternative: all to EC.O.A2); the folk theorem in A3 rather than A2."
+   "microfoundations of aggregate fluctuations; the cause of the productivity slowdown; endogenous growth (EC.O.A4.1.3); sources of shocks (EC.O.A4.2.3).",
+   "financial economics split between EC and BU (alternative: all to EC.O.A2); the folk theorem in A3 rather than A2; endowment effect size (EC.O.A1.3.3); monopsony relevance (EC.O.A2.4.2); institutions and growth (EC.O.A3.4.3); endogenous growth fit (EC.O.A4.1.3); size of short-run non-neutrality (EC.O.A4.3.2); rational expectations (EC.O.A4.5.3)."
   ],
   "status": "draft",
   "source": "pyramids/EC.md"
@@ -64,12 +70,22 @@
   "id": "EC.O.A1",
   "field": "EC",
   "name": "Choice",
-  "question": "What is claimed about how agents choose?",
+  "question": "What does this subject show about choice, and what would settle it?",
   "look_for": [
-   "Preferences and demand — complete, transitive and continuous preferences have a utility representation (Debreu; proof uses MA). Demand theory follows, with the Slutsky decomposition.",
-   "Choice under risk — expected utility follows from the von Neumann–Morgenstern axioms (completeness, transitivity, continuity, independence).",
-   "Behavioural departures — the Allais paradox violates independence; prospect theory fits loss aversion. The psychological mechanism is MS; the allocative consequence is EC.",
-   "Intertemporal choice — exponential discounting is time-consistent; quasi-hyperbolic discounting is not."
+   "Preferences and demand. Rational preferences have a utility representation, and demand theory follows from it. Complete, transitive and continuous preferences have a utility representation (Debreu; proof uses MA). Demand theory follows, wit",
+   "Utility representation. On a connected, separable space, a complete, transitive and continuous preference has a continuous utility function (uses MA.O.A3). The function is ordinal: any increasing transform represents the same preference.",
+   "Slutsky decomposition. A price change splits into a substitution effect and an income effect. The compensated own-price effect is never positive. A Giffen good needs an inferior good with a large income effect.",
+   "Revealed preference. A finite set of price and choice observations can be rationalised by a locally non-satiated utility function if and only if it satisfies GARP (Afriat; proof uses MA). The test is falsifiable on household data.",
+   "Choice under risk. Expected utility follows from four axioms on lotteries. Expected utility follows from the von Neumann–Morgenstern axioms (completeness, transitivity, continuity, independence).",
+   "Representation and uniqueness. Under the four axioms, preferences over lotteries are represented by the expectation of a utility over outcomes. That utility is unique up to a positive affine transform (uses MA.O.A5).",
+   "Risk aversion. Within expected utility, an agent is risk averse if and only if the utility over wealth is concave. The Arrow–Pratt coefficient measures local risk aversion and orders agents by willingness to insure.",
+   "Behavioural departures. Observed choices violate expected utility in systematic ways, and economics owns the allocative consequence. The Allais paradox violates independence; prospect theory fits loss aversion. The psychological mechanism i",
+   "Allais pattern. Many subjects prefer the sure gain in one pair of lotteries and the riskier option in a matched pair. No single expected-utility function produces both choices.",
+   "Reference dependence. Prospect theory values outcomes as gains or losses from a reference point, with losses weighted more than equal gains. It also weights probabilities non-linearly (uses MS.O.A1).",
+   "Endowment effect. Willingness to accept often exceeds willingness to pay for the same good. Its size outside the laboratory, and in experienced traders, is CONTESTED.",
+   "Intertemporal choice. The form of discounting decides whether plans stay consistent over time. Exponential discounting is time-consistent; quasi-hyperbolic discounting is not.",
+   "Exponential discounting. With a constant per-period discount factor, a plan made today remains optimal when re-evaluated later. Preference reversals between dated rewards cannot occur.",
+   "Present bias. With a beta–delta discount function and beta below one, a sophisticated agent values commitment devices. Demand for commitment, such as locked savings, is a testable prediction."
   ],
   "find_out": [
    "Model (M1 Represent, M2 Derive)",
@@ -87,7 +103,9 @@
   ],
   "rules_of_thumb": [],
   "collisions": [],
-  "open": [],
+  "open": [
+   "financial economics split between EC and BU (alternative: all to EC.O.A2); the folk theorem in A3 rather than A2; endowment effect size (EC.O.A1.3.3); monopsony relevance (EC.O.A2.4.2); institutions and growth (EC.O.A3.4.3); endogenous growth fit (EC.O.A4.1.3); size of short-run non-neutrality (EC.O.A4.3.2); rational expectations (EC.O.A4.5.3)."
+  ],
   "status": "draft",
   "source": "pyramids/EC.md"
  },
@@ -95,13 +113,26 @@
   "id": "EC.O.A2",
   "field": "EC",
   "name": "Markets",
-  "question": "When do markets clear, and with what result?",
+  "question": "When do markets clear, and what allocation results when they depart from competition?",
   "look_for": [
-   "Competitive equilibrium — a general equilibrium exists given continuous, convex, locally non-satiated preferences, convex production, and endowments in the interior (Arrow–Debreu; proof MA).",
-   "Market power — monopoly, oligopoly, entry. The equilibrium of the Cournot or Bertrand game is MA. Which game the firms are in is ST. The resulting prices and quantities are EC.",
-   "Information — adverse selection (Akerlof), moral hazard, signalling. A market can unravel when quality is hidden and sellers know more than buyers.",
-   "Factor markets — labour and capital; wages and returns.",
-   "Tax incidence — in a competitive market, the burden falls by relative elasticities of supply and demand, not by who legally pays. Incidence is EC; the duty to pay is LA; computing the tax is BU."
+   "Competitive equilibrium. A price system can clear all markets at once under convexity and continuity. A general equilibrium exists given continuous, convex, locally non-satiated preferences, convex production, and endowments in the interior",
+   "Existence. Under the stated hypotheses, a price vector exists at which aggregate excess demand is zero (uses MA.O.A3, via MA.B.C4).",
+   "Indeterminacy of aggregate demand. Individual rationality restricts aggregate excess demand only weakly (Sonnenschein–Mantel–Debreu; proof MA). Uniqueness and stability of equilibrium therefore need extra assumptions.",
+   "Partial equilibrium. A single-market supply-and-demand analysis approximates general equilibrium when the market is small and income effects are negligible.",
+   "Market power. Fewer sellers raise price above marginal cost, by an amount the game decides. Monopoly, oligopoly, entry. The equilibrium of the Cournot or Bertrand game is MA. Which game the firms are in is ST. The resulting prices and quant",
+   "Monopoly markup. A profit-maximising single-price monopolist sets the Lerner index, (P − MC)/P, equal to the inverse of the absolute elasticity of demand.",
+   "Bertrand outcome. With two or more firms, identical constant marginal cost, homogeneous goods and no capacity limit, price equals marginal cost in equilibrium.",
+   "Cournot outcome. With quantity competition and linear demand, the equilibrium price lies between the monopoly and competitive prices. It approaches marginal cost as the number of firms grows.",
+   "Information. Hidden quality and hidden action change which trades occur. Adverse selection (Akerlof), moral hazard, signalling. A market can unravel when quality is hidden and sellers know more than buyers.",
+   "Unravelling. If buyers pay for average quality and sellers know their own, the best sellers may withdraw. In the limit only the lowest quality trades.",
+   "Signalling. A costly signal can separate types when its cost falls more steeply for high types (Spence). The signal may carry no productive value.",
+   "Moral hazard. When effort is unobserved, an optimal contract trades insurance against incentives. Full insurance removes the incentive to take care.",
+   "Factor markets. Input prices follow from the value of what inputs produce and from market structure. Labour and capital; wages and returns.",
+   "Competitive factor pricing. In a competitive market, each input is paid the value of its marginal product.",
+   "Monopsony. A single buyer of labour pays below the value of marginal product. A minimum wage set in a range can raise both wage and employment. Its empirical relevance is CONTESTED.",
+   "Tax incidence. The economic burden of a tax does not depend on who legally remits it. In a competitive market, the burden falls by relative elasticities of supply and demand, not by who legally pays. Incidence is EC; the duty to pay is LA; ",
+   "Elasticity rule. For a small per-unit tax, the consumer share of the burden is approximately the supply elasticity divided by the sum of supply and demand elasticities.",
+   "Excess burden. For a small tax in a single market, the deadweight loss rises approximately with the square of the tax rate (Harberger approximation)."
   ],
   "find_out": [
    "Model (M1 Represent, M2 Derive)",
@@ -120,7 +151,7 @@
   "rules_of_thumb": [],
   "collisions": [],
   "open": [
-   "financial economics split between EC and BU (alternative: all to EC.O.A2); the folk theorem in A3 rather than A2."
+   "financial economics split between EC and BU (alternative: all to EC.O.A2); the folk theorem in A3 rather than A2; endowment effect size (EC.O.A1.3.3); monopsony relevance (EC.O.A2.4.2); institutions and growth (EC.O.A3.4.3); endogenous growth fit (EC.O.A4.1.3); size of short-run non-neutrality (EC.O.A4.3.2); rational expectations (EC.O.A4.5.3)."
   ],
   "status": "draft",
   "source": "pyramids/EC.md"
@@ -129,13 +160,28 @@
   "id": "EC.O.A3",
   "field": "EC",
   "name": "Mechanisms and institutions",
-  "question": "Which rules produce which allocations?",
+  "question": "Which rules produce which allocations, and under what conditions?",
   "look_for": [
-   "Mechanism design — the revelation principle: any equilibrium outcome of a mechanism can be achieved by a direct, truthful mechanism (proof MA). Vickrey auctions make truthful bidding dominant for private values.",
-   "Bargaining — Rubinstein: with two players, alternating offers, an infinite horizon, complete information and discount factors below one, there is a unique subgame-perfect equilibrium with immediate agreement. The theorem is MA. The choice o",
-   "Transaction costs — Coase: with well-defined property rights, zero transaction costs and no wealth effects, bargaining reaches an efficient outcome whatever the initial assignment. With positive costs the assignment matters, and that is the",
-   "Institutions — property rights, contracts and firms as allocative rules. Political authority is PO; legal validity is LA.",
-   "Repeated interaction — folk theorem: in an infinitely repeated game with a discount factor close enough to one, any feasible, strictly individually rational payoff is sustainable in equilibrium (with a full-dimensionality condition for more"
+   "Mechanism design. Truthful direct mechanisms are enough to study what any mechanism can achieve. The revelation principle: any equilibrium outcome of a mechanism can be achieved by a direct, truthful mechanism (proof MA). Vickrey auctions m",
+   "Revelation principle. Any outcome implemented in Bayes–Nash equilibrium by some mechanism is implemented by a direct mechanism with truthful reports (uses MA.B.C4).",
+   "Second-price auction. In a sealed-bid second-price auction with private values, bidding one's value is a weakly dominant strategy.",
+   "Revenue equivalence. With risk-neutral bidders, independent private values from a common continuous distribution, the same allocation rule and zero surplus for the lowest type, standard auctions yield equal expected revenue.",
+   "Bilateral trade impossibility. With independent private values and overlapping supports, no mechanism is efficient, incentive compatible, individually rational and budget balanced together (Myerson–Satterthwaite; proof MA).",
+   "Bargaining. Under alternating offers, patience decides the split. Rubinstein: with two players, alternating offers, an infinite horizon, complete information and discount factors below one, there is a unique subgame-perfect equilibrium with",
+   "Unique immediate agreement. Under Rubinstein's hypotheses, the first offer is accepted and no delay occurs on the equilibrium path (uses ST.O.A2 for protocol choice).",
+   "Patience advantage. The more patient player receives the larger share. As both discount factors approach one with equal rates, the split approaches one half each.",
+   "Nash bargaining solution. The unique solution meeting Nash's four axioms maximises the product of gains over the disagreement point. Rubinstein's equilibrium approaches it as offers become frequent.",
+   "Transaction costs. When exchange is costly, the initial assignment of rights affects the outcome. Coase: with well-defined property rights, zero transaction costs and no wealth effects, bargaining reaches an efficient outcome whatever the i",
+   "Coase benchmark. Under the three hypotheses, the efficient level of a harmful activity does not depend on who holds the right. Only the distribution of gains changes.",
+   "Costly exchange. With positive bargaining costs, the efficient outcome may not be reached. The choice of liability rule then changes the allocation (legal rule uses LA).",
+   "Institutions. Property rights, contracts and firms are rules that change which allocations are reachable. Property rights, contracts and firms as allocative rules. Political authority is PO; legal validity is LA.",
+   "Boundaries of the firm. Transactions move inside a firm when relationship-specific investment and uncertainty make market contracting costly (Williamson). The prediction is testable on make-or-buy data.",
+   "Hold-up. With incomplete contracts, a party anticipating renegotiation underinvests in specific assets. Assigning ownership to the party whose investment matters more reduces the loss.",
+   "Institutions and growth. Secure property rights and constraints on expropriation are associated with long-run income. The causal share relative to geography and culture is CONTESTED.",
+   "Repeated interaction. Repetition with patient players can sustain outcomes that one-shot play cannot. Folk theorem: in an infinitely repeated game with a discount factor close enough to one, any feasible, strictly individually rational payo",
+   "Folk theorem. Under the stated hypotheses, a continuum of equilibrium payoffs exists. The theorem does not select among them.",
+   "Finite horizon. If a stage game has a unique Nash equilibrium and is repeated a known finite number of times, the unique subgame-perfect outcome repeats that equilibrium.",
+   "Collusion conditions. Tacit collusion is easier to sustain with fewer firms, more frequent interaction and more observable prices. Each factor lowers the discount factor needed to sustain it."
   ],
   "find_out": [
    "Model (M1 Represent, M2 Derive)",
@@ -154,7 +200,9 @@
   ],
   "rules_of_thumb": [],
   "collisions": [],
-  "open": [],
+  "open": [
+   "financial economics split between EC and BU (alternative: all to EC.O.A2); the folk theorem in A3 rather than A2; endowment effect size (EC.O.A1.3.3); monopsony relevance (EC.O.A2.4.2); institutions and growth (EC.O.A3.4.3); endogenous growth fit (EC.O.A4.1.3); size of short-run non-neutrality (EC.O.A4.3.2); rational expectations (EC.O.A4.5.3)."
+  ],
   "status": "draft",
   "source": "pyramids/EC.md"
  },
@@ -162,13 +210,29 @@
   "id": "EC.O.A4",
   "field": "EC",
   "name": "The aggregate economy",
-  "question": "What determines them?",
+  "question": "What determines output, prices and employment, and which aggregate claims survive a change of regime?",
   "look_for": [
-   "Growth — the Solow model: with diminishing returns to capital and constant returns to scale, output per worker converges to a steady state, and long-run growth needs technical change.",
-   "Fluctuations — business cycles; unemployment. The Phillips curve is an empirical relation that proved unstable once expectations adjusted.",
-   "Money and inflation — the quantity equation MV = PY is an identity. A theory needs assumptions about V and Y. Central bank rules such as the Taylor rule are heuristics or policy prescriptions.",
-   "Open economies — comparative advantage (Ricardo): with two goods and differing opportunity costs, both countries gain from specialisation and trade. Heckscher–Ohlin and Stolper–Samuelson hold under their stated factor and technology assumpt",
-   "Expectations and policy — the Lucas critique: relations estimated under one policy regime need not hold under another if agents' expectations change."
+   "Growth. Capital accumulation alone cannot sustain growth in output per worker. The Solow model: with diminishing returns to capital and constant returns to scale, output per worker converges to a steady state, and long-run growth needs tech",
+   "Steady state. In the Solow model, capital per effective worker converges to a unique positive steady state from any positive start (uses MA.O.A4).",
+   "Conditional convergence. Economies with similar saving, population growth and technology should converge in income per worker. Absolute convergence across all countries is not observed.",
+   "Endogenous growth. Models in which ideas or human capital raise the growth rate itself remain an OPEN programme. Their quantitative fit is CONTESTED.",
+   "Fluctuations. Short-run output and unemployment deviate from trend, and the stable relations are few. Business cycles; unemployment. The Phillips curve is an empirical relation that proved unstable once expectations adjusted.",
+   "Phillips instability. The inverse relation between inflation and unemployment shifted when inflation expectations rose. An expectations-augmented form predicts no long-run trade-off.",
+   "Okun's relation. Changes in unemployment move inversely with output growth. The coefficient varies by country and period, so it is an empirical regularity, not a law.",
+   "Sources of shocks. The relative weight of demand, supply and financial shocks in cycles is OPEN.",
+   "Money and inflation. An identity links money and prices; theory begins with assumptions about velocity and output. The quantity equation MV = PY is an identity. A theory needs assumptions about V and Y. Central bank rules such as the Taylor",
+   "Identity versus theory. MV = PY holds by definition of V. The quantity theory adds that V is stable and Y is set by real factors.",
+   "Long-run neutrality. A permanent change in the money stock changes the price level but not real output in the long run. Short-run non-neutrality is widely accepted; its size is CONTESTED.",
+   "Taylor principle. In standard New Keynesian models, a policy rate that rises more than one for one with inflation gives a determinate equilibrium. The result is model-relative.",
+   "Open economies. Trade gains follow from differences in opportunity cost, and trade shifts income between factors. Comparative advantage (Ricardo): with two goods and differing opportunity costs, both countries gain from specialisation and t",
+   "Comparative advantage. Under Ricardo's hypotheses, each country gains by specialising in the good with lower opportunity cost, even if one country is better at both.",
+   "Heckscher–Ohlin. With identical technologies, identical homothetic preferences and differing factor endowments, a country exports goods intensive in its abundant factor.",
+   "Stolper–Samuelson. In the two-good, two-factor model with both goods produced, a rise in a good's relative price raises the real return of the factor used intensively in it and lowers the other.",
+   "Gravity. Bilateral trade rises with the economic size of partners and falls with distance. It is among the best-fitting empirical relations in economics (W4).",
+   "Expectations and policy. Relations that depend on expectations change when policy changes. The Lucas critique: relations estimated under one policy regime need not hold under another if agents' expectations change.",
+   "Lucas critique. A reduced-form relation estimated under one policy rule cannot, without structure, predict outcomes under a different rule.",
+   "Time inconsistency. A policymaker with discretion may find it optimal to depart from an announced plan (Kydland–Prescott). Rules or delegation can raise welfare.",
+   "Rational expectations. Assuming that agents' expectations equal the model's forecast is a modelling choice. Its realism, against learning and survey evidence, is CONTESTED."
   ],
   "find_out": [
    "Model (M1 Represent, M2 Derive)",
@@ -186,7 +250,10 @@
   ],
   "rules_of_thumb": [],
   "collisions": [],
-  "open": [],
+  "open": [
+   "microfoundations of aggregate fluctuations; the cause of the productivity slowdown; endogenous growth (EC.O.A4.1.3); sources of shocks (EC.O.A4.2.3).",
+   "financial economics split between EC and BU (alternative: all to EC.O.A2); the folk theorem in A3 rather than A2; endowment effect size (EC.O.A1.3.3); monopsony relevance (EC.O.A2.4.2); institutions and growth (EC.O.A3.4.3); endogenous growth fit (EC.O.A4.1.3); size of short-run non-neutrality (EC.O.A4.3.2); rational expectations (EC.O.A4.5.3)."
+  ],
   "status": "draft",
   "source": "pyramids/EC.md"
  },
@@ -194,13 +261,26 @@
   "id": "EC.O.A5",
   "field": "EC",
   "name": "Welfare and public choice",
-  "question": "When is an allocation good, and can a collective choose consistently?",
+  "question": "When is an allocation good, how can it be corrected, and can a collective choose consistently?",
   "look_for": [
-   "First welfare theorem — with complete markets, price-taking agents, locally non-satiated preferences and no externalities, every competitive equilibrium is Pareto efficient. Theorem MA; use EC.",
-   "Second welfare theorem — with convex preferences and technologies, continuity and lump-sum transfers, any Pareto-efficient allocation can be supported as a competitive equilibrium. Theorem MA; use EC.",
-   "Market failure — externalities, public goods, common pool resources. Pigouvian taxes correct an externality when its marginal damage is known.",
-   "Public finance — taxes and spending. A VAT is levied on value added at each stage, with credit for tax paid on inputs. A retail sales tax is levied once, on the final sale. Their economic incidence can be similar, but their collection diffe",
-   "Social choice — Arrow: with at least three alternatives and a finite set of voters, no rule satisfies unrestricted domain, weak Pareto, independence of irrelevant alternatives and non-dictatorship together. Theorem MA; the meaning for colle"
+   "First welfare theorem. Competitive equilibria are efficient when the theorem's hypotheses hold. With complete markets, price-taking agents, locally non-satiated preferences and no externalities, every competitive equilibrium is Pareto effic",
+   "Statement. Under the four hypotheses, no feasible reallocation makes someone better off without making another worse off (uses MA.B.C4).",
+   "Failure conditions. Dropping any hypothesis can break the result. Externalities, market power, incomplete markets and asymmetric information are the standard cases.",
+   "Second welfare theorem. Any efficient allocation can be reached by markets after the right transfers. With convex preferences and technologies, continuity and lump-sum transfers, any Pareto-efficient allocation can be supported as a competi",
+   "Statement. Under convexity, continuity and lump-sum transfers, prices exist that support a chosen efficient allocation as an equilibrium (uses MA.B.C4).",
+   "Practical limit. Lump-sum transfers based on fixed traits are rarely feasible. Real transfers distort incentives, so equity and efficiency trade off.",
+   "Market failure. Where costs or benefits fall outside prices, markets misallocate. Externalities, public goods, common pool resources. Pigouvian taxes correct an externality when its marginal damage is known.",
+   "Pigouvian correction. A per-unit tax equal to marginal external damage at the efficient level restores efficiency in a competitive market.",
+   "Public goods. For a non-rival good, efficiency needs the sum of marginal rates of substitution to equal marginal cost (Samuelson). Voluntary provision falls short.",
+   "Common pool resources. Open access leads to overuse. Some communities sustain resources through local rules (Ostrom), so state or private ownership is not the only remedy (impact uses EV.O.A3).",
+   "Public finance. Taxes with similar incidence can differ in how they are collected. Taxes and spending. A VAT is levied on value added at each stage, with credit for tax paid on inputs. A retail sales tax is levied once, on the final sale. T",
+   "VAT mechanics. Each registered seller remits tax on sales minus credit for tax on inputs. The sum across stages equals tax on the final sale.",
+   "Single-stage sales tax. A retail sales tax falls only on final sales. Exempting business inputs must be enforced at the till, so taxed inputs can cascade (computation uses BU.O.A5.3).",
+   "Ramsey rule. To raise given revenue with least excess burden, commodity taxes should be higher on goods with less elastic demand, under independent demands.",
+   "Social choice. No aggregation rule meets all of Arrow's conditions together. Arrow: with at least three alternatives and a finite set of voters, no rule satisfies unrestricted domain, weak Pareto, independence of irrelevant alternatives and",
+   "Arrow's theorem. Under the stated conditions, any rule that meets the first three is a dictatorship (uses MA.B.C4).",
+   "Median voter. With single-peaked preferences on one dimension, majority rule selects the median voter's ideal point (Black).",
+   "Manipulability. With three or more outcomes, any onto, non-dictatorial voting rule can be manipulated by some voter (Gibbard–Satterthwaite; proof MA)."
   ],
   "find_out": [
    "Model (M1 Represent, M2 Derive)",

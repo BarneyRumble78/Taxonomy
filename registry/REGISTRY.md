@@ -1534,6 +1534,116 @@
 | LN.O.A5.4.2 | Rival programmes | LN | O/A5.4 | — |
 | LN.O.A5.4.3 | Comparative evidence | LN | O/A5.4 | BI.O.A3.4 |
 | LN.O.A5.4.4 | Emerging languages | LN | O/A5.4 | — |
+| MA.B.C1 | Pure mathematics | MA | B/C1 | — |
+| MA.B.C2 | Probability and statistics | MA | B/C2 | — |
+| MA.B.C3 | Computational mathematics | MA | B/C3 | — |
+| MA.B.C4 | Mathematical modelling | MA | B/C4 | — |
+| MA.B.C5 | Mathematics as an object of another pyramid | MA | B/C5 | — |
+| MA.M.B1 | Define and axiomatise | MA | M/B1 | — |
+| MA.M.B2 | Prove | MA | M/B2 | — |
+| MA.M.B3 | Compute | MA | M/B3 | — |
+| MA.M.B4 | Infer from data | MA | M/B4 | — |
+| MA.M.B5 | Model | MA | M/B5 | — |
+| MA.O.A1 | Foundations | MA | O/A1 | — |
+| MA.O.A1.1 | Logic | MA | O/A1 | — |
+| MA.O.A1.1.1 | Completeness theorem | MA | O/A1 | — |
+| MA.O.A1.1.2 | Compactness theorem | MA | O/A1 | — |
+| MA.O.A1.1.3 | Second incompleteness theorem | MA | O/A1 | — |
+| MA.O.A1.1.4 | Undecidability of the halting problem | MA | O/A1 | — |
+| MA.O.A1.2 | Sets and types | MA | O/A1 | — |
+| MA.O.A1.2.1 | Cantor's theorem | MA | O/A1 | — |
+| MA.O.A1.2.2 | Equivalents of choice | MA | O/A1 | — |
+| MA.O.A1.2.3 | Independence of the continuum hypothesis | MA | O/A1 | — |
+| MA.O.A1.2.4 | Curry–Howard correspondence | MA | O/A1 | — |
+| MA.O.A1.3 | Categories | MA | O/A1 | — |
+| MA.O.A1.3.1 | Yoneda lemma | MA | O/A1 | — |
+| MA.O.A1.3.2 | Adjoints and limits | MA | O/A1 | — |
+| MA.O.A1.3.3 | Long exact sequence in homology | MA | O/A1 | — |
+| MA.O.A2 | Structure | MA | O/A2 | — |
+| MA.O.A2.1 | Order and universal algebra | MA | O/A2 | — |
+| MA.O.A2.1.1 | Knaster–Tarski fixed-point theorem | MA | O/A2 | — |
+| MA.O.A2.1.2 | Birkhoff's variety theorem | MA | O/A2 | — |
+| MA.O.A2.1.3 | Stone representation theorem | MA | O/A2 | — |
+| MA.O.A2.2 | Groups and symmetry | MA | O/A2 | — |
+| MA.O.A2.2.1 | Lagrange's theorem | MA | O/A2 | — |
+| MA.O.A2.2.2 | Sylow theorems | MA | O/A2 | — |
+| MA.O.A2.2.3 | Classification of finite simple groups | MA | O/A2 | — |
+| MA.O.A2.2.4 | Peter–Weyl theorem | MA | O/A2 | — |
+| MA.O.A2.3 | Rings, fields and algebras | MA | O/A2 | — |
+| MA.O.A2.3.1 | Fundamental theorem of Galois theory | MA | O/A2 | — |
+| MA.O.A2.3.2 | Solvability by radicals | MA | O/A2 | — |
+| MA.O.A2.3.3 | Hilbert's basis theorem | MA | O/A2 | — |
+| MA.O.A2.3.4 | Wedderburn–Artin theorem | MA | O/A2 | — |
+| MA.O.A2.4 | Linear algebra and K-theory | MA | O/A2 | — |
+| MA.O.A2.4.1 | Rank–nullity theorem | MA | O/A2 | — |
+| MA.O.A2.4.2 | Singular value decomposition | MA | O/A2 | — |
+| MA.O.A2.4.3 | Cayley–Hamilton theorem | MA | O/A2 | — |
+| MA.O.A2.4.4 | Perron–Frobenius theorem | MA | O/A2 | — |
+| MA.O.A2.5 | Number and counting | MA | O/A2 | — |
+| MA.O.A2.5.1 | Prime number theorem | MA | O/A2 | — |
+| MA.O.A2.5.2 | Chinese remainder theorem | MA | O/A2 | — |
+| MA.O.A2.5.3 | Dirichlet's theorem on arithmetic progressions | MA | O/A2 | — |
+| MA.O.A2.5.4 | Szemerédi's theorem | MA | O/A2 | — |
+| MA.O.A3 | Space | MA | O/A3 | — |
+| MA.O.A3.1 | Algebraic geometry | MA | O/A3 | — |
+| MA.O.A3.1.1 | Hilbert's Nullstellensatz | MA | O/A3 | — |
+| MA.O.A3.1.2 | Bézout's theorem | MA | O/A3 | — |
+| MA.O.A3.1.3 | Riemann–Roch theorem for curves | MA | O/A3 | — |
+| MA.O.A3.2 | Classical, convex and discrete geometry | MA | O/A3 | — |
+| MA.O.A3.2.1 | Helly's theorem, stated in full | MA | O/A3 | — |
+| MA.O.A3.2.2 | Carathéodory's theorem | MA | O/A3 | — |
+| MA.O.A3.2.3 | Separating hyperplane theorem | MA | O/A3 | — |
+| MA.O.A3.2.4 | Euler's polyhedron formula | MA | O/A3 | — |
+| MA.O.A3.3 | Differential geometry and global analysis | MA | O/A3 | — |
+| MA.O.A3.3.1 | Gauss–Bonnet theorem | MA | O/A3 | — |
+| MA.O.A3.3.2 | Stokes' theorem | MA | O/A3 | — |
+| MA.O.A3.3.3 | Hopf–Rinow theorem | MA | O/A3 | — |
+| MA.O.A3.3.4 | Atiyah–Singer index theorem | MA | O/A3 | — |
+| MA.O.A3.4 | Topology | MA | O/A3 | — |
+| MA.O.A3.4.1 | Brouwer fixed-point theorem | MA | O/A3 | — |
+| MA.O.A3.4.2 | Tychonoff's theorem | MA | O/A3 | — |
+| MA.O.A3.4.3 | Classification of compact surfaces | MA | O/A3 | — |
+| MA.O.A3.4.4 | Poincaré conjecture, stated in full | MA | O/A3 | — |
+| MA.O.A4 | Change and the continuum | MA | O/A4 | — |
+| MA.O.A4.1 | Function theory and measure | MA | O/A4 | — |
+| MA.O.A4.1.1 | Dominated convergence theorem | MA | O/A4 | — |
+| MA.O.A4.1.2 | Fubini's theorem | MA | O/A4 | — |
+| MA.O.A4.1.3 | Radon–Nikodym theorem | MA | O/A4 | — |
+| MA.O.A4.1.4 | Cauchy's integral theorem | MA | O/A4 | — |
+| MA.O.A4.2 | Equations of change | MA | O/A4 | — |
+| MA.O.A4.2.1 | Picard–Lindelöf theorem, stated in full | MA | O/A4 | — |
+| MA.O.A4.2.2 | Lax–Milgram theorem | MA | O/A4 | — |
+| MA.O.A4.2.3 | Poincaré–Bendixson theorem | MA | O/A4 | — |
+| MA.O.A4.2.4 | Birkhoff's ergodic theorem | MA | O/A4 | — |
+| MA.O.A4.2.5 | Navier–Stokes regularity | MA | O/A4 | — |
+| MA.O.A4.3 | Approximation and harmonic analysis | MA | O/A4 | — |
+| MA.O.A4.3.1 | Weierstrass approximation theorem | MA | O/A4 | — |
+| MA.O.A4.3.2 | Plancherel theorem | MA | O/A4 | — |
+| MA.O.A4.3.3 | Carleson's theorem | MA | O/A4 | — |
+| MA.O.A4.4 | Functional analysis and operators | MA | O/A4 | — |
+| MA.O.A4.4.1 | Hahn–Banach theorem | MA | O/A4 | — |
+| MA.O.A4.4.2 | Banach fixed-point theorem | MA | O/A4 | — |
+| MA.O.A4.4.3 | Open mapping theorem | MA | O/A4 | — |
+| MA.O.A4.4.4 | Riesz representation theorem | MA | O/A4 | — |
+| MA.O.A4.4.5 | Spectral theorem for self-adjoint operators | MA | O/A4 | — |
+| MA.O.A4.5 | Extremal problems | MA | O/A4 | — |
+| MA.O.A4.5.1 | Euler–Lagrange equation | MA | O/A4 | — |
+| MA.O.A4.5.2 | Direct method | MA | O/A4 | — |
+| MA.O.A4.5.3 | Karush–Kuhn–Tucker conditions | MA | O/A4 | — |
+| MA.O.A4.5.4 | Pontryagin's maximum principle | MA | O/A4 | — |
+| MA.O.A5 | Chance | MA | O/A5 | — |
+| MA.O.A5.1 | Probability and stochastic processes | MA | O/A5 | — |
+| MA.O.A5.1.1 | Strong law of large numbers | MA | O/A5 | — |
+| MA.O.A5.1.2 | Central limit theorem, stated in full | MA | O/A5 | — |
+| MA.O.A5.1.3 | Martingale convergence theorem | MA | O/A5 | — |
+| MA.O.A5.1.4 | Convergence of Markov chains | MA | O/A5 | — |
+| MA.O.A5.1.5 | Itô's formula | MA | O/A5 | — |
+| MA.O.A5.2 | Mathematical statistics | MA | O/A5 | — |
+| MA.O.A5.2.1 | Neyman–Pearson lemma, stated in full | MA | O/A5 | — |
+| MA.O.A5.2.2 | Cramér–Rao bound | MA | O/A5 | — |
+| MA.O.A5.2.3 | Rao–Blackwell theorem | MA | O/A5 | — |
+| MA.O.A5.2.4 | Asymptotics of maximum likelihood | MA | O/A5 | — |
+| MA.O.A5.2.5 | Glivenko–Cantelli theorem | MA | O/A5 | — |
 | MD.O.A1 | Disorders | MD | O/A1 | — |
 | MD.O.A1.1 | Disease entities | MD | O/A1 | BI, PL |
 | MD.O.A1.1.1 | Immune disorders | MD | O/A1 | BI |

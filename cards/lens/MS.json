@@ -25,7 +25,13 @@
    "W6",
    "W8"
   ],
-  "breaks": [],
+  "breaks": [
+   "Task artefact; range extrapolation",
+   "Correlate taken for mechanism",
+   "Method variance",
+   "Replication failure",
+   "Ecological fallacy"
+  ],
   "rules_of_thumb": [
    "MS.M.H. The 7±2 rule for working memory. Stages of grief as a fixed sequence (Kübler-Ross 1969 proposed stages for dying patients",
    "evidence for a fixed order is weak, Maciejewski et al. 2007). \"Society made them do it\" without a mechanism. Folk psychology. Analysts' \"people judge by ease of recall\" when used as a rule of thumb. Useful",
@@ -54,8 +60,8 @@
    "Dated past events and persons → HI"
   ],
   "open": [
-   ". Whether consciousness research needs its own warrant beyond W4/W9. Replication status of social-influence effects. Whether RDoC should replace category-first classification.",
-   ". Psychopathology process account (alternative: MD.O.A1 owns all). Forgetting mechanism. Five-factor versus HEXACO. Movement target rule (alternative: PO owns all movements). Human–animal interaction (alternative: BI.O.A3)."
+   ". Whether consciousness research needs its own warrant beyond W4/W9. Replication status of social-influence effects. Whether RDoC should replace category-first classification. Whether any account of long-run social change is general (MS.O.A5.5.3).",
+   ". Psychopathology process account (alternative: MD.O.A1 owns all). Forgetting mechanism. Five-factor versus HEXACO. Movement target rule (alternative: PO owns all movements). Human–animal interaction (alternative: BI.O.A3). Generality of spike-timing dependence (MS.O.A2.2.2). Obedience as obedience (MS.O.A4.1.2). Actor–observer asymmetry (MS.O.A4.2.2). What implicit association tests measure (MS.O.A4.2.3). Dual-process persuasion (MS.O.A4.3.3). The minimal-group explanation (MS.O.A4.5.2). Weak ties (MS.O.A5.2.2). Secularisation (MS.O.A5.3.1). Taste and position (MS.O.A5.3.2). Resource mobilisation (MS.O.A5.5.1)."
   ],
   "status": "draft",
   "source": "pyramids/MS.md"
@@ -75,16 +81,16 @@
    "Selective attention and capacity limits; inattentional blindness.",
    "Consciousness as reportable experience, studied with no-report controls. The hard problem is PL.O.A2; MS uses it and does not claim to solve it.",
    "Hypnosis and altered states, as changes in attention and report (APA Div. 30 home).",
-   "Learning and memory.",
+   "Learning and memory. Experience changes later behaviour, and what is retained depends on how it was encoded and retrieved.",
    "Classical conditioning: a cue comes to predict an outcome. Rescorla–Wagner model: on each trial, ΔV = αβ(λ − ΣV), where α and β are cue and outcome salience rates in (0,1], λ is the outcome's maximum, and ΣV sums all cues present.",
    "Operant conditioning and schedules of reinforcement.",
    "Memory systems: declarative (episodic, semantic) and nondeclarative (procedural, priming, classical conditioning, nonassociative) (Squire 2004).",
    "Working-memory capacity: about 3–5 chunks when rehearsal and chunking are blocked (Cowan 2001). The 7±2 figure is a heuristic (register).",
    "Forgetting. Cue-dependent retrieval failure (Tulving 1974) is one answer. Interference, decay and failed consolidation are rivals (CONTESTED; Wixted 2004).",
-   "Emotion and motivation. A state with a trigger, a bodily change and an action tendency.",
+   "Emotion and motivation. A state has a trigger, a bodily change and an action tendency.",
    "Appraisal accounts and basic-emotion accounts, as rival answer-families.",
    "Motivation and reward as process claims. The tissue (orbitofrontal cortex, vmPFC, ventral striatum) is MS.O.A2.3.",
-   "Thought, language and judgement.",
+   "Thought, language and judgement. Thought is shaped by categories, language and shortcuts, and its errors can be scored against a stated norm.",
    "Concepts and categories.",
    "Judgement heuristics (availability, representativeness, anchoring; Tversky and Kahneman 1974). They are biases relative to a stated normative model. The rule of thumb used by an analyst is a different sentence, in the register.",
    "Psycholinguistic processing (comprehension, production). The grammar itself is LN.",
@@ -122,18 +128,20 @@
   "name": "Nervous systems",
   "question": "What does this subject show about nervous systems, and what would settle it?",
   "look_for": [
-   "Neurons, glia and synapses.",
+   "Neurons, glia and synapses. Nerve cells signal by spikes and by synaptic transmission, and glia take part in that signalling.",
    "Action potential: an all-or-none spike, given a threshold depolarisation of an excitable membrane.",
    "Chemical and electrical synapses; excitation and inhibition.",
    "Glia: astrocytes, oligodendrocytes, microglia and their signalling roles (SfN Theme B).",
-   "Plasticity.",
+   "Plasticity. Activity changes synaptic strength, and the change can persist or be regulated. Key line (inductive; plural noun forms of change; dimension the rule that governs the change; order from the effect to the rules that shape it). Mem",
    "Long-term potentiation and depression, as candidate mechanisms of learning. A changed synapse is not yet a memory; the memory is MS.O.A1.3.",
-   "Circuits and systems.",
+   "Hebbian rule and spike-timing dependence. A synapse strengthens when presynaptic activity helps to fire the postsynaptic cell (Hebb 1949). In cultured hippocampal neurons, a presynaptic spike that precedes a postsynaptic spike by tens of mi",
+   "Homeostatic regulation. After a sustained change in activity, neurons scale their synaptic strengths in the opposite direction, which keeps firing within a range (Turrigiano et al. 1998). Hypothesis: the scaling is multiplicative across a n",
+   "Circuits and systems. A function is carried by a pathway or circuit, and a test of function needs both lesion or stimulation and recording.",
    "Sensory and motor pathways.",
    "Hypothalamus and homeostasis.",
    "Valuation circuits: orbitofrontal cortex, vmPFC, ventral striatum. \"Limbic system\" is a contested grouping and is not used as a cell.",
    "Localisation as a starting map; a function is usually a circuit.",
-   "Development of the nervous system.",
+   "Development of the nervous system. The nervous system is built by overproduction followed by experience-dependent pruning, within windows of sensitivity.",
    "Overproduction and pruning.",
    "Critical and sensitive periods, with their measured windows."
   ],
@@ -155,7 +163,9 @@
   "collisions": [
    "The ion channel and the spike are MS.O.A2.1. The cell as a living unit is BI. The equilibrium potential uses CH.O.A3.3."
   ],
-  "open": [],
+  "open": [
+   ". Psychopathology process account (alternative: MD.O.A1 owns all). Forgetting mechanism. Five-factor versus HEXACO. Movement target rule (alternative: PO owns all movements). Human–animal interaction (alternative: BI.O.A3). Generality of spike-timing dependence (MS.O.A2.2.2). Obedience as obedience (MS.O.A4.1.2). Actor–observer asymmetry (MS.O.A4.2.2). What implicit association tests measure (MS.O.A4.2.3). Dual-process persuasion (MS.O.A4.3.3). The minimal-group explanation (MS.O.A4.5.2). Weak ties (MS.O.A5.2.2). Secularisation (MS.O.A5.3.1). Taste and position (MS.O.A5.3.2). Resource mobilisation (MS.O.A5.5.1)."
+  ],
   "status": "draft",
   "source": "pyramids/MS.md"
  },
@@ -165,13 +175,13 @@
   "name": "Persons",
   "question": "Which claims concern the person as the unit?",
   "look_for": [
-   "Personality.",
+   "Personality. Stable differences in thought, feeling and behaviour can be summarised by a small number of dimensions, and the situation also matters.",
    "Five-factor model as the common answer. HEXACO (six factors; Ashton and Lee 2007) is the rival (CONTESTED).",
    "Person–situation debate: both variances are measured.",
-   "Intelligence and abilities.",
+   "Intelligence and abilities. Scores on varied ability tests correlate positively, and part of the variance in them is associated with inherited differences in a stated population.",
    "g as a statistical factor (Spearman 1904), not a thing seen.",
    "Heritability of intelligence: a variance fraction in a stated population, environment and time, broad (H²) or narrow (h²). The quantitative-genetics result uses BI.O.A4.",
-   "Life-course development.",
+   "Life-course development. Persons change in patterned ways across the life course, and the patterns are ranges more than fixed stages.",
    "Stage theories as ideal types.",
    "Attachment classification (Ainsworth; Main and Solomon).",
    "Ageing and adult development.",
@@ -208,11 +218,26 @@
   "name": "Interactions",
   "question": "Which claims concern what passes between persons?",
   "look_for": [
-   "Social influence. Conformity, obedience and bystander effects, each with its replication record (Burger 2009; Fischer et al. 2011 meta-analysis on bystanders). Environment–behaviour claims (APA Div. 34) sit here.",
-   "Social cognition. Attribution; the fundamental attribution error (Ross 1977), flagged as weaker in non-WEIRD samples (Henrich et al. 2010).",
-   "Attitudes. Cognitive dissonance (Festinger 1957), with self-perception as the rival account. Consumer attitudes (APA Div. 23) sit here; BU.O.A4.1 uses them.",
-   "Groups and relationships. Small groups, roles, norms, status; couples and families; conversation as turn-taking; human–animal interaction (CONTESTED; alternative BI.O.A3).",
-   "Self and identity. The self as a role taken toward others; identity as a claimed category; body and embodiment. The category's distribution is MS.O.A5.1."
+   "Social influence. The presence, majority view or instruction of others changes what a person does, by amounts that depend on the situation. Key line (inductive; plural noun pressures; dimension the source of the pressure; order from peers t",
+   "Conformity to a unanimous majority. In line-judgement tasks, participants facing a unanimous majority of confederates gave the majority's wrong answer on a substantial share of critical trials, and one dissenting confederate lowered the rat",
+   "Obedience to an experimenter. Under Milgram's standard instructions most participants continued to the maximum shock, and continuation fell when the experimenter was absent or the learner was near (Milgram 1963, 1974). A partial replication",
+   "Bystander response. The perceived presence of other bystanders lowers the chance that a given person helps in an emergency (Darley and Latané 1968). The inhibition is smaller when the emergency is clearly dangerous (Fischer et al. 2011; the",
+   "Social cognition. People explain and predict others' acts by inferring causes, categories and traits, and the inferences are systematically patterned. Key line (inductive; plural noun inferences; dimension what is inferred about the other p",
+   "Correspondence bias. Observers infer an author's attitude from an essay even when told that the essay's position was assigned (Jones and Harris 1967). This is the experimental form of the fundamental attribution error. Hypothesis: the obser",
+   "Actor–observer asymmetry. Actors are said to explain their own acts by the situation, and observers to explain the same acts by disposition (Jones and Nisbett 1971). A meta-analysis found the asymmetry weak or absent as stated (Malle 2006),",
+   "Implicit association measures. Response-time differences in the Implicit Association Test index associations between categories and attributes (Greenwald et al. 1998). Their prediction of single behaviours is small, and what the test measur",
+   "Attitudes. An attitude is a learned evaluation that can change after the person acts, and that predicts action under stated conditions. Key line (inductive; plural noun links; dimension the direction between attitude and act; order from act",
+   "Insufficient justification. Participants paid one dollar to tell another person that a dull task was enjoyable later rated the task more enjoyable than participants paid twenty dollars (Festinger and Carlsmith 1959). Self-perception theory ",
+   "Attitude–behaviour correspondence. A general attitude predicts a single act poorly, and an attitude measured at the same specificity as the behaviour predicts it better (Ajzen and Fishbein 1977). The theory of planned behaviour adds subject",
+   "Dual-process persuasion. Argument quality shapes attitude when people are motivated and able to think, and cues such as source status shape it otherwise (Petty and Cacioppo 1986; elaboration likelihood model). A single-route account is the ",
+   "Groups and relationships. Behaviour in a group differs from the same person's behaviour alone, and the difference depends on identifiability, contact and shared timing. Key line (inductive; plural noun settings; dimension the number and kin",
+   "Social loafing. Individual effort on additive tasks falls when contributions are pooled and cannot be identified (Latané, Williams and Harkins 1979; meta-analysis by Karau and Williams 1993). Hypothesis: output is measured per person, and i",
+   "Intergroup contact. Contact between members of two groups lowers prejudice when it involves equal status, common goals, cooperation and institutional support (Allport 1954). A meta-analysis found lower prejudice after contact, and found the",
+   "Conversational timing. Gaps between turns in informal conversation cluster near 200 milliseconds across ten languages, with differences in the mean gap between languages (Stivers et al. 2009). Hypothesis: recordings are coded for turn bound",
+   "Self and identity. The self is built from others' appraisals, claimed categories and the body, and each source can be manipulated. Key line (inductive; plural noun sources of the self; dimension where the self-description comes from; order ",
+   "Looking-glass self. The self-concept is built partly from the appraisals a person believes others hold (Cooley 1902). Beliefs about how others see one track the general view of the person more than any single observer's view (Kenny and DePa",
+   "Minimal group effect. Assigning people to arbitrary categories is enough to produce in-group favouritism in allocation tasks (Tajfel et al. 1971). Social identity theory explains it by a need for positive group distinctiveness (Tajfel and T",
+   "Bodily self. Synchronous touch to a hidden hand and a visible rubber hand produces felt ownership of the rubber hand (Botvinick and Cohen 1998). Hypothesis: the touches are synchronous within a short delay, and the rubber hand lies in a pla"
   ],
   "find_out": [
    "Measure (M3 Observe (construct specification M1 inside it))",
@@ -229,7 +254,9 @@
   ],
   "rules_of_thumb": [],
   "collisions": [],
-  "open": [],
+  "open": [
+   ". Psychopathology process account (alternative: MD.O.A1 owns all). Forgetting mechanism. Five-factor versus HEXACO. Movement target rule (alternative: PO owns all movements). Human–animal interaction (alternative: BI.O.A3). Generality of spike-timing dependence (MS.O.A2.2.2). Obedience as obedience (MS.O.A4.1.2). Actor–observer asymmetry (MS.O.A4.2.2). What implicit association tests measure (MS.O.A4.2.3). Dual-process persuasion (MS.O.A4.3.3). The minimal-group explanation (MS.O.A4.5.2). Weak ties (MS.O.A5.2.2). Secularisation (MS.O.A5.3.1). Taste and position (MS.O.A5.3.2). Resource mobilisation (MS.O.A5.5.1)."
+  ],
   "status": "draft",
   "source": "pyramids/MS.md"
  },
@@ -239,11 +266,27 @@
   "name": "Social structures",
   "question": "Which claims concern a pattern no single person carries?",
   "look_for": [
-   "Positions and inequality. Status, role, role conflict. Inequality as a residual in life chances after stated controls. Bases include class, race, gender, sexuality and disability.",
-   "Organisations. Weberian bureaucracy (rule, file, career); informal structure. PO.O.A2 uses it for state bureaucracy.",
-   "Institutions and culture. An institution is a repeated, taken-for-granted pattern: family, market, state, religion, school, media, science. Culture is shared meaning in use. Consumption as practice sits here. A paper merely set in a church ",
-   "Populations. Births, deaths, migration and their rates; life table; cohort. Human population is owned here; non-human population dynamics are BI.O.A5.",
-   "Collective action and change. Social movements that target a norm or an organisation. A movement contesting authority is PO.O.A3.3 (CONTESTED target rule). The free-rider result is EC.O.A5.3. Differentiation, diffusion, globalisation. Named"
+   "Positions and inequality. Positions carry unequal life chances, and the size of a gap depends on the controls and the measure chosen. Key line (inductive; plural noun comparisons; dimension what is compared across positions; order from pers",
+   "Status attainment. In a 1962 sample of US men, father's occupation and education were related to the son's occupational status, and the son's own education carried much of that relation (Blau and Duncan 1967). Hypothesis: a linear path mode",
+   "Residual group gaps. The part of a wage gap between two groups left after controls for measured characteristics is estimated by the Oaxaca–Blinder decomposition (Blinder 1973; Oaxaca 1973; uses MA.O.A5 for the regression). Hypothesis: linea",
+   "Distribution and mobility. The Gini coefficient summarises inequality from the Lorenz curve, with the income concept and the unit stated. An intergenerational mobility table compares parents' and children's positions. Hypothesis: positions ",
+   "Organisations. An organisation is a structure of rules, positions and ties that persists as members change, and its parts vary separately. Key line (inductive; plural noun structures; dimension how the pattern is held in place; order from f",
+   "Dimensions of formal structure. Bureaucracy is an ideal type of rule, hierarchy, file and career (Weber). Empirical studies measured formalisation, specialisation and centralisation as separate dimensions that need not rise together (Aston ",
+   "Weak ties. In a sample of professional workers, jobs were found more often through acquaintances than through close contacts (Granovetter 1973, 1974). Hypothesis: a bridging tie links otherwise separate clusters. Whether weak ties generally",
+   "Institutional isomorphism. Organisations in a shared field become more alike through coercive, mimetic and normative pressures (DiMaggio and Powell 1983). Hypothesis: the field is defined in advance and similarity is measured at more than o",
+   "Institutions and culture. Repeated patterns and shared meanings differ systematically between groups and periods, and their rates can be compared. Key line (inductive; plural noun patterns; dimension what is shared or repeated; order from p",
+   "Secularisation. In many high-income countries, rates of religious attendance fell over the twentieth century, and the pace differed by country. Whether modernisation causes the fall is CONTESTED. The claim concerns practice and belonging, s",
+   "Taste and position. Tastes in music, food and art differ by education and class position, and they mark status (Bourdieu 1984). The omnivore thesis holds that high-status groups now mix highbrow and popular tastes (Peterson and Kern 1996). ",
+   "Social integration and rates. Suicide rates differed by religion and marital status in nineteenth-century European registers, and Durkheim explained the pattern by social integration (Durkheim 1897). Undercount and changes of definition are",
+   "Populations. A human population changes by births, deaths and migration, and its size and age make-up follow from those rates. Key line (inductive; plural noun demographic steps; dimension the event or operation on the population; order fro",
+   "Fertility measures. The total fertility rate sums age-specific birth rates for one period. Hypothesis: current age-specific rates hold through a woman's life. When the age at birth shifts, the period rate differs from completed cohort ferti",
+   "Survival measures. A life table turns age-specific death rates into survival and life expectancy. Hypothesis: a period table assumes today's rates hold through a lifetime. Adult mortality rises roughly exponentially with age over a middle r",
+   "Migration flows. The gravity model predicts flows from the sizes of origin and destination and the distance between them. Hypothesis: the relation is empirical and fitted to past flows. It does not state why people move.",
+   "Projection. A cohort-component projection carries a population forward by age and sex from stated assumptions about fertility, mortality and migration. Stable population theory gives the long-run age structure and growth rate if age-specifi",
+   "Collective action and change. Collective action, the spread of practices and long-run change follow patterns that can be tested against dated records. Key line (inductive; plural noun processes; dimension what moves through society; order f",
+   "Resource mobilisation. Whether a movement emerges depends on organisation, resources and political opportunity more than on the level of grievance (McCarthy and Zald 1977). Grievance-based accounts are the rival (CONTESTED). Hypothesis: gri",
+   "Diffusion of practices. Cumulative adoption of an innovation often follows an S-shaped curve, and early adopters differ from late adopters (Ryan and Gross 1943; Rogers 1962). Hypothesis: adoption is not reversed, the population at risk is f",
+   "Theories of long-run change. Marxian, functionalist and modernisation accounts of history each imply dated, checkable patterns, such as the form of class conflict or the growth of specialised institutions. They are tested against dated reco"
   ],
   "find_out": [
    "Measure (M3 Observe (construct specification M1 inside it))",
@@ -267,7 +310,10 @@
    "Market as allocation is EC.O.A2; market as institution is MS.O.A5.3. Authority is PO.O.A2.",
    "Human population is MS.O.A5.4. EC.O.A2.5 (labour supply) uses it. Non-human population is BI.O.A5."
   ],
-  "open": [],
+  "open": [
+   ". Whether consciousness research needs its own warrant beyond W4/W9. Replication status of social-influence effects. Whether RDoC should replace category-first classification. Whether any account of long-run social change is general (MS.O.A5.5.3).",
+   ". Psychopathology process account (alternative: MD.O.A1 owns all). Forgetting mechanism. Five-factor versus HEXACO. Movement target rule (alternative: PO owns all movements). Human–animal interaction (alternative: BI.O.A3). Generality of spike-timing dependence (MS.O.A2.2.2). Obedience as obedience (MS.O.A4.1.2). Actor–observer asymmetry (MS.O.A4.2.2). What implicit association tests measure (MS.O.A4.2.3). Dual-process persuasion (MS.O.A4.3.3). The minimal-group explanation (MS.O.A4.5.2). Weak ties (MS.O.A5.2.2). Secularisation (MS.O.A5.3.1). Taste and position (MS.O.A5.3.2). Resource mobilisation (MS.O.A5.5.1)."
+  ],
   "status": "draft",
   "source": "pyramids/MS.md"
  }

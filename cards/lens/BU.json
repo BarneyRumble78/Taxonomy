@@ -28,7 +28,13 @@
    "W11",
    "W12"
   ],
-  "breaks": [],
+  "breaks": [
+   "fraud, management estimates; e.g. an unsupported fair-value input (BU.O.A1.2.2)",
+   "assumptions violated; estimation error; e.g. the volatility smile against Black–Scholes (BU.O.A2.4.2)",
+   "survivorship bias; e.g. studying only firms that survived (BU.O.A3.5.3)",
+   "sampling bias; interference between users in an A/B test",
+   "jurisdictional difference; Incoterms not incorporated in the contract (BU.O.A5.1.1)"
+  ],
   "rules_of_thumb": [
    "Rules of thumb for payback",
    "the 80/20 rule",
@@ -50,7 +56,7 @@
    "group psychology → MS"
   ],
   "open": [
-   "CAPM and EMH as BU vs EC (alternative: EC.O.A2); entrepreneurship in BU vs ST."
+   "CAPM and EMH as BU vs EC (alternative: EC.O.A2); entrepreneurship in BU vs ST; real options for non-traded projects (BU.O.A2.1.3); which factors are priced (BU.O.A2.3.2); anomalies versus normal-return model (BU.O.A2.5.2); contingency theory testability (BU.O.A3.3.3); SERVQUAL five-factor structure (BU.O.A4.2.2)."
   ],
   "status": "draft",
   "source": "pyramids/BU.md"
@@ -59,12 +65,24 @@
   "id": "BU.O.A1",
   "field": "BU",
   "name": "Accounts",
-  "question": "What do accounts claim, and under which rules?",
+  "question": "* What do accounts claim, under which rules, and with what assurance?",
   "look_for": [
-   "The record — double entry: every transaction posts equal debits and credits, so assets = liabilities + equity. This is an identity of the convention (W12), not an empirical law.",
-   "Reporting standards — IFRS (IASB) and US GAAP (FASB). They differ, for example in that US GAAP permits LIFO inventory and IFRS does not.",
-   "Management accounting — costing, budgeting, variance analysis.",
-   "Audit and assurance — an audit gives reasonable, not absolute, assurance that statements are free of material misstatement (W11)."
+   "The record: double entry posts every transaction as equal debits and credits, so assets = liabilities + equity. This is an identity of the convention (W12), not an empirical law.",
+   "A trial balance that fails to agree proves a recording error. A trial balance that agrees does not prove the absence of error, since omissions and misposted pairs still balance.",
+   "Accrual accounting recognises income when earned and expense when incurred, not when cash moves. Its hypotheses are a defined period and disclosed estimates such as depreciation.",
+   "Profit and operating cash flow can differ in sign for the same period. The cash flow statement reconciles them through working capital and non-cash items.",
+   "Reporting standards: IFRS (IASB) and US GAAP (FASB) set what general-purpose financial statements must contain. They differ, for example in that US GAAP permits LIFO inventory and IFRS does not.",
+   "Both frameworks rest on a conceptual framework of recognition and measurement. The framework guides standard setters; it does not override a specific standard.",
+   "Measurement bases include historical cost and fair value. Fair value is graded by input level, from quoted prices to unobservable model inputs.",
+   "Choice of standard is set by the reporting jurisdiction (LA). The content of the standard is BU (uses LA.O.A1.1).",
+   "Management accounting: costing, budgeting and variance analysis produce internal reports for decisions, not for outside readers. No external standard binds them.",
+   "Cost-volume-profit analysis gives the break-even volume as fixed cost over unit contribution. It holds only where costs split into fixed and variable, and price and unit cost are constant over the range.",
+   "Activity-based costing assigns overhead by the activities that cause it. It assumes activities and their cost drivers can be identified and measured.",
+   "Variance analysis splits the gap between actual and budget into price and quantity parts. Its findings are only as sound as the budget standard.",
+   "Audit and assurance: an audit gives reasonable, not absolute, assurance that statements are free of material misstatement (W11). Materiality is a judgement about what would change a reader's decision.",
+   "The audit risk model plans testing from inherent, control and detection risk. It is a planning aid, not a measurement, and assumes the three risks are assessed separately.",
+   "Statistical audit sampling projects misstatement from a sample to the population. It requires random selection and a tolerable misstatement set in advance.",
+   "Auditor independence is a precondition of the opinion. Its legal duty is LA; its content as a practice standard is BU."
   ],
   "find_out": [
    "Record and report (M1 Represent)",
@@ -78,7 +96,7 @@
    "W12"
   ],
   "breaks": [
-   "fraud, management estimates"
+   "fraud, management estimates; e.g. an unsupported fair-value input (BU.O.A1.2.2)"
   ],
   "rules_of_thumb": [],
   "collisions": [],
@@ -90,13 +108,28 @@
   "id": "BU.O.A2",
   "field": "BU",
   "name": "Finance",
-  "question": "How should a firm value projects and choose its funding?",
+  "question": "* How should a firm value projects, choose its funding, price risk and read market prices?",
   "look_for": [
-   "Valuation — net present value at the opportunity cost of capital. Discounted cash flow assumes the forecast and the rate.",
-   "Capital structure — Modigliani–Miller: with no taxes, no bankruptcy costs, symmetric information and perfect capital markets, firm value does not depend on the debt–equity mix. With corporate tax, debt adds a tax shield. Theorem MA.B.C4; us",
-   "Risk and return — CAPM: with mean–variance investors, homogeneous expectations, frictionless markets and unlimited risk-free borrowing and lending, expected excess return is linear in beta. Empirical support is weak (W4 defeaters).",
-   "Derivatives — Black–Scholes prices a European option assuming log-normal prices, constant volatility and rate, continuous frictionless trading and no dividends. Theorem MA.B.C4; use BU.",
-   "Market efficiency — the efficient-market hypothesis comes in weak, semi-strong and strong forms. Tests face the joint-hypothesis problem: each needs a model of normal returns."
+   "Valuation: a project is worth the net present value of its cash flows at the opportunity cost of capital. Discounted cash flow assumes the forecast and the rate.",
+   "Net present value and internal rate of return agree on accept-or-reject for a single conventional project. They can rank mutually exclusive projects differently when scale or timing differ.",
+   "Terminal value often carries most of a discounted cash flow valuation. The result is therefore sensitive to the assumed long-run growth rate.",
+   "Real options analysis values the right to delay, expand or abandon. It assumes the option can be priced from a traded or replicating asset (uses MA.B.C4). CONTESTED for non-traded projects.",
+   "Capital structure: Modigliani–Miller states that, with no taxes, no bankruptcy costs, symmetric information and perfect capital markets, firm value does not depend on the debt–equity mix. With corporate tax, debt adds a tax shield. Theorem ",
+   "Trade-off theory sets the debt level where the marginal tax shield equals marginal expected distress cost. Its prediction of target leverage has mixed empirical support (W4).",
+   "Pecking-order theory predicts firms prefer internal funds, then debt, then equity, under information asymmetry (uses EC.O.A2.3). Tests give partial support.",
+   "The weighted average cost of capital discounts firm cash flows only if leverage is held at a constant target ratio.",
+   "Risk and return: CAPM states that, with mean–variance investors, homogeneous expectations, frictionless markets and unlimited risk-free borrowing and lending, expected excess return is linear in beta. Empirical support is weak (W4 defeaters",
+   "Mean–variance portfolio selection finds the lowest-variance mix for a target return. It assumes means and covariances are known; estimation error degrades it in practice.",
+   "Multi-factor models add size, value and other factors to market beta. Which factors are priced, and why, is CONTESTED between risk and behavioural accounts.",
+   "Value at risk gives a loss level exceeded with a stated small probability. It assumes a return model stable over the horizon and says nothing about loss beyond that level.",
+   "Derivatives: Black–Scholes prices a European option assuming log-normal prices, constant volatility and rate, continuous frictionless trading and no dividends. Theorem MA.B.C4; use BU.",
+   "Put–call parity links European put and call prices on the same asset, strike and expiry. It needs only no arbitrage, not a price model.",
+   "Implied volatility differs across strikes for the same expiry (the smile). This is evidence against the constant-volatility hypothesis.",
+   "Hedging with derivatives reduces a stated exposure at the cost of basis risk. Hedge accounting rules are BU.O.A1.2.",
+   "Market efficiency: the efficient-market hypothesis comes in weak, semi-strong and strong forms. Tests face the joint-hypothesis problem: each needs a model of normal returns.",
+   "An event study measures the abnormal price response to an announcement. It assumes a known event date, no other news in the window, and a model of normal returns.",
+   "Documented anomalies, such as momentum, are evidence against some form of efficiency or against the normal-return model. Which one is the joint-hypothesis problem. CONTESTED.",
+   "Duration measures a bond's price sensitivity to yield. It holds for small parallel shifts in the yield curve."
   ],
   "find_out": [
    "Record and report (M1 Represent)",
@@ -110,11 +143,13 @@
    "W4"
   ],
   "breaks": [
-   "assumptions violated; estimation error"
+   "assumptions violated; estimation error; e.g. the volatility smile against Black–Scholes (BU.O.A2.4.2)"
   ],
   "rules_of_thumb": [],
   "collisions": [],
-  "open": [],
+  "open": [
+   "CAPM and EMH as BU vs EC (alternative: EC.O.A2); entrepreneurship in BU vs ST; real options for non-traded projects (BU.O.A2.1.3); which factors are priced (BU.O.A2.3.2); anomalies versus normal-return model (BU.O.A2.5.2); contingency theory testability (BU.O.A3.3.3); SERVQUAL five-factor structure (BU.O.A4.2.2)."
+  ],
   "status": "draft",
   "source": "pyramids/BU.md"
  },
@@ -122,13 +157,28 @@
   "id": "BU.O.A3",
   "field": "BU",
   "name": "Operations and organisation",
-  "question": "What makes operations and organisations perform?",
+  "question": "What does this subject show about operations and organisation, and what would settle it?",
   "look_for": [
-   "Operations — Little's law L = λW holds for any stable queueing system in steady state (theorem MA.O.A5).",
-   "Supply chains — inventory, logistics. The bullwhip effect amplifies demand variance upstream.",
-   "Organisation design — structure, governance, agency. The agency problem in principal–agent form is EC.O.A2.3; its corporate remedy is BU.",
-   "People management — human resources and industrial relations. Group behaviour is MS.",
-   "Entrepreneurship and innovation — founding and scaling firms. A rival's response to a move is ST."
+   "Operations: Little's law L = λW holds for any stable queueing system in steady state (theorem MA.O.A5). Its use to size capacity and work in progress is BU.",
+   "In an M/M/1 queue, waiting time rises without bound as utilisation approaches one. This needs Poisson arrivals, exponential service and one server (uses MA.O.A5).",
+   "Theory of constraints claims throughput is set by a single bottleneck at any time. Gains elsewhere do not raise output until the bottleneck moves.",
+   "Statistical process control charts signal drift from a stable baseline. They assume independent samples and a baseline in statistical control.",
+   "Supply chains: inventory and logistics decisions link firms, and the bullwhip effect amplifies demand variance upstream. The effect arises when each stage forecasts from the orders it receives and lead times are positive.",
+   "The economic order quantity minimises ordering plus holding cost. It assumes constant known demand, fixed order cost, constant holding cost and no shortages.",
+   "The newsvendor model sets one-period stock where the probability of meeting demand equals the critical ratio. It needs a known demand distribution and known shortage and surplus costs.",
+   "Sharing point-of-sale data upstream reduces the bullwhip effect where forecasting from orders was its cause.",
+   "Organisation design: structure, governance and agency set who decides and who monitors. The agency problem in principal–agent form is EC.O.A2.3; its corporate remedy is BU.",
+   "Boards, audit committees and executive pay are corporate remedies for agency costs. Their legal form is LA; their design is BU.",
+   "The make-or-buy boundary of the firm draws on transaction cost economics (uses EC.O.A3.3). The firm's sourcing decision is BU.",
+   "Contingency theory claims no single structure is best; fit depends on environment, size and technology. CONTESTED as weakly testable.",
+   "People management: human resources and industrial relations govern hiring, pay, safety and bargaining. Group behaviour is MS.",
+   "Structured interviews and validated tests predict job performance better than unstructured interviews. This holds where a job analysis defines what is assessed.",
+   "The hierarchy of controls ranks safety measures from removing the hazard to protective equipment. It is a ranking convention (W12), not an empirical law.",
+   "Employment law and collective bargaining duties are LA (uses LA.O.A2.1). The firm's pay and bargaining practice is BU.",
+   "Entrepreneurship and innovation: founding and scaling firms is a practice of the firm. A rival's response to a move is ST.",
+   "The Bass diffusion model forecasts adoption from innovation and imitation coefficients. It assumes a fixed market potential and one adoption per buyer.",
+   "The resource-based view claims sustained advantage needs resources that are valuable, rare, hard to imitate and organised for use (VRIO). It is a framework with weak predictive tests.",
+   "New-firm survival falls with age in most national data. The rate differs by country and sector (UNVERIFIED for NZ figures)."
   ],
   "find_out": [
    "Record and report (M1 Represent)",
@@ -142,11 +192,13 @@
    "W6"
   ],
   "breaks": [
-   "survivorship bias"
+   "survivorship bias; e.g. studying only firms that survived (BU.O.A3.5.3)"
   ],
   "rules_of_thumb": [],
   "collisions": [],
-  "open": [],
+  "open": [
+   "CAPM and EMH as BU vs EC (alternative: EC.O.A2); entrepreneurship in BU vs ST; real options for non-traded projects (BU.O.A2.1.3); which factors are priced (BU.O.A2.3.2); anomalies versus normal-return model (BU.O.A2.5.2); contingency theory testability (BU.O.A3.3.3); SERVQUAL five-factor structure (BU.O.A4.2.2)."
+  ],
   "status": "draft",
   "source": "pyramids/BU.md"
  },
@@ -154,12 +206,22 @@
   "id": "BU.O.A4",
   "field": "BU",
   "name": "Marketing",
-  "question": "What do marketing claims state?",
+  "question": "* What testable claims do marketing practices make?",
   "look_for": [
-   "Customers — segmentation, consumer behaviour. The cognition is MS.",
-   "Products and brands.",
-   "Pricing practice — list prices, discounts. Market equilibrium price is EC.",
-   "Channels — retail, digital, distribution."
+   "Customers: segmentation and consumer behaviour group buyers by need and response. The cognition is MS.",
+   "Customer lifetime value discounts expected future margin from a customer. It assumes stable or forecast retention and margin and a chosen discount rate.",
+   "A/B testing compares two versions by random assignment. It assumes no interference between users and an adequate sample (W3).",
+   "Segmentation is useful only if segments differ in response and can be reached separately. This is a testable condition, not a definition.",
+   "Products and brands: firms design offers as bundles of attributes and build brands that buyers recognise. Trade mark protection is LA.",
+   "Conjoint analysis estimates the value of each attribute from stated choices. It assumes the product splits into additive attributes and stated choices reflect real ones.",
+   "SERVQUAL scores service quality on five dimensions. Its fit to a given service is an empirical question; the five-factor structure is CONTESTED.",
+   "Pricing practice: firms set list prices, discounts and fare classes. Market equilibrium price is EC.",
+   "Price elasticity of demand measures how quantity responds to price. It must be estimated in the relevant price range with other influences controlled (uses EC.O.A1.1).",
+   "Littlewood's rule protects high-fare capacity while the expected high-fare revenue exceeds the low fare. It assumes fixed perishable capacity and low-fare demand arriving first.",
+   "The Van Westendorp meter gives an acceptable price range from survey answers. It assumes respondents know the category and stated answers reflect behaviour.",
+   "Channels: retail, digital and distribution routes carry goods and services to buyers. Channel choice trades reach against margin and control.",
+   "Adding a direct channel can reduce sales through existing intermediaries. The size of this effect is an empirical question for each market.",
+   "Digital attribution assigns credit for a sale across touchpoints. Rule-based attribution is a convention; causal claims need experiments (BU.O.A4.1.2)."
   ],
   "find_out": [
    "Record and report (M1 Represent)",
@@ -173,11 +235,13 @@
    "W4"
   ],
   "breaks": [
-   "sampling bias"
+   "sampling bias; interference between users in an A/B test"
   ],
   "rules_of_thumb": [],
   "collisions": [],
-  "open": [],
+  "open": [
+   "CAPM and EMH as BU vs EC (alternative: EC.O.A2); entrepreneurship in BU vs ST; real options for non-traded projects (BU.O.A2.1.3); which factors are priced (BU.O.A2.3.2); anomalies versus normal-return model (BU.O.A2.5.2); contingency theory testability (BU.O.A3.3.3); SERVQUAL five-factor structure (BU.O.A4.2.2)."
+  ],
   "status": "draft",
   "source": "pyramids/BU.md"
  },
@@ -185,13 +249,24 @@
   "id": "BU.O.A5",
   "field": "BU",
   "name": "Trade and tax",
-  "question": "What does the firm's practice of trade and tax claim?",
+  "question": "* What does the firm's practice of trade and tax claim?",
   "look_for": [
-   "Trade terms — Incoterms 2020 (ICC, eleven rules) allocate delivery tasks, costs and the passing of risk between seller and buyer. They do not allocate title. Title passes under the sale contract and the governing law (LA).",
-   "Customs and trade compliance — tariff classification (Harmonized System, W12), rules of origin.",
-   "Tax computation — a VAT is charged at each stage on the value added, with credit for input tax. A retail sales tax is charged once at the final sale. New Zealand GST is a VAT-type tax (15%).",
-   "Transfer pricing — the arm's-length principle (OECD guidelines, W12). Its legal force is LA.",
-   "Payments and trade finance — letters of credit (UCP 600, W12)."
+   "Trade terms: Incoterms 2020 (ICC, eleven rules) allocate delivery tasks, costs and the passing of risk between seller and buyer. They do not allocate title. Title passes under the sale contract and the governing law (LA).",
+   "Incoterms apply only when the contract incorporates them. They are a private convention (W12), not law.",
+   "Under the F- and C-group rules, risk passes at shipment. Under C-group rules the seller still pays main carriage (uses LA.O.A2.1).",
+   "Customs and trade compliance: tariff classification (Harmonized System, W12) and rules of origin decide the duty a good attracts. Their legal force is LA.",
+   "The Harmonized System classifies goods at six digits internationally. National schedules add further digits.",
+   "Preferential tariffs under a trade agreement apply only to goods meeting its rules of origin. Firms must hold evidence of origin.",
+   "Tax computation: a VAT is charged at each stage on the value added, with credit for input tax; a retail sales tax is charged once at the final sale. New Zealand GST is a VAT-type tax (15%).",
+   "Under a credit-invoice VAT, tax collected equals tax on final sales if every stage claims credit. Exemptions break the chain.",
+   "Taxable income differs from accounting profit through timing and permanent differences. Deferred tax accounting records the timing part (uses BU.O.A1.2).",
+   "Who bears a tax is EC (uses EC.O.A2.5). The duty to pay is LA (uses LA.O.A2.5). The computation is BU.",
+   "Transfer pricing: related parties must price their dealings at arm's length (OECD guidelines, W12). Its legal force is LA.",
+   "The comparable uncontrolled price method assumes sufficiently comparable independent transactions exist. Where none do, profit-based methods are used.",
+   "Advance pricing agreements fix a method with a tax authority ahead of time. Their binding effect is LA.",
+   "Payments and trade finance: letters of credit (UCP 600, W12) secure payment against documents. Banks deal in documents, not goods.",
+   "Under a documentary credit, the bank pays on documents that comply on their face. Discrepant documents permit refusal.",
+   "Open account trading shifts payment risk to the seller. Credit insurance or factoring can transfer it."
   ],
   "find_out": [
    "Record and report (M1 Represent)",
@@ -205,7 +280,7 @@
    "W12"
   ],
   "breaks": [
-   "jurisdictional difference"
+   "jurisdictional difference; Incoterms not incorporated in the contract (BU.O.A5.1.1)"
   ],
   "rules_of_thumb": [],
   "collisions": [],

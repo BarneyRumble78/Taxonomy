@@ -11,6 +11,7 @@ Test        Mantel test: Spearman correlation between distance and phi over vari
             pairs, one-sided (negative), by permuting variant labels.
 
 Everything here was fixed in PREREGISTRATION.md before the campaign ran.
+The predictor matrices are read from results/distances.json, frozen at analysis time.
 
 Run: python3 -m flash_demo.analysis
 """
@@ -32,6 +33,7 @@ from .variants import NAMES, VARIANTS
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CSV = HERE / "results" / "campaign.csv"
+FROZEN = HERE / "results" / "distances.json"
 PERMUTATIONS = 9999
 BOOTSTRAPS = 2000
 RNG_SEED = 7
@@ -55,7 +57,39 @@ def code_distance(a, b):
     return (size(x + y) - min(cx, cy)) / max(cx, cy)
 
 
+def load_distances(path=None):
+    """The predictor matrices frozen when the campaign was analysed.
+
+    The lineage predictors depend on the knowledge graph, which keeps growing.
+    Reading the frozen file keeps the pre-registered result reproducible.
+    """
+    path = FROZEN if path is None else path
+    if not path.is_file():
+        raise SystemExit(f"{path} not found. The frozen predictors are part of the logged results.")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if tuple(data["variants"]) != NAMES:
+        raise SystemExit(f"{path}: variant order differs from flash_demo/variants.py")
+    missing = [name for name in PREDICTORS if name not in data["matrices"]]
+    if missing:
+        raise SystemExit(f"{path}: missing predictors {missing}")
+    return {name: np.array(data["matrices"][name], dtype=float) for name in PREDICTORS}
+
+
+def freeze_distances(path=None):
+    """Write the live predictor matrices to disk. Refuses to overwrite."""
+    path = FROZEN if path is None else path
+    if path.exists():
+        raise SystemExit(f"{path} already exists. The frozen predictors are not to be regenerated.")
+    matrices = distance_matrices()
+    body = {"note": "Predictor matrices as computed when the pre-registered campaign was analysed. Do not regenerate.",
+            "frozen_at_commit": "9054640", "variants": list(NAMES),
+            "matrices": {name: matrices[name].tolist() for name in PREDICTORS}}
+    path.write_text(json.dumps(body, indent=1) + "\n", encoding="utf-8")
+    return path
+
+
 def distance_matrices():
+    """Predictor matrices computed live from the current knowledge graph."""
     sys.path.insert(0, str(ROOT / "engine" / "v3"))
     import rosetta
     cores = rosetta.load(ROOT)
@@ -214,8 +248,11 @@ def report(results, distances, fails, labels):
 
 
 def main():
+    if sys.argv[1:] == ["--freeze"]:
+        print(f"wrote {freeze_distances().relative_to(ROOT)}")
+        return
     fails, labels = load()
-    distances = distance_matrices()
+    distances = load_distances()
     rng = np.random.default_rng(RNG_SEED)
     pooled = np.hstack([fails[plant] for plant in PLANTS])
     split = pooled[:, (pooled.sum(axis=0) > 0) & (pooled.sum(axis=0) < pooled.shape[0])]
