@@ -62,8 +62,8 @@
    "id": "RC-fourier-diagonalisation", "face": "object", "name": "Fourier analysis of shift-invariant linear systems", "ma_node": "MSC:42Axx", "status": "draft",
    "structure": "Complex exponentials are eigenfunctions of every linear shift-invariant operator, so convolution becomes multiplication in the frequency domain.",
    "roles": {"signal": "function of time or space", "basis": "sinusoids of each frequency", "spectrum": "amount of each frequency", "system": "operator acting on the signal"},
-   "assumptions": [{"id": "a1", "text": "The system is linear."}, {"id": "a2", "text": "The system is invariant under shifts in time or space."}, {"id": "a3", "text": "The signal has finite energy, or is sampled above twice its highest frequency."}],
-   "guarantee": "The system acts on each frequency independently, and energy is preserved between the two domains.",
+   "assumptions": [{"id": "a1", "text": "The system is linear."}, {"id": "a2", "text": "The system is invariant under shifts in time or space, and stable: bounded inputs give bounded outputs."}, {"id": "a3", "text": "The signal has finite energy."}],
+   "guarantee": "The system acts on each frequency independently, and a signal's energy is the same in the two domains (Plancherel).",
    "bindings": [
     {"field": "EN", "cell": "EN.O.A4.1", "tool": "Frequency response and filter design", "maturity": "standard", "roles": {"signal": "voltage or current over time", "basis": "sinusoidal steady states", "spectrum": "amplitude and phase at each frequency", "system": "circuit transfer function"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "y"}, "breaks": ["Saturation and switching devices are nonlinear.", "Component values drift, which breaks strict time invariance."]},
     {"field": "PH", "cell": "PH.O.A1.2", "tool": "Normal modes and wave superposition", "maturity": "standard", "roles": {"signal": "field amplitude in space and time", "basis": "plane waves or standing modes", "spectrum": "mode amplitudes", "system": "wave equation in a uniform medium"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "y"}, "breaks": ["Non-uniform media couple the modes.", "Large amplitudes bring nonlinear effects."]},
@@ -132,7 +132,7 @@
    "structure": "A path that makes an integral stationary satisfies local differential conditions, with a costate variable conjugate to the state.",
    "roles": {"path": "state as a function of time", "control": "quantity chosen along the path", "running_cost": "integrand to be made stationary", "costate": "variable conjugate to the state", "hamiltonian": "function combining cost and dynamics"},
    "assumptions": [{"id": "a1", "text": "Dynamics and cost are smooth."}, {"id": "a2", "text": "End conditions are specified."}, {"id": "a3", "text": "The system is deterministic."}, {"id": "a4", "text": "Enough convexity holds for the stationary path to be a minimum."}],
-   "guarantee": "The optimal path satisfies the Euler–Lagrange or Pontryagin conditions, and each continuous symmetry gives a conserved quantity.",
+   "guarantee": "The optimal path satisfies the Euler–Lagrange or Pontryagin conditions. Each continuous symmetry that leaves the integral unchanged gives a conserved quantity (Noether).",
    "bindings": [
     {"field": "PH", "cell": "PH.O.A1.1", "tool": "Principle of stationary action", "maturity": "standard", "roles": {"path": "trajectory of the system", "control": "velocity along the path", "running_cost": "Lagrangian", "costate": "momentum", "hamiltonian": "energy"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "~"}, "breaks": ["The action is stationary, not always minimal.", "Friction needs an extended formulation."]},
     {"field": "EN", "cell": "EN", "tool": "Optimal control (linear-quadratic regulator)", "maturity": "standard", "roles": {"path": "plant state over time", "control": "actuator command", "running_cost": "quadratic penalty on error and effort", "costate": "adjoint state", "hamiltonian": "control Hamiltonian"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "y"}, "breaks": ["Actuator limits make the true problem constrained.", "Disturbances make the system stochastic."]},
@@ -142,10 +142,10 @@
   },
   {
    "id": "RC-branching-threshold", "face": "object", "name": "Branching-process threshold", "ma_node": "MSC:60Jxx", "status": "draft",
-   "structure": "Each individual independently leaves a random number of successors; the line dies out with certainty unless the mean number exceeds one.",
+   "structure": "Each individual independently leaves a random number of successors; whether the line can persist is decided by whether the mean number exceeds one.",
    "roles": {"individuals": "units that reproduce", "offspring": "successors left by one unit", "mean": "average number of successors"},
    "assumptions": [{"id": "a1", "text": "Units reproduce independently of one another."}, {"id": "a2", "text": "All units share one offspring distribution."}, {"id": "a3", "text": "Nothing limits growth in the phase considered."}],
-   "guarantee": "Extinction is certain when the mean is at most one; above one, survival has positive probability and growth is exponential.",
+   "guarantee": "Extinction is certain when the mean is at most one, except where every unit leaves exactly one successor. Above one, survival has positive probability. Surviving lines then grow geometrically, provided the offspring number has finite variance.",
    "bindings": [
     {"field": "MD", "cell": "MD.O.A5.2", "tool": "Epidemic threshold (basic reproduction number)", "maturity": "standard", "roles": {"individuals": "infected people", "offspring": "people each one infects", "mean": "basic reproduction number"}, "assumptions_met": {"a1": "~", "a2": "n", "a3": "~"}, "breaks": ["Infectiousness varies widely between people.", "Susceptibles run out, so a3 holds only early.", "Contact networks are clustered."]},
     {"field": "EN", "cell": "EN.O.A5.5", "tool": "Reactor criticality", "maturity": "standard", "roles": {"individuals": "neutrons", "offspring": "neutrons from the fission one neutron causes", "mean": "effective multiplication factor"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "~"}, "breaks": ["Delayed neutrons and temperature feedback change the multiplication factor over time.", "Geometry makes neutrons non-identical."]},

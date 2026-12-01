@@ -160,7 +160,7 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The channel's noise statistics are known and stable. (CS: ~; LN: ~)",
+    "The channel is memoryless, and its noise statistics are known and stable. (CS: ~; LN: ~)",
     "Long blocks of message may be coded together. (CS: y; LN: n)",
     "Delay and computation for coding are acceptable. (CS: y; LN: n)",
     "Sender and receiver share the code. (CS: y; LN: ~)",
@@ -746,7 +746,7 @@
     "warrants": []
    },
    "holds_under": [
-    "There are at least three options.",
+    "There are at least three options and finitely many voters.",
     "Each voter may hold any ranking."
    ],
    "breaks_where": [
@@ -1107,7 +1107,7 @@
     "All relevant conditions are among those recorded. (MS: n; ST: n)",
     "The cases are independent of one another. (MS: n; ST: ~)",
     "The cases were not chosen because of their outcome. (MS: ~; ST: n)",
-    "The causal relation is the same in every case. (MS: ?; ST: ?)",
+    "The causal relation is the same in every case, and the outcome arises by one route, not several. (MS: ?; ST: ?)",
     "MS: Neighbouring societies share history, so they are not independent cases.",
     "MS: A measure may not mean the same thing in each society.",
     "ST: Adversaries study past cases and adapt.",
@@ -1465,9 +1465,10 @@
     "The record's date can be fixed independently of its content. (EA: y; RE: ~)",
     "Its maker can be identified and was placed to know. (EA: ~; RE: ?)",
     "The record has reached us unaltered, or the alterations are known. (EA: ~; RE: ~)",
-    "The maker's purpose and bias can be allowed for. (EA: y; RE: ~)",
+    "The maker's purpose and bias can be allowed for. (EA: n; RE: ~)",
     "EA: Later heating or fluid flow resets or disturbs the clock.",
     "EA: The date is of the reset event, which may not be the event of interest.",
+    "EA: A rock has no maker and no purpose; the nearest analogue is contamination.",
     "RE: Authorship is often traditional and cannot be confirmed.",
     "RE: This warrant supports historical claims only. A text's authority within its tradition is W13 and is not judged here."
    ],
@@ -1823,7 +1824,7 @@
     "All relevant conditions are among those recorded. (MS: n; PO: n)",
     "The cases are independent of one another. (MS: n; PO: ~)",
     "The cases were not chosen because of their outcome. (MS: ~; PO: ~)",
-    "The causal relation is the same in every case. (MS: ?; PO: ?)",
+    "The causal relation is the same in every case, and the outcome arises by one route, not several. (MS: ?; PO: ?)",
     "MS: Neighbouring societies share history, so they are not independent cases.",
     "MS: A measure may not mean the same thing in each society.",
     "PO: There are more plausible causes than cases.",
@@ -1933,11 +1934,11 @@
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control."
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
    ],
    "breaks_where": [
     "One unit's treatment does not change another unit's outcome. (EC: ~; PO: ~)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (EC: ~; PO: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (EC: ~; PO: ~)",
     "The units studied resemble the units the conclusion is applied to. (EC: n; PO: ~)",
     "EC: A programme run at scale changes prices, which a small trial cannot show.",
     "EC: Results from one setting transfer poorly to another.",
@@ -2117,7 +2118,7 @@
    "breaks_where": [
     "Link costs are known and not negative. (BU: ~; CS: y)",
     "A link's cost does not depend on how many others use it. (BU: ~; CS: y)",
-    "The network is known in full. (BU: ~; CS: y)",
+    "The network is finite and known in full, and the destination can be reached from the origin. (BU: ~; CS: y)",
     "BU: Visiting many customers in one tour is a much harder problem.",
     "BU: Time windows and vehicle limits add constraints.",
     "CS: Negative weights need a different algorithm.",
@@ -2530,8 +2531,8 @@
    "holds_under": [],
    "breaks_where": [
     "Each bidder knows its own value and it does not depend on what others know. (CS: ~; EC: n)",
-    "Values are drawn independently from the same distribution. (CS: n; EC: n)",
-    "Bidders are risk-neutral and do not collude. (CS: ~; EC: ~)",
+    "Values are drawn independently from one continuous distribution, and one indivisible item is sold. (CS: n; EC: n)",
+    "Bidders are risk-neutral, face no budget limit and do not collude. (CS: ~; EC: ~)",
     "The item goes to the bidder with the highest value. (CS: ~; EC: ~)",
     "CS: Auctions repeat millions of times, so bidders learn and adapt.",
     "CS: Budgets link one auction to the next.",
@@ -2889,7 +2890,7 @@
     "Every assumption used is stated. (MA: y; PH: ~)",
     "Each step follows by an accepted rule of inference. (MA: y; PH: ~)",
     "The proof has been checked by someone other than its author, or by machine. (MA: ~; PH: ~)",
-    "The assumptions hold in the case the conclusion is applied to. (MA: y; PH: ~)",
+    "The assumptions hold in the case the conclusion is applied to. (MA: ~; PH: ~)",
     "MA: Long proofs are checked by few people and errors survive for years.",
     "MA: Hypotheses are dropped when a theorem is quoted elsewhere.",
     "PH: Approximations are made without bounds on their error.",
@@ -3186,11 +3187,11 @@
     "warrants": []
    },
    "holds_under": [
-    "The system is invariant under shifts in time or space."
+    "The system is invariant under shifts in time or space, and stable: bounded inputs give bounded outputs."
    ],
    "breaks_where": [
     "The system is linear. (CH: y; EN: ~)",
-    "The signal has finite energy, or is sampled above twice its highest frequency. (CH: ~; EN: y)",
+    "The signal has finite energy. (CH: ~; EN: y)",
     "CH: Only magnitudes are measured, so the phases are lost.",
     "CH: Disorder and multiple scattering break the simple transform.",
     "EN: Saturation and switching devices are nonlinear.",
@@ -3307,7 +3308,7 @@
     "All relevant conditions are among those recorded. (LA: ~; MS: n)",
     "The cases are independent of one another. (LA: n; MS: n)",
     "The cases were not chosen because of their outcome. (LA: ~; MS: ~)",
-    "The causal relation is the same in every case. (LA: ?; MS: ?)",
+    "The causal relation is the same in every case, and the outcome arises by one route, not several. (LA: ?; MS: ?)",
     "LA: Legal systems borrow rules from one another.",
     "LA: A rule works differently inside a different procedure.",
     "MS: Neighbouring societies share history, so they are not independent cases.",
@@ -3902,9 +3903,9 @@
    "holds_under": [],
    "breaks_where": [
     "Features pass from parent to offspring with occasional change. (AR: ~; RE: y)",
-    "The same change rarely arises independently. (AR: ~; RE: ~)",
+    "The same change rarely arises independently and is rarely reversed. (AR: ~; RE: ~)",
     "Features are not transferred sideways between lines. (AR: n; RE: n)",
-    "The characters compared are independent of one another. (AR: ?; RE: ~)",
+    "The characters compared are independent, and which state is ancestral is known, as from an outgroup. (AR: ?; RE: ~)",
     "AR: Workshops combined several models freely.",
     "AR: Deliberate imitation defeats the assumption of accidental change.",
     "RE: Widely copied texts were cross-corrected against each other.",
@@ -4020,9 +4021,9 @@
    "holds_under": [],
    "breaks_where": [
     "Features pass from parent to offspring with occasional change. (AR: ~; BI: y)",
-    "The same change rarely arises independently. (AR: ~; BI: ~)",
+    "The same change rarely arises independently and is rarely reversed. (AR: ~; BI: ~)",
     "Features are not transferred sideways between lines. (AR: n; BI: ~)",
-    "The characters compared are independent of one another. (AR: ?; BI: ~)",
+    "The characters compared are independent, and which state is ancestral is known, as from an outgroup. (AR: ?; BI: ~)",
     "AR: Workshops combined several models freely.",
     "AR: Deliberate imitation defeats the assumption of accidental change.",
     "BI: Convergent evolution produces the same trait twice.",
@@ -4665,11 +4666,11 @@
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control."
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
    ],
    "breaks_where": [
     "One unit's treatment does not change another unit's outcome. (BU: ~; EC: ~)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (BU: y; EC: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (BU: y; EC: ~)",
     "The units studied resemble the units the conclusion is applied to. (BU: ~; EC: n)",
     "BU: Short tests miss long-run effects on loyalty.",
     "BU: Running many tests and stopping early inflates false positives.",
@@ -4846,8 +4847,8 @@
    "holds_under": [],
    "breaks_where": [
     "The system is linear. (EA: ~; PH: y)",
-    "The system is invariant under shifts in time or space. (EA: ~; PH: ~)",
-    "The signal has finite energy, or is sampled above twice its highest frequency. (EA: ~; PH: y)",
+    "The system is invariant under shifts in time or space, and stable: bounded inputs give bounded outputs. (EA: ~; PH: ~)",
+    "The signal has finite energy. (EA: ~; PH: y)",
     "EA: The Earth is laterally varied, so the response is not shift-invariant in space.",
     "EA: Strong ground motion is nonlinear near the source.",
     "PH: Non-uniform media couple the modes.",
@@ -4905,7 +4906,7 @@
     "Sender and receiver share the code."
    ],
    "breaks_where": [
-    "The channel's noise statistics are known and stable. (BI: ~; CS: ~)",
+    "The channel is memoryless, and its noise statistics are known and stable. (BI: ~; CS: ~)",
     "Long blocks of message may be coded together. (BI: n; CS: y)",
     "Delay and computation for coding are acceptable. (BI: ?; CS: y)",
     "BI: Some error is the raw material of evolution, so zero error is not the aim.",
@@ -5261,11 +5262,12 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The pattern is exactly unchanged by its symmetry operations. (CH: ~; DE: y)",
-    "A repeating pattern extends without end. (CH: y; DE: ~)",
+    "The pattern is exactly unchanged by its symmetry operations, which are rigid motions. (CH: ~; DE: y)",
+    "The pattern repeats without end on a lattice of translations, in two independent directions in the plane or three in space. (CH: n; DE: ~)",
     "The space the pattern lies in is flat. (CH: y; DE: ~)",
     "CH: Molecules vibrate and flex, so symmetry holds on average.",
     "CH: Floppy molecules need larger groups.",
+    "CH: A single molecule has no lattice, so the count of 17 and 230 types does not apply.",
     "DE: Curved surfaces need different symmetries.",
     "DE: Deliberate irregularity is often the aim."
    ],
@@ -5318,11 +5320,11 @@
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control."
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
    ],
    "breaks_where": [
     "One unit's treatment does not change another unit's outcome. (BU: ~; MD: y)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (BU: y; MD: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (BU: y; MD: ~)",
     "The units studied resemble the units the conclusion is applied to. (BU: ~; MD: ~)",
     "BU: Short tests miss long-run effects on loyalty.",
     "BU: Running many tests and stopping early inflates false positives.",
@@ -5501,7 +5503,7 @@
    "holds_under": [],
    "breaks_where": [
     "Each measurement is a line integral of the unknown, or can be turned into one. (EN: ~; PH: y)",
-    "Lines cover the region from enough directions. (EN: y; PH: n)",
+    "Line integrals are available in every direction. A finite set of directions gives an approximation only. (EN: ~; PH: n)",
     "The object does not change during measurement. (EN: y; PH: ~)",
     "Noise is small relative to the detail sought. (EN: ~; PH: ~)",
     "EN: Dense metal parts scatter and block the beam.",
@@ -5622,7 +5624,7 @@
     "All relevant conditions are among those recorded. (LA: ~; PO: n)",
     "The cases are independent of one another. (LA: n; PO: ~)",
     "The cases were not chosen because of their outcome. (LA: ~; PO: ~)",
-    "The causal relation is the same in every case. (LA: ?; PO: ?)",
+    "The causal relation is the same in every case, and the outcome arises by one route, not several. (LA: ?; PO: ?)",
     "LA: Legal systems borrow rules from one another.",
     "LA: A rule works differently inside a different procedure.",
     "PO: There are more plausible causes than cases.",
@@ -5737,7 +5739,7 @@
     "warrants": []
    },
    "holds_under": [
-    "There are at least three options."
+    "There are at least three options and finitely many voters."
    ],
    "breaks_where": [
     "Each voter may hold any ranking. (BU: y; EC: ~)",
@@ -5797,7 +5799,7 @@
     "warrants": []
    },
    "holds_under": [
-    "There are at least three options."
+    "There are at least three options and finitely many voters."
    ],
    "breaks_where": [
     "Each voter may hold any ranking. (CS: y; PO: ~)",
@@ -6035,7 +6037,7 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The channel's noise statistics are known and stable. (BI: ~; LN: ~)",
+    "The channel is memoryless, and its noise statistics are known and stable. (BI: ~; LN: ~)",
     "Long blocks of message may be coded together. (BI: n; LN: n)",
     "Delay and computation for coding are acceptable. (BI: ?; LN: n)",
     "Sender and receiver share the code. (BI: y; LN: ~)",
@@ -7443,7 +7445,7 @@
     "All relevant conditions are among those recorded. (PO: n; ST: n)",
     "The cases are independent of one another. (PO: ~; ST: ~)",
     "The cases were not chosen because of their outcome. (PO: ~; ST: n)",
-    "The causal relation is the same in every case. (PO: ?; ST: ?)",
+    "The causal relation is the same in every case, and the outcome arises by one route, not several. (PO: ?; ST: ?)",
     "PO: There are more plausible causes than cases.",
     "PO: States learn from one another, which breaks independence.",
     "PO: Cases are often picked because the outcome occurred.",
@@ -7475,12 +7477,12 @@
       "note": "stock"
      },
      {
-      "source": "debits",
+      "source": "entries that increase an account's balance",
       "target": "income and receipts from abroad",
       "note": "inflow"
      },
      {
-      "source": "credits",
+      "source": "entries that decrease an account's balance",
       "target": "spending and payments abroad",
       "note": "outflow"
      },
@@ -8152,7 +8154,7 @@
    "breaks_where": [
     "Link costs are known and not negative. (BI: ~; BU: ~)",
     "A link's cost does not depend on how many others use it. (BI: y; BU: ~)",
-    "The network is known in full. (BI: y; BU: ~)",
+    "The network is finite and known in full, and the destination can be reached from the origin. (BI: y; BU: ~)",
     "BI: The best-scoring alignment need not be the true evolutionary history.",
     "BI: The scores are a modelling choice.",
     "BU: Visiting many customers in one tour is a much harder problem.",
@@ -9608,12 +9610,12 @@
       "note": "stock"
      },
      {
-      "source": "debits",
+      "source": "entries that increase an account's balance",
       "target": "snow accumulation",
       "note": "inflow"
      },
      {
-      "source": "credits",
+      "source": "entries that decrease an account's balance",
       "target": "melt and calving",
       "note": "outflow"
      },
@@ -9749,11 +9751,11 @@
     "warrants": []
    },
    "holds_under": [
-    "The signal has finite energy, or is sampled above twice its highest frequency."
+    "The signal has finite energy."
    ],
    "breaks_where": [
     "The system is linear. (EN: ~; PH: y)",
-    "The system is invariant under shifts in time or space. (EN: y; PH: ~)",
+    "The system is invariant under shifts in time or space, and stable: bounded inputs give bounded outputs. (EN: y; PH: ~)",
     "EN: Saturation and switching devices are nonlinear.",
     "EN: Component values drift, which breaks strict time invariance.",
     "PH: Non-uniform media couple the modes.",
@@ -9866,10 +9868,11 @@
     "The space the pattern lies in is flat."
    ],
    "breaks_where": [
-    "The pattern is exactly unchanged by its symmetry operations. (CH: ~; CH: ~)",
-    "A repeating pattern extends without end. (CH: y; CH: ~)",
+    "The pattern is exactly unchanged by its symmetry operations, which are rigid motions. (CH: ~; CH: ~)",
+    "The pattern repeats without end on a lattice of translations, in two independent directions in the plane or three in space. (CH: n; CH: ~)",
     "CH: Molecules vibrate and flex, so symmetry holds on average.",
     "CH: Floppy molecules need larger groups.",
+    "CH: A single molecule has no lattice, so the count of 17 and 230 types does not apply.",
     "CH: Real crystals have defects, surfaces and thermal motion.",
     "CH: Quasicrystals are ordered without repeating."
    ],
@@ -10328,16 +10331,17 @@
     ],
     "warrants": []
    },
-   "holds_under": [
-    "A repeating pattern extends without end."
-   ],
+   "holds_under": [],
    "breaks_where": [
-    "The pattern is exactly unchanged by its symmetry operations. (CH: ~; PH: ~)",
+    "The pattern is exactly unchanged by its symmetry operations, which are rigid motions. (CH: ~; PH: ~)",
+    "The pattern repeats without end on a lattice of translations, in two independent directions in the plane or three in space. (CH: n; PH: n)",
     "The space the pattern lies in is flat. (CH: y; PH: ~)",
     "CH: Molecules vibrate and flex, so symmetry holds on average.",
     "CH: Floppy molecules need larger groups.",
+    "CH: A single molecule has no lattice, so the count of 17 and 230 types does not apply.",
     "PH: Many symmetries are approximate or spontaneously broken.",
-    "PH: Broken symmetry is often the more informative fact."
+    "PH: Broken symmetry is often the more informative fact.",
+    "PH: Rotation and gauge symmetries are continuous, so the finite count of types does not apply."
    ],
    "status": "generated-unverified",
    "provenance": {
@@ -10784,7 +10788,7 @@
      },
      {
       "source": "money",
-      "target": "cost per quality-adjusted life year",
+      "target": "net monetary benefit: health gained, valued at a stated threshold, less cost",
       "note": "valuation"
      },
      {
@@ -10810,7 +10814,8 @@
     "EN: Operating costs decades ahead are guesses.",
     "EN: Safety is hard to set against cost in one unit.",
     "MD: A year of life is weighted the same whoever gains it, which is contested.",
-    "MD: Health states are valued by people who have not lived them."
+    "MD: Health states are valued by people who have not lived them.",
+    "MD: Results are usually reported as a cost per unit of health, a ratio, which ranks options differently from a net sum."
    ],
    "status": "generated-unverified",
    "provenance": {
@@ -10862,9 +10867,9 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "Assignment is by a chance mechanism the investigator does not control. (EC: y; ED: ~)",
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit. (EC: y; ED: ~)",
     "One unit's treatment does not change another unit's outcome. (EC: ~; ED: n)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (EC: ~; ED: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (EC: ~; ED: ~)",
     "The units studied resemble the units the conclusion is applied to. (EC: n; ED: ~)",
     "EC: A programme run at scale changes prices, which a small trial cannot show.",
     "EC: Results from one setting transfer poorly to another.",
@@ -11160,7 +11165,7 @@
     "Sender and receiver use the same code."
    ],
    "breaks_where": [
-    "Errors alter symbols independently and are few in each block. (CS: n; IS: ~)",
+    "Errors replace symbols, are few in each block, and the receiver decodes to the nearest codeword. (CS: n; IS: ~)",
     "CS: Disks and nodes fail together.",
     "CS: A checksum detects accidents and gives no protection against deliberate change.",
     "IS: A check digit detects one wrong digit or a swap, and cannot correct it.",
@@ -11219,7 +11224,7 @@
     "All relevant conditions are among those recorded. (ED: n; LA: ~)",
     "The cases are independent of one another. (ED: ~; LA: n)",
     "The cases were not chosen because of their outcome. (ED: ~; LA: ~)",
-    "The causal relation is the same in every case. (ED: ?; LA: ?)",
+    "The causal relation is the same in every case, and the outcome arises by one route, not several. (ED: ?; LA: ?)",
     "ED: Culture and family background differ with the system.",
     "ED: Policies copied from a high-scoring country often fail to transfer.",
     "LA: Legal systems borrow rules from one another.",
@@ -12049,7 +12054,7 @@
    "breaks_where": [
     "The sources are independent: none derives from another or from a shared origin. (HI: ~; ST: ~)",
     "Each source was in a position to know. (HI: ~; ST: ~)",
-    "No one had the means and motive to plant all the sources. (HI: y; ST: n)",
+    "No one had the means and motive to plant all the sources. (HI: ~; ST: n)",
     "The sources address the same event or fact. (HI: y; ST: ~)",
     "HI: Later chronicles often copy one earlier text, so several sources are really one.",
     "HI: Surviving records over-represent the literate and the victors.",
@@ -12222,11 +12227,11 @@
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control."
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
    ],
    "breaks_where": [
     "One unit's treatment does not change another unit's outcome. (EC: ~; MS: y)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (EC: ~; MS: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (EC: ~; MS: ~)",
     "The units studied resemble the units the conclusion is applied to. (EC: n; MS: n)",
     "EC: A programme run at scale changes prices, which a small trial cannot show.",
     "EC: Results from one setting transfer poorly to another.",
@@ -13118,9 +13123,10 @@
     "The record's date can be fixed independently of its content. (EA: y; LN: ~)",
     "Its maker can be identified and was placed to know. (EA: ~; LN: ~)",
     "The record has reached us unaltered, or the alterations are known. (EA: ~; LN: n)",
-    "The maker's purpose and bias can be allowed for. (EA: y; LN: ~)",
+    "The maker's purpose and bias can be allowed for. (EA: n; LN: ~)",
     "EA: Later heating or fluid flow resets or disturbs the clock.",
     "EA: The date is of the reset event, which may not be the event of interest.",
+    "EA: A rock has no maker and no purpose; the nearest analogue is contamination.",
     "LN: Copyists updated language as they copied.",
     "LN: Writers archaised on purpose."
    ],
@@ -13174,8 +13180,8 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The pattern is exactly unchanged by its symmetry operations. (AR: ~; DE: y)",
-    "A repeating pattern extends without end. (AR: n; DE: ~)",
+    "The pattern is exactly unchanged by its symmetry operations, which are rigid motions. (AR: ~; DE: y)",
+    "The pattern repeats without end on a lattice of translations, in two independent directions in the plane or three in space. (AR: n; DE: ~)",
     "The space the pattern lies in is flat. (AR: ~; DE: ~)",
     "AR: Hand-made patterns are irregular and bounded.",
     "AR: Colour and meaning are ignored by the classification.",
@@ -13286,13 +13292,14 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The pattern is exactly unchanged by its symmetry operations. (CH: ~; PH: ~)",
-    "A repeating pattern extends without end. (CH: ~; PH: y)",
+    "The pattern is exactly unchanged by its symmetry operations, which are rigid motions. (CH: ~; PH: ~)",
+    "The pattern repeats without end on a lattice of translations, in two independent directions in the plane or three in space. (CH: ~; PH: n)",
     "The space the pattern lies in is flat. (CH: y; PH: ~)",
     "CH: Real crystals have defects, surfaces and thermal motion.",
     "CH: Quasicrystals are ordered without repeating.",
     "PH: Many symmetries are approximate or spontaneously broken.",
-    "PH: Broken symmetry is often the more informative fact."
+    "PH: Broken symmetry is often the more informative fact.",
+    "PH: Rotation and gauge symmetries are continuous, so the finite count of types does not apply."
    ],
    "status": "generated-unverified",
    "provenance": {
@@ -14061,7 +14068,7 @@
     "warrants": []
    },
    "holds_under": [
-    "There are at least three options."
+    "There are at least three options and finitely many voters."
    ],
    "breaks_where": [
     "Each voter may hold any ranking. (CS: y; EC: ~)",
@@ -14359,9 +14366,9 @@
     "Features pass from parent to offspring with occasional change."
    ],
    "breaks_where": [
-    "The same change rarely arises independently. (HI: ~; LN: ~)",
+    "The same change rarely arises independently and is rarely reversed. (HI: ~; LN: ~)",
     "Features are not transferred sideways between lines. (HI: n; LN: n)",
-    "The characters compared are independent of one another. (HI: ~; LN: ~)",
+    "The characters compared are independent, and which state is ancestral is known, as from an outgroup. (HI: ~; LN: ~)",
     "HI: Scribes consulted more than one exemplar, which mixes lines.",
     "HI: Easy errors arise independently.",
     "HI: An author may have issued more than one version.",
@@ -15729,7 +15736,7 @@
    "holds_under": [],
    "breaks_where": [
     "Each measurement is a line integral of the unknown, or can be turned into one. (BI: ~; EA: ~)",
-    "Lines cover the region from enough directions. (BI: ~; EA: n)",
+    "Line integrals are available in every direction. A finite set of directions gives an approximation only. (BI: ~; EA: n)",
     "The object does not change during measurement. (BI: ~; EA: y)",
     "Noise is small relative to the detail sought. (BI: n; EA: ~)",
     "BI: Images are extremely noisy, so thousands are averaged.",
@@ -16926,7 +16933,7 @@
     "Sender and receiver share the code."
    ],
    "breaks_where": [
-    "The channel's noise statistics are known and stable. (BI: ~; EN: ~)",
+    "The channel is memoryless, and its noise statistics are known and stable. (BI: ~; EN: ~)",
     "Long blocks of message may be coded together. (BI: n; EN: y)",
     "Delay and computation for coding are acceptable. (BI: ?; EN: ~)",
     "BI: Some error is the raw material of evolution, so zero error is not the aim.",
@@ -17395,7 +17402,7 @@
    "holds_under": [],
    "breaks_where": [
     "Each measurement is a line integral of the unknown, or can be turned into one. (BI: ~; PH: y)",
-    "Lines cover the region from enough directions. (BI: ~; PH: n)",
+    "Line integrals are available in every direction. A finite set of directions gives an approximation only. (BI: ~; PH: n)",
     "The object does not change during measurement. (BI: ~; PH: ~)",
     "Noise is small relative to the detail sought. (BI: n; PH: ~)",
     "BI: Images are extremely noisy, so thousands are averaged.",
@@ -17573,9 +17580,9 @@
    "holds_under": [],
    "breaks_where": [
     "Features pass from parent to offspring with occasional change. (AR: ~; HI: y)",
-    "The same change rarely arises independently. (AR: ~; HI: ~)",
+    "The same change rarely arises independently and is rarely reversed. (AR: ~; HI: ~)",
     "Features are not transferred sideways between lines. (AR: n; HI: n)",
-    "The characters compared are independent of one another. (AR: ?; HI: ~)",
+    "The characters compared are independent, and which state is ancestral is known, as from an outgroup. (AR: ?; HI: ~)",
     "AR: Workshops combined several models freely.",
     "AR: Deliberate imitation defeats the assumption of accidental change.",
     "HI: Scribes consulted more than one exemplar, which mixes lines.",
@@ -18223,9 +18230,9 @@
     "Features pass from parent to offspring with occasional change."
    ],
    "breaks_where": [
-    "The same change rarely arises independently. (BI: ~; HI: ~)",
+    "The same change rarely arises independently and is rarely reversed. (BI: ~; HI: ~)",
     "Features are not transferred sideways between lines. (BI: ~; HI: n)",
-    "The characters compared are independent of one another. (BI: ~; HI: ~)",
+    "The characters compared are independent, and which state is ancestral is known, as from an outgroup. (BI: ~; HI: ~)",
     "BI: Convergent evolution produces the same trait twice.",
     "BI: Horizontal gene transfer and hybridisation make the history a network.",
     "BI: Rapid radiations leave too little signal.",
@@ -18460,7 +18467,7 @@
    "holds_under": [],
    "breaks_where": [
     "Each measurement is a line integral of the unknown, or can be turned into one. (BI: ~; MD: ~)",
-    "Lines cover the region from enough directions. (BI: ~; MD: y)",
+    "Line integrals are available in every direction. A finite set of directions gives an approximation only. (BI: ~; MD: ~)",
     "The object does not change during measurement. (BI: ~; MD: ~)",
     "Noise is small relative to the detail sought. (BI: n; MD: ~)",
     "BI: Images are extremely noisy, so thousands are averaged.",
@@ -18982,7 +18989,7 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The channel's noise statistics are known and stable. (LN: ~; MS: ~)",
+    "The channel is memoryless, and its noise statistics are known and stable. (LN: ~; MS: ~)",
     "Long blocks of message may be coded together. (LN: n; MS: ?)",
     "Delay and computation for coding are acceptable. (LN: n; MS: n)",
     "Sender and receiver share the code. (LN: ~; MS: ?)",
@@ -19044,7 +19051,7 @@
     "All relevant conditions are among those recorded. (HI: n; PO: n)",
     "The cases are independent of one another. (HI: ~; PO: ~)",
     "The cases were not chosen because of their outcome. (HI: n; PO: ~)",
-    "The causal relation is the same in every case. (HI: ?; PO: ?)",
+    "The causal relation is the same in every case, and the outcome arises by one route, not several. (HI: ?; PO: ?)",
     "HI: Each case has a unique sequence that the comparison flattens.",
     "HI: Evidence is uneven across cases.",
     "PO: There are more plausible causes than cases.",
@@ -19927,9 +19934,9 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "Assignment is by a chance mechanism the investigator does not control. (ED: ~; MD: y)",
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit. (ED: ~; MD: y)",
     "One unit's treatment does not change another unit's outcome. (ED: n; MD: y)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (ED: ~; MD: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (ED: ~; MD: ~)",
     "The units studied resemble the units the conclusion is applied to. (ED: ~; MD: ~)",
     "ED: Pupils in one class influence each other, so the class must be the unit.",
     "ED: Teachers know which group they are in.",
@@ -21519,11 +21526,12 @@
     "The record's date can be fixed independently of its content. (AR: ~; EA: y)",
     "Its maker can be identified and was placed to know. (AR: ~; EA: ~)",
     "The record has reached us unaltered, or the alterations are known. (AR: ~; EA: ~)",
-    "The maker's purpose and bias can be allowed for. (AR: ~; EA: y)",
+    "The maker's purpose and bias can be allowed for. (AR: ~; EA: n)",
     "AR: The market rewards optimistic attribution.",
     "AR: Gaps in ownership are common, and some are concealed.",
     "EA: Later heating or fluid flow resets or disturbs the clock.",
-    "EA: The date is of the reset event, which may not be the event of interest."
+    "EA: The date is of the reset event, which may not be the event of interest.",
+    "EA: A rock has no maker and no purpose; the nearest analogue is contamination."
    ],
    "status": "generated-unverified",
    "provenance": {
@@ -21576,8 +21584,8 @@
    "holds_under": [],
    "breaks_where": [
     "Each bidder knows its own value and it does not depend on what others know. (EC: n; EN: ~)",
-    "Values are drawn independently from the same distribution. (EC: n; EN: n)",
-    "Bidders are risk-neutral and do not collude. (EC: ~; EN: n)",
+    "Values are drawn independently from one continuous distribution, and one indivisible item is sold. (EC: n; EN: n)",
+    "Bidders are risk-neutral, face no budget limit and do not collude. (EC: ~; EN: n)",
     "The item goes to the bidder with the highest value. (EC: ~; EN: ~)",
     "EC: Licences and oil tracts have a common value, which brings the winner's curse.",
     "EC: Bidders collude and differ in size.",
@@ -21929,10 +21937,10 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The signal is sparse, or nearly so, in a known basis. (CS: ~; EA: ~)",
+    "The signal is sparse in a known basis. (CS: ~; EA: ~)",
     "The measurements are incoherent with that basis, as random ones are. (CS: n; EA: n)",
     "The number of measurements exceeds the sparsity by a logarithmic factor. (CS: ~; EA: ~)",
-    "Noise is small. (CS: ~; EA: ~)",
+    "Noise is bounded by a known level. (CS: ~; EA: ~)",
     "CS: Features are correlated, so the selected set is unstable.",
     "CS: The true model is rarely sparse.",
     "EA: Station layout is set by access, not chosen at random.",
@@ -23163,10 +23171,10 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The signal is sparse, or nearly so, in a known basis. (CS: ~; MD: ~)",
+    "The signal is sparse in a known basis. (CS: ~; MD: ~)",
     "The measurements are incoherent with that basis, as random ones are. (CS: n; MD: ~)",
     "The number of measurements exceeds the sparsity by a logarithmic factor. (CS: ~; MD: ~)",
-    "Noise is small. (CS: ~; MD: ~)",
+    "Noise is bounded by a known level. (CS: ~; MD: ~)",
     "CS: Features are correlated, so the selected set is unstable.",
     "CS: The true model is rarely sparse.",
     "MD: Real images are compressible, not exactly sparse.",
@@ -23338,11 +23346,11 @@
     "warrants": []
    },
    "holds_under": [
-    "The system is invariant under shifts in time or space."
+    "The system is invariant under shifts in time or space, and stable: bounded inputs give bounded outputs."
    ],
    "breaks_where": [
     "The system is linear. (CH: y; EN: ~)",
-    "The signal has finite energy, or is sampled above twice its highest frequency. (CH: ~; EN: y)",
+    "The signal has finite energy. (CH: ~; EN: y)",
     "CH: Finite acquisition time limits resolution.",
     "CH: Detector nonlinearity distorts strong signals.",
     "EN: Saturation and switching devices are nonlinear.",
@@ -23990,9 +23998,9 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "Assignment is by a chance mechanism the investigator does not control. (ED: ~; MS: y)",
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit. (ED: ~; MS: y)",
     "One unit's treatment does not change another unit's outcome. (ED: n; MS: y)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (ED: ~; MS: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (ED: ~; MS: ~)",
     "The units studied resemble the units the conclusion is applied to. (ED: ~; MS: n)",
     "ED: Pupils in one class influence each other, so the class must be the unit.",
     "ED: Teachers know which group they are in.",
@@ -24525,7 +24533,7 @@
    ],
    "breaks_where": [
     "Each measurement is a line integral of the unknown, or can be turned into one. (EA: ~; EN: ~)",
-    "Lines cover the region from enough directions. (EA: n; EN: y)",
+    "Line integrals are available in every direction. A finite set of directions gives an approximation only. (EA: n; EN: ~)",
     "Noise is small relative to the detail sought. (EA: ~; EN: ~)",
     "EA: Ray paths bend and depend on the unknown structure.",
     "EA: Earthquakes and stations are unevenly placed, so coverage is patchy.",
@@ -24585,7 +24593,7 @@
     "All relevant conditions are among those recorded. (HI: n; ST: n)",
     "The cases are independent of one another. (HI: ~; ST: ~)",
     "The cases were not chosen because of their outcome. (HI: n; ST: n)",
-    "The causal relation is the same in every case. (HI: ?; ST: ?)",
+    "The causal relation is the same in every case, and the outcome arises by one route, not several. (HI: ?; ST: ?)",
     "HI: Each case has a unique sequence that the comparison flattens.",
     "HI: Evidence is uneven across cases.",
     "ST: Adversaries study past cases and adapt.",
@@ -24932,10 +24940,10 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The signal is sparse, or nearly so, in a known basis. (CS: ~; PH: ~)",
+    "The signal is sparse in a known basis. (CS: ~; PH: ~)",
     "The measurements are incoherent with that basis, as random ones are. (CS: n; PH: ~)",
     "The number of measurements exceeds the sparsity by a logarithmic factor. (CS: ~; PH: ~)",
-    "Noise is small. (CS: ~; PH: ~)",
+    "Noise is bounded by a known level. (CS: ~; PH: ~)",
     "CS: Features are correlated, so the selected set is unstable.",
     "CS: The true model is rarely sparse.",
     "PH: Extended emission is not sparse in points.",
@@ -24992,8 +25000,8 @@
    "holds_under": [],
    "breaks_where": [
     "The system is linear. (CH: y; EA: ~)",
-    "The system is invariant under shifts in time or space. (CH: y; EA: ~)",
-    "The signal has finite energy, or is sampled above twice its highest frequency. (CH: ~; EA: ~)",
+    "The system is invariant under shifts in time or space, and stable: bounded inputs give bounded outputs. (CH: y; EA: ~)",
+    "The signal has finite energy. (CH: ~; EA: ~)",
     "CH: Finite acquisition time limits resolution.",
     "CH: Detector nonlinearity distorts strong signals.",
     "EA: The Earth is laterally varied, so the response is not shift-invariant in space.",
@@ -25168,8 +25176,8 @@
     "The system is linear."
    ],
    "breaks_where": [
-    "The system is invariant under shifts in time or space. (CH: y; PH: ~)",
-    "The signal has finite energy, or is sampled above twice its highest frequency. (CH: ~; PH: y)",
+    "The system is invariant under shifts in time or space, and stable: bounded inputs give bounded outputs. (CH: y; PH: ~)",
+    "The signal has finite energy. (CH: ~; PH: y)",
     "CH: Finite acquisition time limits resolution.",
     "CH: Detector nonlinearity distorts strong signals.",
     "PH: Non-uniform media couple the modes.",
@@ -25224,11 +25232,11 @@
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control."
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
    ],
    "breaks_where": [
     "One unit's treatment does not change another unit's outcome. (MD: y; PO: ~)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (MD: ~; PO: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (MD: ~; PO: ~)",
     "The units studied resemble the units the conclusion is applied to. (MD: ~; PO: ~)",
     "MD: Trial populations exclude many patients seen in practice.",
     "MD: Drop-out and unblinding bias the comparison.",
@@ -25463,12 +25471,11 @@
     ],
     "warrants": []
    },
-   "holds_under": [
-    "No one had the means and motive to plant all the sources."
-   ],
+   "holds_under": [],
    "breaks_where": [
     "The sources are independent: none derives from another or from a shared origin. (EA: ~; HI: ~)",
     "Each source was in a position to know. (EA: y; HI: ~)",
+    "No one had the means and motive to plant all the sources. (EA: y; HI: ~)",
     "The sources address the same event or fact. (EA: ~; HI: y)",
     "EA: Proxies are often calibrated against the same instrumental record.",
     "EA: Dating errors can make different events look simultaneous.",
@@ -25644,13 +25651,14 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The pattern is exactly unchanged by its symmetry operations. (DE: y; PH: ~)",
-    "A repeating pattern extends without end. (DE: ~; PH: y)",
+    "The pattern is exactly unchanged by its symmetry operations, which are rigid motions. (DE: y; PH: ~)",
+    "The pattern repeats without end on a lattice of translations, in two independent directions in the plane or three in space. (DE: ~; PH: n)",
     "The space the pattern lies in is flat. (DE: ~; PH: ~)",
     "DE: Curved surfaces need different symmetries.",
     "DE: Deliberate irregularity is often the aim.",
     "PH: Many symmetries are approximate or spontaneously broken.",
-    "PH: Broken symmetry is often the more informative fact."
+    "PH: Broken symmetry is often the more informative fact.",
+    "PH: Rotation and gauge symmetries are continuous, so the finite count of types does not apply."
    ],
    "status": "generated-unverified",
    "provenance": {
@@ -26055,11 +26063,11 @@
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control.",
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit.",
     "One unit's treatment does not change another unit's outcome."
    ],
    "breaks_where": [
-    "Outcomes are measured the same way in both groups, and losses are balanced. (MD: ~; MS: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (MD: ~; MS: ~)",
     "The units studied resemble the units the conclusion is applied to. (MD: ~; MS: n)",
     "MD: Trial populations exclude many patients seen in practice.",
     "MD: Drop-out and unblinding bias the comparison.",
@@ -26534,9 +26542,9 @@
    "holds_under": [],
    "breaks_where": [
     "Features pass from parent to offspring with occasional change. (AR: ~; LN: y)",
-    "The same change rarely arises independently. (AR: ~; LN: ~)",
+    "The same change rarely arises independently and is rarely reversed. (AR: ~; LN: ~)",
     "Features are not transferred sideways between lines. (AR: n; LN: n)",
-    "The characters compared are independent of one another. (AR: ?; LN: ~)",
+    "The characters compared are independent, and which state is ancestral is known, as from an outgroup. (AR: ?; LN: ~)",
     "AR: Workshops combined several models freely.",
     "AR: Deliberate imitation defeats the assumption of accidental change.",
     "LN: Borrowing between neighbouring languages is common.",
@@ -26628,12 +26636,12 @@
       "note": "stock"
      },
      {
-      "source": "debits",
+      "source": "entries that increase an account's balance",
       "target": "streams and heat entering",
       "note": "inflow"
      },
      {
-      "source": "credits",
+      "source": "entries that decrease an account's balance",
       "target": "streams, heat and work leaving",
       "note": "outflow"
      },
@@ -26831,7 +26839,7 @@
     "All relevant conditions are among those recorded. (ED: n; MS: n)",
     "The cases are independent of one another. (ED: ~; MS: n)",
     "The cases were not chosen because of their outcome. (ED: ~; MS: ~)",
-    "The causal relation is the same in every case. (ED: ?; MS: ?)",
+    "The causal relation is the same in every case, and the outcome arises by one route, not several. (ED: ?; MS: ?)",
     "ED: Culture and family background differ with the system.",
     "ED: Policies copied from a high-scoring country often fail to transfer.",
     "MS: Neighbouring societies share history, so they are not independent cases.",
@@ -26944,11 +26952,11 @@
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control."
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
    ],
    "breaks_where": [
     "One unit's treatment does not change another unit's outcome. (AG: ~; MD: y)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (AG: y; MD: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (AG: y; MD: ~)",
     "The units studied resemble the units the conclusion is applied to. (AG: ~; MD: ~)",
     "AG: Neighbouring plots share water, pests and spray drift.",
     "AG: One site and season may not represent other soils and years.",
@@ -27425,13 +27433,14 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The pattern is exactly unchanged by its symmetry operations. (AR: ~; PH: ~)",
-    "A repeating pattern extends without end. (AR: n; PH: y)",
+    "The pattern is exactly unchanged by its symmetry operations, which are rigid motions. (AR: ~; PH: ~)",
+    "The pattern repeats without end on a lattice of translations, in two independent directions in the plane or three in space. (AR: n; PH: n)",
     "The space the pattern lies in is flat. (AR: ~; PH: ~)",
     "AR: Hand-made patterns are irregular and bounded.",
     "AR: Colour and meaning are ignored by the classification.",
     "PH: Many symmetries are approximate or spontaneously broken.",
-    "PH: Broken symmetry is often the more informative fact."
+    "PH: Broken symmetry is often the more informative fact.",
+    "PH: Rotation and gauge symmetries are continuous, so the finite count of types does not apply."
    ],
    "status": "generated-unverified",
    "provenance": {
@@ -28428,8 +28437,8 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The pattern is exactly unchanged by its symmetry operations. (AR: ~; CH: ~)",
-    "A repeating pattern extends without end. (AR: n; CH: ~)",
+    "The pattern is exactly unchanged by its symmetry operations, which are rigid motions. (AR: ~; CH: ~)",
+    "The pattern repeats without end on a lattice of translations, in two independent directions in the plane or three in space. (AR: n; CH: ~)",
     "The space the pattern lies in is flat. (AR: ~; CH: y)",
     "AR: Hand-made patterns are irregular and bounded.",
     "AR: Colour and meaning are ignored by the classification.",
@@ -28544,11 +28553,10 @@
     ],
     "warrants": []
    },
-   "holds_under": [
-    "Lines cover the region from enough directions."
-   ],
+   "holds_under": [],
    "breaks_where": [
     "Each measurement is a line integral of the unknown, or can be turned into one. (EN: ~; MD: ~)",
+    "Line integrals are available in every direction. A finite set of directions gives an approximation only. (EN: ~; MD: ~)",
     "The object does not change during measurement. (EN: y; MD: ~)",
     "Noise is small relative to the detail sought. (EN: ~; MD: ~)",
     "EN: Dense metal parts scatter and block the beam.",
@@ -28906,7 +28914,7 @@
    "breaks_where": [
     "Link costs are known and not negative. (BI: ~; EA: ~)",
     "A link's cost does not depend on how many others use it. (BI: y; EA: n)",
-    "The network is known in full. (BI: y; EA: ~)",
+    "The network is finite and known in full, and the destination can be reached from the origin. (BI: y; EA: ~)",
     "BI: The best-scoring alignment need not be the true evolutionary history.",
     "BI: The scores are a modelling choice.",
     "EA: Congestion makes travel time depend on other travellers.",
@@ -29133,7 +29141,7 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The channel's noise statistics are known and stable. (EN: ~; LN: ~)",
+    "The channel is memoryless, and its noise statistics are known and stable. (EN: ~; LN: ~)",
     "Long blocks of message may be coded together. (EN: y; LN: n)",
     "Delay and computation for coding are acceptable. (EN: ~; LN: n)",
     "Sender and receiver share the code. (EN: y; LN: ~)",
@@ -29492,7 +29500,7 @@
     "Sender and receiver use the same code."
    ],
    "breaks_where": [
-    "Errors alter symbols independently and are few in each block. (BI: ~; IS: ~)",
+    "Errors replace symbols, are few in each block, and the receiver decodes to the nearest codeword. (BI: ~; IS: ~)",
     "The code's minimum distance is known. (BI: ?; IS: y)",
     "BI: The code was not designed, so the comparison to an engineered code is loose.",
     "BI: Contested: how far the code is optimised against error.",
@@ -29904,10 +29912,10 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The signal is sparse, or nearly so, in a known basis. (EA: ~; PH: ~)",
+    "The signal is sparse in a known basis. (EA: ~; PH: ~)",
     "The measurements are incoherent with that basis, as random ones are. (EA: n; PH: ~)",
     "The number of measurements exceeds the sparsity by a logarithmic factor. (EA: ~; PH: ~)",
-    "Noise is small. (EA: ~; PH: ~)",
+    "Noise is bounded by a known level. (EA: ~; PH: ~)",
     "EA: Station layout is set by access, not chosen at random.",
     "EA: The source wavelet is itself uncertain.",
     "PH: Extended emission is not sparse in points.",
@@ -30142,7 +30150,7 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The channel's noise statistics are known and stable. (CS: ~; MS: ~)",
+    "The channel is memoryless, and its noise statistics are known and stable. (CS: ~; MS: ~)",
     "Long blocks of message may be coded together. (CS: y; MS: ?)",
     "Delay and computation for coding are acceptable. (CS: y; MS: n)",
     "Sender and receiver share the code. (CS: y; MS: ?)",
@@ -30319,8 +30327,8 @@
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control.",
-    "Outcomes are measured the same way in both groups, and losses are balanced."
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit.",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome."
    ],
    "breaks_where": [
     "One unit's treatment does not change another unit's outcome. (AG: ~; BU: ~)",
@@ -30973,7 +30981,7 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The channel's noise statistics are known and stable. (EN: ~; MS: ~)",
+    "The channel is memoryless, and its noise statistics are known and stable. (EN: ~; MS: ~)",
     "Long blocks of message may be coded together. (EN: y; MS: ?)",
     "Delay and computation for coding are acceptable. (EN: ~; MS: n)",
     "Sender and receiver share the code. (EN: y; MS: ?)",
@@ -31093,7 +31101,7 @@
    "holds_under": [
     "The cost of a route is the sum of its link costs.",
     "A link's cost does not depend on how many others use it.",
-    "The network is known in full."
+    "The network is finite and known in full, and the destination can be reached from the origin."
    ],
    "breaks_where": [
     "Link costs are known and not negative. (BI: ~; CS: y)",
@@ -32089,8 +32097,8 @@
    "holds_under": [],
    "breaks_where": [
     "The system is linear. (CH: y; EA: ~)",
-    "The system is invariant under shifts in time or space. (CH: y; EA: ~)",
-    "The signal has finite energy, or is sampled above twice its highest frequency. (CH: ~; EA: ~)",
+    "The system is invariant under shifts in time or space, and stable: bounded inputs give bounded outputs. (CH: y; EA: ~)",
+    "The signal has finite energy. (CH: ~; EA: ~)",
     "CH: Only magnitudes are measured, so the phases are lost.",
     "CH: Disorder and multiple scattering break the simple transform.",
     "EA: The Earth is laterally varied, so the response is not shift-invariant in space.",
@@ -32180,12 +32188,12 @@
       "note": "stock"
      },
      {
-      "source": "debits",
+      "source": "entries that increase an account's balance",
       "target": "precipitation and inflow",
       "note": "inflow"
      },
      {
-      "source": "credits",
+      "source": "entries that decrease an account's balance",
       "target": "evaporation, runoff and abstraction",
       "note": "outflow"
      },
@@ -32266,8 +32274,8 @@
     "The system is linear."
    ],
    "breaks_where": [
-    "The system is invariant under shifts in time or space. (CH: y; PH: ~)",
-    "The signal has finite energy, or is sampled above twice its highest frequency. (CH: ~; PH: y)",
+    "The system is invariant under shifts in time or space, and stable: bounded inputs give bounded outputs. (CH: y; PH: ~)",
+    "The signal has finite energy. (CH: ~; PH: y)",
     "CH: Only magnitudes are measured, so the phases are lost.",
     "CH: Disorder and multiple scattering break the simple transform.",
     "PH: Non-uniform media couple the modes.",
@@ -32325,9 +32333,9 @@
     "Features pass from parent to offspring with occasional change."
    ],
    "breaks_where": [
-    "The same change rarely arises independently. (BI: ~; RE: ~)",
+    "The same change rarely arises independently and is rarely reversed. (BI: ~; RE: ~)",
     "Features are not transferred sideways between lines. (BI: ~; RE: n)",
-    "The characters compared are independent of one another. (BI: ~; RE: ~)",
+    "The characters compared are independent, and which state is ancestral is known, as from an outgroup. (BI: ~; RE: ~)",
     "BI: Convergent evolution produces the same trait twice.",
     "BI: Horizontal gene transfer and hybridisation make the history a network.",
     "BI: Rapid radiations leave too little signal.",
@@ -32387,7 +32395,7 @@
     "All relevant conditions are among those recorded. (LA: ~; ST: n)",
     "The cases are independent of one another. (LA: n; ST: ~)",
     "The cases were not chosen because of their outcome. (LA: ~; ST: n)",
-    "The causal relation is the same in every case. (LA: ?; ST: ?)",
+    "The causal relation is the same in every case, and the outcome arises by one route, not several. (LA: ?; ST: ?)",
     "LA: Legal systems borrow rules from one another.",
     "LA: A rule works differently inside a different procedure.",
     "ST: Adversaries study past cases and adapt.",
@@ -32565,9 +32573,10 @@
     "The record's date can be fixed independently of its content. (EA: y; HI: ~)",
     "Its maker can be identified and was placed to know. (EA: ~; HI: ~)",
     "The record has reached us unaltered, or the alterations are known. (EA: ~; HI: ~)",
-    "The maker's purpose and bias can be allowed for. (EA: y; HI: ~)",
+    "The maker's purpose and bias can be allowed for. (EA: n; HI: ~)",
     "EA: Later heating or fluid flow resets or disturbs the clock.",
     "EA: The date is of the reset event, which may not be the event of interest.",
+    "EA: A rock has no maker and no purpose; the nearest analogue is contamination.",
     "HI: Most early texts survive only in much later copies.",
     "HI: Forgeries were made to support claims to land and office."
    ],
@@ -32799,7 +32808,7 @@
     "Sender and receiver share the code."
    ],
    "breaks_where": [
-    "The channel's noise statistics are known and stable. (CS: ~; EN: ~)",
+    "The channel is memoryless, and its noise statistics are known and stable. (CS: ~; EN: ~)",
     "Delay and computation for coding are acceptable. (CS: y; EN: ~)",
     "CS: Failures are correlated: disks from one batch fail together.",
     "CS: Silent corruption escapes simple codes.",
@@ -33857,8 +33866,8 @@
    "holds_under": [],
    "breaks_where": [
     "The system is linear. (EA: ~; EN: ~)",
-    "The system is invariant under shifts in time or space. (EA: ~; EN: y)",
-    "The signal has finite energy, or is sampled above twice its highest frequency. (EA: ~; EN: y)",
+    "The system is invariant under shifts in time or space, and stable: bounded inputs give bounded outputs. (EA: ~; EN: y)",
+    "The signal has finite energy. (EA: ~; EN: y)",
     "EA: The Earth is laterally varied, so the response is not shift-invariant in space.",
     "EA: Strong ground motion is nonlinear near the source.",
     "EN: Saturation and switching devices are nonlinear.",
@@ -34144,11 +34153,11 @@
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control."
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
    ],
    "breaks_where": [
     "One unit's treatment does not change another unit's outcome. (AG: ~; PO: ~)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (AG: y; PO: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (AG: y; PO: ~)",
     "The units studied resemble the units the conclusion is applied to. (AG: ~; PO: ~)",
     "AG: Neighbouring plots share water, pests and spray drift.",
     "AG: One site and season may not represent other soils and years.",
@@ -34209,7 +34218,7 @@
    ],
    "breaks_where": [
     "The proof has been checked by someone other than its author, or by machine. (CS: y; MA: ~)",
-    "The assumptions hold in the case the conclusion is applied to. (CS: ~; MA: y)",
+    "The assumptions hold in the case the conclusion is applied to. (CS: ~; MA: ~)",
     "CS: The specification may not say what was wanted.",
     "CS: Hardware, compilers and the environment sit outside the model.",
     "MA: Long proofs are checked by few people and errors survive for years.",
@@ -34448,7 +34457,7 @@
    "breaks_where": [
     "Link costs are known and not negative. (BI: ~; CS: y)",
     "A link's cost does not depend on how many others use it. (BI: y; CS: n)",
-    "The network is known in full. (BI: y; CS: ~)",
+    "The network is finite and known in full, and the destination can be reached from the origin. (BI: y; CS: ~)",
     "BI: The best-scoring alignment need not be the true evolutionary history.",
     "BI: The scores are a modelling choice.",
     "CS: Delay rises with load, so costs depend on use.",
@@ -34504,10 +34513,10 @@
    },
    "holds_under": [
     "The system is linear.",
-    "The system is invariant under shifts in time or space."
+    "The system is invariant under shifts in time or space, and stable: bounded inputs give bounded outputs."
    ],
    "breaks_where": [
-    "The signal has finite energy, or is sampled above twice its highest frequency. (CH: ~; CH: ~)",
+    "The signal has finite energy. (CH: ~; CH: ~)",
     "CH: Only magnitudes are measured, so the phases are lost.",
     "CH: Disorder and multiple scattering break the simple transform.",
     "CH: Finite acquisition time limits resolution.",
@@ -34854,7 +34863,7 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The channel's noise statistics are known and stable. (BI: ~; MS: ~)",
+    "The channel is memoryless, and its noise statistics are known and stable. (BI: ~; MS: ~)",
     "Long blocks of message may be coded together. (BI: n; MS: ?)",
     "Delay and computation for coding are acceptable. (BI: ?; MS: n)",
     "Sender and receiver share the code. (BI: y; MS: ?)",
@@ -35629,7 +35638,7 @@
    "holds_under": [],
    "breaks_where": [
     "Each measurement is a line integral of the unknown, or can be turned into one. (MD: ~; PH: y)",
-    "Lines cover the region from enough directions. (MD: y; PH: n)",
+    "Line integrals are available in every direction. A finite set of directions gives an approximation only. (MD: ~; PH: n)",
     "The object does not change during measurement. (MD: ~; PH: ~)",
     "Noise is small relative to the detail sought. (MD: ~; PH: ~)",
     "MD: Beam hardening makes attenuation nonlinear in path length.",
@@ -35868,7 +35877,7 @@
    ],
    "breaks_where": [
     "The proof has been checked by someone other than its author, or by machine. (MA: ~; PL: y)",
-    "The assumptions hold in the case the conclusion is applied to. (MA: y; PL: ?)",
+    "The assumptions hold in the case the conclusion is applied to. (MA: ~; PL: ?)",
     "MA: Long proofs are checked by few people and errors survive for years.",
     "MA: Hypotheses are dropped when a theorem is quoted elsewhere.",
     "PL: Translating an ordinary claim into the formal language is itself disputable.",
@@ -36045,7 +36054,7 @@
    "holds_under": [],
    "breaks_where": [
     "Each measurement is a line integral of the unknown, or can be turned into one. (EA: ~; PH: y)",
-    "Lines cover the region from enough directions. (EA: n; PH: n)",
+    "Line integrals are available in every direction. A finite set of directions gives an approximation only. (EA: n; PH: n)",
     "The object does not change during measurement. (EA: y; PH: ~)",
     "Noise is small relative to the detail sought. (EA: ~; PH: ~)",
     "EA: Ray paths bend and depend on the unknown structure.",
@@ -36220,11 +36229,11 @@
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control."
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
    ],
    "breaks_where": [
     "One unit's treatment does not change another unit's outcome. (AG: ~; MS: y)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (AG: y; MS: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (AG: y; MS: ~)",
     "The units studied resemble the units the conclusion is applied to. (AG: ~; MS: n)",
     "AG: Neighbouring plots share water, pests and spray drift.",
     "AG: One site and season may not represent other soils and years.",
@@ -36341,9 +36350,9 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "Assignment is by a chance mechanism the investigator does not control. (BU: y; ED: ~)",
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit. (BU: y; ED: ~)",
     "One unit's treatment does not change another unit's outcome. (BU: ~; ED: n)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (BU: y; ED: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (BU: y; ED: ~)",
     "The units studied resemble the units the conclusion is applied to. (BU: ~; ED: ~)",
     "BU: Short tests miss long-run effects on loyalty.",
     "BU: Running many tests and stopping early inflates false positives.",
@@ -37178,7 +37187,7 @@
     "All relevant conditions are among those recorded. (ED: n; ST: n)",
     "The cases are independent of one another. (ED: ~; ST: ~)",
     "The cases were not chosen because of their outcome. (ED: ~; ST: n)",
-    "The causal relation is the same in every case. (ED: ?; ST: ?)",
+    "The causal relation is the same in every case, and the outcome arises by one route, not several. (ED: ?; ST: ?)",
     "ED: Culture and family background differ with the system.",
     "ED: Policies copied from a high-scoring country often fail to transfer.",
     "ST: Adversaries study past cases and adapt.",
@@ -37765,14 +37774,15 @@
     "warrants": []
    },
    "holds_under": [
-    "The forum has authority over the matter and the parties.",
     "The standard and the burden are fixed before the hearing."
    ],
    "breaks_where": [
+    "The forum has authority over the matter and the parties. (BU: ~; LA: y)",
     "Both sides can present and test evidence. (BU: n; LA: ~)",
     "The decision can be reviewed. (BU: ~; LA: y)",
     "BU: No opposing party tests the evidence.",
     "BU: Reasonable assurance is routinely misread as a guarantee.",
+    "BU: An auditor gives an opinion and cannot bind the parties as a court can.",
     "LA: Wrongful convictions show the standard is met in error.",
     "LA: The standards are not probabilities and resist being stated as numbers."
    ],
@@ -37945,8 +37955,8 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The pattern is exactly unchanged by its symmetry operations. (CH: ~; DE: y)",
-    "A repeating pattern extends without end. (CH: ~; DE: ~)",
+    "The pattern is exactly unchanged by its symmetry operations, which are rigid motions. (CH: ~; DE: y)",
+    "The pattern repeats without end on a lattice of translations, in two independent directions in the plane or three in space. (CH: ~; DE: ~)",
     "The space the pattern lies in is flat. (CH: y; DE: ~)",
     "CH: Real crystals have defects, surfaces and thermal motion.",
     "CH: Quasicrystals are ordered without repeating.",
@@ -38938,11 +38948,11 @@
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control."
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
    ],
    "breaks_where": [
     "One unit's treatment does not change another unit's outcome. (BU: ~; PO: ~)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (BU: y; PO: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (BU: y; PO: ~)",
     "The units studied resemble the units the conclusion is applied to. (BU: ~; PO: ~)",
     "BU: Short tests miss long-run effects on loyalty.",
     "BU: Running many tests and stopping early inflates false positives.",
@@ -39089,12 +39099,12 @@
       "note": "stock"
      },
      {
-      "source": "debits",
+      "source": "entries that increase an account's balance",
       "target": "reactants",
       "note": "inflow"
      },
      {
-      "source": "credits",
+      "source": "entries that decrease an account's balance",
       "target": "products",
       "note": "outflow"
      },
@@ -39172,11 +39182,11 @@
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control."
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
    ],
    "breaks_where": [
     "One unit's treatment does not change another unit's outcome. (EC: ~; MD: y)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (EC: ~; MD: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (EC: ~; MD: ~)",
     "The units studied resemble the units the conclusion is applied to. (EC: n; MD: ~)",
     "EC: A programme run at scale changes prices, which a small trial cannot show.",
     "EC: Results from one setting transfer poorly to another.",
@@ -39593,7 +39603,7 @@
    ],
    "breaks_where": [
     "The proof has been checked by someone other than its author, or by machine. (EC: ~; MA: ~)",
-    "The assumptions hold in the case the conclusion is applied to. (EC: n; MA: y)",
+    "The assumptions hold in the case the conclusion is applied to. (EC: n; MA: ~)",
     "EC: The assumptions are rarely met by real markets.",
     "EC: A theorem is often cited as if it described the world.",
     "MA: Long proofs are checked by few people and errors survive for years.",
@@ -39711,7 +39721,7 @@
    "breaks_where": [
     "The sources are independent: none derives from another or from a shared origin. (HI: ~; IS: ~)",
     "Each source was in a position to know. (HI: ~; IS: y)",
-    "No one had the means and motive to plant all the sources. (HI: y; IS: ~)",
+    "No one had the means and motive to plant all the sources. (HI: ~; IS: ~)",
     "HI: Later chronicles often copy one earlier text, so several sources are really one.",
     "HI: Surviving records over-represent the literate and the victors.",
     "IS: Digital records can be altered with all their metadata.",
@@ -39770,7 +39780,7 @@
     "All relevant conditions are among those recorded. (HI: n; MS: n)",
     "The cases are independent of one another. (HI: ~; MS: n)",
     "The cases were not chosen because of their outcome. (HI: n; MS: ~)",
-    "The causal relation is the same in every case. (HI: ?; MS: ?)",
+    "The causal relation is the same in every case, and the outcome arises by one route, not several. (HI: ?; MS: ?)",
     "HI: Each case has a unique sequence that the comparison flattens.",
     "HI: Evidence is uneven across cases.",
     "MS: Neighbouring societies share history, so they are not independent cases.",
@@ -39884,9 +39894,10 @@
    "breaks_where": [
     "Its maker can be identified and was placed to know. (EA: ~; IS: y)",
     "The record has reached us unaltered, or the alterations are known. (EA: ~; IS: ~)",
-    "The maker's purpose and bias can be allowed for. (EA: y; IS: ~)",
+    "The maker's purpose and bias can be allowed for. (EA: n; IS: ~)",
     "EA: Later heating or fluid flow resets or disturbs the clock.",
     "EA: The date is of the reset event, which may not be the event of interest.",
+    "EA: A rock has no maker and no purpose; the nearest analogue is contamination.",
     "IS: Records are weeded, lost and rearranged before transfer.",
     "IS: Born-digital records depend on formats that go obsolete."
    ],
@@ -40652,9 +40663,9 @@
     "Features pass from parent to offspring with occasional change."
    ],
    "breaks_where": [
-    "The same change rarely arises independently. (BI: ~; LN: ~)",
+    "The same change rarely arises independently and is rarely reversed. (BI: ~; LN: ~)",
     "Features are not transferred sideways between lines. (BI: ~; LN: n)",
-    "The characters compared are independent of one another. (BI: ~; LN: ~)",
+    "The characters compared are independent, and which state is ancestral is known, as from an outgroup. (BI: ~; LN: ~)",
     "BI: Convergent evolution produces the same trait twice.",
     "BI: Horizontal gene transfer and hybridisation make the history a network.",
     "BI: Rapid radiations leave too little signal.",
@@ -41413,10 +41424,10 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The signal is sparse, or nearly so, in a known basis. (MD: ~; PH: ~)",
+    "The signal is sparse in a known basis. (MD: ~; PH: ~)",
     "The measurements are incoherent with that basis, as random ones are. (MD: ~; PH: ~)",
     "The number of measurements exceeds the sparsity by a logarithmic factor. (MD: ~; PH: ~)",
-    "Noise is small. (MD: ~; PH: ~)",
+    "Noise is bounded by a known level. (MD: ~; PH: ~)",
     "MD: Real images are compressible, not exactly sparse.",
     "MD: Reconstruction can remove or invent small features.",
     "PH: Extended emission is not sparse in points.",
@@ -41471,11 +41482,11 @@
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control."
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
    ],
    "breaks_where": [
     "One unit's treatment does not change another unit's outcome. (BU: ~; MS: y)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (BU: y; MS: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (BU: y; MS: ~)",
     "The units studied resemble the units the conclusion is applied to. (BU: ~; MS: n)",
     "BU: Short tests miss long-run effects on loyalty.",
     "BU: Running many tests and stopping early inflates false positives.",
@@ -41655,8 +41666,8 @@
    "holds_under": [],
    "breaks_where": [
     "Each bidder knows its own value and it does not depend on what others know. (BU: ~; EC: n)",
-    "Values are drawn independently from the same distribution. (BU: n; EC: n)",
-    "Bidders are risk-neutral and do not collude. (BU: ~; EC: ~)",
+    "Values are drawn independently from one continuous distribution, and one indivisible item is sold. (BU: n; EC: n)",
+    "Bidders are risk-neutral, face no budget limit and do not collude. (BU: ~; EC: ~)",
     "The item goes to the bidder with the highest value. (BU: n; EC: ~)",
     "BU: Quality is hard to specify, so the cheapest bid may not be best.",
     "BU: Bid rigging is a recurring problem.",
@@ -41717,7 +41728,7 @@
    "breaks_where": [
     "The sources are independent: none derives from another or from a shared origin. (HI: ~; LA: ~)",
     "Each source was in a position to know. (HI: ~; LA: ~)",
-    "No one had the means and motive to plant all the sources. (HI: y; LA: ~)",
+    "No one had the means and motive to plant all the sources. (HI: ~; LA: ~)",
     "HI: Later chronicles often copy one earlier text, so several sources are really one.",
     "HI: Surviving records over-represent the literate and the victors.",
     "LA: Witnesses who have talked together are not independent.",
@@ -41894,7 +41905,7 @@
     "All relevant conditions are among those recorded. (ED: n; HI: n)",
     "The cases are independent of one another. (ED: ~; HI: ~)",
     "The cases were not chosen because of their outcome. (ED: ~; HI: n)",
-    "The causal relation is the same in every case. (ED: ?; HI: ?)",
+    "The causal relation is the same in every case, and the outcome arises by one route, not several. (ED: ?; HI: ?)",
     "ED: Culture and family background differ with the system.",
     "ED: Policies copied from a high-scoring country often fail to transfer.",
     "HI: Each case has a unique sequence that the comparison flattens.",
@@ -42542,10 +42553,10 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The signal is sparse, or nearly so, in a known basis. (EN: ~; PH: ~)",
+    "The signal is sparse in a known basis. (EN: ~; PH: ~)",
     "The measurements are incoherent with that basis, as random ones are. (EN: ~; PH: ~)",
     "The number of measurements exceeds the sparsity by a logarithmic factor. (EN: ~; PH: ~)",
-    "Noise is small. (EN: n; PH: ~)",
+    "Noise is bounded by a known level. (EN: n; PH: ~)",
     "EN: Hardware noise and calibration errors are large.",
     "EN: Dense scenes are not sparse.",
     "PH: Extended emission is not sparse in points.",
@@ -42838,11 +42849,11 @@
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control."
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
    ],
    "breaks_where": [
     "One unit's treatment does not change another unit's outcome. (MS: y; PO: ~)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (MS: ~; PO: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (MS: ~; PO: ~)",
     "The units studied resemble the units the conclusion is applied to. (MS: n; PO: ~)",
     "MS: Samples are often students from a few countries.",
     "MS: Many published effects have failed to replicate.",
@@ -42962,7 +42973,7 @@
    "breaks_where": [
     "Link costs are known and not negative. (CS: y; EA: ~)",
     "A link's cost does not depend on how many others use it. (CS: y; EA: n)",
-    "The network is known in full. (CS: y; EA: ~)",
+    "The network is finite and known in full, and the destination can be reached from the origin. (CS: y; EA: ~)",
     "CS: Negative weights need a different algorithm.",
     "CS: Very large graphs need approximations or preprocessing.",
     "EA: Congestion makes travel time depend on other travellers.",
@@ -43613,9 +43624,9 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "Assignment is by a chance mechanism the investigator does not control. (ED: ~; PO: y)",
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit. (ED: ~; PO: y)",
     "One unit's treatment does not change another unit's outcome. (ED: n; PO: ~)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (ED: ~; PO: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (ED: ~; PO: ~)",
     "The units studied resemble the units the conclusion is applied to. (ED: ~; PO: ~)",
     "ED: Pupils in one class influence each other, so the class must be the unit.",
     "ED: Teachers know which group they are in.",
@@ -43912,9 +43923,9 @@
     "Features pass from parent to offspring with occasional change."
    ],
    "breaks_where": [
-    "The same change rarely arises independently. (LN: ~; RE: ~)",
+    "The same change rarely arises independently and is rarely reversed. (LN: ~; RE: ~)",
     "Features are not transferred sideways between lines. (LN: n; RE: n)",
-    "The characters compared are independent of one another. (LN: ~; RE: ~)",
+    "The characters compared are independent, and which state is ancestral is known, as from an outgroup. (LN: ~; RE: ~)",
     "LN: Borrowing between neighbouring languages is common.",
     "LN: The signal fades beyond several thousand years.",
     "LN: Dialect continua do not split cleanly.",
@@ -44673,12 +44684,11 @@
     ],
     "warrants": []
    },
-   "holds_under": [
-    "No one had the means and motive to plant all the sources."
-   ],
+   "holds_under": [],
    "breaks_where": [
     "The sources are independent: none derives from another or from a shared origin. (HI: ~; RE: ?)",
     "Each source was in a position to know. (HI: ~; RE: ?)",
+    "No one had the means and motive to plant all the sources. (HI: ~; RE: y)",
     "The sources address the same event or fact. (HI: y; RE: ~)",
     "HI: Later chronicles often copy one earlier text, so several sources are really one.",
     "HI: Surviving records over-represent the literate and the victors.",
@@ -45204,13 +45214,14 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "The pattern is exactly unchanged by its symmetry operations. (AR: ~; CH: ~)",
-    "A repeating pattern extends without end. (AR: n; CH: y)",
+    "The pattern is exactly unchanged by its symmetry operations, which are rigid motions. (AR: ~; CH: ~)",
+    "The pattern repeats without end on a lattice of translations, in two independent directions in the plane or three in space. (AR: n; CH: n)",
     "The space the pattern lies in is flat. (AR: ~; CH: y)",
     "AR: Hand-made patterns are irregular and bounded.",
     "AR: Colour and meaning are ignored by the classification.",
     "CH: Molecules vibrate and flex, so symmetry holds on average.",
-    "CH: Floppy molecules need larger groups."
+    "CH: Floppy molecules need larger groups.",
+    "CH: A single molecule has no lattice, so the count of 17 and 230 types does not apply."
    ],
    "status": "generated-unverified",
    "provenance": {
@@ -45243,7 +45254,7 @@
      },
      {
       "source": "money, from stated or revealed preference",
-      "target": "cost per quality-adjusted life year",
+      "target": "net monetary benefit: health gained, valued at a stated threshold, less cost",
       "note": "valuation"
      },
      {
@@ -45270,7 +45281,8 @@
     "EV: Future generations cannot state a preference.",
     "EV: Contested: some hold that nature should not be valued in money at all.",
     "MD: A year of life is weighted the same whoever gains it, which is contested.",
-    "MD: Health states are valued by people who have not lived them."
+    "MD: Health states are valued by people who have not lived them.",
+    "MD: Results are usually reported as a cost per unit of health, a ratio, which ranks options differently from a net sum."
    ],
    "status": "generated-unverified",
    "provenance": {
@@ -45321,14 +45333,15 @@
     "warrants": []
    },
    "holds_under": [
-    "The forum has authority over the matter and the parties.",
     "The standard and the burden are fixed before the hearing."
    ],
    "breaks_where": [
+    "The forum has authority over the matter and the parties. (BU: ~; MD: y)",
     "Both sides can present and test evidence. (BU: n; MD: ~)",
     "The decision can be reviewed. (BU: ~; MD: y)",
     "BU: No opposing party tests the evidence.",
     "BU: Reasonable assurance is routinely misread as a guarantee.",
+    "BU: An auditor gives an opinion and cannot bind the parties as a court can.",
     "MD: Accelerated routes accept surrogate endpoints.",
     "MD: Approval is a licence to market, not proof that every patient benefits."
    ],
@@ -45615,9 +45628,9 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "Assignment is by a chance mechanism the investigator does not control. (AG: y; ED: ~)",
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit. (AG: y; ED: ~)",
     "One unit's treatment does not change another unit's outcome. (AG: ~; ED: n)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (AG: y; ED: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (AG: y; ED: ~)",
     "The units studied resemble the units the conclusion is applied to. (AG: ~; ED: ~)",
     "AG: Neighbouring plots share water, pests and spray drift.",
     "AG: One site and season may not represent other soils and years.",
@@ -45679,7 +45692,7 @@
    ],
    "breaks_where": [
     "A link's cost does not depend on how many others use it. (CS: y; CS: n)",
-    "The network is known in full. (CS: y; CS: ~)",
+    "The network is finite and known in full, and the destination can be reached from the origin. (CS: y; CS: ~)",
     "CS: Negative weights need a different algorithm.",
     "CS: Very large graphs need approximations or preprocessing.",
     "CS: Delay rises with load, so costs depend on use.",
@@ -45793,11 +45806,11 @@
     "warrants": []
    },
    "holds_under": [
-    "Assignment is by a chance mechanism the investigator does not control."
+    "Assignment is by a chance mechanism the investigator does not control, with the same chance for every unit."
    ],
    "breaks_where": [
     "One unit's treatment does not change another unit's outcome. (AG: ~; EC: ~)",
-    "Outcomes are measured the same way in both groups, and losses are balanced. (AG: y; EC: ~)",
+    "Outcomes are measured the same way in both groups, and losses are unrelated to treatment and outcome. (AG: y; EC: ~)",
     "The units studied resemble the units the conclusion is applied to. (AG: ~; EC: n)",
     "AG: Neighbouring plots share water, pests and spray drift.",
     "AG: One site and season may not represent other soils and years.",
@@ -46274,7 +46287,7 @@
     "Sender and receiver use the same code."
    ],
    "breaks_where": [
-    "Errors alter symbols independently and are few in each block. (EN: ~; IS: ~)",
+    "Errors replace symbols, are few in each block, and the receiver decodes to the nearest codeword. (EN: ~; IS: ~)",
     "EN: Errors come in bursts on real channels, so interleaving is added.",
     "EN: Modern codes are judged by average performance, not minimum distance.",
     "IS: A check digit detects one wrong digit or a swap, and cannot correct it.",
@@ -46625,7 +46638,7 @@
     "warrants": []
    },
    "holds_under": [
-    "There are at least three options."
+    "There are at least three options and finitely many voters."
    ],
    "breaks_where": [
     "Each voter may hold any ranking. (EC: ~; PO: ~)",
