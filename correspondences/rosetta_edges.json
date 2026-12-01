@@ -5490,14 +5490,14 @@
     ],
     "warrants": []
    },
-   "holds_under": [
-    "The coefficients are not negative, and every class eventually feeds every other."
-   ],
+   "holds_under": [],
    "breaks_where": [
     "The coefficients are constant over time. (BI: n; MS: n)",
+    "The coefficients are not negative, every class eventually feeds every other, and the feedback loops share no common period (the matrix is primitive). (BI: ~; MS: y)",
     "The update is linear: there is no crowding or scale effect. (BI: n; MS: ~)",
     "BI: Vital rates vary from year to year.",
     "BI: Density reduces survival and fertility.",
+    "BI: A population that breeds at one age only cycles and never settles to a stable mix.",
     "MS: Fertility and migration change quickly and unpredictably.",
     "MS: A projection is a what-if, not a forecast."
    ],
@@ -24529,14 +24529,14 @@
     ],
     "warrants": []
    },
-   "holds_under": [
-    "The coefficients are not negative, and every class eventually feeds every other."
-   ],
+   "holds_under": [],
    "breaks_where": [
     "The coefficients are constant over time. (BI: n; EC: n)",
+    "The coefficients are not negative, every class eventually feeds every other, and the feedback loops share no common period (the matrix is primitive). (BI: ~; EC: y)",
     "The update is linear: there is no crowding or scale effect. (BI: n; EC: n)",
     "BI: Vital rates vary from year to year.",
     "BI: Density reduces survival and fertility.",
+    "BI: A population that breeds at one age only cycles and never settles to a stable mix.",
     "EC: Firms substitute inputs when prices change.",
     "EC: Tables are published years late."
    ],
@@ -28724,7 +28724,7 @@
     "warrants": []
    },
    "holds_under": [
-    "The coefficients are not negative, and every class eventually feeds every other."
+    "The coefficients are not negative, every class eventually feeds every other, and the feedback loops share no common period (the matrix is primitive)."
    ],
    "breaks_where": [
     "The coefficients are constant over time. (EC: n; MS: n)",

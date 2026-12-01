@@ -64,3 +64,66 @@ Four of the six unsettled bindings reflect the page chosen, not a doubt about th
 **The figures above describe the cores as drafted, before these corrections.** The other 38 cores were not checked, so a similar error rate should be expected in them until they are.
 
 Every verdict, page and note is in `docs/audit/core_audit_1.json`.
+
+## Audit 2: the remaining 38 cores
+
+Date: 1 December 2026. Same auditor, source and rule as audit 1. **Not an independent review.**
+
+**Scope.** Every core not in audit 1: 21 object cores, 12 method cores and 5 warrant cores. For each, the core claim and two bindings drawn at random (seed `20261202`). 114 items.
+
+**Depth.** Shallower than audit 1 for bindings: one page and usually one passage per binding. A binding is confirmed when the tool exists in the field and the passage supports the mapping or a stated break.
+
+### Result
+
+| | Core claims (38) | Bindings (76) | All (114) |
+|---|---:|---:|---:|
+| Confirmed | 33 | 68 | 101 |
+| Miss | 2 (5%, Wilson 95% 1% to 17%) | 0 (0%, 0% to 5%) | 2 (2%, 0% to 6%) |
+| Not confirmed | 3 | 8 | 11 |
+
+### Misses
+
+| Item | What was wrong | Page |
+|---|---|---|
+| `RC-positive-matrix-growth` (core claim) | Convergence to a fixed mix needs a primitive matrix. The assumption stated irreducibility only; an irreducible but periodic matrix cycles. | Perron–Frobenius theorem |
+| `RC-replicator-dynamics` (core claim) | The guarantee said stable rest points 'correspond to' evolutionarily stable states. An evolutionarily stable state is stable, but the converse can fail. | Replicator equation |
+
+### Not confirmed
+
+| Item | What the page did not settle | Page |
+|---|---|---|
+| `RC-compartment-model` (core claim) | Homogeneous compartments are supported. 'Sums of exponentials' was not found on the page. | Multi-compartment model |
+| `RC-survival-hazard` (core claim) | Censoring is described. Unbiasedness under censoring unrelated to risk was not found in the passages read. | Survival analysis; Proportional hazards model |
+| `RM-adversarial-review` (core claim) | Opposing parties before a neutral adjudicator is supported. The guarantee is a methodological norm the page does not state. | Adversarial system |
+| `RC-dynamic-programming` / BU: Inventory and revenue management | The page mentions economics but not inventory or revenue management. | Dynamic programming |
+| `RC-least-squares-regression` / AG: Yield response functions | Diminishing returns to inputs are described. Fitting yield response by regression was not found. | Diminishing returns |
+| `RC-lyapunov-stability` / BI: Stability of interacting-species models | The page mentions Lyapunov exponents, not a Lyapunov function. | Competitive Lotka–Volterra equations |
+| `RC-percolation-threshold` / EV: Habitat connectivity thresholds | No mention of percolation or a connectivity threshold. | Habitat fragmentation |
+| `RC-principal-components` / EC: Factor models of asset returns and indicators | Multi-factor models are described. Principal components were not mentioned. | Arbitrage pricing theory |
+| `RM-case-comparison` / ST: Comparison of historical cases | The page is too short to settle the use of case comparison. | Strategic studies |
+| `RM-probability-sampling` / MD: Prevalence and health surveys | Survey studies are mentioned without the sampling design. | Prevalence |
+| `RW-criticism-of-a-dated-record` / LN: Dating and localising texts by language | Establishing authenticity and original form is described. Dating by language was not found. | Philology |
+
+### What was done afterwards
+
+- `RC-positive-matrix-growth`: the assumption now requires a primitive matrix. The biology binding is marked as meeting it only approximately, with a break for populations that breed at one age.
+- `RC-replicator-dynamics`: guarantee rewritten. Every evolutionarily stable state is a stable rest point; the converse can fail.
+
+**The figures describe the cores as drafted, before these corrections.**
+
+## Both audits together
+
+Every core claim has now been checked once: 58 claims. 116 of the 315 bindings have been checked.
+
+| | Core claims (58) | Bindings checked (116) |
+|---|---:|---:|
+| Confirmed | 49 | 100 |
+| Miss | 4 (7%, Wilson 95% 3% to 16%) | 2 (2%, 0% to 6%) |
+| Not confirmed | 5 | 14 |
+
+**What this does and does not establish.**
+- All six misses found are corrected.
+- 19 items remain unsettled and need a better source than the page read.
+- 199 bindings have not been checked at all.
+- The drafter was the auditor, and the source was an encyclopaedia. A specialist reading against textbooks would find more.
+- The binding miss rate fell from 5% in audit 1 to 0% in audit 2. Audit 2 read less per binding, so part of that fall may reflect the shallower check.
