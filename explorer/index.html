@@ -58,7 +58,7 @@ const ENTITY = {bull:"\u2022", ndash:"\u2013", mdash:"\u2014", amp:"&", nbsp:" "
 // Some map names carry HTML entities from their source files. Turn the known ones into characters, then escape everything.
 const esc = (s) => String(s ?? "").replace(/&(bull|ndash|mdash|amp|nbsp|rsquo|lsquo);/g, (_, n) => ENTITY[n]).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const CODE = {y:"holds", "~":"roughly", n:"fails", "?":"unknown"};
-const TABS = [["pyramid","Pyramids"],["study","Study"],["cores","Cores"],["translate","Translate"],["relax","Relax"],["collide","Collide"]];
+const TABS = [["pyramid","Pyramids"],["study","Study"],["cores","Cores"],["translate","Translate"],["relax","Relax"],["collide","Collide"],["holes","Holes"],["transfer","Transfer"]];
 let CORES = [], FIELDS = [];
 
 async function api(name, params) {
@@ -138,7 +138,7 @@ async function viewStudy(q) {
   try {
     const r = await api("study", {question: q});
     html += `<div class="note">${esc(r.note)}</div><p class="muted">Searched ${r.cores_searched} cores and ${r.cards_searched} cards. Chosen by ${esc(r.chosen_by)}.</p>`;
-    html += r.structures.length ? r.structures.map((s) => coreHtml(s, s.why_shown)).join("<hr>") : "<p>No core matched. The cards below are the only leads.</p>";
+    html += r.structures.length ? r.structures.map((s) => coreHtml(s, s.why_shown)).join("<hr>") : `<p>No shared structure is close enough to this question. The cards below matched on words alone and may be unrelated.</p>` + ((r.nearest_below_floor || []).length ? `<p class="muted">Nearest structures, each too far from the question to show in full: ${r.nearest_below_floor.map((n) => coreLink(n.core, n.name) + " (similarity " + n.similarity.toFixed(2) + ")").join("; ")}.</p>` : "");
     html += "<h2>Toolkit cards that match</h2>" + list(r.cards.map((c) => `<strong>${esc(c.field)}: ${esc(c.name)}</strong> <span class="muted">${esc(c.card)}</span><br>` + c.tools.map((t) => esc(t.name)).join("; ")));
     show(html);
   } catch (error) { show(html + `<div class="err">${esc(error.message)}</div>`); }
@@ -188,6 +188,36 @@ async function viewRelax(core, drop) {
   } catch (error) { show(html + `<div class="err">${esc(error.message)}</div>`); }
 }
 
+async function viewHoles(core, field) {
+  const fieldOptions = (sel) => '<option value="">any field</option>' + FIELDS.map((f) => `<option${f.field === sel ? " selected" : ""}>${f.field}</option>`).join("");
+  let html = `<h1>Holes: where a core has no recorded use</h1><form class="row" onsubmit="go('holes/' + (this.c.value || '-') + '/' + (this.f.value || '-')); return false"><select name="c" aria-label="Core"><option value="">any core</option>${coreOptions(core)}</select><select name="f" aria-label="Field">${fieldOptions(field)}</select><button>List holes</button></form>`;
+  if (!core && !field) { show(html + '<p class="muted">Choose a core, a field, or both.</p>'); return; }
+  try {
+    const params = {}; if (core) params.core = core; if (field) params.field = field;
+    const r = await api("holes", params);
+    html += `<p>${r.length} open question${r.length === 1 ? "" : "s"}. A hole is a field with no recorded use of the core. It is a question, not a claim that the core applies.</p>`;
+    html += list(r.map((h) => `<strong>${coreLink(h.core, h.name)}</strong> in ${link("pyramid/" + h.field, h.field)} <span class="muted">(used in ${h.known_in.map(esc).join(", ") || "no field"})</span> · ${link("transfer/" + h.core + "/" + h.field, "transfer brief")}`));
+    show(html);
+  } catch (error) { show(html + `<div class="err">${esc(error.message)}</div>`); }
+}
+
+async function viewTransfer(core, field) {
+  const id = core || CORES[0].core;
+  const used = (CORES.find((c) => c.core === id) || CORES[0]).fields;
+  const open = FIELDS.filter((f) => !used.includes(f.field));
+  let html = `<h1>Transfer: carry a core into a new field</h1><form class="row" onsubmit="go('transfer/' + this.c.value + '/' + this.f.value); return false"><select name="c" aria-label="Core" onchange="go('transfer/' + this.value)">${coreOptions(id)}</select><select name="f" aria-label="Field with no recorded use">${open.map((f) => `<option${f.field === field ? " selected" : ""}>${f.field}</option>`).join("")}</select><button>Write brief</button></form>`;
+  if (!field) { show(html + '<p class="muted">Choose a field where the core has no recorded use. No model is called; the brief is a set of questions.</p>'); return; }
+  try {
+    const r = await api("transfer", {core: id, field});
+    html += `<p>${coreLink(r.core, r.name)} into <strong>${esc(r.target.field)}</strong> ${esc(r.target.name)} <span class="tag">${esc(r.status)}</span></p><p>${esc(r.structure)}</p>`;
+    html += "<h2>Roles to fill</h2>" + list(r.roles.map((x) => `<strong>${esc(x.role)}</strong>: ${esc(x.question)}`));
+    html += "<h2>Conditions to check</h2>" + list(r.assumptions.map((a) => `<strong>${esc(a.id)}</strong> ${esc(a.question)}`));
+    html += `<p><strong>If every condition holds:</strong> ${esc(r.guarantee)}</p>`;
+    html += "<h2>Fields that already use it</h2>" + list(r.sources.map((b) => `<strong>${link("pyramid/" + b.field, b.field)}</strong> ${esc(b.tool)} <span class="muted">(${esc(b.maturity)})</span><br>${b.breaks.map(esc).join(" ")}`));
+    show(html);
+  } catch (error) { show(html + `<div class="err">${esc(error.message)}</div>`); }
+}
+
 async function viewCollide(a, b) {
   let html = `<h1>Collide two cores</h1><form class="row" onsubmit="go('collide/' + this.a.value + '/' + this.b.value); return false"><select name="a" aria-label="First core">${coreOptions(a || CORES[0].core)}</select><select name="b" aria-label="Second core">${coreOptions(b || CORES[1].core)}</select><button>Collide</button></form>`;
   if (!a || !b) { show(html); return; }
@@ -214,6 +244,8 @@ async function route() {
     else if (tab === "translate") await viewTranslate(parts[1], parts[2], parts[3], parts[4], parts[5]);
     else if (tab === "relax") await viewRelax(parts[1], parts[2]);
     else if (tab === "collide") await viewCollide(parts[1], parts[2]);
+    else if (tab === "holes") await viewHoles(parts[1] === "-" ? "" : parts[1], parts[2] === "-" ? "" : parts[2]);
+    else if (tab === "transfer") await viewTransfer(parts[1], parts[2]);
     else show('<div class="err">No such page.</div>');
   } catch (error) { fail(error); }
   window.scrollTo(0, 0);

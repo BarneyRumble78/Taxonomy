@@ -55,10 +55,37 @@ Nine questions cannot support a rate. Read them case by case:
 - **Rumour spread (Q6).** Words had the branching threshold first. Meaning moved it down: percolation came second, and the model put branching second.
 - Manuscripts, central bank timing, fireflies, court and historian, and record extremes were first under every method.
 
+## Saying that nothing fits (2 December 2026)
+
+An independent audit found two faults. An unrelated question still got three cores. A question that shared no rare word with any core got none, however close in meaning.
+
+`study` now shows a core only if it is close enough to the question:
+
+- similarity of 0.62 or more, with or without a shared word; or
+- similarity of 0.55 or more, and at least one shared rare word.
+
+Each floor is the highest similarity that 30 unrelated questions reached, rounded up. Those questions are the `calibration` half of `negative_controls.json`. Nothing else was fitted, and `questions.json` was not used to set either floor. `python3 eval/study/measure_floor.py` repeats the measurement and writes `results_floor.json`.
+
+| Measured on | Result |
+|---|---|
+| 30 held-out unrelated questions | 29 show no core; 1 still shows three |
+| 204 synthetic questions, right core first | 92 (was 93 without the floors) |
+| 204 synthetic questions, right core in the first three | 128 (was 133) |
+| 204 synthetic questions that now show no core | 7 |
+| Ten real questions, the nine with an accepted core | first 6 of 9, first three 8 of 9 |
+
+What this does not show:
+
+- **A single floor does not work.** Unrelated questions reach a best similarity of 0.62. The right core's median similarity on the synthetic questions is 0.61. The two-part rule works only because unrelated questions rarely share a rare word with a core that is also close.
+- **The unrelated questions are one writer's choice.** They are recipes, household tasks, trivia and travel. A question from a real field that the catalogue does not cover is a harder case and was not tested. Real question 3 is one: it still shows three cores.
+- **`--ask` was not rerun.** The model is now asked only when some core passes the floors. Seven synthetic questions pass none. In the earlier run, at 102 cores, the model put the right core first on five of those seven and in the first three on six. So the `--ask` figures above would fall by at most that much.
+- **The floors belong to this index.** They must be measured again when cores or asked-as phrases change. A test fails if the catalogue size and the measured file disagree.
+- **Cards are not covered.** Toolkit cards still match on words alone, so an unrelated question can still list cards. The report says so.
+
 ## Limits
 - **Synthetic questions.** Each was written to fit exactly one core, by a model. Real questions are vaguer and may fit several cores or none. Expect lower figures in use.
 - **Not held out from design.** The shortlist size and the two-stage design were chosen after seeing the first results on these same questions. The embedding model, the embedded text and the fusion rule were fixed before the hybrid run, and one setting was run.
-- **No way to say that nothing fits.** A question with any known word always gets three cores. Question 3 shows the cost.
+- **Saying that nothing fits.** Added on 2 December 2026; see the next section. Before that, a question with any known word always got three cores.
 - **Ceiling.** The fused shortlist holds the right core for 189 of 204 questions (93%), so `--ask` cannot exceed that.
 - **Ten real questions are one person's set and one person's key.** They are not independent.
 - **One model each.** Other local models were not tried.

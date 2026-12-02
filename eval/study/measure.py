@@ -77,7 +77,7 @@ def main():
             held = 0
             for core_id, question in pairs:
                 if size:
-                    short = [c for c, _, _ in study.hybrid(question, cores, phrases, ROOT)[:study.SHORTLIST]]
+                    short = [c for c, _, _ in study.hybrid(question, cores, phrases, ROOT, floor=False)[:study.SHORTLIST]]
                 else:
                     short = [c for _, c, _ in study.by_own_words(question, cores, phrases, min_shared=1)[:study.SHORTLIST]]
                 held += core_id in short

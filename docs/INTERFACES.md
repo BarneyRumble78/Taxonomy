@@ -51,6 +51,10 @@ Pages:
 - **Translate.** One core between two fields, role by role and condition by condition.
 - **Relax.** Tick conditions to drop. The core and the recorded result sit side by side.
 - **Collide.** Two cores side by side, shared fields, and open questions.
+- **Holes.** Fields where a core has no recorded use. Choose a core, a field, or both.
+- **Transfer.** The brief for carrying a core into a field with no recorded use: roles to fill and conditions to check. No model is called.
+
+Translate lists one option per use, so a core with two uses in one field can be translated from either.
 
 Checked in a browser on 1 December 2026: a cell page, a relax page, a study query and a collide page at phone width. No console errors.
 Use the address with `127.0.0.1`; `localhost` may not connect.

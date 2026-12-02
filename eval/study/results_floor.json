@@ -1,0 +1,194 @@
+{
+ "rule": "each floor = highest similarity reached by the calibration questions, rounded up to 2 decimals",
+ "cores": 115,
+ "show_alone": 0.62,
+ "show_with_words": 0.55,
+ "calibration": {
+  "n": 30,
+  "nothing_shown": 30
+ },
+ "held_out": {
+  "n": 30,
+  "nothing_shown": 29,
+  "shown_anyway": [
+   {
+    "question": "Which side does the fork go on when setting a table?",
+    "cores": [
+     "RM-adversarial-review",
+     "RC-holonomy",
+     "RC-stable-matching"
+    ]
+   }
+  ]
+ },
+ "synthetic": {
+  "n": 204,
+  "first": 92,
+  "top3": 128,
+  "nothing_shown": 7,
+  "first_without_floor": 93,
+  "top3_without_floor": 133
+ },
+ "synthetic_nothing_shown": [
+  {
+   "core": "RC-commons-dilemma",
+   "question": "Why are all the fish disappearing from the ocean even though everyone wants to keep the population healthy?"
+  },
+  {
+   "core": "RC-dynamic-programming",
+   "question": "How should I adjust my spending today to ensure I have enough money for retirement later?"
+  },
+  {
+   "core": "RC-error-detecting-codes",
+   "question": "How can I make sure a scratched hard drive still reads my files correctly?"
+  },
+  {
+   "core": "RC-percolation-threshold",
+   "question": "How many people need to be vaccinated before the virus stops spreading through the city?"
+  },
+  {
+   "core": "RC-stable-matching",
+   "question": "How can we assign medical students to hospitals so that no student and clinic both want to ditch their current placement?"
+  },
+  {
+   "core": "RC-wave-propagation",
+   "question": "How can I use high-pitched sound to see what is happening inside a patient's body?"
+  },
+  {
+   "core": "RM-case-comparison",
+   "question": "Why did these two very similar neighborhoods experience different crime rates despite having equal income levels?"
+  }
+ ],
+ "real": [
+  {
+   "id": "Q1",
+   "accept": [
+    "RC-replicator-dynamics",
+    "RC-branching-threshold"
+   ],
+   "shown": [
+    "RC-replicator-dynamics",
+    "RM-descent-reconstruction",
+    "RC-logistic-growth"
+   ],
+   "first_ok": true,
+   "top3_ok": true
+  },
+  {
+   "id": "Q2",
+   "accept": [
+    "RC-wave-propagation",
+    "RC-bistability-tipping"
+   ],
+   "shown": [
+    "RC-queueing"
+   ],
+   "first_ok": false,
+   "top3_ok": false
+  },
+  {
+   "id": "Q3",
+   "accept": [],
+   "shown": [
+    "RC-topological-defects",
+    "RC-vector-field-index",
+    "RC-total-curvature"
+   ],
+   "first_ok": false,
+   "top3_ok": false
+  },
+  {
+   "id": "Q4",
+   "accept": [
+    "RM-descent-reconstruction"
+   ],
+   "shown": [
+    "RM-descent-reconstruction",
+    "RW-criticism-of-a-dated-record",
+    "RM-sequence-by-superposition"
+   ],
+   "first_ok": true,
+   "top3_ok": true
+  },
+  {
+   "id": "Q5",
+   "accept": [
+    "RC-capture-recapture"
+   ],
+   "shown": [
+    "RC-search-by-halving",
+    "RC-capture-recapture"
+   ],
+   "first_ok": false,
+   "top3_ok": true
+  },
+  {
+   "id": "Q6",
+   "accept": [
+    "RC-branching-threshold",
+    "RC-percolation-threshold",
+    "RC-compartment-model"
+   ],
+   "shown": [
+    "RC-commons-dilemma",
+    "RC-percolation-threshold",
+    "RC-channel-capacity"
+   ],
+   "first_ok": false,
+   "top3_ok": true
+  },
+  {
+   "id": "Q7",
+   "accept": [
+    "RC-optimal-stopping"
+   ],
+   "shown": [
+    "RC-optimal-stopping",
+    "RC-queueing",
+    "RC-autoregression"
+   ],
+   "first_ok": true,
+   "top3_ok": true
+  },
+  {
+   "id": "Q8",
+   "accept": [
+    "RC-synchronisation"
+   ],
+   "shown": [
+    "RC-synchronisation",
+    "RC-repeated-cooperation",
+    "RC-branching-threshold"
+   ],
+   "first_ok": true,
+   "top3_ok": true
+  },
+  {
+   "id": "Q9",
+   "accept": [
+    "RW-proof-to-a-standard-before-a-forum",
+    "RW-criticism-of-a-dated-record"
+   ],
+   "shown": [
+    "RW-proof-to-a-standard-before-a-forum",
+    "RM-source-triangulation",
+    "RW-criticism-of-a-dated-record"
+   ],
+   "first_ok": true,
+   "top3_ok": true
+  },
+  {
+   "id": "Q10",
+   "accept": [
+    "RC-extreme-value"
+   ],
+   "shown": [
+    "RC-extreme-value",
+    "RC-shock-formation",
+    "RC-poisson-events"
+   ],
+   "first_ok": true,
+   "top3_ok": true
+  }
+ ]
+}

@@ -30,6 +30,14 @@ Replacing three uses changed seven generated edges in `correspondences/rosetta_e
 
 The Translate page chose a source and target field only. Thirteen core-and-field pairs have two uses of the core in one field, and Translate failed on them. The page now lists one option per use and passes the chosen use to the engine. A core can also be translated between its two uses in one field.
 
+The audit also noted that the engine served Holes and Transfer but the page had no tab for them. Both tabs now exist.
+
+## Finding on `study`, and the change made
+
+An unrelated question (a bread recipe) still got three cores. A question sharing no rare word with any core got none. `study` now shows a core only above one of two measured similarity floors, and the word gate is gone. On 30 held-out unrelated questions, 29 show no core. On the 204 synthetic questions the right core is in the first three 128 times, down from 133. Method, figures and limits: `eval/study/README.md`.
+
+One of the audit's six live questions (spinning tops) still gets a wrong first core, which shares the word "top" and sits just above the floor.
+
 ## Findings left open
 
 - 254 of 560 uses name a field and no cell.

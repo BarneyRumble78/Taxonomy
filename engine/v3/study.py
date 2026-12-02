@@ -36,6 +36,11 @@ ROUGH = 5             # letters kept by the rough stem
 MIN_SHARED = 2        # rare words a core must share with the question
 FILLER = {w[:ROUGH] for w in "get gets need needs too different field fields why which what when where does this that these those much way ways work works use used using problem problems method methods".split()}
 MIN_SCORE = 0.25      # share of the question's weighted words a core must cover
+# A core is shown by meaning only when it is close enough. Both floors are set by one rule from the 30 calibration
+# questions in eval/study/negative_controls.json (unrelated questions) and by nothing else: run
+# eval/study/measure_floor.py after the core index changes. Figures: eval/study/README.md.
+SHOW_ALONE = 0.62     # similarity at which a core is shown although it shares no rare word with the question
+SHOW_WITH_WORDS = 0.55  # similarity at which a core that shares a rare word is shown
 
 
 def named_in(text, cores):
@@ -85,21 +90,26 @@ def by_own_words(text, cores, asked_as=None, min_shared=None):
     return sorted(ranked, key=lambda row: (-row[0], row[1]))
 
 
-def hybrid(text, cores, asked_as=None, root=ROOT, vector=None):
+def close_enough(shared, similarity):
+    """Whether a core may be shown: close in meaning alone, or sharing a rare word and fairly close."""
+    return similarity >= SHOW_ALONE or (bool(shared) and similarity >= SHOW_WITH_WORDS)
+
+
+def hybrid(text, cores, asked_as=None, root=ROOT, vector=None, floor=True):
     """Cores ranked by words and meaning together. Returns [(core id, shared words, similarity)], best first.
 
-    The two lists are joined by reciprocal rank fusion. A question that shares no rare word with any core
-    returns nothing: closeness in meaning alone is not shown, so an unrelated question still fails plainly.
+    The two lists are joined by reciprocal rank fusion. With floor, only cores that pass close_enough are
+    returned, so an unrelated question returns nothing and a question in fresh words can still be found by
+    meaning. With floor=False every core is returned in fused order.
     """
     asked_as = asked_as or {}
     worded = by_own_words(text, cores, asked_as, min_shared=1)
-    if not worded:
-        return []
     shared = {core_id: found for _, core_id, found in worded}
     meant = core_index.by_meaning(text, cores, asked_as, root, vector)
     similarity = {core_id: value for value, core_id in meant}
     fused = core_index.fuse([core_id for _, core_id, _ in worded], [core_id for _, core_id in meant])
-    return [(core_id, shared.get(core_id, []), similarity[core_id]) for _, core_id in fused]
+    rows = [(core_id, shared.get(core_id, []), similarity[core_id]) for _, core_id in fused]
+    return [row for row in rows if close_enough(row[1], row[2])] if floor else rows
 
 
 def ask_prompt(text, cores, limit):
@@ -162,11 +172,14 @@ def study(text, root=ROOT, max_cores=3, max_cards=6, llm=None, model_name=None, 
     result = ca.connect_all(text, top=max_cards, max_cores=max_cores, root=root)
     chosen = [(core_id, "named in the question") for core_id in named_in(text, cores)]
     phrases = load_asked_as(root) if use_asked_as else None
-    fused = hybrid(text, cores, phrases, root, vector) if use_meaning else None
-    if llm is not None:
+    ranked = hybrid(text, cores, phrases, root, vector, floor=False) if use_meaning else None
+    fused = [row for row in ranked if close_enough(row[1], row[2])] if use_meaning else None
+    closeness = {core_id: value for core_id, _, value in ranked} if use_meaning else {}
+    if llm is not None and (fused or not use_meaning):
         # Two stages: the ranking narrows the catalogue to a shortlist, then the model reads fuller entries and picks.
-        if fused is not None:
-            short_ids = [core_id for core_id, _, _ in fused[:SHORTLIST]]
+        # With the meaning ranking, the model is asked only when some core is close enough to the question.
+        if use_meaning:
+            short_ids = [core_id for core_id, _, _ in ranked[:SHORTLIST]]
         else:
             short_ids = [core_id for _, core_id, _ in by_own_words(text, cores, phrases, min_shared=1)[:SHORTLIST]]
         shortlist = [by_id[core_id] for core_id in short_ids] or cores
@@ -183,16 +196,23 @@ def study(text, root=ROOT, max_cores=3, max_cards=6, llm=None, model_name=None, 
             if score >= MIN_SCORE and core_id not in {c for c, _ in chosen}:
                 chosen.append((core_id, f"shares the words: {', '.join(shared)}"))
     for item in result["via_cores"]:
+        # A core reached through a card is held to the same floor: the card supplies the shared words.
+        if use_meaning and not close_enough(True, closeness[item["core"]]):
+            continue
         if item["core"] not in {c for c, _ in chosen}:
             chosen.append((item["core"], "linked from a matching toolkit card"))
     chosen = chosen[:max(max_cores, len(named_in(text, cores)))]
     cards = [{"card": c["card"], "field": c["field"], "name": c["name"], "matched_words": c["matched_words"],
               "tools": [{"name": t["name"], "does": t.get("does", ""), "check": t.get("check_conditions", [])} for t in c["tools"]]}
              for c in result["candidates"]]
+    # When no core is close enough, name the nearest ones in one line each, marked as below the floor.
+    nearest = [{"core": core_id, "name": by_id[core_id]["name"], "similarity": round(value, 2)}
+               for core_id, _, value in (ranked or [])[:3]] if use_meaning and not chosen else []
     if not chosen and not cards:
         raise RosettaError("nothing in the cores or cards matches that question; try naming a method or using other words")
     return {"kind": "study", "question": text.strip(), "chosen_by": model_name if llm is not None else ("shared words and meaning" if use_meaning else "shared words"),
             "structures": [core_section(by_id[core_id], why) for core_id, why in chosen],
+            "nearest_below_floor": nearest,
             "cards": cards, "cards_searched": result["cards_searched"], "cores_searched": len(cores),
             "status": "draft",
             "note": "Leads, not findings. Cores and cards are drafts written by a model. An independent audit found most core "
@@ -207,7 +227,10 @@ def render(report):
            + ("No language model was used; a local embedding model helped rank the structures." if report["chosen_by"] == "shared words and meaning"
               else "No model was used." if report["chosen_by"] == "shared words" else f"Structures were chosen by the local model {report['chosen_by']}; its choices are unverified."), ""]
     if not report["structures"]:
-        out += ["## Shared structures", "", "None matched. The cards below are the only leads.", ""]
+        out += ["## Shared structures", "", "No shared structure is close enough to this question. The cards below matched on words alone and may be unrelated.", ""]
+        if report.get("nearest_below_floor"):
+            out += ["Nearest structures, each too far from the question to show in full: "
+                    + "; ".join(f"`{n['core']}` {n['name']} (similarity {n['similarity']:.2f})" for n in report["nearest_below_floor"]) + ".", ""]
     for number, s in enumerate(report["structures"], 1):
         out += [f"## {number}. {s['name']}", "",
                 f"`{s['core']}` · {s['face']} core · anchor {s['anchor']} · {s['why_shown']}", "",
