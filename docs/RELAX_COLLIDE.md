@@ -59,3 +59,14 @@ The second states that the accepted account is the Hodgkin–Huxley model.
 
 Totals are now 115 cores, 560 field uses, 811 card links and 863 derived edges.
 Link rules for the new cores matched 57 card tools. I read every match and removed four wrong ones before saving the rules.
+
+## Algorithm relations (2 December 2026)
+
+`scripts/add_algorithm_relations.py` added 56 relations for the 34 algorithm cores. The file now holds 86 relations: 37 lead to another core and 49 are open holes. All are from memory and `generated-unverified`.
+
+A relation records what follows when a stated condition is dropped. Two transitions that were asked for are not of that kind, so they are not recorded as relations:
+
+- **Entropic (Sinkhorn) transport.** It adds a penalty to make the transport problem cheaper to solve. No condition of `RC-optimal-transport` is dropped.
+- **Random features for kernel methods.** It approximates the kernel to save cost. The representer theorem's conditions still hold.
+
+Both are approximations made for speed. Recording them would need a different kind of link from "drop a condition".

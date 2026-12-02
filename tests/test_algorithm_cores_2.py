@@ -57,3 +57,31 @@ def test_new_cores_have_asked_as_phrases_and_no_accidental_links():
     assert not any(core == "RC-operator-splitting" and "Szemer" in tool for core, tool in tools)
     assert ("RC-kernel-feature-lift", "Kernel regression") not in tools
     assert ("RC-multiscale-coarsening", "Density-matrix renormalisation group") not in tools
+
+
+def test_algorithm_relations_are_valid_unverified_and_cover_the_named_transitions():
+    relations = rosetta.load_relations(ROOT)
+    cores = rosetta.load(ROOT)
+    assert rosetta.check_relations(cores, relations) == []
+    algorithm = {core["id"] for core in NEW + OLD}
+    mine = [r for r in relations if r["from"] in algorithm]
+    assert len(mine) >= 35
+    # A relation may have no source. One that names a source must mark it as unverified.
+    assert all(r["status"] == "generated-unverified" and (r.get("source") is None or "UNVERIFIED" in r["source"]) for r in mine)
+    found = {(r["from"], tuple(r["drop"])): r["to"] for r in mine}
+    for key, to in {("RC-divide-and-conquer", ("a3",)): "RC-dynamic-programming",
+                    ("RC-monte-carlo", ("a2",)): "RC-markov-stationary",
+                    ("RC-message-passing", ("a2",)): "RC-variational-approximation",
+                    ("RC-online-regret-weights", ("a3",)): "RC-explore-exploit",
+                    ("RC-contraction-iteration", ("a3",)): "RC-operator-splitting",
+                    ("RC-greedy-exchange", ("a3",)): "RC-submodular-optimisation",
+                    ("RC-krylov-subspace", ("a2",)): None,
+                    ("RC-symplectic-integration", ("a1",)): None}.items():
+        assert key in found and found[key] == to, key
+
+
+def test_relax_reads_a_new_relation():
+    by_id = {core["id"]: core for core in rosetta.load(ROOT)}
+    result = rosetta.relax(by_id["RC-search-by-halving"], ["a3"], rosetta.load_relations(ROOT), list(by_id.values()))
+    assert result["recorded"] and result["recorded"][0]["exact"]
+    assert "RC-channel-capacity" in json.dumps(result)
