@@ -5466,29 +5466,29 @@
    "mapping": {
     "objects": [
      {
-      "source": "interlocked or knotted molecular rings",
+      "source": "two interlocked molecular rings; they are separate rings, not the two edges of one band",
       "target": "a magnetic flux tube",
       "note": "ribbon"
      },
      {
-      "source": "the linking number of two rings",
+      "source": "the linking number of the two rings",
       "target": "linking of field lines",
       "note": "link"
      },
      {
-      "source": "twist within a ring",
+      "source": "not defined: there is no band",
       "target": "twist of field lines about the tube axis",
       "note": "twist"
      },
      {
-      "source": "coiling of a ring",
+      "source": "not defined: there is no band",
       "target": "coiling of the tube axis",
       "note": "writhe"
      }
     ],
     "methods": [
      {
-      "source": "Catenanes and molecular knots",
+      "source": "Linking of the rings of a catenane",
       "target": "Magnetic helicity of linked and twisted flux tubes"
      }
     ],
@@ -5496,9 +5496,11 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "Both strands are closed curves, or their ends are held fixed. (CH: y; PH: ~)",
+    "Both strands are closed curves. (CH: y; PH: ~)",
     "The strands are not cut and do not pass through one another. (CH: y; PH: ~)",
-    "The ribbon is smooth and does not cross itself. (CH: y; PH: ~)",
+    "The ribbon is smooth and does not cross itself. (CH: n; PH: ~)",
+    "CH: Only the invariance of the linking number carries over. Twist and writhe are not defined for two separate rings, so the twist-plus-writhe relation does not apply.",
+    "CH: A molecular knot is a single closed curve and is outside this core.",
     "CH: Topology fixes which isomer a molecule is. It says little about its yield or properties.",
     "PH: Finite resistivity lets field lines reconnect, so helicity is conserved only approximately."
    ],
@@ -6502,7 +6504,8 @@
    "holds_under": [
     "The physics fixes a rule of transport: adiabatic evolution, zero angular momentum, or zero net force and torque.",
     "The path in the base space is closed.",
-    "The rule of transport is smooth along the loop; no degeneracy is crossed."
+    "The rule of transport is smooth along the loop; no degeneracy is crossed.",
+    "The loop bounds a surface in the base space, and the rule of transport is defined and smooth on all of that surface."
    ],
    "breaks_where": [
     "The rule of transport holds throughout the cycle: the change is slow enough, or the constraint is exact. (BI: ~; EN: y)",
@@ -7151,7 +7154,8 @@
     "The physics fixes a rule of transport: adiabatic evolution, zero angular momentum, or zero net force and torque.",
     "The path in the base space is closed.",
     "The rule of transport holds throughout the cycle: the change is slow enough, or the constraint is exact.",
-    "The rule of transport is smooth along the loop; no degeneracy is crossed."
+    "The rule of transport is smooth along the loop; no degeneracy is crossed.",
+    "The loop bounds a surface in the base space, and the rule of transport is defined and smooth on all of that surface."
    ],
    "breaks_where": [
     "EN: An outside torque, such as drag or a gravity gradient, breaks the zero-momentum rule.",
@@ -8796,10 +8800,12 @@
    ],
    "breaks_where": [
     "The rule of transport holds throughout the cycle: the change is slow enough, or the constraint is exact. (BI: ~; PH: ~)",
+    "The loop bounds a surface in the base space, and the rule of transport is defined and smooth on all of that surface. (BI: y; PH: ~)",
     "BI: Holds only where inertia is negligible. Larger or faster swimmers are not covered.",
     "BI: It says a stroke must not retrace itself. It does not say which stroke an organism uses.",
     "PH: Changes that are not slow add corrections.",
-    "PH: Near a degeneracy the adiabatic condition fails."
+    "PH: Near a degeneracy the adiabatic condition fails.",
+    "PH: A loop that encircles a degeneracy cannot always be filled by a surface that avoids it. The phase can then be non-zero although the curvature is zero along the loop."
    ],
    "status": "generated-unverified",
    "provenance": {
@@ -9384,13 +9390,14 @@
    },
    "holds_under": [
     "Away from defects the order is a continuous field with values in one fixed order-parameter space.",
-    "The order-parameter space is known: it is the set of equivalent states left by the broken symmetry.",
+    "The order-parameter space is known and connected: it is the set of equivalent states left by the broken symmetry.",
     "The medium is large compared with the core, so that a loop or sphere can be drawn round the defect inside ordered material."
    ],
    "breaks_where": [
     "The strength of the order does not vanish outside a small core around each defect. (EN: y; PH: ~)",
     "EN: The label says which dislocations can exist. Strength and plasticity depend on how they move and interact.",
     "PH: In three dimensions line defects have only a two-element label, so the half-integer strengths of the film picture do not all survive.",
+    "PH: In three dimensions point defects of charge q and −q are the same defect, because carrying one round a line defect reverses its sign.",
     "PH: Topology says which defects may exist. Elastic energy decides which appear."
    ],
    "status": "generated-unverified",
@@ -11032,11 +11039,12 @@
     "warrants": []
    },
    "holds_under": [
-    "The symmetry operations form a group that acts on the state space by linear, unitary maps.",
     "The group is finite or compact."
    ],
    "breaks_where": [
+    "The symmetry operations form a group that acts on a complex Hilbert space of states by unitary maps, continuously in the group element. (CH: ~; PH: y)",
     "The dynamics commutes with every symmetry operation. (CH: ~; PH: ~)",
+    "CH: Vibrational coordinates are real. Complex-conjugate pairs of species are then counted as one doubly degenerate species.",
     "CH: The point group belongs to an idealised rigid shape. Real molecules vibrate and may distort (Jahn–Teller).",
     "PH: A perturbation that breaks the symmetry splits the levels. The labels then hold only approximately."
    ],
@@ -13402,7 +13410,8 @@
    "holds_under": [
     "The physics fixes a rule of transport: adiabatic evolution, zero angular momentum, or zero net force and torque.",
     "The path in the base space is closed.",
-    "The rule of transport is smooth along the loop; no degeneracy is crossed."
+    "The rule of transport is smooth along the loop; no degeneracy is crossed.",
+    "The loop bounds a surface in the base space, and the rule of transport is defined and smooth on all of that surface."
    ],
    "breaks_where": [
     "The rule of transport holds throughout the cycle: the change is slow enough, or the constraint is exact. (BI: ~; PH: y)",
@@ -14373,41 +14382,43 @@
     "objects": [
      {
       "source": "closed circular double-stranded DNA",
-      "target": "interlocked or knotted molecular rings",
+      "target": "two interlocked molecular rings; they are separate rings, not the two edges of one band",
       "note": "ribbon"
      },
      {
       "source": "the linking number of the two strands",
-      "target": "the linking number of two rings",
+      "target": "the linking number of the two rings",
       "note": "link"
      },
      {
       "source": "the helical winding of the strands",
-      "target": "twist within a ring",
+      "target": "not defined: there is no band",
       "note": "twist"
      },
      {
       "source": "supercoiling of the helix axis",
-      "target": "coiling of a ring",
+      "target": "not defined: there is no band",
       "note": "writhe"
      }
     ],
     "methods": [
      {
       "source": "DNA supercoiling and the action of topoisomerases",
-      "target": "Catenanes and molecular knots"
+      "target": "Linking of the rings of a catenane"
      }
     ],
     "warrants": []
    },
    "holds_under": [
-    "Both strands are closed curves, or their ends are held fixed.",
-    "The strands are not cut and do not pass through one another.",
-    "The ribbon is smooth and does not cross itself."
+    "Both strands are closed curves.",
+    "The strands are not cut and do not pass through one another."
    ],
    "breaks_where": [
+    "The ribbon is smooth and does not cross itself. (BI: y; CH: n)",
     "BI: Topoisomerases cut and rejoin strands, which is the one step the invariant forbids; they change the linking number by one or two per cycle.",
     "BI: Linear DNA is constrained only where its ends or loops are anchored.",
+    "CH: Only the invariance of the linking number carries over. Twist and writhe are not defined for two separate rings, so the twist-plus-writhe relation does not apply.",
+    "CH: A molecular knot is a single closed curve and is outside this core.",
     "CH: Topology fixes which isomer a molecule is. It says little about its yield or properties."
    ],
    "status": "generated-unverified",
@@ -21269,11 +21280,12 @@
     "warrants": []
    },
    "holds_under": [
-    "The symmetry operations form a group that acts on the state space by linear, unitary maps.",
     "The group is finite or compact."
    ],
    "breaks_where": [
+    "The symmetry operations form a group that acts on a complex Hilbert space of states by unitary maps, continuously in the group element. (CH: ~; PH: y)",
     "The dynamics commutes with every symmetry operation. (CH: ~; PH: ~)",
+    "CH: Vibrational coordinates are real. Complex-conjugate pairs of species are then counted as one doubly degenerate species.",
     "CH: The point group belongs to an idealised rigid shape. Real molecules vibrate and may distort (Jahn–Teller).",
     "PH: Flavour symmetry is broken by quark masses, so its relations hold only roughly."
    ],
@@ -21753,62 +21765,6 @@
     "name": "Argument with replies to objections",
     "group": "RW-argument-with-replies",
     "note": "Both cells bind RW-argument-with-replies (warrant type W9).",
-    "locators": []
-   }
-  },
-  {
-   "id": "CE-6c645464a6",
-   "source": "LN.O.A3.2",
-   "target": "PH.O.A2.3",
-   "kind": "shared-formalism",
-   "directed": false,
-   "mapping": {
-    "objects": [
-     {
-      "source": "grammatical types and their reductions",
-      "target": "spaces and the spacetimes that join them",
-      "note": "category"
-     },
-     {
-      "source": "the words of a phrase with their types",
-      "target": "a spacetime cut into pieces",
-      "note": "diagram"
-     },
-     {
-      "source": "the meaning space of the phrase type",
-      "target": "the state space assigned to a boundary",
-      "note": "universal_object"
-     },
-     {
-      "source": "the composition of word meanings along the grammar",
-      "target": "the linear map assigned to a spacetime",
-      "note": "mediating_map"
-     }
-    ],
-    "methods": [
-     {
-      "source": "Categorial and compositional distributional semantics",
-      "target": "Topological quantum field theory as a functor"
-     }
-    ],
-    "warrants": []
-   },
-   "holds_under": [],
-   "breaks_where": [
-    "The things and maps form a category: maps compose associatively and every object has an identity map. (LN: ~; PH: y)",
-    "The specification is stated wholly through maps: for each rival object, exactly one mediating map exists. (LN: ~; PH: y)",
-    "An object meeting the specification exists in the category. (LN: ?; PH: ~)",
-    "LN: Meaning in use depends on context. Strict compositionality is an idealisation.",
-    "PH: It covers theories with no local dynamics. Realistic field theories are not captured in this form."
-   ],
-   "status": "generated-unverified",
-   "provenance": {
-    "origin": "formal-core",
-    "date": "2026-11-10",
-    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Objects defined by a universal property",
-    "group": "RC-universal-construction",
-    "note": "Both cells bind RC-universal-construction (mathematics node MSC:18Axx).",
     "locators": []
    }
   },
@@ -22988,62 +22944,6 @@
    }
   },
   {
-   "id": "CE-75996d273c",
-   "source": "CS.O.A1.3",
-   "target": "LN.O.A3.2",
-   "kind": "shared-formalism",
-   "directed": false,
-   "mapping": {
-    "objects": [
-     {
-      "source": "types and programs between them",
-      "target": "grammatical types and their reductions",
-      "note": "category"
-     },
-     {
-      "source": "the component types",
-      "target": "the words of a phrase with their types",
-      "note": "diagram"
-     },
-     {
-      "source": "the pair or tagged-union type",
-      "target": "the meaning space of the phrase type",
-      "note": "universal_object"
-     },
-     {
-      "source": "the program defined by its components or its cases",
-      "target": "the composition of word meanings along the grammar",
-      "note": "mediating_map"
-     }
-    ],
-    "methods": [
-     {
-      "source": "Product types, sum types and free constructions in typed functional languages",
-      "target": "Categorial and compositional distributional semantics"
-     }
-    ],
-    "warrants": []
-   },
-   "holds_under": [],
-   "breaks_where": [
-    "The things and maps form a category: maps compose associatively and every object has an identity map. (CS: ~; LN: ~)",
-    "The specification is stated wholly through maps: for each rival object, exactly one mediating map exists. (CS: y; LN: ~)",
-    "An object meeting the specification exists in the category. (CS: ~; LN: ?)",
-    "CS: Non-termination and side effects mean the laws hold only for a restricted fragment of a real language.",
-    "LN: Meaning in use depends on context. Strict compositionality is an idealisation."
-   ],
-   "status": "generated-unverified",
-   "provenance": {
-    "origin": "formal-core",
-    "date": "2026-11-10",
-    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Objects defined by a universal property",
-    "group": "RC-universal-construction",
-    "note": "Both cells bind RC-universal-construction (mathematics node MSC:18Axx).",
-    "locators": []
-   }
-  },
-  {
    "id": "CE-75cb186087",
    "source": "MD",
    "target": "PH.O.A1.2",
@@ -23099,6 +22999,65 @@
     "name": "Weak formulation of a linear boundary-value problem",
     "group": "RC-weak-formulation",
     "note": "Both cells bind RC-weak-formulation (mathematics node MSC:46Exx).",
+    "locators": []
+   }
+  },
+  {
+   "id": "CE-767524e6a8",
+   "source": "LN.O.A3.2.2",
+   "target": "PH.O.A2.1",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "algebras with the grammar's operations and the maps that respect them",
+      "target": "vector spaces of states and the linear maps between them",
+      "note": "category"
+     },
+     {
+      "source": "the words of the lexicon",
+      "target": "the state spaces of the two parts",
+      "note": "diagram"
+     },
+     {
+      "source": "the algebra of syntactic derivations built freely from the lexicon",
+      "target": "the tensor product space of the joint system",
+      "note": "universal_object"
+     },
+     {
+      "source": "the one meaning assignment that extends the word meanings and respects every rule",
+      "target": "the one linear map that extends a rule given on pairs of states",
+      "note": "mediating_map"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Meaning assignment as a homomorphism from syntax (Montague grammar)",
+      "target": "Tensor product of state spaces for a composite quantum system"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [
+    "The things and maps form a category: maps compose associatively and every object has an identity map."
+   ],
+   "breaks_where": [
+    "The specification is stated wholly through maps: for each rival object, exactly one mediating map exists. (LN: ~; PH: ~)",
+    "An object meeting the specification exists in the category. (LN: ~; PH: y)",
+    "LN: The derivation algebra is free only once each expression is disambiguated. An ambiguous string has several derivations.",
+    "LN: Meaning in use depends on context. Strict compositionality is an idealisation.",
+    "PH: For infinite-dimensional state spaces the completed tensor product has the universal property only for a restricted class of maps on pairs.",
+    "PH: Identical particles use the symmetric or antisymmetric part, not the whole product."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Objects defined by a universal property",
+    "group": "RC-universal-construction",
+    "note": "Both cells bind RC-universal-construction (mathematics node MSC:18Axx).",
     "locators": []
    }
   },
@@ -23199,11 +23158,12 @@
     "warrants": []
    },
    "holds_under": [
-    "The symmetry operations form a group that acts on the state space by linear, unitary maps.",
     "The group is finite or compact."
    ],
    "breaks_where": [
+    "The symmetry operations form a group that acts on a complex Hilbert space of states by unitary maps, continuously in the group element. (EN: ~; PH: y)",
     "The dynamics commutes with every symmetry operation. (EN: ~; PH: ~)",
+    "EN: Property tensors have real components. The single-number form of Schur's lemma applies only after passing to complex combinations.",
     "EN: Defects, strain and texture lower the symmetry of a real sample.",
     "EN: Symmetry says which components vanish or are equal. It gives no magnitudes.",
     "PH: Flavour symmetry is broken by quark masses, so its relations hold only roughly."
@@ -24936,6 +24896,63 @@
    }
   },
   {
+   "id": "CE-7fce13adce",
+   "source": "CS.O.A1.3",
+   "target": "LN.O.A3.2.2",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "types and programs between them",
+      "target": "algebras with the grammar's operations and the maps that respect them",
+      "note": "category"
+     },
+     {
+      "source": "the component types",
+      "target": "the words of the lexicon",
+      "note": "diagram"
+     },
+     {
+      "source": "the pair or tagged-union type",
+      "target": "the algebra of syntactic derivations built freely from the lexicon",
+      "note": "universal_object"
+     },
+     {
+      "source": "the program defined by its components or its cases",
+      "target": "the one meaning assignment that extends the word meanings and respects every rule",
+      "note": "mediating_map"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Product types, sum types and free constructions in typed functional languages",
+      "target": "Meaning assignment as a homomorphism from syntax (Montague grammar)"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [],
+   "breaks_where": [
+    "The things and maps form a category: maps compose associatively and every object has an identity map. (CS: ~; LN: y)",
+    "The specification is stated wholly through maps: for each rival object, exactly one mediating map exists. (CS: y; LN: ~)",
+    "An object meeting the specification exists in the category. (CS: ~; LN: ~)",
+    "CS: Non-termination and side effects mean the laws hold only for a restricted fragment of a real language.",
+    "LN: The derivation algebra is free only once each expression is disambiguated. An ambiguous string has several derivations.",
+    "LN: Meaning in use depends on context. Strict compositionality is an idealisation."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Objects defined by a universal property",
+    "group": "RC-universal-construction",
+    "note": "Both cells bind RC-universal-construction (mathematics node MSC:18Axx).",
+    "locators": []
+   }
+  },
+  {
    "id": "CE-8054b5eb54",
    "source": "EN.O.A5.5",
    "target": "MS.O.A4.1",
@@ -25903,11 +25920,12 @@
     "warrants": []
    },
    "holds_under": [
-    "The symmetry operations form a group that acts on the state space by linear, unitary maps.",
     "The group is finite or compact."
    ],
    "breaks_where": [
+    "The symmetry operations form a group that acts on a complex Hilbert space of states by unitary maps, continuously in the group element. (EN: ~; PH: y)",
     "The dynamics commutes with every symmetry operation. (EN: ~; PH: ~)",
+    "EN: Property tensors have real components. The single-number form of Schur's lemma applies only after passing to complex combinations.",
     "EN: Defects, strain and texture lower the symmetry of a real sample.",
     "EN: Symmetry says which components vanish or are equal. It gives no magnitudes.",
     "PH: A perturbation that breaks the symmetry splits the levels. The labels then hold only approximately."
@@ -32816,7 +32834,7 @@
    "holds_under": [],
    "breaks_where": [
     "Away from defects the order is a continuous field with values in one fixed order-parameter space. (BI: ~; EN: y)",
-    "The order-parameter space is known: it is the set of equivalent states left by the broken symmetry. (BI: ~; EN: y)",
+    "The order-parameter space is known and connected: it is the set of equivalent states left by the broken symmetry. (BI: ~; EN: y)",
     "The strength of the order does not vanish outside a small core around each defect. (BI: ~; EN: y)",
     "The medium is large compared with the core, so that a loop or sphere can be drawn round the defect inside ordered material. (BI: ~; EN: y)",
     "BI: Cells divide, die and move under their own power, so defects are created and driven; the field is not at equilibrium.",
@@ -39443,63 +39461,6 @@
    }
   },
   {
-   "id": "CE-c826855f63",
-   "source": "CS.O.A1.3",
-   "target": "PH.O.A2.3",
-   "kind": "shared-formalism",
-   "directed": false,
-   "mapping": {
-    "objects": [
-     {
-      "source": "types and programs between them",
-      "target": "spaces and the spacetimes that join them",
-      "note": "category"
-     },
-     {
-      "source": "the component types",
-      "target": "a spacetime cut into pieces",
-      "note": "diagram"
-     },
-     {
-      "source": "the pair or tagged-union type",
-      "target": "the state space assigned to a boundary",
-      "note": "universal_object"
-     },
-     {
-      "source": "the program defined by its components or its cases",
-      "target": "the linear map assigned to a spacetime",
-      "note": "mediating_map"
-     }
-    ],
-    "methods": [
-     {
-      "source": "Product types, sum types and free constructions in typed functional languages",
-      "target": "Topological quantum field theory as a functor"
-     }
-    ],
-    "warrants": []
-   },
-   "holds_under": [
-    "The specification is stated wholly through maps: for each rival object, exactly one mediating map exists."
-   ],
-   "breaks_where": [
-    "The things and maps form a category: maps compose associatively and every object has an identity map. (CS: ~; PH: y)",
-    "An object meeting the specification exists in the category. (CS: ~; PH: ~)",
-    "CS: Non-termination and side effects mean the laws hold only for a restricted fragment of a real language.",
-    "PH: It covers theories with no local dynamics. Realistic field theories are not captured in this form."
-   ],
-   "status": "generated-unverified",
-   "provenance": {
-    "origin": "formal-core",
-    "date": "2026-11-10",
-    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
-    "name": "Objects defined by a universal property",
-    "group": "RC-universal-construction",
-    "note": "Both cells bind RC-universal-construction (mathematics node MSC:18Axx).",
-    "locators": []
-   }
-  },
-  {
    "id": "CE-c8301ccf20",
    "source": "BI.O.A5.2",
    "target": "MD.O.A5.2",
@@ -39656,12 +39617,14 @@
     "warrants": []
    },
    "holds_under": [
-    "The symmetry operations form a group that acts on the state space by linear, unitary maps.",
     "The group is finite or compact."
    ],
    "breaks_where": [
+    "The symmetry operations form a group that acts on a complex Hilbert space of states by unitary maps, continuously in the group element. (CH: ~; EN: ~)",
     "The dynamics commutes with every symmetry operation. (CH: ~; EN: ~)",
+    "CH: Vibrational coordinates are real. Complex-conjugate pairs of species are then counted as one doubly degenerate species.",
     "CH: The point group belongs to an idealised rigid shape. Real molecules vibrate and may distort (Jahn–Teller).",
+    "EN: Property tensors have real components. The single-number form of Schur's lemma applies only after passing to complex combinations.",
     "EN: Defects, strain and texture lower the symmetry of a real sample.",
     "EN: Symmetry says which components vanish or are equal. It gives no magnitudes."
    ],
@@ -40312,10 +40275,12 @@
    ],
    "breaks_where": [
     "The rule of transport holds throughout the cycle: the change is slow enough, or the constraint is exact. (EN: y; PH: ~)",
+    "The loop bounds a surface in the base space, and the rule of transport is defined and smooth on all of that surface. (EN: y; PH: ~)",
     "EN: An outside torque, such as drag or a gravity gradient, breaks the zero-momentum rule.",
     "EN: Joint limits restrict which loops can be travelled.",
     "PH: Changes that are not slow add corrections.",
-    "PH: Near a degeneracy the adiabatic condition fails."
+    "PH: Near a degeneracy the adiabatic condition fails.",
+    "PH: A loop that encircles a degeneracy cannot always be filled by a surface that avoids it. The phase can then be non-zero although the curvature is zero along the loop."
    ],
    "status": "generated-unverified",
    "provenance": {
@@ -42440,6 +42405,63 @@
    }
   },
   {
+   "id": "CE-d5e51d4c9a",
+   "source": "CS.O.A1.3",
+   "target": "PH.O.A2.1",
+   "kind": "shared-formalism",
+   "directed": false,
+   "mapping": {
+    "objects": [
+     {
+      "source": "types and programs between them",
+      "target": "vector spaces of states and the linear maps between them",
+      "note": "category"
+     },
+     {
+      "source": "the component types",
+      "target": "the state spaces of the two parts",
+      "note": "diagram"
+     },
+     {
+      "source": "the pair or tagged-union type",
+      "target": "the tensor product space of the joint system",
+      "note": "universal_object"
+     },
+     {
+      "source": "the program defined by its components or its cases",
+      "target": "the one linear map that extends a rule given on pairs of states",
+      "note": "mediating_map"
+     }
+    ],
+    "methods": [
+     {
+      "source": "Product types, sum types and free constructions in typed functional languages",
+      "target": "Tensor product of state spaces for a composite quantum system"
+     }
+    ],
+    "warrants": []
+   },
+   "holds_under": [],
+   "breaks_where": [
+    "The things and maps form a category: maps compose associatively and every object has an identity map. (CS: ~; PH: y)",
+    "The specification is stated wholly through maps: for each rival object, exactly one mediating map exists. (CS: y; PH: ~)",
+    "An object meeting the specification exists in the category. (CS: ~; PH: y)",
+    "CS: Non-termination and side effects mean the laws hold only for a restricted fragment of a real language.",
+    "PH: For infinite-dimensional state spaces the completed tensor product has the universal property only for a restricted class of maps on pairs.",
+    "PH: Identical particles use the symmetric or antisymmetric part, not the whole product."
+   ],
+   "status": "generated-unverified",
+   "provenance": {
+    "origin": "formal-core",
+    "date": "2026-11-10",
+    "generated_by": "engine/v3/rosetta.py from rosetta/cores.json",
+    "name": "Objects defined by a universal property",
+    "group": "RC-universal-construction",
+    "note": "Both cells bind RC-universal-construction (mathematics node MSC:18Axx).",
+    "locators": []
+   }
+  },
+  {
    "id": "CE-d6a72ba3ee",
    "source": "CH.O.A2.1",
    "target": "EA.O.A2.3",
@@ -43246,13 +43268,14 @@
    "holds_under": [],
    "breaks_where": [
     "Away from defects the order is a continuous field with values in one fixed order-parameter space. (BI: ~; PH: y)",
-    "The order-parameter space is known: it is the set of equivalent states left by the broken symmetry. (BI: ~; PH: y)",
+    "The order-parameter space is known and connected: it is the set of equivalent states left by the broken symmetry. (BI: ~; PH: y)",
     "The strength of the order does not vanish outside a small core around each defect. (BI: ~; PH: ~)",
     "The medium is large compared with the core, so that a loop or sphere can be drawn round the defect inside ordered material. (BI: ~; PH: y)",
     "BI: Cells divide, die and move under their own power, so defects are created and driven; the field is not at equilibrium.",
     "BI: Reported links between defects and cell extrusion or shape change are experimental findings. They do not follow from the classification.",
     "BI: Tissue is finite, noisy and ordered only locally.",
     "PH: In three dimensions line defects have only a two-element label, so the half-integer strengths of the film picture do not all survive.",
+    "PH: In three dimensions point defects of charge q and −q are the same defect, because carrying one round a line defect reverses its sign.",
     "PH: Topology says which defects may exist. Elastic energy decides which appear."
    ],
    "status": "generated-unverified",
@@ -43604,9 +43627,11 @@
    ],
    "breaks_where": [
     "The rule of transport holds throughout the cycle: the change is slow enough, or the constraint is exact. (PH: y; PH: ~)",
+    "The loop bounds a surface in the base space, and the rule of transport is defined and smooth on all of that surface. (PH: y; PH: ~)",
     "PH: Uneven suspension and elliptical swings add a precession that has nothing to do with the Earth.",
     "PH: Changes that are not slow add corrections.",
-    "PH: Near a degeneracy the adiabatic condition fails."
+    "PH: Near a degeneracy the adiabatic condition fails.",
+    "PH: A loop that encircles a degeneracy cannot always be filled by a surface that avoids it. The phase can then be non-zero although the curvature is zero along the loop."
    ],
    "status": "generated-unverified",
    "provenance": {
@@ -48732,7 +48757,7 @@
    },
    "holds_under": [],
    "breaks_where": [
-    "Both strands are closed curves, or their ends are held fixed. (BI: y; PH: ~)",
+    "Both strands are closed curves. (BI: y; PH: ~)",
     "The strands are not cut and do not pass through one another. (BI: y; PH: ~)",
     "The ribbon is smooth and does not cross itself. (BI: y; PH: ~)",
     "BI: Topoisomerases cut and rejoin strands, which is the one step the invariant forbids; they change the linking number by one or two per cycle.",
@@ -48788,7 +48813,7 @@
     "warrants": []
    },
    "holds_under": [
-    "The symmetry operations form a group that acts on the state space by linear, unitary maps.",
+    "The symmetry operations form a group that acts on a complex Hilbert space of states by unitary maps, continuously in the group element.",
     "The group is finite or compact."
    ],
    "breaks_where": [

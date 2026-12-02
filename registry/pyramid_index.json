@@ -17254,7 +17254,7 @@
     {
      "core": "RC-linking-number",
      "name": "Linking, twist and writhe of a closed ribbon",
-     "tool": "Catenanes and molecular knots",
+     "tool": "Linking of the rings of a catenane",
      "maturity": "specialist"
     },
     {
@@ -60273,14 +60273,7 @@
    "text": "LN.O.A3.2 Compositional semantics.** **The meaning of a complex expression is a function of the meanings of its parts and how they combine, in a stated fragment.** Frege's principle (concept cited from PL); Montague grammar.",
    "cards": [],
    "tools": 0,
-   "bindings": [
-    {
-     "core": "RC-universal-construction",
-     "name": "Objects defined by a universal property",
-     "tool": "Categorial and compositional distributional semantics",
-     "maturity": "specialist"
-    }
-   ],
+   "bindings": [],
    "linked_cores": []
   },
   "LN.O.A3.2.1": {
@@ -60312,7 +60305,14 @@
    "text": "LN.O.A3.2.2 Montague grammar. A fragment of English is given a model-theoretic semantics by translation into typed intensional logic (Montague, 1970 and 1973). Hypotheses: syntax and semantics are homomorphic, and truth is relative to a model and an index. The logic is MA's (uses MA.O.A1).",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-universal-construction",
+     "name": "Objects defined by a universal property",
+     "tool": "Meaning assignment as a homomorphism from syntax (Montague grammar)",
+     "maturity": "specialist"
+    }
+   ],
    "linked_cores": []
   },
   "LN.O.A3.2.3": {
@@ -72521,6 +72521,12 @@
      "name": "Decomposition of a self-adjoint operator into independent modes",
      "tool": "Energy eigenstates of a bound quantum system",
      "maturity": "standard"
+    },
+    {
+     "core": "RC-universal-construction",
+     "name": "Objects defined by a universal property",
+     "tool": "Tensor product of state spaces for a composite quantum system",
+     "maturity": "standard"
     }
    ],
    "linked_cores": []
@@ -72639,12 +72645,6 @@
      "name": "Decomposition of states under a symmetry group",
      "tool": "Particle multiplets under isospin and flavour symmetry",
      "maturity": "standard"
-    },
-    {
-     "core": "RC-universal-construction",
-     "name": "Objects defined by a universal property",
-     "tool": "Topological quantum field theory as a functor",
-     "maturity": "specialist"
     }
    ],
    "linked_cores": []
