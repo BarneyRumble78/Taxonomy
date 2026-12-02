@@ -82,6 +82,10 @@ What this does not show:
 - **The floors belong to this index.** They must be measured again when cores or asked-as phrases change. A test fails if the catalogue size and the measured file disagree.
 - **Cards are not covered.** Toolkit cards still match on words alone, so an unrelated question can still list cards. The report says so.
 
+### After 20 more cores (135 in all)
+
+Measured again on 2 December 2026 after the algorithm cores were added. The floors came out the same, 0.62 and 0.55. On the 204 synthetic questions the right core is first 89 times and in the first three 125 times, with 7 showing no core. Without the floors the figures are 91 and 130. The questions cover only the first 102 cores, so the 33 newer cores can only take places from them. Held-out unrelated questions: 29 of 30 show no core, as before.
+
 ## Limits
 - **Synthetic questions.** Each was written to fit exactly one core, by a model. Real questions are vaguer and may fit several cores or none. Expect lower figures in use.
 - **Not held out from design.** The shortlist size and the two-stage design were chosen after seeing the first results on these same questions. The embedding model, the embedded text and the fusion rule were fixed before the hybrid run, and one setting was run.

@@ -12,10 +12,10 @@
   "fields": 25,
   "cells": 2113,
   "cards": 8295,
-  "cores": 115,
-  "bindings_on_a_cell": 365,
+  "cores": 135,
+  "bindings_on_a_cell": 440,
   "bindings_at_field_level": 195,
-  "card_links": 811,
+  "card_links": 870,
   "catalogues_agreeing": [
    "AR",
    "BI",
@@ -215,10 +215,13 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-autoregression",
     "RC-bayes-update",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-channel-capacity",
@@ -232,6 +235,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-error-detecting-codes",
     "RC-expected-utility",
@@ -243,6 +247,7 @@
     "RC-greedy-exchange",
     "RC-hardness-by-reduction",
     "RC-hidden-markov",
+    "RC-kernel-feature-lift",
     "RC-latent-trait",
     "RC-lattice-fixed-point",
     "RC-least-squares-regression",
@@ -250,16 +255,21 @@
     "RC-linear-gaussian-estimation",
     "RC-logistic-growth",
     "RC-mass-action",
+    "RC-matrix-factorisation",
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
+    "RC-online-regret-weights",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-positive-matrix-growth",
     "RC-preference-aggregation",
     "RC-principal-components",
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
@@ -269,6 +279,7 @@
     "RC-spatial-interpolation",
     "RC-stable-matching",
     "RC-stock-flow-balance",
+    "RC-submodular-optimisation",
     "RC-survival-hazard",
     "RM-adversarial-review",
     "RM-benchmark-on-held-out-cases",
@@ -349,11 +360,14 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-autoregression",
     "RC-bayes-update",
     "RC-bistability-tipping",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-channel-capacity",
@@ -369,6 +383,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-error-detecting-codes",
     "RC-expected-utility",
@@ -382,17 +397,24 @@
     "RC-holonomy",
     "RC-latent-trait",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
     "RC-local-search-annealing",
     "RC-lyapunov-stability",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
+    "RC-message-passing",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-online-regret-weights",
+    "RC-operator-splitting",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-percolation-threshold",
     "RC-persistent-homology",
     "RC-poisson-events",
@@ -401,6 +423,7 @@
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-repeated-cooperation",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
@@ -411,11 +434,13 @@
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
     "RC-stable-matching",
+    "RC-submodular-optimisation",
     "RC-survival-hazard",
     "RC-synchronisation",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RC-wave-propagation",
@@ -559,7 +584,9 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-autoregression",
     "RC-conditioning-and-stability",
     "RC-contraction-iteration",
@@ -575,17 +602,25 @@
     "RC-gradient-descent",
     "RC-group-representation",
     "RC-harmonic-oscillator",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-latent-trait",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
+    "RC-online-regret-weights",
+    "RC-operator-splitting",
     "RC-percolation-threshold",
     "RC-preference-aggregation",
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-self-consistent-field",
     "RC-shock-formation",
     "RC-signal-detection",
     "RC-sparse-recovery",
@@ -593,8 +628,11 @@
     "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
+    "RC-submodular-optimisation",
     "RC-survival-hazard",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
+    "RC-tensor-compression",
     "RC-universal-construction",
     "RC-wave-propagation",
     "RC-weak-formulation",
@@ -712,7 +750,9 @@
    ],
    "cores_without_binding": [
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-channel-capacity",
@@ -725,6 +765,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-error-detecting-codes",
     "RC-expected-utility",
@@ -739,6 +780,7 @@
     "RC-holonomy",
     "RC-latent-trait",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linking-number",
@@ -747,32 +789,41 @@
     "RC-lyapunov-stability",
     "RC-markov-stationary",
     "RC-mass-action",
+    "RC-message-passing",
     "RC-monte-carlo",
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-operator-splitting",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-persistent-homology",
     "RC-poisson-events",
     "RC-positive-matrix-growth",
     "RC-preference-aggregation",
     "RC-process-control-chart",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-self-consistent-field",
     "RC-series-parallel-reliability",
     "RC-signal-detection",
     "RC-stable-matching",
+    "RC-submodular-optimisation",
     "RC-survival-hazard",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RM-adversarial-review",
     "RM-benchmark-on-held-out-cases",
@@ -892,9 +943,12 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-bistability-tipping",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-channel-capacity",
     "RC-clustering",
     "RC-conditioning-and-stability",
@@ -908,6 +962,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-error-detecting-codes",
     "RC-extreme-value",
@@ -920,36 +975,50 @@
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-linear-gaussian-estimation",
     "RC-linking-number",
     "RC-local-search-annealing",
     "RC-lyapunov-stability",
     "RC-markov-stationary",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
     "RC-nash-equilibrium",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-online-regret-weights",
+    "RC-optimal-transport",
     "RC-persistent-homology",
     "RC-positive-matrix-growth",
     "RC-preference-aggregation",
     "RC-principal-components",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
+    "RC-self-consistent-field",
     "RC-shock-formation",
     "RC-shortest-path",
     "RC-soliton",
     "RC-spectral-decomposition",
     "RC-stock-flow-balance",
+    "RC-submodular-optimisation",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RM-case-comparison",
@@ -1164,6 +1233,7 @@
     }
    ],
    "cores_without_binding": [
+    "RC-augmenting-path-flow",
     "RC-bayes-update",
     "RC-bistability-tipping",
     "RC-capture-recapture",
@@ -1172,12 +1242,14 @@
     "RC-counting-under-symmetry",
     "RC-cumulative-advantage",
     "RC-discrete-choice",
+    "RC-entropy-coding",
     "RC-explore-exploit",
     "RC-exponential-change",
     "RC-formal-grammar",
     "RC-generalisation-bound",
     "RC-hardness-by-reduction",
     "RC-hidden-markov",
+    "RC-kernel-feature-lift",
     "RC-latent-trait",
     "RC-lattice-fixed-point",
     "RC-least-squares-regression",
@@ -1186,8 +1258,11 @@
     "RC-markov-stationary",
     "RC-mass-action",
     "RC-maximum-entropy",
+    "RC-message-passing",
     "RC-nash-equilibrium",
+    "RC-online-regret-weights",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-percolation-threshold",
     "RC-persistent-homology",
     "RC-positive-matrix-growth",
@@ -1199,9 +1274,13 @@
     "RC-shortest-path",
     "RC-spatial-interpolation",
     "RC-stable-matching",
+    "RC-submodular-optimisation",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
+    "RC-tensor-compression",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-vector-field-index",
     "RM-case-comparison",
     "RM-classification-by-type",
@@ -1301,6 +1380,7 @@
     "RC-group-representation",
     "RC-harmonic-oscillator",
     "RC-holonomy",
+    "RC-krylov-subspace",
     "RC-latent-trait",
     "RC-least-squares-regression",
     "RC-linear-allocation",
@@ -1318,6 +1398,7 @@
     "RC-process-control-chart",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
+    "RC-self-consistent-field",
     "RC-shock-formation",
     "RC-soliton",
     "RC-spectral-decomposition",
@@ -1433,11 +1514,14 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-autoregression",
     "RC-bayes-update",
     "RC-bistability-tipping",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-commons-dilemma",
     "RC-compartment-model",
     "RC-conditioning-and-stability",
@@ -1449,6 +1533,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-detecting-codes",
     "RC-expected-utility",
     "RC-explore-exploit",
@@ -1463,7 +1548,10 @@
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-linear-allocation",
     "RC-linking-number",
     "RC-local-search-annealing",
@@ -1471,22 +1559,31 @@
     "RC-lyapunov-stability",
     "RC-markov-stationary",
     "RC-mass-action",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
+    "RC-message-passing",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
+    "RC-online-regret-weights",
+    "RC-operator-splitting",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-percolation-threshold",
     "RC-poisson-events",
     "RC-preference-aggregation",
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-self-consistent-field",
     "RC-series-parallel-reliability",
     "RC-shock-formation",
     "RC-shortest-path",
@@ -1496,11 +1593,15 @@
     "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
+    "RC-submodular-optimisation",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
+    "RC-tensor-compression",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RC-wave-propagation",
@@ -1665,8 +1766,11 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
+    "RC-augmenting-path-flow",
     "RC-bayes-update",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-channel-capacity",
@@ -1675,6 +1779,7 @@
     "RC-counting-under-symmetry",
     "RC-dimensional-analysis",
     "RC-divide-and-conquer",
+    "RC-entropy-coding",
     "RC-error-detecting-codes",
     "RC-explore-exploit",
     "RC-extreme-value",
@@ -1684,20 +1789,29 @@
     "RC-group-representation",
     "RC-harmonic-oscillator",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-latent-trait",
+    "RC-lattice-reduction",
     "RC-linking-number",
     "RC-local-search-annealing",
     "RC-logistic-growth",
     "RC-markov-stationary",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
+    "RC-message-passing",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
+    "RC-operator-splitting",
     "RC-percolation-threshold",
     "RC-persistent-homology",
     "RC-poisson-events",
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-search-by-halving",
     "RC-series-parallel-reliability",
@@ -1708,12 +1822,16 @@
     "RC-sparse-recovery",
     "RC-spatial-interpolation",
     "RC-spectral-decomposition",
+    "RC-submodular-optimisation",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-vector-field-index",
     "RC-wave-propagation",
     "RC-weak-formulation",
@@ -1959,6 +2077,7 @@
     "RC-diffusion",
     "RC-dimensional-analysis",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-error-detecting-codes",
     "RC-exponential-change",
@@ -1969,28 +2088,38 @@
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-latent-trait",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-least-squares-regression",
     "RC-linear-gaussian-estimation",
     "RC-linking-number",
     "RC-lyapunov-stability",
     "RC-markov-stationary",
     "RC-mass-action",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
+    "RC-message-passing",
+    "RC-multiscale-coarsening",
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-operator-splitting",
     "RC-percolation-threshold",
     "RC-persistent-homology",
     "RC-positive-matrix-growth",
     "RC-principal-components",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-self-consistent-field",
     "RC-shock-formation",
     "RC-signal-detection",
     "RC-soliton",
@@ -1999,11 +2128,14 @@
     "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RC-wave-propagation",
@@ -2106,10 +2238,12 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
     "RC-autoregression",
     "RC-bistability-tipping",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-channel-capacity",
@@ -2127,6 +2261,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-error-detecting-codes",
     "RC-explore-exploit",
@@ -2142,8 +2277,11 @@
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-latent-trait",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
@@ -2153,13 +2291,20 @@
     "RC-lyapunov-stability",
     "RC-markov-stationary",
     "RC-mass-action",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
+    "RC-message-passing",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-online-regret-weights",
+    "RC-operator-splitting",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-percolation-threshold",
     "RC-persistent-homology",
     "RC-poisson-events",
@@ -2169,9 +2314,11 @@
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-self-consistent-field",
     "RC-series-parallel-reliability",
     "RC-shock-formation",
     "RC-shortest-path",
@@ -2182,13 +2329,17 @@
     "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
+    "RC-submodular-optimisation",
     "RC-survival-hazard",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RC-wave-propagation",
@@ -2350,11 +2501,14 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-autoregression",
     "RC-bayes-update",
     "RC-bistability-tipping",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-channel-capacity",
@@ -2370,6 +2524,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-error-detecting-codes",
     "RC-expected-utility",
@@ -2386,7 +2541,10 @@
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
@@ -2396,13 +2554,20 @@
     "RC-lyapunov-stability",
     "RC-markov-stationary",
     "RC-mass-action",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
+    "RC-message-passing",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-online-regret-weights",
+    "RC-operator-splitting",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-percolation-threshold",
     "RC-persistent-homology",
     "RC-poisson-events",
@@ -2410,9 +2575,11 @@
     "RC-principal-components",
     "RC-process-control-chart",
     "RC-queueing",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-self-consistent-field",
     "RC-series-parallel-reliability",
     "RC-shock-formation",
     "RC-shortest-path",
@@ -2423,13 +2590,17 @@
     "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
+    "RC-submodular-optimisation",
     "RC-survival-hazard",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RC-wave-propagation",
@@ -2575,9 +2746,12 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-autoregression",
     "RC-bistability-tipping",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-channel-capacity",
@@ -2595,6 +2769,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-error-detecting-codes",
     "RC-expected-utility",
@@ -2611,8 +2786,11 @@
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-latent-trait",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
@@ -2622,14 +2800,21 @@
     "RC-lyapunov-stability",
     "RC-markov-stationary",
     "RC-mass-action",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
+    "RC-message-passing",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-online-regret-weights",
+    "RC-operator-splitting",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-percolation-threshold",
     "RC-persistent-homology",
     "RC-poisson-events",
@@ -2639,10 +2824,12 @@
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-self-consistent-field",
     "RC-series-parallel-reliability",
     "RC-shock-formation",
     "RC-shortest-path",
@@ -2652,13 +2839,17 @@
     "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
+    "RC-submodular-optimisation",
     "RC-survival-hazard",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RC-wave-propagation",
@@ -2745,10 +2936,13 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-autoregression",
     "RC-bayes-update",
     "RC-bistability-tipping",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-channel-capacity",
@@ -2766,6 +2960,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-error-detecting-codes",
     "RC-expected-utility",
@@ -2782,7 +2977,10 @@
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-latent-trait",
+    "RC-lattice-reduction",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
@@ -2792,14 +2990,21 @@
     "RC-lyapunov-stability",
     "RC-markov-stationary",
     "RC-mass-action",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
+    "RC-message-passing",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-online-regret-weights",
+    "RC-operator-splitting",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-percolation-threshold",
     "RC-persistent-homology",
     "RC-poisson-events",
@@ -2809,10 +3014,12 @@
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-self-consistent-field",
     "RC-series-parallel-reliability",
     "RC-shock-formation",
     "RC-shortest-path",
@@ -2823,13 +3030,17 @@
     "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
+    "RC-submodular-optimisation",
     "RC-survival-hazard",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RC-wave-propagation",
@@ -2943,11 +3154,14 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-autoregression",
     "RC-bayes-update",
     "RC-bistability-tipping",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-channel-capacity",
@@ -2965,6 +3179,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-error-detecting-codes",
     "RC-expected-utility",
@@ -2981,8 +3196,11 @@
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-latent-trait",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
@@ -2992,14 +3210,21 @@
     "RC-lyapunov-stability",
     "RC-markov-stationary",
     "RC-mass-action",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
+    "RC-message-passing",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-online-regret-weights",
+    "RC-operator-splitting",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-percolation-threshold",
     "RC-persistent-homology",
     "RC-poisson-events",
@@ -3009,10 +3234,12 @@
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-self-consistent-field",
     "RC-series-parallel-reliability",
     "RC-shock-formation",
     "RC-shortest-path",
@@ -3023,13 +3250,17 @@
     "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
+    "RC-submodular-optimisation",
     "RC-survival-hazard",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RC-wave-propagation",
@@ -3166,11 +3397,14 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-autoregression",
     "RC-bayes-update",
     "RC-bistability-tipping",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-commons-dilemma",
@@ -3199,8 +3433,11 @@
     "RC-hardness-by-reduction",
     "RC-harmonic-oscillator",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-latent-trait",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
@@ -3210,14 +3447,20 @@
     "RC-lyapunov-stability",
     "RC-markov-stationary",
     "RC-mass-action",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-online-regret-weights",
+    "RC-operator-splitting",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-percolation-threshold",
     "RC-persistent-homology",
     "RC-poisson-events",
@@ -3227,10 +3470,12 @@
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-self-consistent-field",
     "RC-series-parallel-reliability",
     "RC-shock-formation",
     "RC-shortest-path",
@@ -3241,12 +3486,16 @@
     "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
+    "RC-submodular-optimisation",
     "RC-survival-hazard",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-total-curvature",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RC-wave-propagation",
@@ -3362,11 +3611,14 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-autoregression",
     "RC-bayes-update",
     "RC-bistability-tipping",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-channel-capacity",
@@ -3383,6 +3635,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-error-detecting-codes",
     "RC-expected-utility",
@@ -3398,8 +3651,11 @@
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-latent-trait",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
@@ -3409,14 +3665,21 @@
     "RC-lyapunov-stability",
     "RC-markov-stationary",
     "RC-mass-action",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
+    "RC-message-passing",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-online-regret-weights",
+    "RC-operator-splitting",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-percolation-threshold",
     "RC-persistent-homology",
     "RC-poisson-events",
@@ -3426,10 +3689,12 @@
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-self-consistent-field",
     "RC-series-parallel-reliability",
     "RC-shock-formation",
     "RC-shortest-path",
@@ -3440,12 +3705,16 @@
     "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
+    "RC-submodular-optimisation",
     "RC-survival-hazard",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RC-weak-formulation",
@@ -3543,11 +3812,14 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-autoregression",
     "RC-bayes-update",
     "RC-bistability-tipping",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-channel-capacity",
@@ -3565,6 +3837,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-error-detecting-codes",
     "RC-expected-utility",
@@ -3581,8 +3854,11 @@
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-latent-trait",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
@@ -3592,14 +3868,21 @@
     "RC-lyapunov-stability",
     "RC-markov-stationary",
     "RC-mass-action",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
+    "RC-message-passing",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-online-regret-weights",
+    "RC-operator-splitting",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-percolation-threshold",
     "RC-persistent-homology",
     "RC-poisson-events",
@@ -3609,10 +3892,12 @@
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-self-consistent-field",
     "RC-series-parallel-reliability",
     "RC-shock-formation",
     "RC-shortest-path",
@@ -3623,13 +3908,17 @@
     "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
+    "RC-submodular-optimisation",
     "RC-survival-hazard",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RC-wave-propagation",
@@ -3749,11 +4038,14 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-autoregression",
     "RC-bayes-update",
     "RC-bistability-tipping",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-channel-capacity",
@@ -3771,6 +4063,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-error-detecting-codes",
     "RC-expected-utility",
@@ -3787,7 +4080,10 @@
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
@@ -3797,14 +4093,21 @@
     "RC-lyapunov-stability",
     "RC-markov-stationary",
     "RC-mass-action",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
+    "RC-message-passing",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-online-regret-weights",
+    "RC-operator-splitting",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-percolation-threshold",
     "RC-persistent-homology",
     "RC-poisson-events",
@@ -3814,10 +4117,12 @@
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-self-consistent-field",
     "RC-series-parallel-reliability",
     "RC-shock-formation",
     "RC-shortest-path",
@@ -3827,13 +4132,17 @@
     "RC-spatial-interpolation",
     "RC-spectral-decomposition",
     "RC-stock-flow-balance",
+    "RC-submodular-optimisation",
     "RC-survival-hazard",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RC-wave-propagation",
@@ -3946,11 +4255,14 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-autoregression",
     "RC-bayes-update",
     "RC-bistability-tipping",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-channel-capacity",
@@ -3968,6 +4280,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-error-detecting-codes",
     "RC-expected-utility",
@@ -3984,8 +4297,11 @@
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-latent-trait",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
@@ -3995,14 +4311,21 @@
     "RC-lyapunov-stability",
     "RC-markov-stationary",
     "RC-mass-action",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
+    "RC-message-passing",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-online-regret-weights",
+    "RC-operator-splitting",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-percolation-threshold",
     "RC-persistent-homology",
     "RC-poisson-events",
@@ -4012,10 +4335,12 @@
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-self-consistent-field",
     "RC-series-parallel-reliability",
     "RC-shock-formation",
     "RC-shortest-path",
@@ -4026,12 +4351,16 @@
     "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
+    "RC-submodular-optimisation",
     "RC-survival-hazard",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RC-wave-propagation",
@@ -4166,11 +4495,14 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-autoregression",
     "RC-bayes-update",
     "RC-bistability-tipping",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-channel-capacity",
@@ -4188,6 +4520,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-error-detecting-codes",
     "RC-expected-utility",
@@ -4204,22 +4537,32 @@
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-latent-trait",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-linear-gaussian-estimation",
     "RC-linking-number",
     "RC-local-search-annealing",
     "RC-lyapunov-stability",
     "RC-markov-stationary",
     "RC-mass-action",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
+    "RC-message-passing",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-online-regret-weights",
+    "RC-operator-splitting",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-percolation-threshold",
     "RC-persistent-homology",
     "RC-poisson-events",
@@ -4228,10 +4571,12 @@
     "RC-principal-components",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-self-consistent-field",
     "RC-series-parallel-reliability",
     "RC-shock-formation",
     "RC-shortest-path",
@@ -4241,13 +4586,17 @@
     "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
+    "RC-submodular-optimisation",
     "RC-survival-hazard",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RC-wave-propagation",
@@ -4413,10 +4762,13 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-autoregression",
     "RC-bayes-update",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-channel-capacity",
@@ -4432,6 +4784,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-error-detecting-codes",
     "RC-expected-utility",
@@ -4447,8 +4800,11 @@
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-latent-trait",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
@@ -4458,12 +4814,19 @@
     "RC-lyapunov-stability",
     "RC-markov-stationary",
     "RC-mass-action",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
+    "RC-message-passing",
+    "RC-multiscale-coarsening",
     "RC-nash-equilibrium",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-online-regret-weights",
+    "RC-operator-splitting",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-persistent-homology",
     "RC-poisson-events",
     "RC-positive-matrix-growth",
@@ -4472,9 +4835,11 @@
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-self-consistent-field",
     "RC-series-parallel-reliability",
     "RC-shock-formation",
     "RC-shortest-path",
@@ -4485,11 +4850,14 @@
     "RC-stable-matching",
     "RC-survival-hazard",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RC-wave-propagation",
@@ -4573,11 +4941,14 @@
     }
    ],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-autoregression",
     "RC-bayes-update",
     "RC-bistability-tipping",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-channel-capacity",
@@ -4594,6 +4965,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-expected-utility",
     "RC-explore-exploit",
@@ -4609,8 +4981,11 @@
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-latent-trait",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
@@ -4619,14 +4994,21 @@
     "RC-logistic-growth",
     "RC-lyapunov-stability",
     "RC-mass-action",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
+    "RC-message-passing",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-online-regret-weights",
+    "RC-operator-splitting",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-percolation-threshold",
     "RC-persistent-homology",
     "RC-poisson-events",
@@ -4636,10 +5018,12 @@
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-self-consistent-field",
     "RC-series-parallel-reliability",
     "RC-shock-formation",
     "RC-shortest-path",
@@ -4650,13 +5034,17 @@
     "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
+    "RC-submodular-optimisation",
     "RC-survival-hazard",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RC-wave-propagation",
@@ -4733,11 +5121,14 @@
    },
    "field_level_bindings": [],
    "cores_without_binding": [
+    "RC-adjoint-sensitivity",
     "RC-auction",
+    "RC-augmenting-path-flow",
     "RC-autoregression",
     "RC-bayes-update",
     "RC-bistability-tipping",
     "RC-boolean-logic",
+    "RC-branch-and-bound",
     "RC-branching-threshold",
     "RC-capture-recapture",
     "RC-channel-capacity",
@@ -4755,6 +5146,7 @@
     "RC-divide-and-conquer",
     "RC-dynamic-programming",
     "RC-elasticity",
+    "RC-entropy-coding",
     "RC-error-correction-learning",
     "RC-error-detecting-codes",
     "RC-expected-utility",
@@ -4771,8 +5163,11 @@
     "RC-harmonic-oscillator",
     "RC-hidden-markov",
     "RC-holonomy",
+    "RC-kernel-feature-lift",
+    "RC-krylov-subspace",
     "RC-latent-trait",
     "RC-lattice-fixed-point",
+    "RC-lattice-reduction",
     "RC-least-squares-regression",
     "RC-linear-allocation",
     "RC-linear-gaussian-estimation",
@@ -4782,14 +5177,21 @@
     "RC-lyapunov-stability",
     "RC-markov-stationary",
     "RC-mass-action",
+    "RC-matrix-factorisation",
     "RC-maximum-entropy",
+    "RC-message-passing",
     "RC-monte-carlo",
+    "RC-multiscale-coarsening",
     "RC-nash-equilibrium",
     "RC-negative-feedback",
     "RC-network-laplacian",
+    "RC-newton-linearisation",
     "RC-noether-conservation",
     "RC-normal-error-law",
+    "RC-online-regret-weights",
+    "RC-operator-splitting",
     "RC-optimal-stopping",
+    "RC-optimal-transport",
     "RC-percolation-threshold",
     "RC-persistent-homology",
     "RC-poisson-events",
@@ -4799,10 +5201,12 @@
     "RC-process-control-chart",
     "RC-queueing",
     "RC-quorum-agreement",
+    "RC-randomised-projection",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
+    "RC-self-consistent-field",
     "RC-series-parallel-reliability",
     "RC-shock-formation",
     "RC-shortest-path",
@@ -4813,13 +5217,17 @@
     "RC-spectral-decomposition",
     "RC-stable-matching",
     "RC-stock-flow-balance",
+    "RC-submodular-optimisation",
     "RC-survival-hazard",
     "RC-symmetry-groups",
+    "RC-symplectic-integration",
     "RC-synchronisation",
+    "RC-tensor-compression",
     "RC-tomographic-inversion",
     "RC-topological-defects",
     "RC-total-curvature",
     "RC-universal-construction",
+    "RC-variational-approximation",
     "RC-variational-control",
     "RC-vector-field-index",
     "RC-wave-propagation",
@@ -12829,6 +13237,12 @@
    "tools": 0,
    "bindings": [
     {
+     "core": "RC-entropy-coding",
+     "name": "Lossless coding at the entropy of the source",
+     "tool": "Compressibility of DNA sequence as a measure of redundancy",
+     "maturity": "specialist"
+    },
+    {
      "core": "RC-poisson-events",
      "name": "Counts of rare independent events",
      "tool": "Distribution of mutations among cultures",
@@ -13397,6 +13811,12 @@
      "maturity": "specialist"
     },
     {
+     "core": "RC-optimal-transport",
+     "name": "Least-cost matching of two distributions (optimal transport)",
+     "tool": "Inferring cell trajectories between time points",
+     "maturity": "specialist"
+    },
+    {
      "core": "RC-topological-defects",
      "name": "Topological classification of defects in an ordered medium",
      "tool": "Orientation defects in cell monolayers and tissues",
@@ -13711,6 +14131,18 @@
      "maturity": "standard"
     },
     {
+     "core": "RC-matrix-factorisation",
+     "name": "Solving linear problems by matrix factorisation",
+     "tool": "Principal components of genotype data for population structure",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-variational-approximation",
+     "name": "Approximating a distribution by the best member of a tractable family",
+     "tool": "Expectation–maximisation for haplotype frequencies and population mixtures",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-principal-components",
      "name": "Principal components of correlated measurements",
      "tool": "Principal components of genetic variation",
@@ -13802,6 +14234,24 @@
      "core": "RC-search-by-halving",
      "name": "Search by questions that halve the candidates",
      "tool": "Dichotomous identification keys",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-randomised-projection",
+     "name": "Random projection that keeps geometry",
+     "tool": "MinHash sketches for genome distance",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-message-passing",
+     "name": "Local message passing on a factor graph",
+     "tool": "Likelihood of sequences on a phylogenetic tree (pruning algorithm)",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-branch-and-bound",
+     "name": "Exact search by splitting and pruning with bounds",
+     "tool": "Branch-and-bound search for most parsimonious trees",
      "maturity": "standard"
     }
    ],
@@ -14758,6 +15208,12 @@
      "name": "Estimation by random sampling",
      "tool": "Simulation of portfolio loss and option value",
      "maturity": "standard"
+    },
+    {
+     "core": "RC-adjoint-sensitivity",
+     "name": "Gradient of one output with respect to many inputs by the adjoint (reverse) method",
+     "tool": "Adjoint computation of option-price sensitivities",
+     "maturity": "specialist"
     }
    ],
    "linked_cores": []
@@ -15076,6 +15532,20 @@
      "bound_in_field": true
     },
     {
+     "core": "RC-optimal-transport",
+     "name": "Least-cost matching of two distributions (optimal transport)",
+     "card": "BU.TK.3509",
+     "tool": "Transportation problem",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-optimal-transport",
+     "name": "Least-cost matching of two distributions (optimal transport)",
+     "card": "BU.TK.350903",
+     "tool": "Transportation problem",
+     "bound_in_field": true
+    },
+    {
      "core": "RC-process-control-chart",
      "name": "Statistical process control",
      "card": "BU.TK.350715",
@@ -15141,6 +15611,12 @@
      "name": "Hardness shown by reduction",
      "tool": "Scheduling, routing and timetabling",
      "maturity": "standard"
+    },
+    {
+     "core": "RC-branch-and-bound",
+     "name": "Exact search by splitting and pruning with bounds",
+     "tool": "Integer programming for scheduling and logistics",
+     "maturity": "standard"
     }
    ],
    "linked_cores": []
@@ -15165,6 +15641,18 @@
      "core": "RC-local-search-annealing",
      "name": "Local search with occasional uphill moves",
      "tool": "Vehicle routing and rostering heuristics",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-optimal-transport",
+     "name": "Least-cost matching of two distributions (optimal transport)",
+     "tool": "Transportation problem in logistics",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-augmenting-path-flow",
+     "name": "Maximum flow and minimum cut in a network",
+     "tool": "Capacity of pipeline, rail and distribution networks",
      "maturity": "standard"
     }
    ],
@@ -15487,7 +15975,14 @@
    "text": "BU.O.A4.4 **Channels: retail, digital and distribution routes carry goods and services to buyers.** Channel choice trades reach against margin and control.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-submodular-optimisation",
+     "name": "Greedy choice under diminishing returns",
+     "tool": "Choosing sites for outlets or depots to cover demand",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "BU.O.A5": {
@@ -15883,7 +16378,14 @@
    "text": "BU.O.A2.3.1 Mean–variance portfolio selection finds the lowest-variance mix for a target return. It assumes means and covariances are known; estimation error degrades it in practice.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-online-regret-weights",
+     "name": "Learning from experts by multiplicative weights",
+     "tool": "Online rebalancing of a portfolio among assets",
+     "maturity": "specialist"
+    }
+   ],
    "linked_cores": []
   },
   "BU.O.A2.3.2": {
@@ -16882,6 +17384,34 @@
      "bound_in_field": false
     },
     {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "card": "CH.TK.3407",
+     "tool": "Hartree–Fock method",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "card": "CH.TK.3407",
+     "tool": "Kohn–Sham density functional theory",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "card": "CH.TK.340701",
+     "tool": "Kohn–Sham density functional theory",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "card": "CH.TK.340704",
+     "tool": "Hartree–Fock method",
+     "bound_in_field": true
+    },
+    {
      "core": "RM-simulation-of-a-model",
      "name": "Simulation of a stated model",
      "card": "CH.TK.340307",
@@ -16935,6 +17465,18 @@
      "maturity": "standard"
     },
     {
+     "core": "RC-krylov-subspace",
+     "name": "Iterative solution in a Krylov subspace",
+     "tool": "Lanczos and Davidson diagonalisation in electronic structure",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-tensor-compression",
+     "name": "Compressing a many-index array by low-rank factors",
+     "tool": "Matrix-product-state methods for strongly correlated molecules",
+     "maturity": "specialist"
+    },
+    {
      "core": "RC-spectral-decomposition",
      "name": "Decomposition of a self-adjoint operator into independent modes",
      "tool": "Molecular orbitals as eigenfunctions of an effective one-electron operator",
@@ -16954,7 +17496,14 @@
    "text": "CH.O.A2.1.1 Molecular orbital theory and valence bond theory as models.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "tool": "Hartree–Fock and Kohn–Sham calculations",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "CH.O.A2.1.2": {
@@ -16992,6 +17541,12 @@
      "core": "RC-gradient-descent",
      "name": "Descent along the gradient",
      "tool": "Geometry optimisation of molecules",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-newton-linearisation",
+     "name": "Solving a nonlinear problem by repeated linearisation (Newton's method)",
+     "tool": "Geometry optimisation and transition-state search by quasi-Newton steps",
      "maturity": "standard"
     },
     {
@@ -17105,7 +17660,20 @@
    "text": "CH.O.A2.4 Intermolecular forces.** **Non-covalent forces, weaker than bonds, set phase, solubility and molecular recognition.** Hydrogen bonding, dipole forces, dispersion; their effect on phase and solubility.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-symplectic-integration",
+     "name": "Time-stepping that preserves the geometry of a Hamiltonian system",
+     "tool": "Velocity Verlet integration in molecular dynamics",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-kernel-feature-lift",
+     "name": "Fitting in a function space defined by a kernel",
+     "tool": "Kernel-based interatomic potentials fitted to quantum calculations",
+     "maturity": "specialist"
+    }
+   ],
    "linked_cores": []
   },
   "CH.O.A3": {
@@ -19111,6 +19679,13 @@
      "bound_in_field": true
     },
     {
+     "core": "RC-branch-and-bound",
+     "name": "Exact search by splitting and pruning with bounds",
+     "card": "CS.TK.10003752.10003790",
+     "tool": "DPLL and clause-learning satisfiability solving",
+     "bound_in_field": true
+    },
+    {
      "core": "RC-channel-capacity",
      "name": "Capacity of a noisy channel",
      "card": "CS.TK.10002950.10003712",
@@ -19157,6 +19732,20 @@
      "name": "Sequential decision by backward induction",
      "card": "CS.TK.10003752.10003809",
      "tool": "Dynamic programming",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-entropy-coding",
+     "name": "Lossless coding at the entropy of the source",
+     "card": "CS.TK.10002950.10003712",
+     "tool": "Huffman coding",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-entropy-coding",
+     "name": "Lossless coding at the entropy of the source",
+     "card": "CS.TK.10002950.10003712",
+     "tool": "Source coding theorem",
      "bound_in_field": true
     },
     {
@@ -19258,6 +19847,13 @@
      "bound_in_field": true
     },
     {
+     "core": "RC-newton-linearisation",
+     "name": "Solving a nonlinear problem by repeated linearisation (Newton's method)",
+     "card": "CS.TK.10002950.10003714",
+     "tool": "Newton's method",
+     "bound_in_field": true
+    },
+    {
      "core": "RW-proof-from-assumptions",
      "name": "Proof from stated assumptions",
      "card": "CS.TK.10003752.10003790",
@@ -19320,6 +19916,12 @@
      "core": "RC-search-by-halving",
      "name": "Search by questions that halve the candidates",
      "tool": "Binary search and the lower bound for sorting by comparison",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-entropy-coding",
+     "name": "Lossless coding at the entropy of the source",
+     "tool": "Entropy stage of file, image and video compressors",
      "maturity": "standard"
     },
     {
@@ -19600,6 +20202,13 @@
    "bindings": [],
    "linked_cores": [
     {
+     "core": "RC-branch-and-bound",
+     "name": "Exact search by splitting and pruning with bounds",
+     "card": "CS.TK.10010405.10010481",
+     "tool": "Branch and bound",
+     "bound_in_field": true
+    },
+    {
      "core": "RC-convex-duality",
      "name": "Convex optimisation and its dual",
      "card": "CS.TK.10010405.10010481",
@@ -19781,6 +20390,18 @@
    "tools": 0,
    "bindings": [
     {
+     "core": "RC-message-passing",
+     "name": "Local message passing on a factor graph",
+     "tool": "Iterative decoding of low-density parity-check and turbo codes",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-submodular-optimisation",
+     "name": "Greedy choice under diminishing returns",
+     "tool": "Choosing seed nodes to spread influence in a network",
+     "maturity": "specialist"
+    },
+    {
      "core": "RC-queueing",
      "name": "Waiting lines",
      "tool": "Performance models of networks and servers",
@@ -19904,11 +20525,46 @@
    "bindings": [],
    "linked_cores": [
     {
+     "core": "RC-adjoint-sensitivity",
+     "name": "Gradient of one output with respect to many inputs by the adjoint (reverse) method",
+     "card": "CS.TK.10010147",
+     "tool": "Stochastic gradient descent with backpropagation",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-adjoint-sensitivity",
+     "name": "Gradient of one output with respect to many inputs by the adjoint (reverse) method",
+     "card": "CS.TK.10010147.10010257",
+     "tool": "Stochastic gradient descent with backpropagation",
+     "bound_in_field": true
+    },
+    {
      "core": "RC-bayes-update",
      "name": "Bayesian updating",
      "card": "CS.TK.10010147.10010178",
      "tool": "Bayesian networks",
      "bound_in_field": false
+    },
+    {
+     "core": "RC-branch-and-bound",
+     "name": "Exact search by splitting and pruning with bounds",
+     "card": "CS.TK.10010147",
+     "tool": "A* search",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-branch-and-bound",
+     "name": "Exact search by splitting and pruning with bounds",
+     "card": "CS.TK.10010147.10010178",
+     "tool": "A* search",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-branch-and-bound",
+     "name": "Exact search by splitting and pruning with bounds",
+     "card": "CS.TK.10010147.10010178",
+     "tool": "Minimax with alpha-beta pruning",
+     "bound_in_field": true
     },
     {
      "core": "RC-error-correction-learning",
@@ -20040,6 +20696,12 @@
      "name": "Generalisation from training cases to new cases",
      "tool": "Supervised machine learning",
      "maturity": "standard"
+    },
+    {
+     "core": "RC-online-regret-weights",
+     "name": "Learning from experts by multiplicative weights",
+     "tool": "Boosting of weak classifiers",
+     "maturity": "standard"
     }
    ],
    "linked_cores": []
@@ -20097,6 +20759,60 @@
      "core": "RC-gradient-descent",
      "name": "Descent along the gradient",
      "tool": "Training of neural networks",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-newton-linearisation",
+     "name": "Solving a nonlinear problem by repeated linearisation (Newton's method)",
+     "tool": "Second-order and quasi-Newton training; Newton steps inside interior-point solvers",
+     "maturity": "specialist"
+    },
+    {
+     "core": "RC-matrix-factorisation",
+     "name": "Solving linear problems by matrix factorisation",
+     "tool": "Low-rank factorisation for recommendation and latent semantic analysis",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-adjoint-sensitivity",
+     "name": "Gradient of one output with respect to many inputs by the adjoint (reverse) method",
+     "tool": "Backpropagation in neural-network training",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-symplectic-integration",
+     "name": "Time-stepping that preserves the geometry of a Hamiltonian system",
+     "tool": "Leapfrog steps inside Hamiltonian Monte Carlo sampling",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-operator-splitting",
+     "name": "Splitting a problem into parts that are each easy to solve",
+     "tool": "Distributed fitting of statistical models by alternating updates",
+     "maturity": "specialist"
+    },
+    {
+     "core": "RC-tensor-compression",
+     "name": "Compressing a many-index array by low-rank factors",
+     "tool": "Low-rank adaptation and tensor-train layers in neural networks",
+     "maturity": "specialist"
+    },
+    {
+     "core": "RC-variational-approximation",
+     "name": "Approximating a distribution by the best member of a tractable family",
+     "tool": "Variational inference and variational autoencoders",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-optimal-transport",
+     "name": "Least-cost matching of two distributions (optimal transport)",
+     "tool": "Wasserstein distances and entropic transport in machine learning",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-kernel-feature-lift",
+     "name": "Fitting in a function space defined by a kernel",
+     "tool": "Support vector machines and kernel ridge regression",
      "maturity": "standard"
     },
     {
@@ -20176,6 +20892,12 @@
      "maturity": "standard"
     },
     {
+     "core": "RC-branch-and-bound",
+     "name": "Exact search by splitting and pruning with bounds",
+     "tool": "Heuristic search, game-tree pruning and satisfiability solving",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-dynamic-programming",
      "name": "Sequential decision by backward induction",
      "tool": "Reinforcement learning and planning",
@@ -20202,6 +20924,18 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-multiscale-coarsening",
+     "name": "Coarse-to-fine hierarchy across scales",
+     "tool": "Image pyramids and coarse-to-fine matching",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-augmenting-path-flow",
+     "name": "Maximum flow and minimum cut in a network",
+     "tool": "Image segmentation by graph cuts",
+     "maturity": "standard"
+    },
     {
      "core": "RC-hidden-markov",
      "name": "Hidden-state sequence models",
@@ -20401,7 +21135,14 @@
    "text": "CS.O.A5.4 Quantum threats. **A fault-tolerant quantum computer would break widely deployed public-key schemes.** Shor's algorithm factors in polynomial time on such a machine. Uses MA.B.C3 and PH.O.A2.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-lattice-reduction",
+     "name": "Finding short vectors in a lattice by basis reduction",
+     "tool": "Cryptanalysis by lattice reduction and the security of lattice-based schemes",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "CS.O.A1.1.1": {
@@ -20698,6 +21439,12 @@
      "core": "RC-monte-carlo",
      "name": "Estimation by random sampling",
      "tool": "Path tracing in rendering",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-randomised-projection",
+     "name": "Random projection that keeps geometry",
+     "tool": "Sketches and locality-sensitive hashing for similarity search and streams",
      "maturity": "standard"
     }
    ],
@@ -23486,7 +24233,14 @@
    "text": "EA.O.A1.5 Crustal fluids and element distribution. Groundwater, brines, hydrothermal fluids and melts in the crust. Element distribution in Earth reservoirs (geochemistry as distribution) is owned here. Speciation and reaction in a natural matrix is CH (uses CH, environmental chemistry cell). Soil parent material is here; the soil body is EA.O.A4.4.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-kernel-feature-lift",
+     "name": "Fitting in a function space defined by a kernel",
+     "tool": "Kriging of ore grades and other spatial fields",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "EA.O.A2": {
@@ -23629,6 +24383,18 @@
      "core": "RC-fourier-diagonalisation",
      "name": "Fourier analysis of shift-invariant linear systems",
      "tool": "Spectral analysis of seismic records",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-newton-linearisation",
+     "name": "Solving a nonlinear problem by repeated linearisation (Newton's method)",
+     "tool": "Earthquake location by iterated least squares (Geiger's method)",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-krylov-subspace",
+     "name": "Iterative solution in a Krylov subspace",
+     "tool": "Least-squares solution of seismic tomography systems (LSQR)",
      "maturity": "standard"
     },
     {
@@ -24645,6 +25411,13 @@
    "bindings": [],
    "linked_cores": [
     {
+     "core": "RC-entropy-coding",
+     "name": "Lossless coding at the entropy of the source",
+     "card": "EA.TK.DATA MANAGEMENT/DATA HANDLING > DATA COMPRESSION",
+     "tool": "Lossless entropy coding",
+     "bound_in_field": false
+    },
+    {
      "core": "RC-fourier-diagonalisation",
      "name": "Fourier analysis of shift-invariant linear systems",
      "card": "EA.TK.OCEANS",
@@ -24656,6 +25429,20 @@
      "name": "Fourier analysis of shift-invariant linear systems",
      "card": "EA.TK.OCEANS > TIDES",
      "tool": "Tidal harmonic analysis",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-kernel-feature-lift",
+     "name": "Fitting in a function space defined by a kernel",
+     "card": "EA.TK.DATA ANALYSIS AND VISUALIZATION",
+     "tool": "Kriging",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-kernel-feature-lift",
+     "name": "Fitting in a function space defined by a kernel",
+     "card": "EA.TK.DATA ANALYSIS AND VISUALIZATION > STATISTICAL APPLICATIONS",
+     "tool": "Kriging",
      "bound_in_field": true
     },
     {
@@ -24837,6 +25624,30 @@
      "name": "Conditioning of a problem and stability of a method",
      "tool": "Sensitivity of weather forecasts to initial conditions",
      "maturity": "standard"
+    },
+    {
+     "core": "RC-matrix-factorisation",
+     "name": "Solving linear problems by matrix factorisation",
+     "tool": "Empirical orthogonal functions of climate fields",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-adjoint-sensitivity",
+     "name": "Gradient of one output with respect to many inputs by the adjoint (reverse) method",
+     "tool": "Four-dimensional variational data assimilation",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-multiscale-coarsening",
+     "name": "Coarse-to-fine hierarchy across scales",
+     "tool": "Nested and adaptive grids in weather and ocean models",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-online-regret-weights",
+     "name": "Learning from experts by multiplicative weights",
+     "tool": "Weighting an ensemble of forecast models by past skill",
+     "maturity": "specialist"
     },
     {
      "core": "RC-vector-field-index",
@@ -26219,6 +27030,12 @@
    "tools": 0,
    "bindings": [
     {
+     "core": "RC-optimal-transport",
+     "name": "Least-cost matching of two distributions (optimal transport)",
+     "tool": "Assignment of workers to firms with transferable utility",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-survival-hazard",
      "name": "Time-to-event analysis",
      "tool": "Duration models of unemployment",
@@ -26530,6 +27347,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-online-regret-weights",
+     "name": "Learning from experts by multiplicative weights",
+     "tool": "Regret-based learning in repeated games",
+     "maturity": "standard"
+    },
     {
      "core": "RC-repeated-cooperation",
      "name": "Cooperation in repeated dilemmas",
@@ -27017,6 +27840,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "tool": "Rational-expectations and mean-field-game equilibria",
+     "maturity": "specialist"
+    },
     {
      "core": "RC-negative-feedback",
      "name": "Regulation by negative feedback",
@@ -40425,6 +41254,13 @@
    "bindings": [],
    "linked_cores": [
     {
+     "core": "RC-augmenting-path-flow",
+     "name": "Maximum flow and minimum cut in a network",
+     "card": "EN.TK.Graph theory",
+     "tool": "Max-flow min-cut theorem",
+     "bound_in_field": false
+    },
+    {
      "core": "RC-bayes-update",
      "name": "Bayesian updating",
      "card": "EN.TK.Probability",
@@ -40635,6 +41471,13 @@
      "bound_in_field": false
     },
     {
+     "core": "RC-krylov-subspace",
+     "name": "Iterative solution in a Krylov subspace",
+     "card": "EN.TK.Iterative methods",
+     "tool": "Conjugate gradient method",
+     "bound_in_field": true
+    },
+    {
      "core": "RC-least-squares-regression",
      "name": "Linear regression by least squares",
      "card": "EN.TK.Estimation",
@@ -40730,6 +41573,13 @@
      "name": "Convergence of a Markov chain to its stationary distribution",
      "card": "EN.TK.Stochastic systems",
      "tool": "Markov chain",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-message-passing",
+     "name": "Local message passing on a factor graph",
+     "card": "EN.TK.Computational linguistics",
+     "tool": "Viterbi algorithm",
      "bound_in_field": false
     },
     {
@@ -40842,6 +41692,13 @@
      "name": "Regulation by negative feedback",
      "card": "EN.TK.Thermal variables control",
      "tool": "PID control",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-newton-linearisation",
+     "name": "Solving a nonlinear problem by repeated linearisation (Newton's method)",
+     "card": "EN.TK.Minimization",
+     "tool": "Newton's method for optimisation",
      "bound_in_field": true
     },
     {
@@ -41278,6 +42135,12 @@
      "core": "RC-conditioning-and-stability",
      "name": "Conditioning of a problem and stability of a method",
      "tool": "Solution of structural and circuit equations",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-krylov-subspace",
+     "name": "Iterative solution in a Krylov subspace",
+     "tool": "Preconditioned conjugate gradients for finite-element stiffness equations",
      "maturity": "standard"
     },
     {
@@ -41745,6 +42608,18 @@
      "name": "Greedy choice on a structure with the exchange property",
      "tool": "Least-cost layout of cable and pipe networks",
      "maturity": "standard"
+    },
+    {
+     "core": "RC-operator-splitting",
+     "name": "Splitting a problem into parts that are each easy to solve",
+     "tool": "Projection method for incompressible flow",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-multiscale-coarsening",
+     "name": "Coarse-to-fine hierarchy across scales",
+     "tool": "Multigrid solvers for pressure and diffusion equations",
+     "maturity": "standard"
     }
    ],
    "linked_cores": []
@@ -41863,6 +42738,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-adjoint-sensitivity",
+     "name": "Gradient of one output with respect to many inputs by the adjoint (reverse) method",
+     "tool": "Adjoint-based aerodynamic shape optimisation",
+     "maturity": "specialist"
+    },
     {
      "core": "RC-dimensional-analysis",
      "name": "Dimensional analysis and similarity",
@@ -42244,6 +43125,13 @@
      "card": "EN.TK.Nuclear physics",
      "tool": "Radioactive decay law",
      "bound_in_field": false
+    },
+    {
+     "core": "RC-newton-linearisation",
+     "name": "Solving a nonlinear problem by repeated linearisation (Newton's method)",
+     "card": "EN.TK.Power engineering and energy",
+     "tool": "Power-flow analysis (Newton–Raphson)",
+     "bound_in_field": true
     },
     {
      "core": "RC-poisson-events",
@@ -43992,6 +44880,12 @@
      "maturity": "standard"
     },
     {
+     "core": "RC-matrix-factorisation",
+     "name": "Solving linear problems by matrix factorisation",
+     "tool": "Sparse LU and Cholesky factorisation in circuit and structural analysis",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-harmonic-oscillator",
      "name": "Linear oscillator",
      "tool": "Resonant RLC circuit",
@@ -44191,7 +45085,14 @@
    "text": "EN.O.A4.2.4 Power-flow equations for an AC network in balanced steady state (load flow).",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-newton-linearisation",
+     "name": "Solving a nonlinear problem by repeated linearisation (Newton's method)",
+     "tool": "Newton–Raphson power-flow solution",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "EN.O.A4.3": {
@@ -44214,6 +45115,18 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-randomised-projection",
+     "name": "Random projection that keeps geometry",
+     "tool": "Compressed sensing in radar and imaging",
+     "maturity": "specialist"
+    },
+    {
+     "core": "RC-lattice-reduction",
+     "name": "Finding short vectors in a lattice by basis reduction",
+     "tool": "Resolving whole-cycle ambiguities in satellite positioning",
+     "maturity": "standard"
+    },
     {
      "core": "RC-soliton",
      "name": "Solitary waves from a balance of steepening and spreading",
@@ -44348,6 +45261,12 @@
      "core": "RC-local-search-annealing",
      "name": "Local search with occasional uphill moves",
      "tool": "Placement and routing in chip design",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "tool": "Coupled Schrödinger–Poisson simulation of semiconductor devices",
      "maturity": "standard"
     },
     {
@@ -44760,7 +45679,14 @@
    "text": "EN.O.A5.2 Equilibrium stages.**",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-branch-and-bound",
+     "name": "Exact search by splitting and pruning with bounds",
+     "tool": "Global optimisation of process flowsheets",
+     "maturity": "specialist"
+    }
+   ],
    "linked_cores": []
   },
   "EN.O.A5.2.1": {
@@ -48836,6 +49762,13 @@
      "bound_in_field": false
     },
     {
+     "core": "RC-kernel-feature-lift",
+     "name": "Fitting in a function space defined by a kernel",
+     "card": "EV.TK.11118",
+     "tool": "Kriging",
+     "bound_in_field": false
+    },
+    {
      "core": "RC-positive-matrix-growth",
      "name": "Growth governed by a non-negative matrix",
      "card": "EV.TK.2055",
@@ -48972,7 +49905,14 @@
    "text": "EV.O.A2.2 Freshwater quality — nitrate, E. coli, sediment. **Freshwater quality is a set of measured concentrations and indicators in a stated water body, compared with a numeric attribute or guideline.**",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-submodular-optimisation",
+     "name": "Greedy choice under diminishing returns",
+     "tool": "Placement of sensors in water-supply and river networks",
+     "maturity": "specialist"
+    }
+   ],
    "linked_cores": []
   },
   "EV.O.A2.2.1": {
@@ -57288,6 +58228,13 @@
      "card": "IS.TK.460506",
      "tool": "PageRank",
      "bound_in_field": true
+    },
+    {
+     "core": "RC-randomised-projection",
+     "name": "Random projection that keeps geometry",
+     "card": "IS.TK.460511",
+     "tool": "Count-min sketch",
+     "bound_in_field": false
     }
    ]
   },
@@ -59968,7 +60915,14 @@
    "text": "LN.O.A2.3 The lexicon.** **The lexicon is the stock of stored items, and each item carries information about how it combines.** Word classes, argument structure.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-entropy-coding",
+     "name": "Lossless coding at the entropy of the source",
+     "tool": "Shorter forms for more frequent words (law of abbreviation)",
+     "maturity": "specialist"
+    }
+   ],
    "linked_cores": []
   },
   "LN.O.A2.3.1": {
@@ -60109,7 +61063,14 @@
    "text": "LN.O.A2.4.4 Probabilistic grammars. A weighted grammar assigns probabilities to structures, and its fit is tested on held-out corpus data. Hypotheses: the grammar class is stated and the training corpus is representative. Language-model outputs are CS (uses CS.O.A4.4). Whether they show a grammatical generalisation is tested here, on minimal pairs of grammatical and ungrammatical sentences.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-message-passing",
+     "name": "Local message passing on a factor graph",
+     "tool": "Inside–outside and Viterbi algorithms for probabilistic grammars",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "LN.O.A3": {
@@ -61519,6 +62480,13 @@
    "bindings": [],
    "linked_cores": [
     {
+     "core": "RC-branch-and-bound",
+     "name": "Exact search by splitting and pruning with bounds",
+     "card": "MA.TK.68Txx",
+     "tool": "Optimality of A* search",
+     "bound_in_field": false
+    },
+    {
      "core": "RC-conditioning-and-stability",
      "name": "Conditioning of a problem and stability of a method",
      "card": "MA.TK.65Fxx",
@@ -61551,6 +62519,13 @@
      "name": "Sequential decision by backward induction",
      "card": "MA.TK.68Wxx",
      "tool": "Dynamic programming",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-entropy-coding",
+     "name": "Lossless coding at the entropy of the source",
+     "card": "MA.TK.68Pxx",
+     "tool": "Shannon's source coding theorem",
      "bound_in_field": false
     },
     {
@@ -61603,6 +62578,13 @@
      "bound_in_field": false
     },
     {
+     "core": "RC-krylov-subspace",
+     "name": "Iterative solution in a Krylov subspace",
+     "card": "MA.TK.65Fxx",
+     "tool": "Conjugate gradient method",
+     "bound_in_field": false
+    },
+    {
      "core": "RC-linear-allocation",
      "name": "Allocation by linear programming",
      "card": "MA.TK.65Kxx",
@@ -61624,6 +62606,13 @@
      "bound_in_field": false
     },
     {
+     "core": "RC-matrix-factorisation",
+     "name": "Solving linear problems by matrix factorisation",
+     "card": "MA.TK.65Fxx",
+     "tool": "LU factorisation with partial pivoting",
+     "bound_in_field": false
+    },
+    {
      "core": "RC-monte-carlo",
      "name": "Estimation by random sampling",
      "card": "MA.TK.65",
@@ -61638,6 +62627,27 @@
      "bound_in_field": false
     },
     {
+     "core": "RC-multiscale-coarsening",
+     "name": "Coarse-to-fine hierarchy across scales",
+     "card": "MA.TK.65Exx",
+     "tool": "Fast multipole method",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-multiscale-coarsening",
+     "name": "Coarse-to-fine hierarchy across scales",
+     "card": "MA.TK.65Nxx",
+     "tool": "Multigrid method",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-newton-linearisation",
+     "name": "Solving a nonlinear problem by repeated linearisation (Newton's method)",
+     "card": "MA.TK.65Hxx",
+     "tool": "Newton's method with local quadratic convergence",
+     "bound_in_field": false
+    },
+    {
      "core": "RC-search-by-halving",
      "name": "Search by questions that halve the candidates",
      "card": "MA.TK.65Hxx",
@@ -61649,6 +62659,13 @@
      "name": "Shortest paths in a network",
      "card": "MA.TK.68Txx",
      "tool": "Optimality of A* search",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-symplectic-integration",
+     "name": "Time-stepping that preserves the geometry of a Hamiltonian system",
+     "card": "MA.TK.65Pxx",
+     "tool": "Symplectic integration",
      "bound_in_field": false
     },
     {
@@ -62191,6 +63208,20 @@
    "bindings": [],
    "linked_cores": [
     {
+     "core": "RC-adjoint-sensitivity",
+     "name": "Gradient of one output with respect to many inputs by the adjoint (reverse) method",
+     "card": "MA.TK.74Pxx",
+     "tool": "Adjoint method",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-augmenting-path-flow",
+     "name": "Maximum flow and minimum cut in a network",
+     "card": "MA.TK.90Bxx",
+     "tool": "Ford–Fulkerson max-flow min-cut theorem",
+     "bound_in_field": false
+    },
+    {
      "core": "RC-branching-threshold",
      "name": "Branching-process threshold",
      "card": "MA.TK.92Dxx",
@@ -62296,6 +63327,13 @@
      "bound_in_field": false
     },
     {
+     "core": "RC-entropy-coding",
+     "name": "Lossless coding at the entropy of the source",
+     "card": "MA.TK.94Axx",
+     "tool": "Shannon's source coding theorem",
+     "bound_in_field": false
+    },
+    {
      "core": "RC-error-detecting-codes",
      "name": "Error-detecting and error-correcting codes",
      "card": "MA.TK.94",
@@ -62391,6 +63429,13 @@
      "name": "Law of mass action",
      "card": "MA.TK.92",
      "tool": "Population and epidemic models (SIR)",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-multiscale-coarsening",
+     "name": "Coarse-to-fine hierarchy across scales",
+     "card": "MA.TK.82",
+     "tool": "Renormalisation group",
      "bound_in_field": false
     },
     {
@@ -63584,6 +64629,20 @@
    "bindings": [],
    "linked_cores": [
     {
+     "core": "RC-augmenting-path-flow",
+     "name": "Maximum flow and minimum cut in a network",
+     "card": "MA.TK.05",
+     "tool": "Graph algorithms and max-flow/min-cut",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-augmenting-path-flow",
+     "name": "Maximum flow and minimum cut in a network",
+     "card": "MA.TK.05Cxx",
+     "tool": "Max-flow min-cut theorem",
+     "bound_in_field": false
+    },
+    {
      "core": "RC-counting-under-symmetry",
      "name": "Counting arrangements up to symmetry",
      "card": "MA.TK.05Axx",
@@ -63644,6 +64703,20 @@
      "name": "Fixed points of an order-preserving map on a complete lattice",
      "card": "MA.TK.06Fxx",
      "tool": "Knaster-Tarski theorem",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-matrix-factorisation",
+     "name": "Solving linear problems by matrix factorisation",
+     "card": "MA.TK.15",
+     "tool": "Singular value decomposition",
+     "bound_in_field": false
+    },
+    {
+     "core": "RC-matrix-factorisation",
+     "name": "Solving linear problems by matrix factorisation",
+     "card": "MA.TK.15Axx",
+     "tool": "Singular value decomposition",
      "bound_in_field": false
     },
     {
@@ -63848,7 +64921,14 @@
    "text": "A2.3 Rings, fields and algebras (12, 13, 16, 17). Galois theory; Noetherian rings; Lie algebras.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-lattice-reduction",
+     "name": "Finding short vectors in a lattice by basis reduction",
+     "tool": "Factoring polynomials with rational coefficients",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "MA.O.A2.3.1": {
@@ -65723,6 +66803,13 @@
      "bound_in_field": false
     },
     {
+     "core": "RC-symplectic-integration",
+     "name": "Time-stepping that preserves the geometry of a Hamiltonian system",
+     "card": "MA.TK.37Mxx",
+     "tool": "Störmer–Verlet (leapfrog) method",
+     "bound_in_field": false
+    },
+    {
      "core": "RC-variational-control",
      "name": "Variational principle and optimal control",
      "card": "MA.TK.34Hxx",
@@ -67451,7 +68538,14 @@
    "text": "MD.O.A2.2 Genetic causes.** Monogenic disorders follow Mendelian inheritance; polygenic risk scores sum many small effects, and their predictive power varies by ancestry.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-message-passing",
+     "name": "Local message passing on a factor graph",
+     "tool": "Linkage and risk calculation on pedigrees",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "MD.O.A2.2.1": {
@@ -67713,6 +68807,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-operator-splitting",
+     "name": "Splitting a problem into parts that are each easy to solve",
+     "tool": "Image reconstruction from undersampled scanner data",
+     "maturity": "standard"
+    },
     {
      "core": "RC-wave-propagation",
      "name": "Wave propagation",
@@ -72449,6 +73549,20 @@
      "bound_in_field": true
     },
     {
+     "core": "RC-multiscale-coarsening",
+     "name": "Coarse-to-fine hierarchy across scales",
+     "card": "PH.TK.9f5c878e",
+     "tool": "Renormalisation group",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-multiscale-coarsening",
+     "name": "Coarse-to-fine hierarchy across scales",
+     "card": "PH.TK.ee82ad04",
+     "tool": "Renormalisation group",
+     "bound_in_field": true
+    },
+    {
      "core": "RC-noether-conservation",
      "name": "Conserved quantities from continuous symmetries",
      "card": "PH.TK.54b389aa",
@@ -72460,6 +73574,20 @@
      "name": "Counts of rare independent events",
      "card": "PH.TK.f27a3e9c",
      "tool": "Poisson counting statistics",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "card": "PH.TK.30e65d01",
+     "tool": "Hartree–Fock method",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "card": "PH.TK.bade400c",
+     "tool": "Hartree-Fock method",
      "bound_in_field": true
     },
     {
@@ -72501,6 +73629,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-operator-splitting",
+     "name": "Splitting a problem into parts that are each easy to solve",
+     "tool": "Split-step (Trotter) propagation of quantum states",
+     "maturity": "standard"
+    },
     {
      "core": "RC-holonomy",
      "name": "Geometric change after a closed cycle (holonomy)",
@@ -72632,6 +73766,12 @@
    "tools": 0,
    "bindings": [
     {
+     "core": "RC-krylov-subspace",
+     "name": "Iterative solution in a Krylov subspace",
+     "tool": "Solvers for the lattice Dirac operator",
+     "maturity": "specialist"
+    },
+    {
      "core": "RC-group-representation",
      "name": "Decomposition of states under a symmetry group",
      "tool": "Particle multiplets under isospin and flavour symmetry",
@@ -72693,7 +73833,20 @@
    "text": "PH.O.A2.3.4 Renormalisation: physics at low energy is insensitive to most details at high energy, for renormalisable theories and effective field theories.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-multiscale-coarsening",
+     "name": "Coarse-to-fine hierarchy across scales",
+     "tool": "Renormalisation-group coarse-graining",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-lattice-reduction",
+     "name": "Finding short vectors in a lattice by basis reduction",
+     "tool": "Detecting whole-number relations among computed constants",
+     "maturity": "specialist"
+    }
+   ],
    "linked_cores": []
   },
   "PH.O.A2.3.5": {
@@ -73011,7 +74164,14 @@
    "text": "PH.O.A3.1.2 Celestial mechanics: perturbation theory for many bodies. The n-body problem's mathematics is MA.O.A4.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-symplectic-integration",
+     "name": "Time-stepping that preserves the geometry of a Hamiltonian system",
+     "tool": "Long-term integration of planetary orbits (Wisdom–Holman map)",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "PH.O.A3.2": {
@@ -73159,7 +74319,14 @@
    "text": "PH.O.A3.4 Cosmology. ΛCDM fits the expansion history, the cosmic microwave background and large-scale structure.** The model assumes general relativity, large-scale homogeneity and isotropy, cold dark matter and a cosmological constant. Fit quality is judged by agreement of parameters across probes. The Hubble tension currently strains that agreement.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-multiscale-coarsening",
+     "name": "Coarse-to-fine hierarchy across scales",
+     "tool": "Tree and fast-multipole methods for gravitational N-body simulation",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "PH.O.A3.4.1": {
@@ -73857,10 +75024,59 @@
      "bound_in_field": false
     },
     {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "card": "PH.TK.05a47dcc",
+     "tool": "Hartree–Fock approximation",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "card": "PH.TK.29bd219f",
+     "tool": "Dynamical mean-field theory",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "card": "PH.TK.4f95a01c",
+     "tool": "Mean-field theory",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "card": "PH.TK.9e019803",
+     "tool": "Hartree-Fock method",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "card": "PH.TK.9e019803",
+     "tool": "Kohn-Sham equations",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "card": "PH.TK.b35238d0",
+     "tool": "Heisenberg model with mean-field theory (Curie–Weiss law)",
+     "bound_in_field": true
+    },
+    {
      "core": "RC-synchronisation",
      "name": "Synchronisation of coupled oscillators",
      "card": "PH.TK.5b3df46f",
      "tool": "Kuramoto model",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-tensor-compression",
+     "name": "Compressing a many-index array by low-rank factors",
+     "card": "PH.TK.b5f8885e",
+     "tool": "Density-matrix renormalisation group",
      "bound_in_field": true
     },
     {
@@ -73994,6 +75210,18 @@
      "maturity": "standard"
     },
     {
+     "core": "RC-message-passing",
+     "name": "Local message passing on a factor graph",
+     "tool": "Bethe approximation and the cavity method",
+     "maturity": "specialist"
+    },
+    {
+     "core": "RC-variational-approximation",
+     "name": "Approximating a distribution by the best member of a tractable family",
+     "tool": "Variational free energy and mean-field theory",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-counting-under-symmetry",
      "name": "Counting arrangements up to symmetry",
      "tool": "Counting configurations in statistical mechanics",
@@ -74063,6 +75291,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "tool": "Weiss molecular field and dynamical mean-field theory",
+     "maturity": "standard"
+    },
     {
      "core": "RC-percolation-threshold",
      "name": "Percolation threshold",
@@ -74156,6 +75390,12 @@
      "core": "RC-local-search-annealing",
      "name": "Local search with occasional uphill moves",
      "tool": "Annealing of spin glasses and crystals",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-tensor-compression",
+     "name": "Compressing a many-index array by low-rank factors",
+     "tool": "Density-matrix renormalisation group for quantum chains",
      "maturity": "standard"
     },
     {
@@ -74978,6 +76218,13 @@
    "bindings": [],
    "linked_cores": [
     {
+     "core": "RC-augmenting-path-flow",
+     "name": "Maximum flow and minimum cut in a network",
+     "card": "PH.TK.31408bf9",
+     "tool": "Max-flow min-cut theorem",
+     "bound_in_field": false
+    },
+    {
      "core": "RC-bayes-update",
      "name": "Bayesian updating",
      "card": "PH.TK.695da376",
@@ -75038,6 +76285,13 @@
      "name": "Convergence of a Markov chain to its stationary distribution",
      "card": "PH.TK.27c445f4",
      "tool": "Master equation on networks",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-multiscale-coarsening",
+     "name": "Coarse-to-fine hierarchy across scales",
+     "card": "PH.TK.d55c7570",
+     "tool": "Renormalisation group",
      "bound_in_field": true
     },
     {
@@ -75108,6 +76362,27 @@
      "name": "Pattern formation by reaction and diffusion",
      "card": "PH.TK.1c4f20f1",
      "tool": "Turing instability",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "card": "PH.TK.4455b073",
+     "tool": "Hartree-Fock method",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "card": "PH.TK.c267a3f3",
+     "tool": "Self-consistent field theory",
+     "bound_in_field": true
+    },
+    {
+     "core": "RC-self-consistent-field",
+     "name": "Self-consistent mean field",
+     "card": "PH.TK.d55c7570",
+     "tool": "Mean field theory",
      "bound_in_field": true
     },
     {
@@ -75318,6 +76593,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-symplectic-integration",
+     "name": "Time-stepping that preserves the geometry of a Hamiltonian system",
+     "tool": "Boris scheme for charged-particle motion",
+     "maturity": "standard"
+    },
     {
      "core": "RC-linking-number",
      "name": "Linking, twist and writhe of a closed ribbon",
@@ -79328,7 +80609,14 @@
    "text": "2. ST.O.A4.2 Point of effort: where to mass means — the decisive point, the centre of gravity, weakness rather than strength.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-augmenting-path-flow",
+     "name": "Maximum flow and minimum cut in a network",
+     "tool": "Interdiction of a transport network at its minimum cut",
+     "maturity": "specialist"
+    }
+   ],
    "linked_cores": []
   },
   "ST.O.A4.3": {

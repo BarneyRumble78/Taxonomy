@@ -1,0 +1,457 @@
+{
+ "note": "Twenty algorithm cores added on 2 December 2026 on branch v4-algorithms-audit, chosen against a reference list of main algorithms supplied by the owner. Written from general knowledge, with no textbook open. Every reference is given from memory and is unverified. All cores are draft and unaudited. assumptions_met codes: y = normally met, ~ = met approximately, n = normally violated, ? = not known or does not apply.",
+ "generated_by": "claude-fable-5-2",
+ "date": "2026-12-02",
+ "cores": [
+  {
+   "id": "RC-newton-linearisation", "face": "object", "ma_node": "MSC:65Hxx", "name": "Solving a nonlinear problem by repeated linearisation (Newton's method)", "status": "draft",
+   "structure": "A nonlinear equation is replaced at the current guess by its best linear approximation. The linear problem is solved, and its solution becomes the next guess.",
+   "roles": {"unknown": "the quantity sought", "residual": "how far the current guess is from solving the equation", "jacobian": "the linear approximation of the residual at the guess", "step": "the correction found from the linear problem"},
+   "assumptions": [
+    {"id": "a1", "text": "The residual is continuously differentiable near the solution, and its derivative changes at a bounded rate (Lipschitz)."},
+    {"id": "a2", "text": "The derivative is invertible at the solution."},
+    {"id": "a3", "text": "The starting guess is close enough to the solution."},
+    {"id": "a4", "text": "The exact derivative is used and each linear problem is solved exactly."}
+   ],
+   "guarantee": "The iteration converges to the solution, and the error is squared at each step, up to a constant (local quadratic convergence; Kantorovich gives a checkable form). Nothing is promised from a distant start. With an approximate derivative the rate falls to superlinear or linear.",
+   "sources": [
+    "Ortega and Rheinboldt, Iterative Solution of Nonlinear Equations in Several Variables (1970), chapters 10 and 12 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Nocedal and Wright, Numerical Optimization, 2nd edition (2006), chapters 3, 6 and 11 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Dennis and Schnabel, Numerical Methods for Unconstrained Optimization and Nonlinear Equations (1983), chapter 5 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "EN", "cell": "EN.O.A4.2.4", "tool": "Newton–Raphson power-flow solution", "maturity": "standard", "roles": {"unknown": "bus voltage magnitudes and angles", "residual": "mismatch of real and reactive power at each bus", "jacobian": "the power-flow Jacobian", "step": "the voltage correction"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "y"}, "breaks": ["Near voltage collapse the Jacobian becomes singular and the iteration fails.", "A flat start can converge to a non-physical solution or diverge on stressed networks."]},
+    {"field": "CH", "cell": "CH.O.A2.2", "tool": "Geometry optimisation and transition-state search by quasi-Newton steps", "maturity": "standard", "roles": {"unknown": "nuclear coordinates", "residual": "the forces on the nuclei", "jacobian": "an approximate Hessian updated from successive forces", "step": "the displacement of the nuclei"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "~", "a4": "n"}, "breaks": ["The Hessian is approximated, so convergence is superlinear at best.", "Flat or floppy coordinates give a nearly singular Hessian.", "The stationary point reached depends on the start; a saddle point needs a Hessian with one negative direction."]},
+    {"field": "EA", "cell": "EA.O.A2.3", "tool": "Earthquake location by iterated least squares (Geiger's method)", "maturity": "standard", "roles": {"unknown": "origin time and hypocentre", "residual": "differences between observed and predicted arrival times", "jacobian": "derivatives of travel time with respect to the source", "step": "the correction to the hypocentre"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "~", "a4": "~"}, "breaks": ["Stations on one side of the source make the linear problem nearly singular; depth trades off against origin time.", "The Gauss–Newton step drops second derivatives, so convergence is linear unless residuals are small.", "The velocity model is itself uncertain."]},
+    {"field": "CS", "cell": "CS.O.A4.2", "tool": "Second-order and quasi-Newton training; Newton steps inside interior-point solvers", "maturity": "specialist", "roles": {"unknown": "model weights or decision variables", "residual": "the gradient of the loss or the optimality conditions", "jacobian": "the Hessian or a low-memory approximation", "step": "the update"}, "assumptions_met": {"a1": "~", "a2": "n", "a3": "~", "a4": "n"}, "breaks": ["The Hessian of a network loss is indefinite and too large to form.", "Gradients from small batches are noisy, which the theory does not allow."]}
+   ]
+  },
+  {
+   "id": "RC-krylov-subspace", "face": "object", "ma_node": "MSC:65Fxx", "name": "Iterative solution in a Krylov subspace", "status": "draft",
+   "structure": "A large linear problem is solved using only products of the matrix with vectors. Each product enlarges a subspace, and the best answer within that subspace is taken.",
+   "roles": {"operator": "the matrix, known only by its action on a vector", "right_side": "the given vector", "subspace": "the span of the right side and its repeated images under the operator", "iterate": "the best approximation in the subspace so far"},
+   "assumptions": [
+    {"id": "a1", "text": "The problem is a linear system, and the matrix is available through matrix-vector products."},
+    {"id": "a2", "text": "The matrix is symmetric (Hermitian) and positive definite."},
+    {"id": "a3", "text": "Arithmetic is exact, so the search directions stay mutually conjugate."}
+   ],
+   "guarantee": "The conjugate gradient iterate minimises the error in the energy norm over the Krylov subspace. It reaches the solution in at most n steps. The error falls at least by the factor (√κ − 1)/(√κ + 1) per step, where κ is the condition number (Hestenes and Stiefel). For a matrix that is not symmetric positive definite other Krylov methods apply, with weaker guarantees.",
+   "sources": [
+    "Saad, Iterative Methods for Sparse Linear Systems, 2nd edition (2003), chapter 6 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Trefethen and Bau, Numerical Linear Algebra (1997), lectures 35 to 38 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Golub and Van Loan, Matrix Computations, 4th edition (2013), chapter 11 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "PH", "cell": "PH.O.A2.3", "tool": "Solvers for the lattice Dirac operator", "maturity": "specialist", "roles": {"operator": "the lattice Dirac operator", "right_side": "a source vector", "subspace": "the Krylov space built from the source", "iterate": "the quark propagator"}, "assumptions_met": {"a1": "y", "a2": "n", "a3": "~"}, "breaks": ["The Dirac operator is not Hermitian positive definite, so the normal equations or a non-symmetric method is used.", "The condition number grows as the quark mass falls, so convergence slows sharply."]},
+    {"field": "EN", "cell": "EN.O.A1.3", "tool": "Preconditioned conjugate gradients for finite-element stiffness equations", "maturity": "standard", "roles": {"operator": "the stiffness matrix", "right_side": "the load vector", "subspace": "the Krylov space of the preconditioned system", "iterate": "the nodal displacements"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~"}, "breaks": ["Fine or distorted meshes give large condition numbers, so a preconditioner is needed.", "Rounding destroys conjugacy, so more than n steps may be needed."]},
+    {"field": "CH", "cell": "CH.O.A2.1", "tool": "Lanczos and Davidson diagonalisation in electronic structure", "maturity": "standard", "roles": {"operator": "the Hamiltonian matrix", "right_side": "a trial vector", "subspace": "the space spanned by the trial vector and its images", "iterate": "the lowest eigenvectors"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "~"}, "breaks": ["The problem is an eigenvalue problem, so the conjugate-gradient bound does not apply; a related bound does.", "Loss of orthogonality produces spurious copies of eigenvalues."]},
+    {"field": "EA", "cell": "EA.O.A2.3", "tool": "Least-squares solution of seismic tomography systems (LSQR)", "maturity": "standard", "roles": {"operator": "the matrix of ray-path sensitivities", "right_side": "the travel-time residuals", "subspace": "the Krylov space of the normal equations", "iterate": "the velocity perturbation"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "~"}, "breaks": ["The system is rectangular and rank deficient, so the answer depends on damping.", "Stopping early acts as an uncontrolled regulariser."]}
+   ]
+  },
+  {
+   "id": "RC-matrix-factorisation", "face": "object", "ma_node": "MSC:15Axx", "name": "Solving linear problems by matrix factorisation", "status": "draft",
+   "structure": "A matrix is written as a product of simpler factors: triangular, orthogonal or diagonal. Problems for the matrix are then solved factor by factor.",
+   "roles": {"matrix": "the array of coefficients", "factors": "the triangular, orthogonal or diagonal pieces", "pivot": "the reordering or reflection that keeps the computation stable", "solution": "what is read off from the factors"},
+   "assumptions": [
+    {"id": "a1", "text": "The problem is linear and its coefficients are given as an explicit matrix."},
+    {"id": "a2", "text": "The matrix has the form the factorisation needs: any matrix for QR and the singular value decomposition; square and invertible for LU; symmetric positive definite for Cholesky."},
+    {"id": "a3", "text": "Orthogonal transformations, or row exchanges that pick the largest pivot, are used."},
+    {"id": "a4", "text": "Arithmetic is floating point with a fixed rounding unit, without overflow."}
+   ],
+   "guarantee": "Each factorisation exists under a2. Householder QR and Cholesky are backward stable: the computed answer is exact for a matrix within a small multiple of the rounding unit. LU with partial pivoting is backward stable up to a growth factor, which is small in practice but can reach 2^(n−1). The singular value decomposition cut off at rank k is the nearest matrix of rank k (Eckart–Young–Mirsky).",
+   "sources": [
+    "Golub and Van Loan, Matrix Computations, 4th edition (2013), chapters 3 to 5 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Higham, Accuracy and Stability of Numerical Algorithms, 2nd edition (2002), chapters 9, 10 and 19 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Trefethen and Bau, Numerical Linear Algebra (1997), lectures 4, 5, 10, 16 and 22 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "EN", "cell": "EN.O.A4.1", "tool": "Sparse LU and Cholesky factorisation in circuit and structural analysis", "maturity": "standard", "roles": {"matrix": "the nodal admittance or stiffness matrix", "factors": "sparse triangular factors", "pivot": "an ordering that limits fill-in and keeps pivots large", "solution": "node voltages or displacements"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "y"}, "breaks": ["Orderings chosen for sparsity can conflict with those chosen for stability.", "Nonlinear devices mean the matrix is refactored at every Newton step."]},
+    {"field": "BI", "cell": "BI.O.A4.1", "tool": "Principal components of genotype data for population structure", "maturity": "standard", "roles": {"matrix": "the matrix of individuals by genetic markers", "factors": "singular vectors and singular values", "pivot": "centring and scaling of the markers", "solution": "the leading axes of variation"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["The best low-rank matrix is not a model of ancestry; the axes need not be biological factors.", "Uneven sampling of populations distorts the axes."]},
+    {"field": "EA", "cell": "EA.O.A4.3", "tool": "Empirical orthogonal functions of climate fields", "maturity": "standard", "roles": {"matrix": "the matrix of grid points by times", "factors": "spatial patterns and their time series", "pivot": "removal of the mean and area weighting", "solution": "the leading patterns of variability"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["Orthogonality is imposed by the method, so patterns after the first may be artefacts.", "Short records give patterns that are not separated from their neighbours."]},
+    {"field": "CS", "cell": "CS.O.A4.2", "tool": "Low-rank factorisation for recommendation and latent semantic analysis", "maturity": "standard", "roles": {"matrix": "the matrix of users by items, or terms by documents", "factors": "low-rank factors", "pivot": "regularisation in place of pivoting", "solution": "predicted entries"}, "assumptions_met": {"a1": "~", "a2": "n", "a3": "~", "a4": "y"}, "breaks": ["Most entries are missing, so the nearest-matrix theorem does not apply; the fitting problem is not convex.", "Entries are missing for reasons related to their values."]}
+   ]
+  },
+  {
+   "id": "RC-adjoint-sensitivity", "face": "object", "ma_node": "MSC:65Dxx", "name": "Gradient of one output with respect to many inputs by the adjoint (reverse) method", "status": "draft",
+   "structure": "A computation is run forward once and its intermediate values kept. A second pass runs backward through the same steps and accumulates the sensitivity of the final number to every earlier quantity.",
+   "roles": {"inputs": "the many quantities the output depends on", "output": "the single number whose gradient is wanted", "forward_pass": "the computation of the output, step by step", "adjoint": "the sensitivity of the output to each intermediate quantity"},
+   "assumptions": [
+    {"id": "a1", "text": "The output is a single number, or a few numbers, computed by a finite chain of elementary steps."},
+    {"id": "a2", "text": "Every step is differentiable at the values it meets."},
+    {"id": "a3", "text": "The intermediate values are stored, or can be recomputed, for the backward pass."}
+   ],
+   "guarantee": "The backward pass gives the exact gradient with respect to all inputs, up to rounding. Its cost is a small constant multiple of one forward computation, whatever the number of inputs (the cheap gradient principle; Baur and Strassen; Griewank). Memory grows with the number of steps unless checkpoints are used.",
+   "sources": [
+    "Griewank and Walther, Evaluating Derivatives, 2nd edition (2008), chapters 3 and 4 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Baur and Strassen (1983), The complexity of partial derivatives, Theoretical Computer Science 22, 317 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Giles and Pierce (2000), An introduction to the adjoint approach to design, Flow, Turbulence and Combustion 65, 393 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "CS", "cell": "CS.O.A4.2", "tool": "Backpropagation in neural-network training", "maturity": "standard", "roles": {"inputs": "the weights", "output": "the loss", "forward_pass": "evaluation of the network on a batch", "adjoint": "the error signal passed back through the layers"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "y"}, "breaks": ["Rectifiers and maximum operations are not differentiable at their kinks; a one-sided value is used.", "Stored activations set the memory limit for large models."]},
+    {"field": "EA", "cell": "EA.O.A4.3", "tool": "Four-dimensional variational data assimilation", "maturity": "standard", "roles": {"inputs": "the initial state of the atmosphere", "output": "the misfit to observations over a time window", "forward_pass": "a run of the forecast model", "adjoint": "the adjoint model run backward in time"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "~"}, "breaks": ["Physical schemes with switches, such as the onset of rain, are not differentiable and are linearised by hand.", "Beyond a few days the model is chaotic and the gradient stops being useful.", "The adjoint is a separate code that must be kept in step with the model."]},
+    {"field": "EN", "cell": "EN.O.A2.2", "tool": "Adjoint-based aerodynamic shape optimisation", "maturity": "specialist", "roles": {"inputs": "the parameters of the shape", "output": "drag or lift", "forward_pass": "the flow solution", "adjoint": "the adjoint flow field"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "~"}, "breaks": ["Shocks and the limiters that capture them are not differentiable.", "The turbulence model is often held fixed in the adjoint, which makes the gradient approximate.", "The flow solution must be converged tightly or the gradient is wrong."]},
+    {"field": "BU", "cell": "BU.O.A2.4", "tool": "Adjoint computation of option-price sensitivities", "maturity": "specialist", "roles": {"inputs": "market inputs and model parameters", "output": "the price of a portfolio", "forward_pass": "the pricing simulation", "adjoint": "the sensitivities passed back along each path"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "y"}, "breaks": ["Payoffs with jumps, such as digital and barrier options, are not differentiable along a path and need smoothing."]}
+   ]
+  },
+  {
+   "id": "RC-symplectic-integration", "face": "object", "ma_node": "MSC:65Pxx", "name": "Time-stepping that preserves the geometry of a Hamiltonian system", "status": "draft",
+   "structure": "The motion is advanced by a step that is itself an exact motion of a nearby system of the same kind. Phase-space volume is preserved and energy does not drift.",
+   "roles": {"state": "positions and momenta", "hamiltonian": "the energy function that generates the motion", "step_map": "the rule that advances the state by one time step", "shadow": "the nearby energy function that the step map conserves"},
+   "assumptions": [
+    {"id": "a1", "text": "The system is Hamiltonian: there is no friction or driving."},
+    {"id": "a2", "text": "The Hamiltonian is smooth (analytic) where the motion goes."},
+    {"id": "a3", "text": "The time step is fixed and small beside the fastest motion."},
+    {"id": "a4", "text": "The Hamiltonian is a sum of parts, each of which can be advanced exactly, such as kinetic plus potential energy."}
+   ],
+   "guarantee": "The step map is symplectic, so it preserves phase-space volume. It conserves a modified Hamiltonian up to an exponentially small error, so the energy error stays bounded, without drift, over exponentially long times (backward error analysis; Benettin and Giorgilli; Hairer, Lubich and Wanner). Individual trajectories are not accurate over such times.",
+   "sources": [
+    "Hairer, Lubich and Wanner, Geometric Numerical Integration, 2nd edition (2006), chapters VI and IX (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Leimkuhler and Reich, Simulating Hamiltonian Dynamics (2004), chapters 4 and 5 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Benettin and Giorgilli (1994), On the Hamiltonian interpolation of near-to-the-identity symplectic mappings, Journal of Statistical Physics 74, 1117 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "CH", "cell": "CH.O.A2.4", "tool": "Velocity Verlet integration in molecular dynamics", "maturity": "standard", "roles": {"state": "atomic positions and momenta", "hamiltonian": "the force-field energy", "step_map": "the velocity Verlet step", "shadow": "the modified energy that is conserved"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "y", "a4": "y"}, "breaks": ["Thermostats and barostats add non-Hamiltonian terms.", "Truncated forces and neighbour lists make the energy function non-smooth.", "Bond constraints change the step map."]},
+    {"field": "PH", "cell": "PH.O.A3.1.2", "tool": "Long-term integration of planetary orbits (Wisdom–Holman map)", "maturity": "standard", "roles": {"state": "positions and momenta of the bodies", "hamiltonian": "Keplerian motion plus mutual perturbations", "step_map": "alternating Kepler drifts and perturbation kicks", "shadow": "the modified Hamiltonian of the map"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "y"}, "breaks": ["A close encounter needs a smaller step, and changing the step destroys the conservation property.", "Tides and relativity are added as extra terms that may not be Hamiltonian."]},
+    {"field": "PH", "cell": "PH.O.A5.3", "tool": "Boris scheme for charged-particle motion", "maturity": "standard", "roles": {"state": "particle position and velocity", "hamiltonian": "motion in electric and magnetic fields", "step_map": "half electric kick, magnetic rotation, half kick", "shadow": "none in general"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "n"}, "breaks": ["The scheme preserves phase-space volume but is not symplectic, so the energy theorem does not apply as stated.", "Fields come from a mesh and change every step."]},
+    {"field": "CS", "cell": "CS.O.A4.2", "tool": "Leapfrog steps inside Hamiltonian Monte Carlo sampling", "maturity": "standard", "roles": {"state": "parameters and auxiliary momenta", "hamiltonian": "minus the log density plus a kinetic term", "step_map": "the leapfrog trajectory", "shadow": "the modified energy; the accept test corrects the difference"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "y", "a4": "y"}, "breaks": ["Only volume preservation and reversibility are needed; the accept test removes the energy error.", "Densities with sharp curvature force very small steps."]}
+   ]
+  },
+  {
+   "id": "RC-operator-splitting", "face": "object", "ma_node": "MSC:65Kxx", "name": "Splitting a problem into parts that are each easy to solve", "status": "draft",
+   "structure": "A problem made of two coupled parts is solved by alternating steps, each of which handles one part alone.",
+   "roles": {"parts": "the two operators or objective terms", "sub_step": "the solution of one part alone, for a short step", "step_size": "the length of each sub-step", "coupling": "how the alternation is arranged and corrected"},
+   "assumptions": [
+    {"id": "a1", "text": "The operator, or objective, is a sum of two parts, and each part alone can be solved exactly."},
+    {"id": "a2", "text": "For an optimisation problem: both parts are closed convex functions and a minimiser of the sum exists."},
+    {"id": "a3", "text": "For an evolution problem: each part generates a well-posed flow and the solution is smooth enough for the Taylor expansion used."},
+    {"id": "a4", "text": "The sub-steps are carried out exactly."}
+   ],
+   "guarantee": "Under a2, Douglas–Rachford splitting and the alternating direction method of multipliers converge to a minimiser for any positive step (Lions and Mercier; Eckstein and Bertsekas). Under a3, alternating the two flows is first-order accurate in the step, and the symmetric arrangement is second-order accurate (Strang). Parts that do not commute are the source of the error.",
+   "sources": [
+    "Lions and Mercier (1979), Splitting algorithms for the sum of two nonlinear operators, SIAM Journal on Numerical Analysis 16, 964 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Boyd, Parikh, Chu, Peleato and Eckstein (2011), Distributed optimization and statistical learning via the alternating direction method of multipliers, Foundations and Trends in Machine Learning 3, 1 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Strang, G. (1968), On the construction and comparison of difference schemes, SIAM Journal on Numerical Analysis 5, 506 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "MD", "cell": "MD.O.A3.1", "tool": "Image reconstruction from undersampled scanner data", "maturity": "standard", "roles": {"parts": "a data-fit term and a sparsity penalty", "sub_step": "a least-squares solve and a shrinkage of coefficients", "step_size": "the penalty parameter", "coupling": "alternation with a running correction term"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "?", "a4": "~"}, "breaks": ["Learned or non-convex penalties fall outside the convergence theorem.", "The penalty parameter is tuned by eye, and it changes the image."]},
+    {"field": "PH", "cell": "PH.O.A2.1", "tool": "Split-step (Trotter) propagation of quantum states", "maturity": "standard", "roles": {"parts": "kinetic and potential energy operators", "sub_step": "exact evolution under one operator", "step_size": "the time step", "coupling": "symmetric ordering of the two evolutions"}, "assumptions_met": {"a1": "y", "a2": "?", "a3": "y", "a4": "y"}, "breaks": ["The error grows with the commutator of the two operators, so strong or singular potentials need very small steps."]},
+    {"field": "EN", "cell": "EN.O.A2.1", "tool": "Projection method for incompressible flow", "maturity": "standard", "roles": {"parts": "momentum transport and the incompressibility constraint", "sub_step": "an advection–diffusion step and a pressure solve", "step_size": "the time step", "coupling": "projection of the velocity onto divergence-free fields"}, "assumptions_met": {"a1": "y", "a2": "?", "a3": "~", "a4": "~"}, "breaks": ["The split imposes an artificial boundary condition on the pressure, which lowers accuracy near walls.", "The pressure equation is solved only to a tolerance."]},
+    {"field": "CS", "cell": "CS.O.A4.2", "tool": "Distributed fitting of statistical models by alternating updates", "maturity": "specialist", "roles": {"parts": "local loss terms and an agreement constraint", "sub_step": "a local fit and an averaging step", "step_size": "the penalty parameter", "coupling": "dual variables that enforce agreement"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "?", "a4": "~"}, "breaks": ["Convergence can be slow and depends strongly on the penalty parameter.", "Non-convex models have no guarantee."]}
+   ]
+  },
+  {
+   "id": "RC-multiscale-coarsening", "face": "object", "ma_node": "MSC:65Nxx", "name": "Coarse-to-fine hierarchy across scales", "status": "draft",
+   "structure": "A problem with detail at many scales is handled on a hierarchy of coarser descriptions. Fine detail is treated locally, and what varies slowly is treated on a coarser level at lower cost.",
+   "roles": {"fine_level": "the full-resolution description", "coarse_level": "a description with fewer unknowns", "local_step": "the cheap treatment of fine-scale detail", "transfer": "the rules that pass information between levels"},
+   "assumptions": [
+    {"id": "a1", "text": "The unknowns can be grouped into a hierarchy of levels whose sizes shrink geometrically."},
+    {"id": "a2", "text": "Fine-scale detail matters only locally, and a cheap local step deals with it (smoothing property)."},
+    {"id": "a3", "text": "What the local step leaves is well represented on the coarser level (approximation property)."},
+    {"id": "a4", "text": "The coarsest level is small enough to solve directly."}
+   ],
+   "guarantee": "Total work is proportional to the number of unknowns, or to that number times its logarithm. For multigrid on an elliptic problem, a2 and a3 give a convergence factor that does not depend on the mesh size (Hackbusch; Brandt). For sums over particles, the error of the far-field approximation is bounded by a chosen tolerance (Greengard and Rokhlin).",
+   "sources": [
+    "Trottenberg, Oosterlee and Schüller, Multigrid (2001), chapters 2 and 3 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Hackbusch, Multi-Grid Methods and Applications (1985), chapter 6 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Greengard and Rokhlin (1987), A fast algorithm for particle simulations, Journal of Computational Physics 73, 325 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "EN", "cell": "EN.O.A2.1", "tool": "Multigrid solvers for pressure and diffusion equations", "maturity": "standard", "roles": {"fine_level": "the computational mesh", "coarse_level": "a mesh with fewer cells", "local_step": "a few sweeps of a simple relaxation", "transfer": "restriction and interpolation between meshes"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "y"}, "breaks": ["Stretched cells and large jumps in coefficients defeat simple relaxation.", "Flows dominated by transport are not elliptic, and the theorem does not cover them."]},
+    {"field": "PH", "cell": "PH.O.A3.4", "tool": "Tree and fast-multipole methods for gravitational N-body simulation", "maturity": "standard", "roles": {"fine_level": "the individual particles", "coarse_level": "cells of a tree, each summarised by a few moments", "local_step": "direct summation over near neighbours", "transfer": "building moments upward and evaluating expansions downward"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["The fixed opening rule gives force errors that are not conserved, so momentum drifts slightly.", "Strong clustering makes the tree deep and the cost uneven."]},
+    {"field": "PH", "cell": "PH.O.A2.3.4", "tool": "Renormalisation-group coarse-graining", "maturity": "standard", "roles": {"fine_level": "the microscopic degrees of freedom", "coarse_level": "block variables with effective couplings", "local_step": "integrating out short-distance fluctuations", "transfer": "the flow of couplings from one scale to the next"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "~", "a4": "?"}, "breaks": ["No error bound exists in general; the truncation of the effective couplings is uncontrolled.", "Near strong coupling the coarse description needs infinitely many couplings."]},
+    {"field": "EA", "cell": "EA.O.A4.3", "tool": "Nested and adaptive grids in weather and ocean models", "maturity": "standard", "roles": {"fine_level": "the high-resolution region", "coarse_level": "the surrounding coarse grid", "local_step": "explicit simulation of small-scale motion inside the nest", "transfer": "boundary values passed in, averages passed out"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "~", "a4": "y"}, "breaks": ["Waves reflect at the boundary between grids.", "Processes below the coarse grid are parametrised, not resolved, so a3 holds only roughly."]},
+    {"field": "CS", "cell": "CS.O.A4.4", "tool": "Image pyramids and coarse-to-fine matching", "maturity": "standard", "roles": {"fine_level": "the full-resolution image", "coarse_level": "smoothed and subsampled copies", "local_step": "local matching within a small window", "transfer": "passing estimates from coarse to fine"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "~", "a4": "y"}, "breaks": ["Small fast-moving objects vanish at coarse levels and are never recovered."]}
+   ]
+  },
+  {
+   "id": "RC-self-consistent-field", "face": "object", "ma_node": "MSC:81Vxx", "name": "Self-consistent mean field", "status": "draft",
+   "structure": "Each member of an interacting collection is treated as moving alone in an average field made by all the others. The field and the single-member solution are recomputed in turn until they agree.",
+   "roles": {"members": "the interacting particles or agents", "field": "the average influence of all the others", "single_problem": "the problem for one member in a given field", "consistency": "the requirement that the field produced equals the field assumed"},
+   "assumptions": [
+    {"id": "a1", "text": "Each member is affected by the others only through an average field that depends on the overall state."},
+    {"id": "a2", "text": "The single-member problem can be solved for any given field."},
+    {"id": "a3", "text": "The map from an assumed field to the field produced is continuous on a compact convex set of states."},
+    {"id": "a4", "text": "Near the solution the iteration, with damping if needed, shrinks errors."}
+   ],
+   "guarantee": "A self-consistent solution exists (a fixed-point theorem of Brouwer or Schauder type under a3; for Hartree–Fock, Lieb and Simon). Under a4 the damped iteration converges to it from nearby. The solution need not be unique and need not be the lowest. Its error against the true interacting system is set by a1 and is not bounded by the method.",
+   "sources": [
+    "Szabo and Ostlund, Modern Quantum Chemistry (1989), chapter 3 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Lieb and Simon (1977), The Hartree-Fock theory for Coulomb systems, Communications in Mathematical Physics 53, 185 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Cancès, Defranceschi, Kutzelnigg, Le Bris and Maday (2003), Computational quantum chemistry: a primer, Handbook of Numerical Analysis X, 3 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "CH", "cell": "CH.O.A2.1.1", "tool": "Hartree–Fock and Kohn–Sham calculations", "maturity": "standard", "roles": {"members": "the electrons", "field": "the mean Coulomb and exchange–correlation potential", "single_problem": "one-electron orbital equations", "consistency": "the density that reproduces its own potential"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "y", "a4": "~"}, "breaks": ["Electron correlation beyond the mean field is left out, or put in through an approximate functional.", "The plain iteration oscillates in metals and large cells, so mixing schemes are needed.", "Several self-consistent solutions can exist, and the one found depends on the starting guess."]},
+    {"field": "PH", "cell": "PH.O.A4.3", "tool": "Weiss molecular field and dynamical mean-field theory", "maturity": "standard", "roles": {"members": "spins or lattice sites", "field": "the mean magnetisation, or a bath felt by one site", "single_problem": "one spin in a field, or one site coupled to a bath", "consistency": "the magnetisation or bath that reproduces itself"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "y", "a4": "~"}, "breaks": ["Fluctuations are ignored, so critical exponents are wrong below four dimensions.", "The single-site treatment is exact only in the limit of infinitely many neighbours."]},
+    {"field": "EC", "cell": "EC.O.A4.5", "tool": "Rational-expectations and mean-field-game equilibria", "maturity": "specialist", "roles": {"members": "households, firms or traders", "field": "prices or the distribution of other agents' states", "single_problem": "one agent's best plan given those prices", "consistency": "prices that the agents' plans in fact produce"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "?", "a4": "n"}, "breaks": ["Several equilibria can exist, and the theory does not say which is reached.", "No adjustment process is known by which real agents arrive at the fixed point.", "Agents differ and interact in networks, not only through an average."]},
+    {"field": "EN", "cell": "EN.O.A4.4", "tool": "Coupled Schrödinger–Poisson simulation of semiconductor devices", "maturity": "standard", "roles": {"members": "charge carriers", "field": "the electrostatic potential", "single_problem": "carrier states in a given potential", "consistency": "the charge density that reproduces the potential"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "y", "a4": "~"}, "breaks": ["Scattering and many-body effects enter only through fitted parameters.", "Convergence fails without damping at high carrier density."]}
+   ]
+  },
+  {
+   "id": "RC-tensor-compression", "face": "object", "ma_node": "MSC:15Axx", "name": "Compressing a many-index array by low-rank factors", "status": "draft",
+   "structure": "An array with many indices is written as a chain or network of small arrays. Each link carries only as much information as passes between the two sides it joins.",
+   "roles": {"tensor": "the array with many indices", "cut": "a division of the indices into two groups", "bond": "the number of terms kept across a cut", "factors": "the small arrays whose contraction gives the tensor"},
+   "assumptions": [
+    {"id": "a1", "text": "The object is an array with many indices, such as a state of many sites."},
+    {"id": "a2", "text": "Across every cut used, the singular values of the array fall off quickly."},
+    {"id": "a3", "text": "The indices are arranged in a line, and the cuts are those between neighbours."},
+    {"id": "a4", "text": "At each cut the array is truncated by a singular value decomposition."}
+   ],
+   "guarantee": "The chain of factors approximates the array with squared error at most the sum, over the cuts, of the squared singular values discarded (Oseledets; Verstraete and Cirac). Storage grows linearly with the number of indices at fixed bond. Ground states of gapped local Hamiltonians in one dimension meet a2 (the area law; Hastings). Nothing is promised where a2 fails.",
+   "sources": [
+    "Schollwöck, U. (2011), The density-matrix renormalization group in the age of matrix product states, Annals of Physics 326, 96 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Oseledets, I. V. (2011), Tensor-train decomposition, SIAM Journal on Scientific Computing 33, 2295 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Hastings, M. B. (2007), An area law for one-dimensional quantum systems, Journal of Statistical Mechanics P08024 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "PH", "cell": "PH.O.A4.4", "tool": "Density-matrix renormalisation group for quantum chains", "maturity": "standard", "roles": {"tensor": "the wavefunction of the chain", "cut": "a division of the chain into left and right parts", "bond": "the number of states kept", "factors": "matrix product state tensors"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["At a critical point the entanglement grows with length, so the bond must grow too.", "In two dimensions the bond needed grows exponentially with the width."]},
+    {"field": "CH", "cell": "CH.O.A2.1", "tool": "Matrix-product-state methods for strongly correlated molecules", "maturity": "specialist", "roles": {"tensor": "the wavefunction in a basis of orbitals", "cut": "a division of the ordered orbitals", "bond": "the number of states kept", "factors": "matrix product state tensors"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "~", "a4": "y"}, "breaks": ["Orbitals have no natural order on a line, and the result depends on the order chosen.", "Weak correlation spread over many orbitals is captured poorly."]},
+    {"field": "CS", "cell": "CS.O.A4.2", "tool": "Low-rank adaptation and tensor-train layers in neural networks", "maturity": "specialist", "roles": {"tensor": "a weight matrix or its update", "cut": "rows against columns", "bond": "the rank of the update", "factors": "two thin matrices whose product is the update"}, "assumptions_met": {"a1": "~", "a2": "?", "a3": "n", "a4": "~"}, "breaks": ["That useful updates have low rank is an observation, not a theorem.", "The factors are trained directly, so no truncation bound applies."]}
+   ]
+  },
+  {
+   "id": "RC-randomised-projection", "face": "object", "ma_node": "MSC:68Wxx", "name": "Random projection that keeps geometry", "status": "draft",
+   "structure": "A set of points in a high-dimensional space is sent by a random linear map to far fewer dimensions. Distances between the points are nearly kept.",
+   "roles": {"points": "the finite set of items", "map": "the random linear map or hash", "sketch": "the short image of each item", "distortion": "the relative error allowed in a distance"},
+   "assumptions": [
+    {"id": "a1", "text": "What must be kept is geometric: the distances or inner products among a finite set of n points."},
+    {"id": "a2", "text": "The map is drawn at random, independently of the points."},
+    {"id": "a3", "text": "The target dimension is at least of order log n divided by the square of the distortion."},
+    {"id": "a4", "text": "The entries of the map are independent with light tails (sub-Gaussian), or an equivalent hash family is used."}
+   ],
+   "guarantee": "With high probability every pairwise distance is kept within the chosen distortion (Johnson and Lindenstrauss). The target dimension does not depend on the original dimension. The bound on dimension cannot be improved in general (Larsen and Nelson).",
+   "sources": [
+    "Vershynin, High-Dimensional Probability (2018), chapter 5 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Johnson and Lindenstrauss (1984), Extensions of Lipschitz mappings into a Hilbert space, Contemporary Mathematics 26, 189 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Woodruff, D. P. (2014), Sketching as a tool for numerical linear algebra, Foundations and Trends in Theoretical Computer Science 10, 1 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "CS", "cell": "CS.O.A2.1.3", "tool": "Sketches and locality-sensitive hashing for similarity search and streams", "maturity": "standard", "roles": {"points": "documents, vectors or stream items", "map": "random projections or hash functions", "sketch": "a signature or counter array", "distortion": "the error in estimated similarity or frequency"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["An adversary who sees the map can choose inputs that defeat it.", "Counting sketches bound a different quantity (frequencies), by a related argument."]},
+    {"field": "BI", "cell": "BI.O.A4.4", "tool": "MinHash sketches for genome distance", "maturity": "standard", "roles": {"points": "genomes as sets of short subsequences", "map": "random hash functions", "sketch": "the smallest hash values", "distortion": "the error in the estimated set overlap"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "y", "a4": "~"}, "breaks": ["Set overlap of subsequences is a proxy for evolutionary distance and saturates for distant genomes.", "Contamination and unequal genome sizes bias the overlap."]},
+    {"field": "EN", "cell": "EN.O.A4.3", "tool": "Compressed sensing in radar and imaging", "maturity": "specialist", "roles": {"points": "sparse signals", "map": "the measurement matrix", "sketch": "the measurements taken", "distortion": "the reconstruction error"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "~", "a4": "~"}, "breaks": ["Measurement matrices are fixed by the hardware, not drawn at random.", "Recovery relies on sparsity and a different theorem (restricted isometry), not on distances among a finite set."]}
+   ]
+  },
+  {
+   "id": "RC-message-passing", "face": "object", "ma_node": "MSC:62Hxx", "name": "Local message passing on a factor graph", "status": "draft",
+   "structure": "A joint distribution over many variables is a product of local factors. Each variable's marginal is found by passing summaries along the edges of the graph of factors.",
+   "roles": {"variables": "the unknown quantities", "factors": "the local terms whose product is the joint distribution", "message": "the summary one node sends its neighbour about everything behind it", "marginal": "the distribution of one variable given all the evidence"},
+   "assumptions": [
+    {"id": "a1", "text": "The joint distribution is a product of factors, each involving a few variables."},
+    {"id": "a2", "text": "The graph of variables and factors has no cycles."},
+    {"id": "a3", "text": "The sums or maximisations within each factor are computed exactly."}
+   ],
+   "guarantee": "Two sweeps of messages give the exact marginal of every variable (sum-product), or the single most probable joint assignment (max-product), in time linear in the number of edges (Pearl). On a graph with cycles the same updates may not converge, and their fixed points are approximations.",
+   "sources": [
+    "Pearl, Probabilistic Reasoning in Intelligent Systems (1988), chapter 4 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Kschischang, Frey and Loeliger (2001), Factor graphs and the sum-product algorithm, IEEE Transactions on Information Theory 47, 498 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Koller and Friedman, Probabilistic Graphical Models (2009), chapter 10 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "BI", "cell": "BI.O.A4.4", "tool": "Likelihood of sequences on a phylogenetic tree (pruning algorithm)", "maturity": "standard", "roles": {"variables": "the unknown states at ancestral nodes", "factors": "substitution probabilities along each branch", "message": "the partial likelihood passed from a subtree to its parent", "marginal": "the likelihood at the root"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y"}, "breaks": ["The tree is given; the search over trees is a separate and much harder problem.", "Sites are treated as independent, which linked sites are not.", "Recombination and gene transfer make the history a network with cycles."]},
+    {"field": "CS", "cell": "CS.O.A3.4", "tool": "Iterative decoding of low-density parity-check and turbo codes", "maturity": "standard", "roles": {"variables": "the transmitted bits", "factors": "parity checks and channel observations", "message": "beliefs about each bit passed between bits and checks", "marginal": "the decoded value of each bit"}, "assumptions_met": {"a1": "y", "a2": "n", "a3": "y"}, "breaks": ["The code graph has cycles, so the result is approximate and has no general guarantee.", "Short cycles and trapping sets cause an error floor."]},
+    {"field": "LN", "cell": "LN.O.A2.4.4", "tool": "Inside–outside and Viterbi algorithms for probabilistic grammars", "maturity": "standard", "roles": {"variables": "the hidden categories of each span of words", "factors": "rule probabilities", "message": "the probability of a span under a category", "marginal": "the most probable parse"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "y"}, "breaks": ["The independence the grammar assumes between subtrees does not hold in real language.", "Probabilities are estimated from a treebank that reflects one genre."]},
+    {"field": "MD", "cell": "MD.O.A2.2", "tool": "Linkage and risk calculation on pedigrees", "maturity": "standard", "roles": {"variables": "the unobserved genotypes of family members", "factors": "transmission and penetrance probabilities", "message": "the likelihood passed from a branch of the family to its founder", "marginal": "the genotype probability of one person"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "y"}, "breaks": ["Marriages between relatives put cycles in the pedigree, so exact peeling becomes costly.", "Penetrance and allele frequencies are assumed known."]},
+    {"field": "PH", "cell": "PH.O.A4.2", "tool": "Bethe approximation and the cavity method", "maturity": "specialist", "roles": {"variables": "spins or other local variables", "factors": "interaction and field terms", "message": "the cavity field a spin feels with one neighbour removed", "marginal": "the local magnetisation"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "y"}, "breaks": ["Real lattices have short loops; the method is exact only on tree-like graphs.", "In glassy phases many fixed points exist and the simple form fails."]}
+   ]
+  },
+  {
+   "id": "RC-variational-approximation", "face": "object", "ma_node": "MSC:62Fxx", "name": "Approximating a distribution by the best member of a tractable family", "status": "draft",
+   "structure": "A distribution that cannot be normalised or summed is replaced by the member of a simpler family that is closest to it, found by optimisation.",
+   "roles": {"target": "the distribution wanted, known up to a constant", "family": "the simpler distributions that can be handled", "bound": "the quantity optimised, which bounds the unknown constant", "gap": "the divergence between the chosen member and the target"},
+   "assumptions": [
+    {"id": "a1", "text": "The target density can be evaluated up to its normalising constant."},
+    {"id": "a2", "text": "Expectations under each member of the family can be computed or sampled."},
+    {"id": "a3", "text": "Closeness is measured by the Kullback–Leibler divergence from the member to the target."},
+    {"id": "a4", "text": "The optimiser finds the best member of the family."}
+   ],
+   "guarantee": "The optimised quantity is a lower bound on the logarithm of the normalising constant, and the shortfall equals the divergence between the member and the target (Jensen's inequality; in physics the Gibbs–Bogoliubov inequality). The expectation–maximisation algorithm never lowers the likelihood (Dempster, Laird and Rubin). Nothing bounds the error in means or variances; factorised families understate variances.",
+   "sources": [
+    "Blei, Kucukelbir and McAuliffe (2017), Variational inference: a review for statisticians, Journal of the American Statistical Association 112, 859 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Wainwright and Jordan (2008), Graphical models, exponential families, and variational inference, Foundations and Trends in Machine Learning 1, 1 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Dempster, Laird and Rubin (1977), Maximum likelihood from incomplete data via the EM algorithm, Journal of the Royal Statistical Society B 39, 1 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "PH", "cell": "PH.O.A4.2", "tool": "Variational free energy and mean-field theory", "maturity": "standard", "roles": {"target": "the Boltzmann distribution of the interacting system", "family": "distributions of a solvable reference system", "bound": "the variational free energy", "gap": "the excess of the variational over the true free energy"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "~"}, "breaks": ["The bound says nothing about correlations, which mean-field families set to zero.", "Several local minima correspond to competing phases."]},
+    {"field": "CS", "cell": "CS.O.A4.2", "tool": "Variational inference and variational autoencoders", "maturity": "standard", "roles": {"target": "the posterior over latent variables", "family": "factorised or network-parametrised distributions", "bound": "the evidence lower bound", "gap": "the divergence from the approximation to the posterior"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "n"}, "breaks": ["The optimiser stops at a local optimum, and a shared encoder adds a further gap.", "A tighter bound need not give better samples or better representations."]},
+    {"field": "BI", "cell": "BI.O.A4.1", "tool": "Expectation–maximisation for haplotype frequencies and population mixtures", "maturity": "standard", "roles": {"target": "the distribution of unobserved haplotypes or ancestries", "family": "the exact conditional distribution at current parameters", "bound": "the expected complete-data likelihood", "gap": "zero at each expectation step"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "~"}, "breaks": ["The likelihood has several maxima, and the one reached depends on the start.", "The number of populations is assumed, not estimated."]}
+   ]
+  },
+  {
+   "id": "RC-optimal-transport", "face": "object", "ma_node": "MSC:49Qxx", "name": "Least-cost matching of two distributions (optimal transport)", "status": "draft",
+   "structure": "Mass spread in one pattern is to be moved into another pattern at the least total cost. The plan says how much goes from each origin to each destination.",
+   "roles": {"source": "the distribution of mass at the start", "sink": "the distribution of mass wanted", "cost": "the cost of moving one unit between two places", "plan": "how much is moved from each origin to each destination"},
+   "assumptions": [
+    {"id": "a1", "text": "The two distributions have the same total mass."},
+    {"id": "a2", "text": "The cost of moving a unit between two places is known, bounded below and lower semicontinuous."},
+    {"id": "a3", "text": "Mass at one origin may be divided among several destinations."},
+    {"id": "a4", "text": "The spaces are complete separable metric spaces; in the discrete case they are finite."}
+   ],
+   "guarantee": "A least-cost plan exists, and the least cost equals the greatest value of the dual problem over pairs of potentials (Kantorovich duality). When the cost is a power of a distance, the least cost defines a metric between distributions (Wasserstein). In the finite case with whole-number masses, some least-cost plan moves whole numbers.",
+   "sources": [
+    "Villani, Optimal Transport: Old and New (2009), chapters 4 to 6 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Santambrogio, Optimal Transport for Applied Mathematicians (2015), chapter 1 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Peyré and Cuturi (2019), Computational optimal transport, Foundations and Trends in Machine Learning 11, 355 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "BU", "cell": "BU.O.A3.2", "tool": "Transportation problem in logistics", "maturity": "standard", "roles": {"source": "supply at each plant or depot", "sink": "demand at each customer", "cost": "freight cost per unit on each route", "plan": "the shipment schedule"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["Fixed charges, vehicle sizes and congestion make cost non-linear in quantity.", "Supply and demand are forecasts and rarely balance."]},
+    {"field": "EC", "cell": "EC.O.A2.4", "tool": "Assignment of workers to firms with transferable utility", "maturity": "standard", "roles": {"source": "the distribution of worker types", "sink": "the distribution of job types", "cost": "minus the output of each worker–job pair", "plan": "who works where"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "y", "a4": "y"}, "breaks": ["Search frictions mean observed matches are not the least-cost plan.", "Output of a pair is not observed; it is inferred from the matches themselves."]},
+    {"field": "BI", "cell": "BI.O.A3.2", "tool": "Inferring cell trajectories between time points", "maturity": "specialist", "roles": {"source": "cells sampled at an earlier time", "sink": "cells sampled at a later time", "cost": "distance between gene-expression states", "plan": "which earlier cells give rise to which later cells"}, "assumptions_met": {"a1": "n", "a2": "?", "a3": "y", "a4": "y"}, "breaks": ["Cells divide and die, so mass is not conserved; growth rates must be supplied.", "The cost is a modelling choice, and cells need not take the cheapest path."]},
+    {"field": "CS", "cell": "CS.O.A4.2", "tool": "Wasserstein distances and entropic transport in machine learning", "maturity": "standard", "roles": {"source": "generated or source samples", "sink": "data or target samples", "cost": "distance between samples", "plan": "the coupling between the two sets"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "y", "a4": "~"}, "breaks": ["The exact problem is too costly at scale, so a regularised or approximated version is solved.", "Distances estimated from samples converge slowly in high dimension."]}
+   ]
+  },
+  {
+   "id": "RC-kernel-feature-lift", "face": "object", "ma_node": "MSC:46Exx", "name": "Fitting in a function space defined by a kernel", "status": "draft",
+   "structure": "A similarity function between pairs of inputs defines a space of functions. The best-fitting function in that space is a weighted sum of similarities to the observed inputs.",
+   "roles": {"inputs": "the observed cases", "kernel": "the similarity between two inputs", "function_space": "the space of functions the kernel defines", "weights": "the coefficients of the fitted function, one per observed case"},
+   "assumptions": [
+    {"id": "a1", "text": "The kernel is symmetric and positive definite, so it defines a reproducing kernel Hilbert space (Moore–Aronszajn)."},
+    {"id": "a2", "text": "The objective is a loss that depends on the function only through its values at the observed inputs, plus an increasing function of its norm."},
+    {"id": "a3", "text": "The observed inputs are finite in number."}
+   ],
+   "guarantee": "A minimiser, if one exists, is a finite sum of kernel functions centred on the observed inputs (representer theorem; Kimeldorf and Wahba; Schölkopf, Herbrich and Smola). The search over an infinite-dimensional space reduces to one coefficient per observation. Nothing is said about how well the fit predicts new cases.",
+   "sources": [
+    "Schölkopf and Smola, Learning with Kernels (2002), chapters 2 and 4 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Wahba, Spline Models for Observational Data (1990), chapter 1 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Rasmussen and Williams, Gaussian Processes for Machine Learning (2006), chapters 2 and 6 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "CS", "cell": "CS.O.A4.2", "tool": "Support vector machines and kernel ridge regression", "maturity": "standard", "roles": {"inputs": "training examples", "kernel": "a chosen kernel such as the Gaussian", "function_space": "functions of bounded norm", "weights": "the dual coefficients"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y"}, "breaks": ["The matrix of pairwise similarities costs time and memory that grow with the square or cube of the data size.", "The kernel and its width are chosen by the user and decide the result."]},
+    {"field": "EA", "cell": "EA.O.A1.5", "tool": "Kriging of ore grades and other spatial fields", "maturity": "standard", "roles": {"inputs": "sample locations", "kernel": "the covariance or variogram between locations", "function_space": "fields consistent with that covariance", "weights": "the kriging weights"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "y"}, "breaks": ["The variogram is estimated from the same data it is then used to interpolate.", "Stationarity is assumed; trends and faults violate it."]},
+    {"field": "CH", "cell": "CH.O.A2.4", "tool": "Kernel-based interatomic potentials fitted to quantum calculations", "maturity": "specialist", "roles": {"inputs": "reference atomic configurations", "kernel": "a similarity between local atomic environments", "function_space": "energy functions built from that similarity", "weights": "one coefficient per reference environment"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y"}, "breaks": ["Predictions outside the range of the reference configurations are unreliable.", "Long-range interactions are not captured by a local similarity."]}
+   ]
+  },
+  {
+   "id": "RC-augmenting-path-flow", "face": "object", "ma_node": "MSC:05Cxx", "name": "Maximum flow and minimum cut in a network", "status": "draft",
+   "structure": "Something is sent through a network from a source to a sink, limited by the capacity of each link. The most that can be sent equals the capacity of the weakest set of links that separates source from sink.",
+   "roles": {"network": "the nodes and capacitated links", "flow": "how much passes along each link", "cut": "a set of links whose removal separates source from sink", "augmenting_path": "a route along which more can still be sent"},
+   "assumptions": [
+    {"id": "a1", "text": "The network is a finite directed graph, and each link has a non-negative capacity."},
+    {"id": "a2", "text": "What flows is conserved at every node other than the source and the sink."},
+    {"id": "a3", "text": "One kind of thing flows, and units of it are interchangeable."},
+    {"id": "a4", "text": "Capacities are whole numbers or fractions."}
+   ],
+   "guarantee": "The greatest flow equals the least capacity of a cut (max-flow min-cut theorem; Ford and Fulkerson; Elias, Feinstein and Shannon). A flow is greatest exactly when no augmenting path remains. With whole-number capacities some greatest flow is in whole numbers, which gives the matching theorems of König and Hall.",
+   "sources": [
+    "Ahuja, Magnanti and Orlin, Network Flows (1993), chapters 6 to 8 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Ford and Fulkerson (1956), Maximal flow through a network, Canadian Journal of Mathematics 8, 399 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Schrijver, Combinatorial Optimization (2003), chapter 10 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "BU", "cell": "BU.O.A3.2", "tool": "Capacity of pipeline, rail and distribution networks", "maturity": "standard", "roles": {"network": "terminals and routes", "flow": "tonnage or volume per route", "cut": "the bottleneck set of routes", "augmenting_path": "a route with spare capacity"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "n", "a4": "y"}, "breaks": ["Several commodities share the links and are not interchangeable.", "Losses, storage and travel time break conservation at a node.", "Capacities vary with weather and maintenance."]},
+    {"field": "CS", "cell": "CS.O.A4.4", "tool": "Image segmentation by graph cuts", "maturity": "standard", "roles": {"network": "pixels linked to neighbours and to two labels", "flow": "flow from one label terminal to the other", "cut": "the boundary between the two labels", "augmenting_path": "a path through pixels not yet saturated"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "y"}, "breaks": ["Only two-label energies with pairwise terms that favour agreement can be minimised exactly.", "With more labels the method gives an approximation."]},
+    {"field": "ST", "cell": "ST.O.A4.2", "tool": "Interdiction of a transport network at its minimum cut", "maturity": "specialist", "roles": {"network": "the opponent's rail or road system", "flow": "supplies moving to the front", "cut": "the cheapest set of links to break", "augmenting_path": "a route the opponent can still use"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "~", "a4": "?"}, "breaks": ["The opponent repairs links and reroutes, so the network is not fixed.", "Capacities are estimates from intelligence.", "Supplies differ in kind and urgency."]}
+   ]
+  },
+  {
+   "id": "RC-branch-and-bound", "face": "object", "ma_node": "MSC:90Cxx", "name": "Exact search by splitting and pruning with bounds", "status": "draft",
+   "structure": "The set of candidates is split again and again into smaller sets. A set is discarded when a bound shows that it cannot hold anything better than the best candidate found so far.",
+   "roles": {"candidates": "the possible solutions", "branch": "the rule that splits a set of candidates", "bound": "an estimate of the best value attainable within a set", "incumbent": "the best candidate found so far"},
+   "assumptions": [
+    {"id": "a1", "text": "The candidates are finite in number, and any set of them can be split into smaller sets."},
+    {"id": "a2", "text": "For every set a bound can be computed that is never worse than the best candidate in it (an admissible bound)."},
+    {"id": "a3", "text": "On a set holding a single candidate the bound equals that candidate's value."},
+    {"id": "a4", "text": "The search runs until every remaining set has been discarded."}
+   ],
+   "guarantee": "The incumbent at the end is a best candidate. For shortest paths, search ordered by cost so far plus an admissible estimate returns a shortest path, and with a consistent estimate no other such method expands fewer nodes (Hart, Nilsson and Raphael; Dechter and Pearl). The worst-case time is exponential.",
+   "sources": [
+    "Land and Doig (1960), An automatic method of solving discrete programming problems, Econometrica 28, 497 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Russell and Norvig, Artificial Intelligence: A Modern Approach, 4th edition (2020), chapter 3 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Wolsey, Integer Programming (1998), chapter 7 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "BU", "cell": "BU.O.A3.1", "tool": "Integer programming for scheduling and logistics", "maturity": "standard", "roles": {"candidates": "schedules or routings", "branch": "fixing a yes-or-no decision each way", "bound": "the linear-programming relaxation", "incumbent": "the best schedule so far"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "~"}, "breaks": ["Runs are stopped at a time limit, leaving a gap between incumbent and bound.", "The model leaves out constraints that planners then restore by hand."]},
+    {"field": "CS", "cell": "CS.O.A4.3", "tool": "Heuristic search, game-tree pruning and satisfiability solving", "maturity": "standard", "roles": {"candidates": "paths, lines of play or truth assignments", "branch": "expanding a node or choosing a variable", "bound": "an admissible estimate, or the values already established", "incumbent": "the best path or line so far"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "y", "a4": "y"}, "breaks": ["Fast heuristics are often not admissible, so the result is good but not proved best.", "Game programs search to a fixed depth and substitute a learned evaluation."]},
+    {"field": "BI", "cell": "BI.O.A4.4", "tool": "Branch-and-bound search for most parsimonious trees", "maturity": "standard", "roles": {"candidates": "tree shapes", "branch": "adding the next species in each possible place", "bound": "the number of changes already needed by the partial tree", "incumbent": "the shortest tree so far"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "~"}, "breaks": ["The number of trees grows so fast that the search is complete only for a few dozen species.", "The shortest tree is not thereby the true tree."]},
+    {"field": "EN", "cell": "EN.O.A5.2", "tool": "Global optimisation of process flowsheets", "maturity": "specialist", "roles": {"candidates": "operating points and equipment choices", "branch": "dividing the range of a variable", "bound": "a convex relaxation of the nonlinear model", "incumbent": "the best design so far"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "y", "a4": "~"}, "breaks": ["Variables are continuous, so the search ends at a tolerance, not exactly.", "Thermodynamic models give weak relaxations and slow pruning."]}
+   ]
+  },
+  {
+   "id": "RC-submodular-optimisation", "face": "object", "ma_node": "MSC:90Cxx", "name": "Greedy choice under diminishing returns", "status": "draft",
+   "structure": "A fixed number of items is chosen one at a time, each the one that adds most. Each item adds less the more has already been chosen.",
+   "roles": {"ground_set": "the items available", "value": "the worth of a chosen collection", "marginal_gain": "what one more item adds to a collection", "budget": "how many items may be chosen"},
+   "assumptions": [
+    {"id": "a1", "text": "The value is defined for every collection of items from a finite set, and the empty collection is worth nothing."},
+    {"id": "a2", "text": "Adding an item never lowers the value (monotone)."},
+    {"id": "a3", "text": "An item adds no more to a larger collection than to a smaller one inside it (submodular)."},
+    {"id": "a4", "text": "The only constraint is the number of items chosen."}
+   ],
+   "guarantee": "The greedy collection is worth at least 1 − 1/e, about 63 per cent, of the best collection of the same size (Nemhauser, Wolsey and Fisher). No polynomial-time method guarantees a larger fraction unless P equals NP (Feige).",
+   "sources": [
+    "Nemhauser, Wolsey and Fisher (1978), An analysis of approximations for maximizing submodular set functions I, Mathematical Programming 14, 265 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Feige, U. (1998), A threshold of ln n for approximating set cover, Journal of the ACM 45, 634 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Krause and Golovin (2014), Submodular function maximization, in Tractability: Practical Approaches to Hard Problems (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "EV", "cell": "EV.O.A2.2", "tool": "Placement of sensors in water-supply and river networks", "maturity": "specialist", "roles": {"ground_set": "candidate monitoring sites", "value": "contamination events detected, or information gained", "marginal_gain": "extra detection from one more sensor", "budget": "the number of sensors affordable"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "y"}, "breaks": ["Information measures are submodular only under conditions that field data may not meet.", "The value is computed over simulated events, which may not resemble real ones."]},
+    {"field": "CS", "cell": "CS.O.A3.4", "tool": "Choosing seed nodes to spread influence in a network", "maturity": "specialist", "roles": {"ground_set": "members of the network", "value": "the expected number eventually reached", "marginal_gain": "extra reach from one more seed", "budget": "the number of seeds"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "y"}, "breaks": ["Diminishing returns holds for some spread models and fails for others, such as those with thresholds set by peers.", "The spread is estimated by simulation, so the greedy step is itself approximate."]},
+    {"field": "BU", "cell": "BU.O.A4.4", "tool": "Choosing sites for outlets or depots to cover demand", "maturity": "standard", "roles": {"ground_set": "candidate sites", "value": "the demand served within reach", "marginal_gain": "new demand served by one more site", "budget": "the number of sites"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "n"}, "breaks": ["Sites differ in cost, so the constraint is a budget and the plain greedy bound does not apply.", "Competitors respond, so the value of a site changes after the choice."]}
+   ]
+  },
+  {
+   "id": "RC-online-regret-weights", "face": "object", "ma_node": "MSC:68Txx", "name": "Learning from experts by multiplicative weights", "status": "draft",
+   "structure": "A chooser follows several sources of advice over many rounds. After each round the weight on each source is cut in proportion to how badly it did.",
+   "roles": {"experts": "the fixed sources of advice or the available actions", "loss": "how badly each expert did in a round", "weights": "the trust placed in each expert", "regret": "the chooser's total loss minus that of the best single expert"},
+   "assumptions": [
+    {"id": "a1", "text": "There is a fixed finite set of N experts or actions."},
+    {"id": "a2", "text": "The loss of each expert in each round lies between zero and one."},
+    {"id": "a3", "text": "After each round the loss of every expert is revealed, not only the one followed."},
+    {"id": "a4", "text": "The losses of a round are fixed before the chooser's random choice for that round is made."}
+   ],
+   "guarantee": "With a suitable learning rate the expected regret after T rounds is at most of order the square root of T times log N, whatever the sequence of losses (Littlestone and Warmuth; Freund and Schapire). No rule does better in order. When two such choosers play a zero-sum game, their average play approaches the minimax solution.",
+   "sources": [
+    "Cesa-Bianchi and Lugosi, Prediction, Learning, and Games (2006), chapters 2 and 7 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Freund and Schapire (1997), A decision-theoretic generalization of on-line learning and an application to boosting, Journal of Computer and System Sciences 55, 119 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Arora, Hazan and Kale (2012), The multiplicative weights update method, Theory of Computing 8, 121 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "CS", "cell": "CS.O.A4.1", "tool": "Boosting of weak classifiers", "maturity": "standard", "roles": {"experts": "the training examples, which play the part of experts", "loss": "whether the current weak rule gets an example right", "weights": "the emphasis on each example", "regret": "the margin by which the combined rule beats chance"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "~"}, "breaks": ["The guarantee needs every weak rule to beat chance, which mislabelled data prevents.", "Emphasis piles onto noisy examples."]},
+    {"field": "EC", "cell": "EC.O.A3.5", "tool": "Regret-based learning in repeated games", "maturity": "standard", "roles": {"experts": "a player's own actions", "loss": "the payoff forgone by each action", "weights": "the mixed strategy", "regret": "payoff lost against the best fixed action"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "~", "a4": "y"}, "breaks": ["Outside zero-sum games play approaches a set of correlated outcomes, not a Nash equilibrium.", "Players often see only the payoff of the action they took."]},
+    {"field": "BU", "cell": "BU.O.A2.3.1", "tool": "Online rebalancing of a portfolio among assets", "maturity": "specialist", "roles": {"experts": "the assets or fixed strategies", "loss": "the shortfall of each asset's return", "weights": "the share of wealth in each", "regret": "wealth lost against the best fixed mix"}, "assumptions_met": {"a1": "y", "a2": "~", "a3": "y", "a4": "~"}, "breaks": ["Returns are not bounded, and trading costs are ignored.", "The best fixed mix in hindsight may itself be poor."]},
+    {"field": "EA", "cell": "EA.O.A4.3", "tool": "Weighting an ensemble of forecast models by past skill", "maturity": "specialist", "roles": {"experts": "the forecast models", "loss": "each model's forecast error", "weights": "the weight given to each model", "regret": "error beyond that of the best single model"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y", "a4": "~"}, "breaks": ["The best model in the record may not be the best in a changed climate.", "Models share code and errors, so the set of experts is less diverse than it looks."]}
+   ]
+  },
+  {
+   "id": "RC-entropy-coding", "face": "object", "ma_node": "MSC:94Axx", "name": "Lossless coding at the entropy of the source", "status": "draft",
+   "structure": "Symbols from a source are written as strings of bits. Frequent symbols get short strings and rare symbols long ones, so the average length is as small as it can be.",
+   "roles": {"source": "what produces the symbols", "probabilities": "how often each symbol occurs", "code": "the string of bits assigned to each symbol or block", "rate": "the average number of bits per symbol"},
+   "assumptions": [
+    {"id": "a1", "text": "The source emits symbols from a finite alphabet with known probabilities."},
+    {"id": "a2", "text": "Successive symbols are independent with the same probabilities, or the source is stationary and ergodic."},
+    {"id": "a3", "text": "Every coded message must be decodable in exactly one way."},
+    {"id": "a4", "text": "Long blocks of symbols may be coded together."}
+   ],
+   "guarantee": "No such code has an average length below the entropy of the source (Shannon's source coding theorem, with the Kraft–McMillan inequality). A Huffman code has the least average length of any symbol-by-symbol prefix code, less than one bit above the entropy. Coding long blocks, or arithmetic coding, brings the rate as close to the entropy as wished.",
+   "sources": [
+    "Cover and Thomas, Elements of Information Theory, 2nd edition (2006), chapters 5 and 13 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Shannon, C. E. (1948), A mathematical theory of communication, Bell System Technical Journal 27, 379 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "MacKay, Information Theory, Inference, and Learning Algorithms (2003), chapters 5 and 6 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "CS", "cell": "CS.O.A2.1", "tool": "Entropy stage of file, image and video compressors", "maturity": "standard", "roles": {"source": "bytes, or the symbols left by a predictive model", "probabilities": "frequencies counted or adapted as coding proceeds", "code": "Huffman, arithmetic or numeral-system codes", "rate": "bits per byte of output"}, "assumptions_met": {"a1": "~", "a2": "~", "a3": "y", "a4": "y"}, "breaks": ["Real data are not memoryless; most of the gain comes from the model placed in front of the coder.", "Probabilities are estimated, so the code is matched to an estimate."]},
+    {"field": "BI", "cell": "BI.O.A1.4", "tool": "Compressibility of DNA sequence as a measure of redundancy", "maturity": "specialist", "roles": {"source": "a genome read as a string of four bases", "probabilities": "base and context frequencies", "code": "a compressor fitted to the sequence", "rate": "bits per base"}, "assumptions_met": {"a1": "~", "a2": "n", "a3": "y", "a4": "y"}, "breaks": ["Repeats and long-range structure mean the source is far from memoryless.", "A low rate shows redundancy; it does not say what the redundancy is for."]},
+    {"field": "LN", "cell": "LN.O.A2.3", "tool": "Shorter forms for more frequent words (law of abbreviation)", "maturity": "specialist", "roles": {"source": "the speakers' choice of words", "probabilities": "word frequencies", "code": "the lengths of word forms", "rate": "average length of words in running text"}, "assumptions_met": {"a1": "~", "a2": "n", "a3": "n", "a4": "~"}, "breaks": ["A language is not a designed code; the relation is a statistical tendency.", "Words must also be pronounceable, distinct and learnable, which a code need not be."]}
+   ]
+  },
+  {
+   "id": "RC-lattice-reduction", "face": "object", "ma_node": "MSC:11Hxx", "name": "Finding short vectors in a lattice by basis reduction", "status": "draft",
+   "structure": "A lattice is all whole-number combinations of some basis vectors. The basis is changed step by step, without changing the lattice, until its vectors are short and nearly at right angles.",
+   "roles": {"lattice": "all whole-number combinations of the basis vectors", "basis": "the generating vectors, which are changed", "short_vector": "a non-zero lattice vector of small length", "reduction": "the swaps and subtractions that shorten the basis"},
+   "assumptions": [
+    {"id": "a1", "text": "The lattice is given by a basis of n linearly independent vectors with whole-number or rational entries."},
+    {"id": "a2", "text": "The reduction parameter lies strictly between one quarter and one."},
+    {"id": "a3", "text": "Arithmetic is exact, or of high enough precision to act as exact."}
+   ],
+   "guarantee": "The algorithm stops after a number of steps polynomial in the size of the input. The first vector of the reduced basis is at most 2^((n−1)/2) times as long as the shortest non-zero lattice vector (Lenstra, Lenstra and Lovász). Finding the shortest vector exactly is NP-hard under randomised reductions (Ajtai).",
+   "sources": [
+    "Lenstra, Lenstra and Lovász (1982), Factoring polynomials with rational coefficients, Mathematische Annalen 261, 515 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Cohen, A Course in Computational Algebraic Number Theory (1993), chapter 2 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
+    "Micciancio and Goldwasser, Complexity of Lattice Problems (2002), chapters 2 and 4 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)"
+   ],
+   "bindings": [
+    {"field": "CS", "cell": "CS.O.A5.4", "tool": "Cryptanalysis by lattice reduction and the security of lattice-based schemes", "maturity": "standard", "roles": {"lattice": "the lattice defined by a public key", "basis": "the public basis", "short_vector": "a vector that reveals the secret", "reduction": "reduction, with block enumeration for stronger results"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y"}, "breaks": ["The guarantee weakens exponentially with dimension, which is why high-dimensional schemes are believed secure.", "Security estimates rest on the observed, not proved, behaviour of stronger reduction methods."]},
+    {"field": "MA", "cell": "MA.O.A2.3", "tool": "Factoring polynomials with rational coefficients", "maturity": "standard", "roles": {"lattice": "a lattice built from an approximate root or a factor modulo a prime", "basis": "its defining basis", "short_vector": "the coefficient vector of a true factor", "reduction": "the reduction step"}, "assumptions_met": {"a1": "y", "a2": "y", "a3": "y"}, "breaks": ["The polynomial time bound is of high degree, so other methods are used first in practice."]},
+    {"field": "EN", "cell": "EN.O.A4.3", "tool": "Resolving whole-cycle ambiguities in satellite positioning", "maturity": "standard", "roles": {"lattice": "possible whole-number cycle counts", "basis": "the estimated ambiguities and their covariance", "short_vector": "the whole-number vector nearest the estimate", "reduction": "a decorrelating transformation before the search"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "y"}, "breaks": ["The target is a real-valued noisy estimate, so the nearest whole-number vector can be the wrong one.", "The transformation used is related to, but not the same as, the reduction in the theorem."]},
+    {"field": "PH", "cell": "PH.O.A2.3.4", "tool": "Detecting whole-number relations among computed constants", "maturity": "specialist", "roles": {"lattice": "whole-number combinations of the constants", "basis": "the constants to high precision", "short_vector": "a relation with small coefficients", "reduction": "reduction or a related relation-finding algorithm"}, "assumptions_met": {"a1": "~", "a2": "y", "a3": "n"}, "breaks": ["The inputs are finite-precision numbers, so a relation found is a conjecture, not a proof.", "If no relation is found, only relations below a coefficient bound are excluded."]}
+   ]
+  }
+ ]
+}

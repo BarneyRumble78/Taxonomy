@@ -18,8 +18,8 @@ def test_a_named_method_leads_the_report():
 
 def test_each_structure_carries_conditions_guarantee_and_breaks():
     report = study.study("is this scheduling problem too hard to solve exactly")
-    first = report["structures"][0]
-    assert first["core"] == "RC-hardness-by-reduction"
+    # Branch and bound also answers this question, so hardness need only be among the structures shown.
+    first = next(s for s in report["structures"] if s["core"] == "RC-hardness-by-reduction")
     assert first["conditions"] and first["guarantee"]
     for use in first["uses"]:
         assert use["breaks"] and set(use["conditions"]) == {c["id"] for c in first["conditions"]}
