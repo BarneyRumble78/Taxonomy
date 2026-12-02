@@ -13,8 +13,8 @@
   "cells": 2113,
   "cards": 8295,
   "cores": 115,
-  "bindings_on_a_cell": 306,
-  "bindings_at_field_level": 254,
+  "bindings_on_a_cell": 365,
+  "bindings_at_field_level": 195,
   "card_links": 811,
   "catalogues_agreeing": [
    "AR",
@@ -99,14 +99,7 @@
      }
     ]
    },
-   "field_level_bindings": [
-    {
-     "core": "RC-divide-and-conquer",
-     "name": "Divide and conquer with a cost recurrence",
-     "tool": "Fast multiplication of integers and matrices",
-     "maturity": "standard"
-    }
-   ],
+   "field_level_bindings": [],
    "cores_without_binding": [
     "RM-adversarial-review",
     "RM-benchmark-on-held-out-cases",
@@ -178,18 +171,6 @@
     ]
    },
    "field_level_bindings": [
-    {
-     "core": "RC-monte-carlo",
-     "name": "Estimation by random sampling",
-     "tool": "Monte Carlo simulation of particle transport and lattice models",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-local-search-annealing",
-     "name": "Local search with occasional uphill moves",
-     "tool": "Annealing of spin glasses and crystals",
-     "maturity": "standard"
-    },
     {
      "core": "RM-thought-experiment",
      "name": "Argument from an imagined case",
@@ -361,18 +342,6 @@
    },
    "field_level_bindings": [
     {
-     "core": "RC-gradient-descent",
-     "name": "Descent along the gradient",
-     "tool": "Geometry optimisation of molecules",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-contraction-iteration",
-     "name": "Iteration of a contraction to its fixed point",
-     "tool": "Self-consistent field calculation",
-     "maturity": "standard"
-    },
-    {
      "core": "RW-computation-with-error-bound",
      "name": "Computation with a stated error bound",
      "tool": "Computational chemistry with benchmarked accuracy",
@@ -540,36 +509,6 @@
     ]
    },
    "field_level_bindings": [
-    {
-     "core": "RC-greedy-exchange",
-     "name": "Greedy choice on a structure with the exchange property",
-     "tool": "Stepwise selection of variables or features",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-explore-exploit",
-     "name": "Trading exploration against exploitation",
-     "tool": "Foraging among food patches",
-     "maturity": "speculative"
-    },
-    {
-     "core": "RC-hardness-by-reduction",
-     "name": "Hardness shown by reduction",
-     "tool": "Tree search in phylogenetics and structure prediction",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-search-by-halving",
-     "name": "Search by questions that halve the candidates",
-     "tool": "Dichotomous identification keys",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-local-search-annealing",
-     "name": "Local search with occasional uphill moves",
-     "tool": "Protein folding by energy minimisation",
-     "maturity": "specialist"
-    },
     {
      "core": "RC-holonomy",
      "name": "Geometric change after a closed cycle (holonomy)",
@@ -753,12 +692,6 @@
    },
    "field_level_bindings": [
     {
-     "core": "RC-conditioning-and-stability",
-     "name": "Conditioning of a problem and stability of a method",
-     "tool": "Sensitivity of weather forecasts to initial conditions",
-     "maturity": "standard"
-    },
-    {
      "core": "RM-source-triangulation",
      "name": "Triangulation of independent sources",
      "tool": "Multi-proxy reconstruction",
@@ -910,42 +843,6 @@
    },
    "field_level_bindings": [
     {
-     "core": "RC-explore-exploit",
-     "name": "Trading exploration against exploitation",
-     "tool": "Response-adaptive clinical trial",
-     "maturity": "specialist"
-    },
-    {
-     "core": "RC-generalisation-bound",
-     "name": "Generalisation from training cases to new cases",
-     "tool": "Validation of clinical prediction models",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-quorum-agreement",
-     "name": "Agreement among replicas by overlapping quorums",
-     "tool": "Double reading of screening images",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-search-by-halving",
-     "name": "Search by questions that halve the candidates",
-     "tool": "Pooled testing of samples",
-     "maturity": "specialist"
-    },
-    {
-     "core": "RM-benchmark-on-held-out-cases",
-     "name": "Comparison on shared cases kept out of design",
-     "tool": "Diagnostic accuracy study",
-     "maturity": "standard"
-    },
-    {
-     "core": "RM-disparity-audit",
-     "name": "Audit of a decision rule for unequal treatment of groups",
-     "tool": "Subgroup validation of clinical risk scores",
-     "maturity": "standard"
-    },
-    {
      "core": "RC-weak-formulation",
      "name": "Weak formulation of a linear boundary-value problem",
      "tool": "Finite element models of bone and soft tissue",
@@ -1039,6 +936,7 @@
     "RC-positive-matrix-growth",
     "RC-preference-aggregation",
     "RC-principal-components",
+    "RC-quorum-agreement",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
@@ -1136,66 +1034,6 @@
      "core": "RC-variational-control",
      "name": "Variational principle and optimal control",
      "tool": "Optimal control (linear-quadratic regulator)",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-divide-and-conquer",
-     "name": "Divide and conquer with a cost recurrence",
-     "tool": "Fast Fourier transform",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-greedy-exchange",
-     "name": "Greedy choice on a structure with the exchange property",
-     "tool": "Least-cost layout of cable and pipe networks",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-gradient-descent",
-     "name": "Descent along the gradient",
-     "tool": "Least-mean-squares adaptive filter",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-monte-carlo",
-     "name": "Estimation by random sampling",
-     "tool": "Simulation of failure probability",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-contraction-iteration",
-     "name": "Iteration of a contraction to its fixed point",
-     "tool": "Iterative solution of linear systems",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-conditioning-and-stability",
-     "name": "Conditioning of a problem and stability of a method",
-     "tool": "Solution of structural and circuit equations",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-quorum-agreement",
-     "name": "Agreement among replicas by overlapping quorums",
-     "tool": "Voting among redundant flight-control channels",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-search-by-halving",
-     "name": "Search by questions that halve the candidates",
-     "tool": "Half-split fault finding",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-local-search-annealing",
-     "name": "Local search with occasional uphill moves",
-     "tool": "Placement and routing in chip design",
-     "maturity": "standard"
-    },
-    {
-     "core": "RM-benchmark-on-held-out-cases",
-     "name": "Comparison on shared cases kept out of design",
-     "tool": "Round-robin and interlaboratory tests",
      "maturity": "standard"
     },
     {
@@ -1433,84 +1271,6 @@
     ]
    },
    "field_level_bindings": [
-    {
-     "core": "RC-divide-and-conquer",
-     "name": "Divide and conquer with a cost recurrence",
-     "tool": "Merge sort and quicksort analysis",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-greedy-exchange",
-     "name": "Greedy choice on a structure with the exchange property",
-     "tool": "Minimum spanning tree algorithms",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-gradient-descent",
-     "name": "Descent along the gradient",
-     "tool": "Training of neural networks",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-monte-carlo",
-     "name": "Estimation by random sampling",
-     "tool": "Path tracing in rendering",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-explore-exploit",
-     "name": "Trading exploration against exploitation",
-     "tool": "Recommender systems and search in game trees",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-hardness-by-reduction",
-     "name": "Hardness shown by reduction",
-     "tool": "NP-completeness proofs",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-contraction-iteration",
-     "name": "Iteration of a contraction to its fixed point",
-     "tool": "Value iteration and PageRank power iteration",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-generalisation-bound",
-     "name": "Generalisation from training cases to new cases",
-     "tool": "Supervised machine learning",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-conditioning-and-stability",
-     "name": "Conditioning of a problem and stability of a method",
-     "tool": "Floating-point error analysis",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-quorum-agreement",
-     "name": "Agreement among replicas by overlapping quorums",
-     "tool": "Replicated databases and consensus protocols",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-search-by-halving",
-     "name": "Search by questions that halve the candidates",
-     "tool": "Binary search and the lower bound for sorting by comparison",
-     "maturity": "standard"
-    },
-    {
-     "core": "RM-benchmark-on-held-out-cases",
-     "name": "Comparison on shared cases kept out of design",
-     "tool": "Machine-learning benchmarks",
-     "maturity": "standard"
-    },
-    {
-     "core": "RM-disparity-audit",
-     "name": "Audit of a decision rule for unequal treatment of groups",
-     "tool": "Fairness evaluation of machine-learning models",
-     "maturity": "standard"
-    },
     {
      "core": "RM-prototype-and-iterate",
      "name": "Iteration through prototypes",
@@ -1808,36 +1568,6 @@
    },
    "field_level_bindings": [
     {
-     "core": "RC-gradient-descent",
-     "name": "Descent along the gradient",
-     "tool": "Price adjustment by excess demand (tâtonnement)",
-     "maturity": "specialist"
-    },
-    {
-     "core": "RC-hardness-by-reduction",
-     "name": "Hardness shown by reduction",
-     "tool": "Winner determination in combinatorial auctions",
-     "maturity": "specialist"
-    },
-    {
-     "core": "RC-contraction-iteration",
-     "name": "Iteration of a contraction to its fixed point",
-     "tool": "Solving dynamic models by iterating the Bellman equation",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-generalisation-bound",
-     "name": "Generalisation from training cases to new cases",
-     "tool": "Out-of-sample forecast evaluation",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-conditioning-and-stability",
-     "name": "Conditioning of a problem and stability of a method",
-     "tool": "Estimation with nearly collinear regressors",
-     "maturity": "standard"
-    },
-    {
      "core": "RC-lattice-fixed-point",
      "name": "Fixed points of an order-preserving map on a complete lattice",
      "tool": "Extremal equilibria of games with strategic complements",
@@ -2056,54 +1786,6 @@
    },
    "field_level_bindings": [
     {
-     "core": "RC-divide-and-conquer",
-     "name": "Divide and conquer with a cost recurrence",
-     "tool": "Work breakdown structure",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-greedy-exchange",
-     "name": "Greedy choice on a structure with the exchange property",
-     "tool": "Ranking projects by return and funding down the list",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-monte-carlo",
-     "name": "Estimation by random sampling",
-     "tool": "Simulation of portfolio loss and option value",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-explore-exploit",
-     "name": "Trading exploration against exploitation",
-     "tool": "Adaptive experiments in advertising and pricing",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-hardness-by-reduction",
-     "name": "Hardness shown by reduction",
-     "tool": "Scheduling, routing and timetabling",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-generalisation-bound",
-     "name": "Generalisation from training cases to new cases",
-     "tool": "Credit scoring",
-     "maturity": "standard"
-    },
-    {
-     "core": "RC-local-search-annealing",
-     "name": "Local search with occasional uphill moves",
-     "tool": "Vehicle routing and rostering heuristics",
-     "maturity": "standard"
-    },
-    {
-     "core": "RM-disparity-audit",
-     "name": "Audit of a decision rule for unequal treatment of groups",
-     "tool": "Fair-lending review of credit models",
-     "maturity": "standard"
-    },
-    {
      "core": "RM-controlled-comparison",
      "name": "Controlled comparison by random assignment",
      "tool": "A/B testing",
@@ -2305,7 +1987,6 @@
     "RC-persistent-homology",
     "RC-positive-matrix-growth",
     "RC-principal-components",
-    "RC-quorum-agreement",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
@@ -2584,12 +2265,6 @@
    },
    "field_level_bindings": [
     {
-     "core": "RM-disparity-audit",
-     "name": "Audit of a decision rule for unequal treatment of groups",
-     "tool": "Review of automated decisions in public administration",
-     "maturity": "specialist"
-    },
-    {
      "core": "RM-controlled-comparison",
      "name": "Controlled comparison by random assignment",
      "tool": "Survey and field experiments",
@@ -2735,7 +2410,6 @@
     "RC-principal-components",
     "RC-process-control-chart",
     "RC-queueing",
-    "RC-quorum-agreement",
     "RC-reaction-diffusion-patterns",
     "RC-replicator-dynamics",
     "RC-search-by-halving",
@@ -2832,18 +2506,6 @@
      "name": "Bayesian updating",
      "tool": "Likelihood ratios for forensic evidence",
      "maturity": "specialist"
-    },
-    {
-     "core": "RC-quorum-agreement",
-     "name": "Agreement among replicas by overlapping quorums",
-     "tool": "Decision by a multi-member bench or jury",
-     "maturity": "speculative"
-    },
-    {
-     "core": "RM-disparity-audit",
-     "name": "Audit of a decision rule for unequal treatment of groups",
-     "tool": "Indirect discrimination and disparate impact analysis",
-     "maturity": "standard"
     },
     {
      "core": "RM-source-triangulation",
@@ -2976,6 +2638,7 @@
     "RC-principal-components",
     "RC-process-control-chart",
     "RC-queueing",
+    "RC-quorum-agreement",
     "RC-reaction-diffusion-patterns",
     "RC-repeated-cooperation",
     "RC-replicator-dynamics",
@@ -4043,12 +3706,6 @@
    },
    "field_level_bindings": [
     {
-     "core": "RM-benchmark-on-held-out-cases",
-     "name": "Comparison on shared cases kept out of design",
-     "tool": "Standardised examination of taught programmes",
-     "maturity": "standard"
-    },
-    {
      "core": "RM-controlled-comparison",
      "name": "Controlled comparison by random assignment",
      "tool": "Randomised trial of a teaching programme",
@@ -4442,12 +4099,6 @@
    },
    "field_level_bindings": [
     {
-     "core": "RM-benchmark-on-held-out-cases",
-     "name": "Comparison on shared cases kept out of design",
-     "tool": "Cultivar evaluation trials",
-     "maturity": "standard"
-    },
-    {
      "core": "RM-controlled-comparison",
      "name": "Controlled comparison by random assignment",
      "tool": "Randomised field trial with blocks",
@@ -4670,12 +4321,6 @@
     ]
    },
    "field_level_bindings": [
-    {
-     "core": "RC-monte-carlo",
-     "name": "Estimation by random sampling",
-     "tool": "Uncertainty propagation in environmental models",
-     "maturity": "standard"
-    },
     {
      "core": "RM-probability-sampling",
      "name": "Inference from a probability sample",
@@ -5404,7 +5049,14 @@
    "text": "AG.O.A1.1 Selection.** Genetic gain from choosing parents is predicted from heritability, selection intensity and generation interval. The breeder's equation R = h²S predicts response to selection, assuming additive inheritance and a stable environment. The genetics is BI.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RM-benchmark-on-held-out-cases",
+     "name": "Comparison on shared cases kept out of design",
+     "tool": "Cultivar evaluation trials",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "AG.O.A1.1.1": {
@@ -13118,6 +12770,12 @@
    "tools": 0,
    "bindings": [
     {
+     "core": "RC-local-search-annealing",
+     "name": "Local search with occasional uphill moves",
+     "tool": "Protein folding by energy minimisation",
+     "maturity": "specialist"
+    },
+    {
      "core": "RC-formal-grammar",
      "name": "Formal grammars",
      "tool": "Grammars for biological sequences",
@@ -13788,6 +13446,12 @@
    "tools": 0,
    "bindings": [
     {
+     "core": "RC-explore-exploit",
+     "name": "Trading exploration against exploitation",
+     "tool": "Foraging among food patches",
+     "maturity": "speculative"
+    },
+    {
      "core": "RC-dynamic-programming",
      "name": "Sequential decision by backward induction",
      "tool": "State-dependent models of animal behaviour",
@@ -14070,6 +13734,12 @@
    "tools": 0,
    "bindings": [
     {
+     "core": "RC-greedy-exchange",
+     "name": "Greedy choice on a structure with the exchange property",
+     "tool": "Stepwise selection of variables or features",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-least-squares-regression",
      "name": "Linear regression by least squares",
      "tool": "Parent-offspring regression for heritability",
@@ -14120,6 +13790,18 @@
      "core": "RC-bayes-update",
      "name": "Bayesian updating",
      "tool": "Bayesian phylogenetic inference",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-hardness-by-reduction",
+     "name": "Hardness shown by reduction",
+     "tool": "Tree search in phylogenetics and structure prediction",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-search-by-halving",
+     "name": "Search by questions that halve the candidates",
+     "tool": "Dichotomous identification keys",
      "maturity": "standard"
     }
    ],
@@ -14883,7 +14565,14 @@
    "text": "BU.O.A1.4 **Audit and assurance: an audit gives reasonable, not absolute, assurance that statements are free of material misstatement (W11).** Materiality is a judgement about what would change a reader's decision.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-quorum-agreement",
+     "name": "Agreement among replicas by overlapping quorums",
+     "tool": "Approval of payments by m of n authorised signers",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "BU.O.A2": {
@@ -14981,7 +14670,14 @@
    "text": "BU.O.A2.1 **Valuation: a project is worth the net present value of its cash flows at the opportunity cost of capital.** Discounted cash flow assumes the forecast and the rate.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-greedy-exchange",
+     "name": "Greedy choice on a structure with the exchange property",
+     "tool": "Ranking projects by return and funding down the list",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "BU.O.A2.2": {
@@ -15022,7 +14718,20 @@
    "text": "BU.O.A2.3 **Risk and return: CAPM states that, with mean–variance investors, homogeneous expectations, frictionless markets and unlimited risk-free borrowing and lending, expected excess return is linear in beta.** Empirical support is weak (W4 defeaters).",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-generalisation-bound",
+     "name": "Generalisation from training cases to new cases",
+     "tool": "Credit scoring",
+     "maturity": "standard"
+    },
+    {
+     "core": "RM-disparity-audit",
+     "name": "Audit of a decision rule for unequal treatment of groups",
+     "tool": "Fair-lending review of credit models",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "BU.O.A2.4": {
@@ -15043,7 +14752,14 @@
    "text": "BU.O.A2.4 **Derivatives: Black–Scholes prices a European option assuming log-normal prices, constant volatility and rate, continuous frictionless trading and no dividends.** Theorem MA.B.C4; use BU.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-monte-carlo",
+     "name": "Estimation by random sampling",
+     "tool": "Simulation of portfolio loss and option value",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "BU.O.A2.5": {
@@ -15413,7 +15129,20 @@
    "text": "BU.O.A3.1 **Operations: Little's law L = λW holds for any stable queueing system in steady state (theorem MA.O.A5).** Its use to size capacity and work in progress is BU.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-divide-and-conquer",
+     "name": "Divide and conquer with a cost recurrence",
+     "tool": "Work breakdown structure",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-hardness-by-reduction",
+     "name": "Hardness shown by reduction",
+     "tool": "Scheduling, routing and timetabling",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "BU.O.A3.2": {
@@ -15431,7 +15160,14 @@
    "text": "BU.O.A3.2 **Supply chains: inventory and logistics decisions link firms, and the bullwhip effect amplifies demand variance upstream.** The effect arises when each stage forecasts from the orders it receives and lead times are positive.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-local-search-annealing",
+     "name": "Local search with occasional uphill moves",
+     "tool": "Vehicle routing and rostering heuristics",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "BU.O.A3.3": {
@@ -15727,7 +15463,14 @@
    "text": "BU.O.A4.3 **Pricing practice: firms set list prices, discounts and fare classes.** Market equilibrium price is EC.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-explore-exploit",
+     "name": "Trading exploration against exploitation",
+     "tool": "Adaptive experiments in advertising and pricing",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "BU.O.A4.4": {
@@ -17186,6 +16929,12 @@
      "maturity": "specialist"
     },
     {
+     "core": "RC-contraction-iteration",
+     "name": "Iteration of a contraction to its fixed point",
+     "tool": "Self-consistent field calculation",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-spectral-decomposition",
      "name": "Decomposition of a self-adjoint operator into independent modes",
      "tool": "Molecular orbitals as eigenfunctions of an effective one-electron operator",
@@ -17239,6 +16988,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-gradient-descent",
+     "name": "Descent along the gradient",
+     "tool": "Geometry optimisation of molecules",
+     "maturity": "standard"
+    },
     {
      "core": "RC-total-curvature",
      "name": "Total curvature fixed by topology",
@@ -19544,6 +19299,30 @@
      "maturity": "standard"
     },
     {
+     "core": "RC-divide-and-conquer",
+     "name": "Divide and conquer with a cost recurrence",
+     "tool": "Merge sort and quicksort analysis",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-greedy-exchange",
+     "name": "Greedy choice on a structure with the exchange property",
+     "tool": "Minimum spanning tree algorithms",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-contraction-iteration",
+     "name": "Iteration of a contraction to its fixed point",
+     "tool": "Value iteration and PageRank power iteration",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-search-by-halving",
+     "name": "Search by questions that halve the candidates",
+     "tool": "Binary search and the lower bound for sorting by comparison",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-shortest-path",
      "name": "Shortest paths in a network",
      "tool": "Shortest-path algorithms",
@@ -19606,7 +19385,14 @@
    "text": "CS.O.A2.3 Complexity classes. **Problems fall into classes by the resources a solving machine needs.** P, NP and PSPACE are the standard examples. Whether P = NP is OPEN and owned by MA.B.C3; CS uses it.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-hardness-by-reduction",
+     "name": "Hardness shown by reduction",
+     "tool": "NP-completeness proofs",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "CS.O.A2.4": {
@@ -19626,6 +19412,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-conditioning-and-stability",
+     "name": "Conditioning of a problem and stability of a method",
+     "tool": "Floating-point error analysis",
+     "maturity": "standard"
+    },
     {
      "core": "RC-boolean-logic",
      "name": "Two-valued logic of switching",
@@ -19939,6 +19731,12 @@
    "tools": 0,
    "bindings": [
     {
+     "core": "RC-quorum-agreement",
+     "name": "Agreement among replicas by overlapping quorums",
+     "tool": "Replicated databases and consensus protocols",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-series-parallel-reliability",
      "name": "Reliability of systems of components",
      "tool": "Availability of replicated systems",
@@ -20236,6 +20034,12 @@
      "name": "Replicator dynamics",
      "tool": "Multiplicative-weights updating",
      "maturity": "specialist"
+    },
+    {
+     "core": "RC-generalisation-bound",
+     "name": "Generalisation from training cases to new cases",
+     "tool": "Supervised machine learning",
+     "maturity": "standard"
     }
    ],
    "linked_cores": []
@@ -20287,6 +20091,12 @@
      "core": "RC-lyapunov-stability",
      "name": "Stability by a Lyapunov function",
      "tool": "Convergence proofs for training algorithms",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-gradient-descent",
+     "name": "Descent along the gradient",
+     "tool": "Training of neural networks",
      "maturity": "standard"
     },
     {
@@ -20360,6 +20170,12 @@
    "tools": 0,
    "bindings": [
     {
+     "core": "RC-explore-exploit",
+     "name": "Trading exploration against exploitation",
+     "tool": "Recommender systems and search in game trees",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-dynamic-programming",
      "name": "Sequential decision by backward induction",
      "tool": "Reinforcement learning and planning",
@@ -20411,7 +20227,20 @@
    "text": "CS.O.A4.5 Alignment and evaluation of AI systems. **Whether a trained system pursues its intended objective cannot yet be reliably checked.** Methods are immature; much is OPEN.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RM-benchmark-on-held-out-cases",
+     "name": "Comparison on shared cases kept out of design",
+     "tool": "Machine-learning benchmarks",
+     "maturity": "standard"
+    },
+    {
+     "core": "RM-disparity-audit",
+     "name": "Audit of a decision rule for unequal treatment of groups",
+     "tool": "Fairness evaluation of machine-learning models",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "CS.O.A5": {
@@ -20864,7 +20693,14 @@
    "text": "CS.O.A2.1.3 Randomised algorithms. An algorithm with access to random bits may have lower expected cost or simpler structure. Its guarantee is a probability over its own coins, not over inputs (uses MA.O.A5).",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-monte-carlo",
+     "name": "Estimation by random sampling",
+     "tool": "Path tracing in rendering",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "CS.O.A2.1.4": {
@@ -24997,6 +24833,12 @@
      "maturity": "standard"
     },
     {
+     "core": "RC-conditioning-and-stability",
+     "name": "Conditioning of a problem and stability of a method",
+     "tool": "Sensitivity of weather forecasts to initial conditions",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-vector-field-index",
      "name": "Index sum of a direction field on a closed surface",
      "tool": "Calm points in a global horizontal wind field",
@@ -25905,6 +25747,12 @@
    "tools": 0,
    "bindings": [
     {
+     "core": "RC-conditioning-and-stability",
+     "name": "Conditioning of a problem and stability of a method",
+     "tool": "Estimation with nearly collinear regressors",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-elasticity",
      "name": "Proportional sensitivity",
      "tool": "Price and income elasticities of demand",
@@ -25993,6 +25841,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-contraction-iteration",
+     "name": "Iteration of a contraction to its fixed point",
+     "tool": "Solving dynamic models by iterating the Bellman equation",
+     "maturity": "standard"
+    },
     {
      "core": "RC-exponential-change",
      "name": "Exponential growth and decay",
@@ -26291,6 +26145,12 @@
      "name": "Stability by a Lyapunov function",
      "tool": "Stability of price adjustment",
      "maturity": "specialist"
+    },
+    {
+     "core": "RC-gradient-descent",
+     "name": "Descent along the gradient",
+     "tool": "Price adjustment by excess demand (tâtonnement)",
+     "maturity": "specialist"
     }
    ],
    "linked_cores": []
@@ -26569,6 +26429,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-hardness-by-reduction",
+     "name": "Hardness shown by reduction",
+     "tool": "Winner determination in combinatorial auctions",
+     "maturity": "specialist"
+    },
     {
      "core": "RC-auction",
      "name": "Auctions and allocation by bidding",
@@ -27068,6 +26934,12 @@
      "core": "RC-linear-gaussian-estimation",
      "name": "Recursive linear-Gaussian state estimation",
      "tool": "State-space models of economic fluctuations",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-generalisation-bound",
+     "name": "Generalisation from training cases to new cases",
+     "tool": "Out-of-sample forecast evaluation",
      "maturity": "standard"
     },
     {
@@ -34157,7 +34029,14 @@
    "text": "ED.O.A4.4 High-stakes testing and accountability — **When a score drives rewards or sanctions, its meaning drifts from the construct it was built to measure.** Campbell's law: the more a quantitative indicator drives decisions, the more it is subject to corruption pressures (stated as a tendency).",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RM-benchmark-on-held-out-cases",
+     "name": "Comparison on shared cases kept out of design",
+     "tool": "Standardised examination of taught programmes",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "ED.O.A4.4.1": {
@@ -41390,6 +41269,18 @@
      "maturity": "specialist"
     },
     {
+     "core": "RC-monte-carlo",
+     "name": "Estimation by random sampling",
+     "tool": "Simulation of failure probability",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-conditioning-and-stability",
+     "name": "Conditioning of a problem and stability of a method",
+     "tool": "Solution of structural and circuit equations",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-spectral-decomposition",
      "name": "Decomposition of a self-adjoint operator into independent modes",
      "tool": "Modal analysis of structures",
@@ -41847,6 +41738,12 @@
      "core": "RC-network-laplacian",
      "name": "Linear flow on a network (graph Laplacian)",
      "tool": "Pipe-network analysis",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-greedy-exchange",
+     "name": "Greedy choice on a structure with the exchange property",
+     "tool": "Least-cost layout of cable and pipe networks",
      "maturity": "standard"
     }
    ],
@@ -44071,6 +43968,30 @@
      "maturity": "standard"
     },
     {
+     "core": "RC-divide-and-conquer",
+     "name": "Divide and conquer with a cost recurrence",
+     "tool": "Fast Fourier transform",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-gradient-descent",
+     "name": "Descent along the gradient",
+     "tool": "Least-mean-squares adaptive filter",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-contraction-iteration",
+     "name": "Iteration of a contraction to its fixed point",
+     "tool": "Iterative solution of linear systems",
+     "maturity": "standard"
+    },
+    {
+     "core": "RC-search-by-halving",
+     "name": "Search by questions that halve the candidates",
+     "tool": "Half-split fault finding",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-harmonic-oscillator",
      "name": "Linear oscillator",
      "tool": "Resonant RLC circuit",
@@ -44202,6 +44123,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-quorum-agreement",
+     "name": "Agreement among replicas by overlapping quorums",
+     "tool": "Voting among redundant flight-control channels",
+     "maturity": "standard"
+    },
     {
      "core": "RC-synchronisation",
      "name": "Synchronisation of coupled oscillators",
@@ -44417,6 +44344,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-local-search-annealing",
+     "name": "Local search with occasional uphill moves",
+     "tool": "Placement and routing in chip design",
+     "maturity": "standard"
+    },
     {
      "core": "RC-boolean-logic",
      "name": "Two-valued logic of switching",
@@ -44906,6 +44839,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RM-benchmark-on-held-out-cases",
+     "name": "Comparison on shared cases kept out of design",
+     "tool": "Round-robin and interlaboratory tests",
+     "maturity": "standard"
+    },
     {
      "core": "RC-topological-defects",
      "name": "Topological classification of defects in an ordered medium",
@@ -52380,7 +52319,14 @@
    "text": "EV.O.A5.3.3 Boundary and uncertainty. A boundary is proposed on the safe side of the uncertainty around a threshold. It is a normative choice built on a scientific estimate. Interaction between boundaries is OPEN.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-monte-carlo",
+     "name": "Estimation by random sampling",
+     "tool": "Uncertainty propagation in environmental models",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "EV.O.A5.3.4": {
@@ -58515,7 +58461,14 @@
    "text": "LA.O.A4.3 Human rights — **NZ Bill of Rights Act 1990: rights may be subject to reasonable limits demonstrably justified in a free and democratic society (s 5).**",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RM-disparity-audit",
+     "name": "Audit of a decision rule for unequal treatment of groups",
+     "tool": "Indirect discrimination and disparate impact analysis",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "LA.O.A4.4": {
@@ -64045,7 +63998,14 @@
    "text": "A2.5 Number and counting (11, 05). Fundamental theorem of arithmetic; prime number theorem; quadratic reciprocity; Fermat's Last Theorem (Wiles 1995, with Taylor–Wiles); enumerative, extremal and algebraic combinatorics; Ramsey's theorem.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-divide-and-conquer",
+     "name": "Divide and conquer with a cost recurrence",
+     "tool": "Fast multiplication of integers and matrices",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "MA.O.A2.5.1": {
@@ -67833,6 +67793,12 @@
      "maturity": "standard"
     },
     {
+     "core": "RM-benchmark-on-held-out-cases",
+     "name": "Comparison on shared cases kept out of design",
+     "tool": "Diagnostic accuracy study",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-signal-detection",
      "name": "Detection of a signal in noise",
      "tool": "Diagnostic test cut-offs and ROC curves",
@@ -67900,6 +67866,18 @@
    "tools": 0,
    "bindings": [
     {
+     "core": "RC-generalisation-bound",
+     "name": "Generalisation from training cases to new cases",
+     "tool": "Validation of clinical prediction models",
+     "maturity": "standard"
+    },
+    {
+     "core": "RM-disparity-audit",
+     "name": "Audit of a decision rule for unequal treatment of groups",
+     "tool": "Subgroup validation of clinical risk scores",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-survival-hazard",
      "name": "Time-to-event analysis",
      "tool": "Survival analysis in prognosis and trials",
@@ -67964,7 +67942,14 @@
    "text": "MD.O.A3.4 Screening tests.** Testing people without symptoms is a diagnostic act. The programme decision is A5.3.",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-search-by-halving",
+     "name": "Search by questions that halve the candidates",
+     "tool": "Pooled testing of samples",
+     "maturity": "specialist"
+    }
+   ],
    "linked_cores": []
   },
   "MD.O.A3.4.1": {
@@ -68321,6 +68306,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-explore-exploit",
+     "name": "Trading exploration against exploitation",
+     "tool": "Response-adaptive clinical trial",
+     "maturity": "specialist"
+    },
     {
      "core": "RM-adversarial-review",
      "name": "Testing a claim by organised opposition",
@@ -73997,6 +73988,12 @@
      "maturity": "standard"
     },
     {
+     "core": "RC-monte-carlo",
+     "name": "Estimation by random sampling",
+     "tool": "Monte Carlo simulation of particle transport and lattice models",
+     "maturity": "standard"
+    },
+    {
      "core": "RC-counting-under-symmetry",
      "name": "Counting arrangements up to symmetry",
      "tool": "Counting configurations in statistical mechanics",
@@ -74155,6 +74152,12 @@
    "cards": [],
    "tools": 0,
    "bindings": [
+    {
+     "core": "RC-local-search-annealing",
+     "name": "Local search with occasional uphill moves",
+     "tool": "Annealing of spin glasses and crystals",
+     "maturity": "standard"
+    },
     {
      "core": "RC-topological-defects",
      "name": "Topological classification of defects in an ordered medium",
@@ -77066,7 +77069,14 @@
    "text": "PO.O.A2.4 Legislatures and executives — **More veto players and greater distance between them make policy harder to change.** Veto players: policy stability rises with the number and ideological distance of veto players (Tsebelis).",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RC-quorum-agreement",
+     "name": "Agreement among replicas by overlapping quorums",
+     "tool": "Quorum and majority rules of assemblies",
+     "maturity": "standard"
+    }
+   ],
    "linked_cores": []
   },
   "PO.O.A2.5": {
@@ -77261,7 +77271,14 @@
    "text": "PO.O.A4.2 Bureaucracy — **Delegation to agencies creates drift, and legislators design controls to limit it.** Delegation, principal–agent control (theory EC.O.A2.3).",
    "cards": [],
    "tools": 0,
-   "bindings": [],
+   "bindings": [
+    {
+     "core": "RM-disparity-audit",
+     "name": "Audit of a decision rule for unequal treatment of groups",
+     "tool": "Review of automated decisions in public administration",
+     "maturity": "specialist"
+    }
+   ],
    "linked_cores": []
   },
   "PO.O.A4.3": {
