@@ -30,7 +30,7 @@ Krylov subspace iteration methods | 1 Dongarra–Sullivan | MA | krylov-subspace
 Decompositional approach to matrix computations | 1 Dongarra–Sullivan | MA | matrix-factorisation | | matrix | instance | - |
 Fortran optimising compiler | 1 Dongarra–Sullivan | CS | - | | program | - | - |
 QR algorithm for eigenvalues | 1 Dongarra–Sullivan | MA | matrix-factorisation | spectral-decomposition | matrix | related | - |
-Quicksort | 1 Dongarra–Sullivan | CS | divide-and-conquer | | sequence | instance | - | a1,a3,a4
+Quicksort | 1 Dongarra–Sullivan | CS | divide-and-conquer | | sequence | related | - | a1,a3,a4
 Fast Fourier transform | 1 Dongarra–Sullivan | MA | divide-and-conquer | fourier-diagonalisation | sequence | instance | - |
 Integer relation detection | 1 Dongarra–Sullivan | MA | lattice-reduction | | lattice | related | - |
 Fast multipole method | 1 Dongarra–Sullivan | PH | multiscale-coarsening | | dynamical_system | instance | - |

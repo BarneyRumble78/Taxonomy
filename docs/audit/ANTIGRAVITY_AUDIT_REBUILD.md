@@ -44,3 +44,17 @@ One of the audit's six live questions (spinning tops) still gets a wrong first c
 - Seven catalogue pyramids use a key line that differs from the canonical one.
 - Thirty relations cover 115 cores.
 - Licence questions in `docs/THIRD_PARTY_LICENSES.md`.
+
+## Audit of the algorithm cores (branch `v4-algorithms-audit`)
+
+Antigravity audited the branch at `7d48914`. The owner approved the two loosened tests and the decision to record no core for the Fortran compiler and no relation for entropic transport or random features. Seven fixes were asked for and made, again from memory:
+
+| Where | Change |
+|---|---|
+| `RC-optimal-transport`, guarantee | The p-th root of the least cost is the Wasserstein metric, for p at least one and finite p-th moments. |
+| `RC-operator-splitting`, a2 | Both parts proper; the relative interiors of their domains meet. |
+| `RC-lattice-reduction`, guarantee | The factor is stated for a general reduction parameter, with 2^((n−1)/2) as the case δ = 3/4. |
+| `RC-krylov-subspace`, guarantee | The bound is on the error after k steps against the initial error, with the factor of two. |
+| `RC-self-consistent-field`, a3 | The map sends a non-empty compact convex set into itself. |
+| `RC-variational-approximation`, a3 | Each member's support lies within the target's, so the divergence is finite. |
+| Reference map, Quicksort | `related`, not `instance`: its splits are not a fixed fraction. |

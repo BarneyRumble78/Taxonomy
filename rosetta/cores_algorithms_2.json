@@ -1,5 +1,5 @@
 {
- "note": "Twenty algorithm cores added on 2 December 2026 on branch v4-algorithms-audit, chosen against a reference list of main algorithms supplied by the owner. Written from general knowledge, with no textbook open. Every reference is given from memory and is unverified. All cores are draft and unaudited. assumptions_met codes: y = normally met, ~ = met approximately, n = normally violated, ? = not known or does not apply.",
+ "note": "Twenty algorithm cores added on 2 December 2026 on branch v4-algorithms-audit, chosen against a reference list of main algorithms supplied by the owner. Written from general knowledge, with no textbook open. Every reference is given from memory and is unverified. Six cores were corrected on 2 December 2026 after an independent audit (docs/audit/ANTIGRAVITY_AUDIT_REBUILD.md); the corrections are also from memory. All cores are draft. assumptions_met codes: y = normally met, ~ = met approximately, n = normally violated, ? = not known or does not apply.",
  "generated_by": "claude-fable-5-2",
  "date": "2026-12-02",
  "cores": [
@@ -35,7 +35,7 @@
     {"id": "a2", "text": "The matrix is symmetric (Hermitian) and positive definite."},
     {"id": "a3", "text": "Arithmetic is exact, so the search directions stay mutually conjugate."}
    ],
-   "guarantee": "The conjugate gradient iterate minimises the error in the energy norm over the Krylov subspace. It reaches the solution in at most n steps. The error falls at least by the factor (√κ − 1)/(√κ + 1) per step, where κ is the condition number (Hestenes and Stiefel). For a matrix that is not symmetric positive definite other Krylov methods apply, with weaker guarantees.",
+   "guarantee": "The conjugate gradient iterate minimises the error in the energy norm over the Krylov subspace. It reaches the solution in at most n steps (Hestenes and Stiefel). After k steps the error in the energy norm is at most 2((√κ − 1)/(√κ + 1))^k times the initial error, where κ is the condition number. For a matrix that is not symmetric positive definite other Krylov methods apply, with weaker guarantees.",
    "sources": [
     "Saad, Iterative Methods for Sparse Linear Systems, 2nd edition (2003), chapter 6 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
     "Trefethen and Bau, Numerical Linear Algebra (1997), lectures 35 to 38 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
@@ -122,7 +122,7 @@
    "roles": {"parts": "the two operators or objective terms", "sub_step": "the solution of one part alone, for a short step", "step_size": "the length of each sub-step", "coupling": "how the alternation is arranged and corrected"},
    "assumptions": [
     {"id": "a1", "text": "The operator, or objective, is a sum of two parts, and each part alone can be solved exactly."},
-    {"id": "a2", "text": "For an optimisation problem: both parts are closed convex functions and a minimiser of the sum exists."},
+    {"id": "a2", "text": "For an optimisation problem: both parts are proper closed convex functions and a minimiser of the sum exists. The relative interiors of their domains meet, so the sum rule for subgradients holds and a dual solution exists."},
     {"id": "a3", "text": "For an evolution problem: each part generates a well-posed flow and the solution is smooth enough for the Taylor expansion used."},
     {"id": "a4", "text": "The sub-steps are carried out exactly."}
    ],
@@ -170,7 +170,7 @@
    "assumptions": [
     {"id": "a1", "text": "Each member is affected by the others only through an average field that depends on the overall state."},
     {"id": "a2", "text": "The single-member problem can be solved for any given field."},
-    {"id": "a3", "text": "The map from an assumed field to the field produced is continuous on a compact convex set of states."},
+    {"id": "a3", "text": "The map from an assumed field to the field produced is continuous and sends a non-empty compact convex set of states into itself."},
     {"id": "a4", "text": "Near the solution the iteration, with damping if needed, shrinks errors."}
    ],
    "guarantee": "A self-consistent solution exists (a fixed-point theorem of Brouwer or Schauder type under a3; for Hartree–Fock, Lieb and Simon). Under a4 the damped iteration converges to it from nearby. The solution need not be unique and need not be the lowest. Its error against the true interacting system is set by a1 and is not bounded by the method.",
@@ -260,7 +260,7 @@
    "assumptions": [
     {"id": "a1", "text": "The target density can be evaluated up to its normalising constant."},
     {"id": "a2", "text": "Expectations under each member of the family can be computed or sampled."},
-    {"id": "a3", "text": "Closeness is measured by the Kullback–Leibler divergence from the member to the target."},
+    {"id": "a3", "text": "Closeness is measured by the Kullback–Leibler divergence from the member to the target, and each member puts no weight where the target has none, so the divergence is finite."},
     {"id": "a4", "text": "The optimiser finds the best member of the family."}
    ],
    "guarantee": "The optimised quantity is a lower bound on the logarithm of the normalising constant, and the shortfall equals the divergence between the member and the target (Jensen's inequality; in physics the Gibbs–Bogoliubov inequality). The expectation–maximisation algorithm never lowers the likelihood (Dempster, Laird and Rubin). Nothing bounds the error in means or variances; factorised families understate variances.",
@@ -285,7 +285,7 @@
     {"id": "a3", "text": "Mass at one origin may be divided among several destinations."},
     {"id": "a4", "text": "The spaces are complete separable metric spaces; in the discrete case they are finite."}
    ],
-   "guarantee": "A least-cost plan exists, and the least cost equals the greatest value of the dual problem over pairs of potentials (Kantorovich duality). When the cost is a power of a distance, the least cost defines a metric between distributions (Wasserstein). In the finite case with whole-number masses, some least-cost plan moves whole numbers.",
+   "guarantee": "A least-cost plan exists, and the least cost equals the greatest value of the dual problem over pairs of potentials (Kantorovich duality). When the cost is the p-th power of a distance, with p at least one, the p-th root of the least cost is a metric on distributions with finite p-th moments (Wasserstein). In the finite case with whole-number masses, some least-cost plan moves whole numbers.",
    "sources": [
     "Villani, Optimal Transport: Old and New (2009), chapters 4 to 6 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
     "Santambrogio, Optimal Transport for Applied Mathematicians (2015), chapter 1 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
@@ -440,7 +440,7 @@
     {"id": "a2", "text": "The reduction parameter lies strictly between one quarter and one."},
     {"id": "a3", "text": "Arithmetic is exact, or of high enough precision to act as exact."}
    ],
-   "guarantee": "The algorithm stops after a number of steps polynomial in the size of the input. The first vector of the reduced basis is at most 2^((n−1)/2) times as long as the shortest non-zero lattice vector (Lenstra, Lenstra and Lovász). Finding the shortest vector exactly is NP-hard under randomised reductions (Ajtai).",
+   "guarantee": "The algorithm stops after a number of steps polynomial in the size of the input. With reduction parameter δ, the first vector of the reduced basis is at most (4/(4δ − 1))^((n−1)/2) times as long as the shortest non-zero lattice vector (Lenstra, Lenstra and Lovász). For the usual choice δ = 3/4 the factor is 2^((n−1)/2). Finding the shortest vector exactly is NP-hard under randomised reductions (Ajtai).",
    "sources": [
     "Lenstra, Lenstra and Lovász (1982), Factoring polynomials with rational coefficients, Mathematische Annalen 261, 515 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",
     "Cohen, A Course in Computational Algebraic Number Theory (1993), chapter 2 (UNVERIFIED: cited from memory; chapter and statement not checked against the source)",

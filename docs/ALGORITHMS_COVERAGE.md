@@ -17,7 +17,7 @@ The reference list is the owner's "A Reference List of the Main Algorithms in Co
 
 - Rows: 314.
 - With a primary core: 209 (67%).
-- Of those, an instance of the core: 129 (41% of all rows); related only: 80.
+- Of those, an instance of the core: 128 (41% of all rows); related only: 81.
 - With no primary core: 105 (33%).
 - Distinct cores used as a primary: 68.
 - Rows recorded as a relaxation of a parent: 34.
@@ -26,7 +26,7 @@ The reference list is the owner's "A Reference List of the Main Algorithms in Co
 
 | List | Entries | With a primary core | Instance | No core |
 |---|---|---|---|---|
-| Dongarra–Sullivan | 10 | 9 | 7 | Fortran optimising compiler |
+| Dongarra–Sullivan | 10 | 9 | 6 | Fortran optimising compiler |
 | Higham | 7 | 7 | 6 | none |
 | ICDM | 9 | 5 | 5 | C4.5 decision trees; Apriori association rules; k-nearest neighbours; CART |
 
@@ -39,7 +39,7 @@ The lists overlap, and each algorithm has one row. Higham's FFT, Krylov and simp
 | BI | 12 | 7 (58%) | 5 | 5 |
 | BU | 6 | 5 (83%) | 4 | 1 |
 | CH | 6 | 2 (33%) | 0 | 4 |
-| CS | 148 | 85 (57%) | 50 | 63 |
+| CS | 148 | 85 (57%) | 49 | 63 |
 | EA | 8 | 8 (100%) | 5 | 0 |
 | EC | 7 | 6 (86%) | 5 | 1 |
 | EN | 11 | 8 (73%) | 6 | 3 |

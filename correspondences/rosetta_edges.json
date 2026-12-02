@@ -2299,7 +2299,7 @@
     "The operator, or objective, is a sum of two parts, and each part alone can be solved exactly."
    ],
    "breaks_where": [
-    "For an optimisation problem: both parts are closed convex functions and a minimiser of the sum exists. (EN: ?; PH: ?)",
+    "For an optimisation problem: both parts are proper closed convex functions and a minimiser of the sum exists. The relative interiors of their domains meet, so the sum rule for subgradients holds and a dual solution exists. (EN: ?; PH: ?)",
     "For an evolution problem: each part generates a well-posed flow and the solution is smooth enough for the Taylor expansion used. (EN: ~; PH: y)",
     "The sub-steps are carried out exactly. (EN: ~; PH: y)",
     "EN: The split imposes an artificial boundary condition on the pressure, which lowers accuracy near walls.",
@@ -8109,7 +8109,7 @@
    "breaks_where": [
     "Each member is affected by the others only through an average field that depends on the overall state. (EC: ~; PH: ~)",
     "The single-member problem can be solved for any given field. (EC: ~; PH: y)",
-    "The map from an assumed field to the field produced is continuous on a compact convex set of states. (EC: ?; PH: y)",
+    "The map from an assumed field to the field produced is continuous and sends a non-empty compact convex set of states into itself. (EC: ?; PH: y)",
     "Near the solution the iteration, with damping if needed, shrinks errors. (EC: n; PH: ~)",
     "EC: Several equilibria can exist, and the theory does not say which is reached.",
     "EC: No adjustment process is known by which real agents arrive at the fixed point.",
@@ -15375,7 +15375,7 @@
    "holds_under": [
     "The target density can be evaluated up to its normalising constant.",
     "Expectations under each member of the family can be computed or sampled.",
-    "Closeness is measured by the Kullback–Leibler divergence from the member to the target."
+    "Closeness is measured by the Kullback–Leibler divergence from the member to the target, and each member puts no weight where the target has none, so the divergence is finite."
    ],
    "breaks_where": [
     "The optimiser finds the best member of the family. (BI: ~; PH: ~)",
@@ -16497,7 +16497,7 @@
    "holds_under": [],
    "breaks_where": [
     "The operator, or objective, is a sum of two parts, and each part alone can be solved exactly. (CS: ~; PH: y)",
-    "For an optimisation problem: both parts are closed convex functions and a minimiser of the sum exists. (CS: ~; PH: ?)",
+    "For an optimisation problem: both parts are proper closed convex functions and a minimiser of the sum exists. The relative interiors of their domains meet, so the sum rule for subgradients holds and a dual solution exists. (CS: ~; PH: ?)",
     "For an evolution problem: each part generates a well-posed flow and the solution is smooth enough for the Taylor expansion used. (CS: ?; PH: y)",
     "The sub-steps are carried out exactly. (CS: ~; PH: y)",
     "CS: Convergence can be slow and depends strongly on the penalty parameter.",
@@ -18456,7 +18456,7 @@
    },
    "holds_under": [
     "The single-member problem can be solved for any given field.",
-    "The map from an assumed field to the field produced is continuous on a compact convex set of states."
+    "The map from an assumed field to the field produced is continuous and sends a non-empty compact convex set of states into itself."
    ],
    "breaks_where": [
     "Each member is affected by the others only through an average field that depends on the overall state. (CH: ~; PH: ~)",
@@ -20664,7 +20664,7 @@
    },
    "holds_under": [
     "The single-member problem can be solved for any given field.",
-    "The map from an assumed field to the field produced is continuous on a compact convex set of states."
+    "The map from an assumed field to the field produced is continuous and sends a non-empty compact convex set of states into itself."
    ],
    "breaks_where": [
     "Each member is affected by the others only through an average field that depends on the overall state. (EN: ~; PH: ~)",
@@ -25746,7 +25746,7 @@
    "breaks_where": [
     "Each member is affected by the others only through an average field that depends on the overall state. (EC: ~; EN: ~)",
     "The single-member problem can be solved for any given field. (EC: ~; EN: y)",
-    "The map from an assumed field to the field produced is continuous on a compact convex set of states. (EC: ?; EN: y)",
+    "The map from an assumed field to the field produced is continuous and sends a non-empty compact convex set of states into itself. (EC: ?; EN: y)",
     "Near the solution the iteration, with damping if needed, shrinks errors. (EC: n; EN: ~)",
     "EC: Several equilibria can exist, and the theory does not say which is reached.",
     "EC: No adjustment process is known by which real agents arrive at the fixed point.",
@@ -29922,7 +29922,7 @@
    "holds_under": [],
    "breaks_where": [
     "The operator, or objective, is a sum of two parts, and each part alone can be solved exactly. (CS: ~; MD: y)",
-    "For an optimisation problem: both parts are closed convex functions and a minimiser of the sum exists. (CS: ~; MD: y)",
+    "For an optimisation problem: both parts are proper closed convex functions and a minimiser of the sum exists. The relative interiors of their domains meet, so the sum rule for subgradients holds and a dual solution exists. (CS: ~; MD: y)",
     "For an evolution problem: each part generates a well-posed flow and the solution is smooth enough for the Taylor expansion used. (CS: ?; MD: ?)",
     "The sub-steps are carried out exactly. (CS: ~; MD: ~)",
     "CS: Convergence can be slow and depends strongly on the penalty parameter.",
@@ -35070,7 +35070,7 @@
     "The operator, or objective, is a sum of two parts, and each part alone can be solved exactly."
    ],
    "breaks_where": [
-    "For an optimisation problem: both parts are closed convex functions and a minimiser of the sum exists. (MD: y; PH: ?)",
+    "For an optimisation problem: both parts are proper closed convex functions and a minimiser of the sum exists. The relative interiors of their domains meet, so the sum rule for subgradients holds and a dual solution exists. (MD: y; PH: ?)",
     "For an evolution problem: each part generates a well-posed flow and the solution is smooth enough for the Taylor expansion used. (MD: ?; PH: y)",
     "The sub-steps are carried out exactly. (MD: ~; PH: y)",
     "MD: Learned or non-convex penalties fall outside the convergence theorem.",
@@ -42803,7 +42803,7 @@
     "The operator, or objective, is a sum of two parts, and each part alone can be solved exactly."
    ],
    "breaks_where": [
-    "For an optimisation problem: both parts are closed convex functions and a minimiser of the sum exists. (EN: ?; MD: y)",
+    "For an optimisation problem: both parts are proper closed convex functions and a minimiser of the sum exists. The relative interiors of their domains meet, so the sum rule for subgradients holds and a dual solution exists. (EN: ?; MD: y)",
     "For an evolution problem: each part generates a well-posed flow and the solution is smooth enough for the Taylor expansion used. (EN: ~; MD: ?)",
     "The sub-steps are carried out exactly. (EN: ~; MD: ~)",
     "EN: The split imposes an artificial boundary condition on the pressure, which lowers accuracy near walls.",
@@ -54544,7 +54544,7 @@
    },
    "holds_under": [
     "The single-member problem can be solved for any given field.",
-    "The map from an assumed field to the field produced is continuous on a compact convex set of states."
+    "The map from an assumed field to the field produced is continuous and sends a non-empty compact convex set of states into itself."
    ],
    "breaks_where": [
     "Each member is affected by the others only through an average field that depends on the overall state. (CH: ~; EN: ~)",
@@ -59097,7 +59097,7 @@
    "breaks_where": [
     "Each member is affected by the others only through an average field that depends on the overall state. (CH: ~; EC: ~)",
     "The single-member problem can be solved for any given field. (CH: y; EC: ~)",
-    "The map from an assumed field to the field produced is continuous on a compact convex set of states. (CH: y; EC: ?)",
+    "The map from an assumed field to the field produced is continuous and sends a non-empty compact convex set of states into itself. (CH: y; EC: ?)",
     "Near the solution the iteration, with damping if needed, shrinks errors. (CH: ~; EC: n)",
     "CH: Electron correlation beyond the mean field is left out, or put in through an approximate functional.",
     "CH: The plain iteration oscillates in metals and large cells, so mixing schemes are needed.",
