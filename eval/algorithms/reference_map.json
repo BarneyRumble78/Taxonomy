@@ -1,0 +1,4443 @@
+{
+ "note": "Map from the owner's reference list of algorithms to cores. One model's judgement, 2 December 2026, unverified. Built by eval/algorithms/build_reference_map.py; edit the table there.",
+ "generated_by": "claude-fable-5-2",
+ "date": "2026-12-02",
+ "status": "generated-unverified",
+ "fields": [
+  "algorithm",
+  "section",
+  "field",
+  "primary_core",
+  "secondary_cores",
+  "object_type",
+  "fit",
+  "key_assumptions",
+  "relaxed_from"
+ ],
+ "rows": [
+  {
+   "algorithm": "Metropolis algorithm for Monte Carlo",
+   "section": "1 Dongarra–Sullivan",
+   "field": "PH",
+   "primary_core": "RC-markov-stationary",
+   "secondary_cores": [
+    "RC-monte-carlo"
+   ],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": "RC-monte-carlo"
+  },
+  {
+   "algorithm": "Simplex method for linear programming",
+   "section": "1 Dongarra–Sullivan",
+   "field": "MA",
+   "primary_core": "RC-linear-allocation",
+   "secondary_cores": [
+    "RC-convex-duality"
+   ],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Krylov subspace iteration methods",
+   "section": "1 Dongarra–Sullivan",
+   "field": "MA",
+   "primary_core": "RC-krylov-subspace",
+   "secondary_cores": [],
+   "object_type": "matrix",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Decompositional approach to matrix computations",
+   "section": "1 Dongarra–Sullivan",
+   "field": "MA",
+   "primary_core": "RC-matrix-factorisation",
+   "secondary_cores": [],
+   "object_type": "matrix",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Fortran optimising compiler",
+   "section": "1 Dongarra–Sullivan",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "program",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "QR algorithm for eigenvalues",
+   "section": "1 Dongarra–Sullivan",
+   "field": "MA",
+   "primary_core": "RC-matrix-factorisation",
+   "secondary_cores": [
+    "RC-spectral-decomposition"
+   ],
+   "object_type": "matrix",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Quicksort",
+   "section": "1 Dongarra–Sullivan",
+   "field": "CS",
+   "primary_core": "RC-divide-and-conquer",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Fast Fourier transform",
+   "section": "1 Dongarra–Sullivan",
+   "field": "MA",
+   "primary_core": "RC-divide-and-conquer",
+   "secondary_cores": [
+    "RC-fourier-diagonalisation"
+   ],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Integer relation detection",
+   "section": "1 Dongarra–Sullivan",
+   "field": "MA",
+   "primary_core": "RC-lattice-reduction",
+   "secondary_cores": [],
+   "object_type": "lattice",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Fast multipole method",
+   "section": "1 Dongarra–Sullivan",
+   "field": "PH",
+   "primary_core": "RC-multiscale-coarsening",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Newton and quasi-Newton methods",
+   "section": "1 Higham",
+   "field": "MA",
+   "primary_core": "RC-newton-linearisation",
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Matrix factorisations (LU, Cholesky, QR)",
+   "section": "1 Higham",
+   "field": "MA",
+   "primary_core": "RC-matrix-factorisation",
+   "secondary_cores": [],
+   "object_type": "matrix",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "SVD, QR and QZ algorithms",
+   "section": "1 Higham",
+   "field": "MA",
+   "primary_core": "RC-matrix-factorisation",
+   "secondary_cores": [
+    "RC-spectral-decomposition",
+    "RC-principal-components"
+   ],
+   "object_type": "matrix",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Monte Carlo methods",
+   "section": "1 Higham",
+   "field": "MA",
+   "primary_core": "RC-monte-carlo",
+   "secondary_cores": [],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "JPEG",
+   "section": "1 Higham",
+   "field": "CS",
+   "primary_core": "RC-fourier-diagonalisation",
+   "secondary_cores": [
+    "RC-entropy-coding"
+   ],
+   "object_type": "signal",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "PageRank",
+   "section": "1 Higham",
+   "field": "CS",
+   "primary_core": "RC-markov-stationary",
+   "secondary_cores": [
+    "RC-contraction-iteration"
+   ],
+   "object_type": "graph",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Kalman filter",
+   "section": "1 Higham",
+   "field": "EN",
+   "primary_core": "RC-linear-gaussian-estimation",
+   "secondary_cores": [
+    "RC-bayes-update"
+   ],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "C4.5 decision trees",
+   "section": "1 ICDM",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "k-means",
+   "section": "1 ICDM",
+   "field": "CS",
+   "primary_core": "RC-clustering",
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Support vector machines",
+   "section": "1 ICDM",
+   "field": "CS",
+   "primary_core": "RC-kernel-feature-lift",
+   "secondary_cores": [
+    "RC-convex-duality"
+   ],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Apriori association rules",
+   "section": "1 ICDM",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "EM algorithm",
+   "section": "1 ICDM",
+   "field": "MA",
+   "primary_core": "RC-variational-approximation",
+   "secondary_cores": [],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "AdaBoost",
+   "section": "1 ICDM",
+   "field": "CS",
+   "primary_core": "RC-online-regret-weights",
+   "secondary_cores": [],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "k-nearest neighbours",
+   "section": "1 ICDM",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Naive Bayes",
+   "section": "1 ICDM",
+   "field": "CS",
+   "primary_core": "RC-bayes-update",
+   "secondary_cores": [],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "CART",
+   "section": "1 ICDM",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Merge sort",
+   "section": "2.1 Sorting",
+   "field": "CS",
+   "primary_core": "RC-divide-and-conquer",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Heapsort",
+   "section": "2.1 Sorting",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Counting, radix and bucket sort",
+   "section": "2.1 Sorting",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": "RC-search-by-halving"
+  },
+  {
+   "algorithm": "Timsort",
+   "section": "2.1 Sorting",
+   "field": "CS",
+   "primary_core": "RC-divide-and-conquer",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": "Merge sort"
+  },
+  {
+   "algorithm": "Binary search",
+   "section": "2.2 Searching",
+   "field": "CS",
+   "primary_core": "RC-search-by-halving",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Hash-table lookup",
+   "section": "2.2 Searching",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Quickselect",
+   "section": "2.2 Searching",
+   "field": "CS",
+   "primary_core": "RC-divide-and-conquer",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": "Quicksort"
+  },
+  {
+   "algorithm": "Median of medians",
+   "section": "2.2 Searching",
+   "field": "CS",
+   "primary_core": "RC-divide-and-conquer",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": "Quickselect"
+  },
+  {
+   "algorithm": "Breadth-first and depth-first search",
+   "section": "2.3 Graphs",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "graph",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Topological sort",
+   "section": "2.3 Graphs",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "graph",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Strongly connected components (Tarjan)",
+   "section": "2.3 Graphs",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "graph",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Union–find",
+   "section": "2.3 Graphs",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Dijkstra's algorithm",
+   "section": "2.3 Graphs",
+   "field": "CS",
+   "primary_core": "RC-shortest-path",
+   "secondary_cores": [
+    "RC-greedy-exchange"
+   ],
+   "object_type": "graph",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Bellman–Ford",
+   "section": "2.3 Graphs",
+   "field": "CS",
+   "primary_core": "RC-shortest-path",
+   "secondary_cores": [
+    "RC-dynamic-programming"
+   ],
+   "object_type": "graph",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": "Dijkstra's algorithm"
+  },
+  {
+   "algorithm": "Floyd–Warshall",
+   "section": "2.3 Graphs",
+   "field": "CS",
+   "primary_core": "RC-shortest-path",
+   "secondary_cores": [
+    "RC-dynamic-programming"
+   ],
+   "object_type": "graph",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "A* search",
+   "section": "2.3 Graphs",
+   "field": "CS",
+   "primary_core": "RC-branch-and-bound",
+   "secondary_cores": [
+    "RC-shortest-path"
+   ],
+   "object_type": "graph",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Borůvka, Jarník–Prim and Kruskal minimum spanning trees",
+   "section": "2.3 Graphs",
+   "field": "CS",
+   "primary_core": "RC-greedy-exchange",
+   "secondary_cores": [],
+   "object_type": "graph",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Ford–Fulkerson, Dinic, Edmonds–Karp, push–relabel",
+   "section": "2.3 Graphs",
+   "field": "CS",
+   "primary_core": "RC-augmenting-path-flow",
+   "secondary_cores": [],
+   "object_type": "graph",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Karger's randomised min-cut",
+   "section": "2.3 Graphs",
+   "field": "CS",
+   "primary_core": "RC-augmenting-path-flow",
+   "secondary_cores": [
+    "RC-monte-carlo"
+   ],
+   "object_type": "graph",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Hungarian algorithm",
+   "section": "2.3 Graphs",
+   "field": "CS",
+   "primary_core": "RC-augmenting-path-flow",
+   "secondary_cores": [
+    "RC-optimal-transport",
+    "RC-convex-duality"
+   ],
+   "object_type": "graph",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Hopcroft–Karp and Edmonds' blossom matching",
+   "section": "2.3 Graphs",
+   "field": "CS",
+   "primary_core": "RC-augmenting-path-flow",
+   "secondary_cores": [],
+   "object_type": "graph",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Christofides' algorithm",
+   "section": "2.3 Graphs",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-hardness-by-reduction"
+   ],
+   "object_type": "graph",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Knuth–Morris–Pratt, Boyer–Moore, Rabin–Karp",
+   "section": "2.4 Strings",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Aho–Corasick",
+   "section": "2.4 Strings",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-formal-grammar"
+   ],
+   "object_type": "sequence",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Thompson's construction",
+   "section": "2.4 Strings",
+   "field": "CS",
+   "primary_core": "RC-formal-grammar",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Suffix trees and suffix arrays",
+   "section": "2.4 Strings",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Burrows–Wheeler transform",
+   "section": "2.4 Strings",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-entropy-coding"
+   ],
+   "object_type": "sequence",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Edit distance (Wagner–Fischer) and longest common subsequence",
+   "section": "2.4 Strings",
+   "field": "CS",
+   "primary_core": "RC-dynamic-programming",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Universal and cuckoo hashing",
+   "section": "2.5 Data structures",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-randomised-projection"
+   ],
+   "object_type": "discrete_set",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Bloom filter",
+   "section": "2.5 Data structures",
+   "field": "CS",
+   "primary_core": "RC-randomised-projection",
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Balanced search trees (AVL, red–black, splay, skip list)",
+   "section": "2.5 Data structures",
+   "field": "CS",
+   "primary_core": "RC-search-by-halving",
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "B-trees",
+   "section": "2.5 Data structures",
+   "field": "CS",
+   "primary_core": "RC-search-by-halving",
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Heaps, tries, Fenwick and segment trees",
+   "section": "2.5 Data structures",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "k-d trees",
+   "section": "2.5 Data structures",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "geometry",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Dynamic programming",
+   "section": "2.6 Paradigms",
+   "field": "CS",
+   "primary_core": "RC-dynamic-programming",
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": "RC-divide-and-conquer"
+  },
+  {
+   "algorithm": "Greedy algorithms",
+   "section": "2.6 Paradigms",
+   "field": "CS",
+   "primary_core": "RC-greedy-exchange",
+   "secondary_cores": [
+    "RC-submodular-optimisation"
+   ],
+   "object_type": "discrete_set",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Karatsuba and Strassen multiplication",
+   "section": "2.6 Paradigms",
+   "field": "MA",
+   "primary_core": "RC-divide-and-conquer",
+   "secondary_cores": [],
+   "object_type": "number",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Closest pair of points",
+   "section": "2.6 Paradigms",
+   "field": "CS",
+   "primary_core": "RC-divide-and-conquer",
+   "secondary_cores": [],
+   "object_type": "geometry",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Schönhage–Strassen and Harvey–van der Hoeven multiplication",
+   "section": "2.6 Paradigms",
+   "field": "MA",
+   "primary_core": "RC-divide-and-conquer",
+   "secondary_cores": [
+    "RC-fourier-diagonalisation"
+   ],
+   "object_type": "number",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Huffman coding",
+   "section": "2.7 Compression",
+   "field": "CS",
+   "primary_core": "RC-entropy-coding",
+   "secondary_cores": [
+    "RC-greedy-exchange"
+   ],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Arithmetic coding and asymmetric numeral systems",
+   "section": "2.7 Compression",
+   "field": "CS",
+   "primary_core": "RC-entropy-coding",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "LZ77, LZ78 and LZW",
+   "section": "2.7 Compression",
+   "field": "CS",
+   "primary_core": "RC-entropy-coding",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "related",
+   "key_assumptions": [
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": "Huffman coding"
+  },
+  {
+   "algorithm": "DEFLATE and bzip2",
+   "section": "2.7 Compression",
+   "field": "CS",
+   "primary_core": "RC-entropy-coding",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Discrete cosine transform",
+   "section": "2.7 Compression",
+   "field": "CS",
+   "primary_core": "RC-fourier-diagonalisation",
+   "secondary_cores": [],
+   "object_type": "signal",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "One-time pad",
+   "section": "2.8 Cryptography",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-channel-capacity"
+   ],
+   "object_type": "sequence",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "DES, AES and ChaCha20",
+   "section": "2.8 Cryptography",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Diffie–Hellman key exchange",
+   "section": "2.8 Cryptography",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "number",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "RSA",
+   "section": "2.8 Cryptography",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-hardness-by-reduction"
+   ],
+   "object_type": "number",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "ElGamal and elliptic-curve cryptography",
+   "section": "2.8 Cryptography",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "number",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Shamir secret sharing",
+   "section": "2.8 Cryptography",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-error-detecting-codes"
+   ],
+   "object_type": "number",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Zero-knowledge proofs",
+   "section": "2.8 Cryptography",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "program",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Hash functions and MACs (SHA-2, SHA-3, HMAC)",
+   "section": "2.8 Cryptography",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Lattice-based post-quantum schemes (ML-KEM, ML-DSA)",
+   "section": "2.8 Cryptography",
+   "field": "CS",
+   "primary_core": "RC-lattice-reduction",
+   "secondary_cores": [
+    "RC-hardness-by-reduction"
+   ],
+   "object_type": "lattice",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Parity, checksums and CRC",
+   "section": "2.9 Codes",
+   "field": "CS",
+   "primary_core": "RC-error-detecting-codes",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Hamming codes",
+   "section": "2.9 Codes",
+   "field": "CS",
+   "primary_core": "RC-error-detecting-codes",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "BCH and Reed–Solomon codes with Berlekamp–Massey",
+   "section": "2.9 Codes",
+   "field": "CS",
+   "primary_core": "RC-error-detecting-codes",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Convolutional codes with Viterbi decoding",
+   "section": "2.9 Codes",
+   "field": "CS",
+   "primary_core": "RC-message-passing",
+   "secondary_cores": [
+    "RC-dynamic-programming",
+    "RC-hidden-markov"
+   ],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "LDPC and turbo codes",
+   "section": "2.9 Codes",
+   "field": "CS",
+   "primary_core": "RC-message-passing",
+   "secondary_cores": [
+    "RC-channel-capacity"
+   ],
+   "object_type": "graph",
+   "fit": "related",
+   "key_assumptions": [
+    "a1",
+    "a3"
+   ],
+   "relaxed_from": "Convolutional codes with Viterbi decoding"
+  },
+  {
+   "algorithm": "Polar codes",
+   "section": "2.9 Codes",
+   "field": "CS",
+   "primary_core": "RC-channel-capacity",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Convex hull algorithms",
+   "section": "2.10 Geometry",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-divide-and-conquer"
+   ],
+   "object_type": "geometry",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Bentley–Ottmann sweep",
+   "section": "2.10 Geometry",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "geometry",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Voronoi diagrams and Delaunay triangulation",
+   "section": "2.10 Geometry",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "geometry",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Lamport and vector clocks",
+   "section": "2.11 Distributed",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "program",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Byzantine agreement and PBFT",
+   "section": "2.11 Distributed",
+   "field": "CS",
+   "primary_core": "RC-quorum-agreement",
+   "secondary_cores": [],
+   "object_type": "program",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Paxos and Raft",
+   "section": "2.11 Distributed",
+   "field": "CS",
+   "primary_core": "RC-quorum-agreement",
+   "secondary_cores": [],
+   "object_type": "program",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Two-phase and three-phase commit",
+   "section": "2.11 Distributed",
+   "field": "CS",
+   "primary_core": "RC-quorum-agreement",
+   "secondary_cores": [],
+   "object_type": "program",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Consistent hashing",
+   "section": "2.11 Distributed",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Gossip protocols",
+   "section": "2.11 Distributed",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-branching-threshold"
+   ],
+   "object_type": "graph",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "MapReduce",
+   "section": "2.11 Distributed",
+   "field": "CS",
+   "primary_core": "RC-divide-and-conquer",
+   "secondary_cores": [],
+   "object_type": "program",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Nakamoto proof-of-work consensus",
+   "section": "2.11 Distributed",
+   "field": "CS",
+   "primary_core": "RC-quorum-agreement",
+   "secondary_cores": [],
+   "object_type": "program",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": "Paxos and Raft"
+  },
+  {
+   "algorithm": "CPU scheduling (round-robin, multilevel feedback, EDF)",
+   "section": "2.12 Operating systems",
+   "field": "CS",
+   "primary_core": "RC-queueing",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Page replacement (LRU, Clock, Bélády)",
+   "section": "2.12 Operating systems",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Mutual exclusion and the Banker's algorithm",
+   "section": "2.12 Operating systems",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "program",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Garbage collection",
+   "section": "2.12 Operating systems",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "graph",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Join algorithms and cost-based query optimisation",
+   "section": "2.13 Databases",
+   "field": "CS",
+   "primary_core": "RC-dynamic-programming",
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Two-phase locking, optimistic control and MVCC",
+   "section": "2.13 Databases",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "program",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "ARIES recovery and the LSM-tree",
+   "section": "2.13 Databases",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "program",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Distance-vector and link-state routing",
+   "section": "2.14 Networking",
+   "field": "CS",
+   "primary_core": "RC-shortest-path",
+   "secondary_cores": [],
+   "object_type": "graph",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Spanning Tree Protocol",
+   "section": "2.14 Networking",
+   "field": "CS",
+   "primary_core": "RC-greedy-exchange",
+   "secondary_cores": [],
+   "object_type": "graph",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "ALOHA, CSMA/CD and exponential backoff",
+   "section": "2.14 Networking",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-queueing"
+   ],
+   "object_type": "dynamical_system",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "TCP congestion control",
+   "section": "2.14 Networking",
+   "field": "CS",
+   "primary_core": "RC-negative-feedback",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Subset construction and Hopcroft minimisation",
+   "section": "2.15 Parsing",
+   "field": "CS",
+   "primary_core": "RC-formal-grammar",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "LR, LALR, CYK, Earley and GLR parsing",
+   "section": "2.15 Parsing",
+   "field": "CS",
+   "primary_core": "RC-formal-grammar",
+   "secondary_cores": [
+    "RC-dynamic-programming"
+   ],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Dataflow analysis",
+   "section": "2.15 Parsing",
+   "field": "CS",
+   "primary_core": "RC-lattice-fixed-point",
+   "secondary_cores": [],
+   "object_type": "program",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "SSA construction and register allocation",
+   "section": "2.15 Parsing",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-hardness-by-reduction"
+   ],
+   "object_type": "program",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Hindley–Milner type inference",
+   "section": "2.15 Parsing",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "program",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Pseudo-random generators (LCG, Mersenne Twister)",
+   "section": "2.16 Randomised",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-monte-carlo"
+   ],
+   "object_type": "sequence",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Fisher–Yates shuffle and reservoir sampling",
+   "section": "2.16 Randomised",
+   "field": "CS",
+   "primary_core": "RM-probability-sampling",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "MinHash and locality-sensitive hashing",
+   "section": "2.16 Randomised",
+   "field": "CS",
+   "primary_core": "RC-randomised-projection",
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Count-Min sketch and HyperLogLog",
+   "section": "2.16 Randomised",
+   "field": "CS",
+   "primary_core": "RC-randomised-projection",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Greedy set cover",
+   "section": "2.16 Randomised",
+   "field": "CS",
+   "primary_core": "RC-submodular-optimisation",
+   "secondary_cores": [
+    "RC-hardness-by-reduction"
+   ],
+   "object_type": "discrete_set",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Goemans–Williamson MAX-CUT",
+   "section": "2.16 Randomised",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-convex-duality",
+    "RC-hardness-by-reduction"
+   ],
+   "object_type": "graph",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Simulated annealing",
+   "section": "2.16 Randomised",
+   "field": "CS",
+   "primary_core": "RC-local-search-annealing",
+   "secondary_cores": [
+    "RC-markov-stationary"
+   ],
+   "object_type": "discrete_set",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Genetic algorithms, ant colony and particle swarm",
+   "section": "2.16 Randomised",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-local-search-annealing"
+   ],
+   "object_type": "discrete_set",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Least squares",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-least-squares-regression",
+   "secondary_cores": [
+    "RC-matrix-factorisation"
+   ],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Logistic regression",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-discrete-choice",
+   "secondary_cores": [
+    "RC-gradient-descent"
+   ],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Perceptron",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-error-correction-learning",
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Random forests and gradient boosting",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-online-regret-weights",
+    "RC-generalisation-bound"
+   ],
+   "object_type": "discrete_set",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Principal component analysis",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-principal-components",
+   "secondary_cores": [
+    "RC-matrix-factorisation"
+   ],
+   "object_type": "matrix",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Hierarchical clustering and DBSCAN",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-clustering",
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Spectral clustering",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-network-laplacian",
+   "secondary_cores": [
+    "RC-clustering"
+   ],
+   "object_type": "graph",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "t-SNE and UMAP",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "distribution",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Hidden Markov models (Baum–Welch, Viterbi)",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-hidden-markov",
+   "secondary_cores": [
+    "RC-message-passing",
+    "RC-variational-approximation"
+   ],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Belief propagation",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-message-passing",
+   "secondary_cores": [],
+   "object_type": "graph",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Stochastic gradient descent",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-gradient-descent",
+   "secondary_cores": [
+    "RC-monte-carlo"
+   ],
+   "object_type": "continuous_function",
+   "fit": "related",
+   "key_assumptions": [
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": "RC-gradient-descent"
+  },
+  {
+   "algorithm": "Backpropagation",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-adjoint-sensitivity",
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Momentum, Nesterov, Adam and related optimisers",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-gradient-descent",
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": "Stochastic gradient descent"
+  },
+  {
+   "algorithm": "Dropout and batch normalisation",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Convolutional, recurrent and residual networks",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Value iteration and policy iteration",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-dynamic-programming",
+   "secondary_cores": [
+    "RC-contraction-iteration"
+   ],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Temporal-difference learning, Q-learning and SARSA",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-error-correction-learning",
+   "secondary_cores": [
+    "RC-dynamic-programming"
+   ],
+   "object_type": "dynamical_system",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": "Value iteration and policy iteration"
+  },
+  {
+   "algorithm": "Policy gradients (REINFORCE, PPO)",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-monte-carlo",
+   "secondary_cores": [
+    "RC-gradient-descent"
+   ],
+   "object_type": "distribution",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": "Backpropagation"
+  },
+  {
+   "algorithm": "AlphaGo and AlphaZero",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-explore-exploit",
+    "RC-branch-and-bound"
+   ],
+   "object_type": "game",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Minimax with alpha–beta pruning",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-branch-and-bound",
+   "secondary_cores": [],
+   "object_type": "game",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Monte Carlo tree search (UCT)",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-explore-exploit",
+   "secondary_cores": [
+    "RC-monte-carlo"
+   ],
+   "object_type": "game",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Resolution and unification",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-boolean-logic",
+   "secondary_cores": [],
+   "object_type": "program",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "DPLL and CDCL satisfiability solving",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-branch-and-bound",
+   "secondary_cores": [
+    "RC-boolean-logic",
+    "RC-hardness-by-reduction"
+   ],
+   "object_type": "discrete_set",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "AC-3 and STRIPS planning",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Probabilistic roadmaps and RRT",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-monte-carlo"
+   ],
+   "object_type": "geometry",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "word2vec",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-matrix-factorisation"
+   ],
+   "object_type": "matrix",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Variational autoencoders",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-variational-approximation",
+   "secondary_cores": [
+    "RC-adjoint-sensitivity"
+   ],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Attention and the Transformer",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "GANs",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-nash-equilibrium"
+   ],
+   "object_type": "distribution",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Diffusion models",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-diffusion",
+   "secondary_cores": [],
+   "object_type": "distribution",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "LoRA fine-tuning",
+   "section": "2.17 Machine learning",
+   "field": "CS",
+   "primary_core": "RC-tensor-compression",
+   "secondary_cores": [],
+   "object_type": "matrix",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Rasterisation, clipping and the Z-buffer",
+   "section": "2.18 Graphics",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "geometry",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Ray tracing and path tracing",
+   "section": "2.18 Graphics",
+   "field": "CS",
+   "primary_core": "RC-monte-carlo",
+   "secondary_cores": [],
+   "object_type": "geometry",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Metropolis light transport",
+   "section": "2.18 Graphics",
+   "field": "CS",
+   "primary_core": "RC-markov-stationary",
+   "secondary_cores": [
+    "RC-monte-carlo"
+   ],
+   "object_type": "geometry",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": "Ray tracing and path tracing"
+  },
+  {
+   "algorithm": "Marching cubes",
+   "section": "2.18 Graphics",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "geometry",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Hough transform",
+   "section": "2.18 Graphics",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "geometry",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "RANSAC",
+   "section": "2.18 Graphics",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-monte-carlo",
+    "RC-least-squares-regression"
+   ],
+   "object_type": "geometry",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Canny edge detector and SIFT",
+   "section": "2.18 Graphics",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-signal-detection"
+   ],
+   "object_type": "signal",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Shor's algorithm",
+   "section": "2.19 Quantum",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-fourier-diagonalisation"
+   ],
+   "object_type": "number",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Grover's algorithm",
+   "section": "2.19 Quantum",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-search-by-halving"
+   ],
+   "object_type": "discrete_set",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": "RC-search-by-halving"
+  },
+  {
+   "algorithm": "Quantum Fourier transform and phase estimation",
+   "section": "2.19 Quantum",
+   "field": "CS",
+   "primary_core": "RC-fourier-diagonalisation",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Hamiltonian simulation",
+   "section": "2.19 Quantum",
+   "field": "CS",
+   "primary_core": "RC-operator-splitting",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "VQE and QAOA",
+   "section": "2.19 Quantum",
+   "field": "CS",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-variational-approximation"
+   ],
+   "object_type": "dynamical_system",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Quantum error correction (Shor code, surface codes)",
+   "section": "2.19 Quantum",
+   "field": "CS",
+   "primary_core": "RC-error-detecting-codes",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Euclidean algorithm",
+   "section": "3.1 Number theory",
+   "field": "MA",
+   "primary_core": "RC-lattice-reduction",
+   "secondary_cores": [],
+   "object_type": "number",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Sieve of Eratosthenes",
+   "section": "3.1 Number theory",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "number",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Miller–Rabin and other probabilistic primality tests",
+   "section": "3.1 Number theory",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-monte-carlo"
+   ],
+   "object_type": "number",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "AKS primality test",
+   "section": "3.1 Number theory",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "number",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Factorisation (Pollard rho, quadratic sieve, number field sieve)",
+   "section": "3.1 Number theory",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "number",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "LLL lattice reduction",
+   "section": "3.1 Number theory",
+   "field": "MA",
+   "primary_core": "RC-lattice-reduction",
+   "secondary_cores": [],
+   "object_type": "lattice",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "PSLQ",
+   "section": "3.1 Number theory",
+   "field": "MA",
+   "primary_core": "RC-lattice-reduction",
+   "secondary_cores": [],
+   "object_type": "lattice",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": "LLL lattice reduction"
+  },
+  {
+   "algorithm": "Gaussian elimination, LU and Cholesky",
+   "section": "3.2 Linear algebra",
+   "field": "MA",
+   "primary_core": "RC-matrix-factorisation",
+   "secondary_cores": [],
+   "object_type": "matrix",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "QR decomposition (Gram–Schmidt, Householder, Givens)",
+   "section": "3.2 Linear algebra",
+   "field": "MA",
+   "primary_core": "RC-matrix-factorisation",
+   "secondary_cores": [],
+   "object_type": "matrix",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Power, inverse and Rayleigh-quotient iteration",
+   "section": "3.2 Linear algebra",
+   "field": "MA",
+   "primary_core": "RC-krylov-subspace",
+   "secondary_cores": [
+    "RC-spectral-decomposition"
+   ],
+   "object_type": "matrix",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Singular value decomposition",
+   "section": "3.2 Linear algebra",
+   "field": "MA",
+   "primary_core": "RC-matrix-factorisation",
+   "secondary_cores": [
+    "RC-principal-components"
+   ],
+   "object_type": "matrix",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Randomised SVD",
+   "section": "3.2 Linear algebra",
+   "field": "MA",
+   "primary_core": "RC-randomised-projection",
+   "secondary_cores": [
+    "RC-matrix-factorisation"
+   ],
+   "object_type": "matrix",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": "Singular value decomposition"
+  },
+  {
+   "algorithm": "Jacobi, Gauss–Seidel and SOR iterations",
+   "section": "3.2 Linear algebra",
+   "field": "MA",
+   "primary_core": "RC-contraction-iteration",
+   "secondary_cores": [],
+   "object_type": "matrix",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Conjugate gradient, Lanczos and MINRES",
+   "section": "3.2 Linear algebra",
+   "field": "MA",
+   "primary_core": "RC-krylov-subspace",
+   "secondary_cores": [],
+   "object_type": "matrix",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "GMRES, Arnoldi and BiCGSTAB",
+   "section": "3.2 Linear algebra",
+   "field": "MA",
+   "primary_core": "RC-krylov-subspace",
+   "secondary_cores": [],
+   "object_type": "matrix",
+   "fit": "related",
+   "key_assumptions": [
+    "a1"
+   ],
+   "relaxed_from": "Conjugate gradient, Lanczos and MINRES"
+  },
+  {
+   "algorithm": "Multigrid",
+   "section": "3.2 Linear algebra",
+   "field": "MA",
+   "primary_core": "RC-multiscale-coarsening",
+   "secondary_cores": [],
+   "object_type": "matrix",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Bisection",
+   "section": "3.3 Root finding",
+   "field": "MA",
+   "primary_core": "RC-search-by-halving",
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Newton–Raphson",
+   "section": "3.3 Root finding",
+   "field": "MA",
+   "primary_core": "RC-newton-linearisation",
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Secant, regula falsi and Brent's method",
+   "section": "3.3 Root finding",
+   "field": "MA",
+   "primary_core": "RC-newton-linearisation",
+   "secondary_cores": [
+    "RC-search-by-halving"
+   ],
+   "object_type": "continuous_function",
+   "fit": "related",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": "Newton–Raphson"
+  },
+  {
+   "algorithm": "Fixed-point iteration",
+   "section": "3.3 Root finding",
+   "field": "MA",
+   "primary_core": "RC-contraction-iteration",
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Newton–Cotes, Gaussian and adaptive quadrature",
+   "section": "3.4 Integration",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Monte Carlo and quasi-Monte Carlo integration",
+   "section": "3.4 Integration",
+   "field": "MA",
+   "primary_core": "RC-monte-carlo",
+   "secondary_cores": [],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Automatic differentiation",
+   "section": "3.4 Integration",
+   "field": "MA",
+   "primary_core": "RC-adjoint-sensitivity",
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Euler and Runge–Kutta methods",
+   "section": "3.5 ODE and PDE",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-conditioning-and-stability"
+   ],
+   "object_type": "dynamical_system",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "BDF and Gear's method",
+   "section": "3.5 ODE and PDE",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-newton-linearisation"
+   ],
+   "object_type": "dynamical_system",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Störmer–Verlet and symplectic integrators",
+   "section": "3.5 ODE and PDE",
+   "field": "MA",
+   "primary_core": "RC-symplectic-integration",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Finite differences and the CFL condition",
+   "section": "3.5 ODE and PDE",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-wave-propagation",
+    "RC-conditioning-and-stability"
+   ],
+   "object_type": "dynamical_system",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Crank–Nicolson and ADI",
+   "section": "3.5 ODE and PDE",
+   "field": "MA",
+   "primary_core": "RC-operator-splitting",
+   "secondary_cores": [
+    "RC-diffusion"
+   ],
+   "object_type": "dynamical_system",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Finite element method",
+   "section": "3.5 ODE and PDE",
+   "field": "MA",
+   "primary_core": "RC-weak-formulation",
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Spectral methods",
+   "section": "3.5 ODE and PDE",
+   "field": "MA",
+   "primary_core": "RC-fourier-diagonalisation",
+   "secondary_cores": [
+    "RC-weak-formulation"
+   ],
+   "object_type": "continuous_function",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Level-set and fast-marching methods",
+   "section": "3.5 ODE and PDE",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-shortest-path"
+   ],
+   "object_type": "continuous_function",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Polynomial and spline interpolation",
+   "section": "3.6 Interpolation",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-spatial-interpolation"
+   ],
+   "object_type": "continuous_function",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Remez exchange algorithm",
+   "section": "3.6 Interpolation",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Radial basis functions and kriging",
+   "section": "3.6 Interpolation",
+   "field": "MA",
+   "primary_core": "RC-kernel-feature-lift",
+   "secondary_cores": [
+    "RC-spatial-interpolation"
+   ],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Ellipsoid and interior-point methods",
+   "section": "3.7 Optimisation",
+   "field": "MA",
+   "primary_core": "RC-linear-allocation",
+   "secondary_cores": [
+    "RC-newton-linearisation",
+    "RC-convex-duality"
+   ],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Column generation, Dantzig–Wolfe and Benders decomposition",
+   "section": "3.7 Optimisation",
+   "field": "MA",
+   "primary_core": "RC-convex-duality",
+   "secondary_cores": [
+    "RC-linear-allocation"
+   ],
+   "object_type": "continuous_function",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Frank–Wolfe, ADMM and proximal gradient",
+   "section": "3.7 Optimisation",
+   "field": "MA",
+   "primary_core": "RC-operator-splitting",
+   "secondary_cores": [
+    "RC-gradient-descent"
+   ],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Gradient descent",
+   "section": "3.7 Optimisation",
+   "field": "MA",
+   "primary_core": "RC-gradient-descent",
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "BFGS and L-BFGS",
+   "section": "3.7 Optimisation",
+   "field": "MA",
+   "primary_core": "RC-newton-linearisation",
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": "related",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": "Newton–Raphson"
+  },
+  {
+   "algorithm": "Gauss–Newton and Levenberg–Marquardt",
+   "section": "3.7 Optimisation",
+   "field": "MA",
+   "primary_core": "RC-newton-linearisation",
+   "secondary_cores": [
+    "RC-least-squares-regression"
+   ],
+   "object_type": "continuous_function",
+   "fit": "related",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": "Newton–Raphson"
+  },
+  {
+   "algorithm": "Nelder–Mead and CMA-ES",
+   "section": "3.7 Optimisation",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-local-search-annealing"
+   ],
+   "object_type": "continuous_function",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Bayesian optimisation",
+   "section": "3.7 Optimisation",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-explore-exploit",
+    "RC-kernel-feature-lift"
+   ],
+   "object_type": "continuous_function",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Branch and bound, cutting planes and branch-and-cut",
+   "section": "3.7 Optimisation",
+   "field": "MA",
+   "primary_core": "RC-branch-and-bound",
+   "secondary_cores": [
+    "RC-linear-allocation"
+   ],
+   "object_type": "discrete_set",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "2-opt and Lin–Kernighan",
+   "section": "3.7 Optimisation",
+   "field": "MA",
+   "primary_core": "RC-local-search-annealing",
+   "secondary_cores": [],
+   "object_type": "graph",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Wavelet transforms",
+   "section": "3.8 Transforms",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-fourier-diagonalisation",
+    "RC-multiscale-coarsening"
+   ],
+   "object_type": "signal",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Radon transform and filtered back-projection",
+   "section": "3.8 Transforms",
+   "field": "MA",
+   "primary_core": "RC-tomographic-inversion",
+   "secondary_cores": [
+    "RC-fourier-diagonalisation"
+   ],
+   "object_type": "signal",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Gröbner bases (Buchberger)",
+   "section": "3.9 Computer algebra",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "number",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Risch algorithm",
+   "section": "3.9 Computer algebra",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Polynomial factorisation (Berlekamp, Hensel, LLL)",
+   "section": "3.9 Computer algebra",
+   "field": "MA",
+   "primary_core": "RC-lattice-reduction",
+   "secondary_cores": [],
+   "object_type": "number",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Todd–Coxeter, Schreier–Sims and Knuth–Bendix",
+   "section": "3.9 Computer algebra",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-symmetry-groups"
+   ],
+   "object_type": "discrete_set",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Algorithm X with dancing links",
+   "section": "3.10 Combinatorics",
+   "field": "MA",
+   "primary_core": "RC-branch-and-bound",
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Rejection, inverse-transform and importance sampling",
+   "section": "3.11 Statistics",
+   "field": "MA",
+   "primary_core": "RC-monte-carlo",
+   "secondary_cores": [],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Metropolis–Hastings and Gibbs sampling",
+   "section": "3.11 Statistics",
+   "field": "MA",
+   "primary_core": "RC-markov-stationary",
+   "secondary_cores": [
+    "RC-monte-carlo"
+   ],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": "RC-monte-carlo"
+  },
+  {
+   "algorithm": "Hamiltonian Monte Carlo and NUTS",
+   "section": "3.11 Statistics",
+   "field": "MA",
+   "primary_core": "RC-markov-stationary",
+   "secondary_cores": [
+    "RC-symplectic-integration"
+   ],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": "Metropolis–Hastings and Gibbs sampling"
+  },
+  {
+   "algorithm": "Particle filters",
+   "section": "3.11 Statistics",
+   "field": "MA",
+   "primary_core": "RC-monte-carlo",
+   "secondary_cores": [
+    "RC-linear-gaussian-estimation",
+    "RC-hidden-markov"
+   ],
+   "object_type": "distribution",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": "Kalman filter"
+  },
+  {
+   "algorithm": "Variational inference",
+   "section": "3.11 Statistics",
+   "field": "MA",
+   "primary_core": "RC-variational-approximation",
+   "secondary_cores": [],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Maximum likelihood and IRLS",
+   "section": "3.11 Statistics",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-newton-linearisation",
+    "RC-least-squares-regression"
+   ],
+   "object_type": "distribution",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Lasso and LARS",
+   "section": "3.11 Statistics",
+   "field": "MA",
+   "primary_core": "RC-sparse-recovery",
+   "secondary_cores": [
+    "RC-convex-duality"
+   ],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Box–Jenkins ARIMA",
+   "section": "3.11 Statistics",
+   "field": "MA",
+   "primary_core": "RC-autoregression",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Bootstrap, jackknife and permutation tests",
+   "section": "3.11 Statistics",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-monte-carlo",
+    "RM-probability-sampling"
+   ],
+   "object_type": "distribution",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Benjamini–Hochberg procedure",
+   "section": "3.11 Statistics",
+   "field": "MA",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-signal-detection"
+   ],
+   "object_type": "distribution",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Kaplan–Meier and Cox regression",
+   "section": "3.11 Statistics",
+   "field": "MA",
+   "primary_core": "RC-survival-hazard",
+   "secondary_cores": [],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Glauber dynamics and cluster algorithms (Swendsen–Wang, Wolff)",
+   "section": "4.1 Monte Carlo",
+   "field": "PH",
+   "primary_core": "RC-markov-stationary",
+   "secondary_cores": [
+    "RC-percolation-threshold"
+   ],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": "Metropolis algorithm for Monte Carlo"
+  },
+  {
+   "algorithm": "Umbrella sampling and Wang–Landau",
+   "section": "4.1 Monte Carlo",
+   "field": "PH",
+   "primary_core": "RC-monte-carlo",
+   "secondary_cores": [
+    "RC-markov-stationary"
+   ],
+   "object_type": "distribution",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Kinetic Monte Carlo and the Gillespie algorithm",
+   "section": "4.1 Monte Carlo",
+   "field": "PH",
+   "primary_core": "RC-poisson-events",
+   "secondary_cores": [
+    "RC-monte-carlo",
+    "RC-mass-action"
+   ],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Verlet and velocity Verlet integration",
+   "section": "4.2 Molecular dynamics",
+   "field": "PH",
+   "primary_core": "RC-symplectic-integration",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "SHAKE, RATTLE and LINCS constraints",
+   "section": "4.2 Molecular dynamics",
+   "field": "PH",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-newton-linearisation"
+   ],
+   "object_type": "dynamical_system",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Thermostats and barostats (Nosé–Hoover, Langevin)",
+   "section": "4.2 Molecular dynamics",
+   "field": "PH",
+   "primary_core": "RC-symplectic-integration",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "related",
+   "key_assumptions": [
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": "Verlet and velocity Verlet integration"
+  },
+  {
+   "algorithm": "Ewald summation and particle-mesh Ewald",
+   "section": "4.2 Molecular dynamics",
+   "field": "PH",
+   "primary_core": "RC-fourier-diagonalisation",
+   "secondary_cores": [
+    "RC-multiscale-coarsening"
+   ],
+   "object_type": "dynamical_system",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Replica exchange and metadynamics",
+   "section": "4.2 Molecular dynamics",
+   "field": "PH",
+   "primary_core": "RC-markov-stationary",
+   "secondary_cores": [],
+   "object_type": "distribution",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Car–Parrinello molecular dynamics",
+   "section": "4.2 Molecular dynamics",
+   "field": "PH",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-self-consistent-field",
+    "RC-symplectic-integration"
+   ],
+   "object_type": "dynamical_system",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Barnes–Hut tree code",
+   "section": "4.3 N-body",
+   "field": "PH",
+   "primary_core": "RC-multiscale-coarsening",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Particle–mesh and P3M",
+   "section": "4.3 N-body",
+   "field": "PH",
+   "primary_core": "RC-fourier-diagonalisation",
+   "secondary_cores": [
+    "RC-multiscale-coarsening"
+   ],
+   "object_type": "dynamical_system",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Wisdom–Holman map",
+   "section": "4.3 N-body",
+   "field": "PH",
+   "primary_core": "RC-symplectic-integration",
+   "secondary_cores": [
+    "RC-operator-splitting"
+   ],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Smoothed particle hydrodynamics",
+   "section": "4.3 N-body",
+   "field": "PH",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Hybrid Monte Carlo",
+   "section": "4.4 Lattice",
+   "field": "PH",
+   "primary_core": "RC-markov-stationary",
+   "secondary_cores": [
+    "RC-symplectic-integration"
+   ],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Krylov and multigrid solvers for the Dirac operator",
+   "section": "4.4 Lattice",
+   "field": "PH",
+   "primary_core": "RC-krylov-subspace",
+   "secondary_cores": [
+    "RC-multiscale-coarsening"
+   ],
+   "object_type": "matrix",
+   "fit": "related",
+   "key_assumptions": [
+    "a1"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Lattice Boltzmann method",
+   "section": "4.4 Lattice",
+   "field": "PH",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Hartree–Fock self-consistent field",
+   "section": "4.5 Electronic structure",
+   "field": "PH",
+   "primary_core": "RC-self-consistent-field",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Coupled cluster and Møller–Plesset theory",
+   "section": "4.5 Electronic structure",
+   "field": "PH",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-self-consistent-field"
+   ],
+   "object_type": "dynamical_system",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": "Hartree–Fock self-consistent field"
+  },
+  {
+   "algorithm": "Kohn–Sham density functional theory",
+   "section": "4.5 Electronic structure",
+   "field": "PH",
+   "primary_core": "RC-self-consistent-field",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "DIIS and Davidson diagonalisation",
+   "section": "4.5 Electronic structure",
+   "field": "PH",
+   "primary_core": "RC-krylov-subspace",
+   "secondary_cores": [
+    "RC-self-consistent-field"
+   ],
+   "object_type": "matrix",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Exact diagonalisation (Lanczos)",
+   "section": "4.6 Many-body",
+   "field": "PH",
+   "primary_core": "RC-krylov-subspace",
+   "secondary_cores": [
+    "RC-spectral-decomposition"
+   ],
+   "object_type": "matrix",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "DMRG and matrix product states",
+   "section": "4.6 Many-body",
+   "field": "PH",
+   "primary_core": "RC-tensor-compression",
+   "secondary_cores": [],
+   "object_type": "tensor",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "PEPS, MERA and tensor renormalisation",
+   "section": "4.6 Many-body",
+   "field": "PH",
+   "primary_core": "RC-tensor-compression",
+   "secondary_cores": [
+    "RC-multiscale-coarsening"
+   ],
+   "object_type": "tensor",
+   "fit": "related",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a4"
+   ],
+   "relaxed_from": "DMRG and matrix product states"
+  },
+  {
+   "algorithm": "Quantum Monte Carlo",
+   "section": "4.6 Many-body",
+   "field": "PH",
+   "primary_core": "RC-monte-carlo",
+   "secondary_cores": [
+    "RC-markov-stationary"
+   ],
+   "object_type": "distribution",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Dynamical mean-field theory",
+   "section": "4.6 Many-body",
+   "field": "PH",
+   "primary_core": "RC-self-consistent-field",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Neural-network quantum states",
+   "section": "4.6 Many-body",
+   "field": "PH",
+   "primary_core": "RC-variational-approximation",
+   "secondary_cores": [],
+   "object_type": "distribution",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Godunov's method and Riemann solvers",
+   "section": "4.7 Fluid dynamics",
+   "field": "PH",
+   "primary_core": "RC-shock-formation",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "MUSCL, TVD, PPM and WENO schemes",
+   "section": "4.7 Fluid dynamics",
+   "field": "PH",
+   "primary_core": "RC-shock-formation",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": "Godunov's method and Riemann solvers"
+  },
+  {
+   "algorithm": "Chorin projection, SIMPLE and PISO",
+   "section": "4.7 Fluid dynamics",
+   "field": "PH",
+   "primary_core": "RC-operator-splitting",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Turbulence models (LES, k–ε)",
+   "section": "4.7 Fluid dynamics",
+   "field": "PH",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-multiscale-coarsening"
+   ],
+   "object_type": "dynamical_system",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Adaptive mesh refinement",
+   "section": "4.7 Fluid dynamics",
+   "field": "PH",
+   "primary_core": "RC-multiscale-coarsening",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Particle-in-cell",
+   "section": "4.8 Plasma",
+   "field": "PH",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-self-consistent-field"
+   ],
+   "object_type": "dynamical_system",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Boris pusher",
+   "section": "4.8 Plasma",
+   "field": "PH",
+   "primary_core": "RC-symplectic-integration",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "related",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Matched filtering",
+   "section": "4.9 Signal analysis",
+   "field": "PH",
+   "primary_core": "RC-signal-detection",
+   "secondary_cores": [],
+   "object_type": "signal",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Wiener filter",
+   "section": "4.9 Signal analysis",
+   "field": "PH",
+   "primary_core": "RC-linear-gaussian-estimation",
+   "secondary_cores": [
+    "RC-fourier-diagonalisation"
+   ],
+   "object_type": "signal",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Lomb–Scargle periodogram",
+   "section": "4.9 Signal analysis",
+   "field": "PH",
+   "primary_core": "RC-fourier-diagonalisation",
+   "secondary_cores": [
+    "RC-least-squares-regression"
+   ],
+   "object_type": "signal",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "CLEAN and Richardson–Lucy deconvolution",
+   "section": "4.9 Signal analysis",
+   "field": "PH",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-sparse-recovery",
+    "RC-tomographic-inversion"
+   ],
+   "object_type": "signal",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Maximum-entropy image reconstruction",
+   "section": "4.9 Signal analysis",
+   "field": "PH",
+   "primary_core": "RC-maximum-entropy",
+   "secondary_cores": [],
+   "object_type": "signal",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Nested sampling",
+   "section": "4.9 Signal analysis",
+   "field": "PH",
+   "primary_core": "RC-monte-carlo",
+   "secondary_cores": [
+    "RC-bayes-update"
+   ],
+   "object_type": "distribution",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Nudged elastic band and string method",
+   "section": "5.1 Chemistry",
+   "field": "CH",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-newton-linearisation"
+   ],
+   "object_type": "continuous_function",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Thermodynamic integration, free-energy perturbation and BAR",
+   "section": "5.1 Chemistry",
+   "field": "CH",
+   "primary_core": "RC-monte-carlo",
+   "secondary_cores": [],
+   "object_type": "distribution",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Docking (DOCK, AutoDock, Vina)",
+   "section": "5.1 Chemistry",
+   "field": "CH",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-local-search-annealing"
+   ],
+   "object_type": "geometry",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Morgan algorithm and canonical SMILES",
+   "section": "5.1 Chemistry",
+   "field": "CH",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-counting-under-symmetry"
+   ],
+   "object_type": "graph",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Substructure search (Ullmann, VF2)",
+   "section": "5.1 Chemistry",
+   "field": "CH",
+   "primary_core": "RC-branch-and-bound",
+   "secondary_cores": [
+    "RC-hardness-by-reduction"
+   ],
+   "object_type": "graph",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Fingerprints with Tanimoto similarity",
+   "section": "5.1 Chemistry",
+   "field": "CH",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-randomised-projection"
+   ],
+   "object_type": "discrete_set",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Needleman–Wunsch and Smith–Waterman alignment",
+   "section": "5.2 Biology",
+   "field": "BI",
+   "primary_core": "RC-dynamic-programming",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "FASTA and BLAST",
+   "section": "5.2 Biology",
+   "field": "BI",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-dynamic-programming",
+    "RC-extreme-value"
+   ],
+   "object_type": "sequence",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": "Needleman–Wunsch and Smith–Waterman alignment"
+  },
+  {
+   "algorithm": "Profile hidden Markov models (HMMER)",
+   "section": "5.2 Biology",
+   "field": "BI",
+   "primary_core": "RC-hidden-markov",
+   "secondary_cores": [
+    "RC-message-passing"
+   ],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Multiple alignment (ClustalW, MAFFT, MUSCLE)",
+   "section": "5.2 Biology",
+   "field": "BI",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-dynamic-programming",
+    "RC-hardness-by-reduction"
+   ],
+   "object_type": "sequence",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Read mapping with the FM-index",
+   "section": "5.2 Biology",
+   "field": "BI",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "De Bruijn graph assembly",
+   "section": "5.2 Biology",
+   "field": "BI",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "graph",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "UPGMA and neighbour joining",
+   "section": "5.2 Biology",
+   "field": "BI",
+   "primary_core": "RC-clustering",
+   "secondary_cores": [
+    "RM-descent-reconstruction"
+   ],
+   "object_type": "graph",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Felsenstein's pruning algorithm",
+   "section": "5.2 Biology",
+   "field": "BI",
+   "primary_core": "RC-message-passing",
+   "secondary_cores": [],
+   "object_type": "graph",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Bayesian phylogenetics (MrBayes)",
+   "section": "5.2 Biology",
+   "field": "BI",
+   "primary_core": "RC-markov-stationary",
+   "secondary_cores": [
+    "RC-bayes-update"
+   ],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "RNA folding (Nussinov, Zuker)",
+   "section": "5.2 Biology",
+   "field": "BI",
+   "primary_core": "RC-dynamic-programming",
+   "secondary_cores": [
+    "RC-formal-grammar"
+   ],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "AlphaFold",
+   "section": "5.2 Biology",
+   "field": "BI",
+   "primary_core": null,
+   "secondary_cores": [],
+   "object_type": "geometry",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Coalescent simulation",
+   "section": "5.2 Biology",
+   "field": "BI",
+   "primary_core": "RC-monte-carlo",
+   "secondary_cores": [],
+   "object_type": "distribution",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Spectral transform and semi-Lagrangian methods",
+   "section": "5.3 Earth",
+   "field": "EA",
+   "primary_core": "RC-fourier-diagonalisation",
+   "secondary_cores": [
+    "RC-operator-splitting"
+   ],
+   "object_type": "dynamical_system",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Empirical orthogonal functions",
+   "section": "5.3 Earth",
+   "field": "EA",
+   "primary_core": "RC-principal-components",
+   "secondary_cores": [
+    "RC-matrix-factorisation"
+   ],
+   "object_type": "matrix",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Optimal interpolation and 3D-Var",
+   "section": "5.3 Earth",
+   "field": "EA",
+   "primary_core": "RC-linear-gaussian-estimation",
+   "secondary_cores": [
+    "RC-spatial-interpolation"
+   ],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "4D-Var",
+   "section": "5.3 Earth",
+   "field": "EA",
+   "primary_core": "RC-adjoint-sensitivity",
+   "secondary_cores": [
+    "RC-linear-gaussian-estimation"
+   ],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Ensemble Kalman filter",
+   "section": "5.3 Earth",
+   "field": "EA",
+   "primary_core": "RC-linear-gaussian-estimation",
+   "secondary_cores": [
+    "RC-monte-carlo"
+   ],
+   "object_type": "dynamical_system",
+   "fit": "related",
+   "key_assumptions": [
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": "Kalman filter"
+  },
+  {
+   "algorithm": "Geiger's earthquake location",
+   "section": "5.3 Earth",
+   "field": "EA",
+   "primary_core": "RC-newton-linearisation",
+   "secondary_cores": [
+    "RC-least-squares-regression"
+   ],
+   "object_type": "continuous_function",
+   "fit": "related",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Seismic migration and full-waveform inversion",
+   "section": "5.3 Earth",
+   "field": "EA",
+   "primary_core": "RC-adjoint-sensitivity",
+   "secondary_cores": [
+    "RC-wave-propagation",
+    "RC-tomographic-inversion"
+   ],
+   "object_type": "signal",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Kriging",
+   "section": "5.3 Earth",
+   "field": "EA",
+   "primary_core": "RC-spatial-interpolation",
+   "secondary_cores": [
+    "RC-kernel-feature-lift"
+   ],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "PID control and Ziegler–Nichols tuning",
+   "section": "5.4 Engineering",
+   "field": "EN",
+   "primary_core": "RC-negative-feedback",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "LQR and H-infinity control",
+   "section": "5.4 Engineering",
+   "field": "EN",
+   "primary_core": "RC-variational-control",
+   "secondary_cores": [
+    "RC-dynamic-programming"
+   ],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Model predictive control",
+   "section": "5.4 Engineering",
+   "field": "EN",
+   "primary_core": "RC-variational-control",
+   "secondary_cores": [
+    "RC-convex-duality"
+   ],
+   "object_type": "dynamical_system",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": "LQR and H-infinity control"
+  },
+  {
+   "algorithm": "Extended and unscented Kalman filters",
+   "section": "5.4 Engineering",
+   "field": "EN",
+   "primary_core": "RC-linear-gaussian-estimation",
+   "secondary_cores": [],
+   "object_type": "dynamical_system",
+   "fit": "related",
+   "key_assumptions": [
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": "Kalman filter"
+  },
+  {
+   "algorithm": "SLAM",
+   "section": "5.4 Engineering",
+   "field": "EN",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-linear-gaussian-estimation",
+    "RC-least-squares-regression"
+   ],
+   "object_type": "geometry",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Levinson–Durbin recursion",
+   "section": "5.4 Engineering",
+   "field": "EN",
+   "primary_core": "RC-autoregression",
+   "secondary_cores": [],
+   "object_type": "signal",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "LMS and RLS adaptive filters",
+   "section": "5.4 Engineering",
+   "field": "EN",
+   "primary_core": "RC-error-correction-learning",
+   "secondary_cores": [
+    "RC-gradient-descent"
+   ],
+   "object_type": "signal",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Parks–McClellan filter design",
+   "section": "5.4 Engineering",
+   "field": "EN",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-fourier-diagonalisation"
+   ],
+   "object_type": "signal",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "MUSIC and ESPRIT",
+   "section": "5.4 Engineering",
+   "field": "EN",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-spectral-decomposition"
+   ],
+   "object_type": "signal",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Newton–Raphson power flow",
+   "section": "5.4 Engineering",
+   "field": "EN",
+   "primary_core": "RC-newton-linearisation",
+   "secondary_cores": [],
+   "object_type": "continuous_function",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Gale–Shapley deferred acceptance",
+   "section": "5.5 Economics",
+   "field": "EC",
+   "primary_core": "RC-stable-matching",
+   "secondary_cores": [],
+   "object_type": "discrete_set",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Top trading cycles",
+   "section": "5.5 Economics",
+   "field": "EC",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-stable-matching"
+   ],
+   "object_type": "graph",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Vickrey auction and VCG mechanism",
+   "section": "5.5 Economics",
+   "field": "EC",
+   "primary_core": "RC-auction",
+   "secondary_cores": [],
+   "object_type": "game",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Bertsekas's auction algorithm",
+   "section": "5.5 Economics",
+   "field": "EC",
+   "primary_core": "RC-augmenting-path-flow",
+   "secondary_cores": [
+    "RC-convex-duality",
+    "RC-optimal-transport"
+   ],
+   "object_type": "graph",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Fictitious play and Lemke–Howson",
+   "section": "5.5 Economics",
+   "field": "EC",
+   "primary_core": "RC-nash-equilibrium",
+   "secondary_cores": [],
+   "object_type": "game",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Regret matching and counterfactual regret minimisation",
+   "section": "5.5 Economics",
+   "field": "EC",
+   "primary_core": "RC-online-regret-weights",
+   "secondary_cores": [
+    "RC-nash-equilibrium"
+   ],
+   "object_type": "game",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Transportation problem",
+   "section": "5.5 Economics",
+   "field": "EC",
+   "primary_core": "RC-optimal-transport",
+   "secondary_cores": [
+    "RC-linear-allocation"
+   ],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "PERT and the critical path method",
+   "section": "5.5 Economics",
+   "field": "BU",
+   "primary_core": "RC-shortest-path",
+   "secondary_cores": [],
+   "object_type": "graph",
+   "fit": "related",
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Wagner–Whitin lot sizing",
+   "section": "5.5 Economics",
+   "field": "BU",
+   "primary_core": "RC-dynamic-programming",
+   "secondary_cores": [],
+   "object_type": "sequence",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Clarke–Wright vehicle routing",
+   "section": "5.5 Economics",
+   "field": "BU",
+   "primary_core": null,
+   "secondary_cores": [
+    "RC-local-search-annealing",
+    "RC-hardness-by-reduction"
+   ],
+   "object_type": "graph",
+   "fit": null,
+   "key_assumptions": [],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Binomial option pricing",
+   "section": "5.5 Economics",
+   "field": "BU",
+   "primary_core": "RC-dynamic-programming",
+   "secondary_cores": [
+    "RC-diffusion"
+   ],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Monte Carlo option pricing",
+   "section": "5.5 Economics",
+   "field": "BU",
+   "primary_core": "RC-monte-carlo",
+   "secondary_cores": [],
+   "object_type": "distribution",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "relaxed_from": null
+  },
+  {
+   "algorithm": "Longstaff–Schwartz",
+   "section": "5.5 Economics",
+   "field": "BU",
+   "primary_core": "RC-optimal-stopping",
+   "secondary_cores": [
+    "RC-monte-carlo",
+    "RC-least-squares-regression"
+   ],
+   "object_type": "dynamical_system",
+   "fit": "instance",
+   "key_assumptions": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ],
+   "relaxed_from": null
+  }
+ ]
+}
