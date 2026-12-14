@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Minerva gives claims an owner, a warrant and a dependency trail. Know what the evidence can actually support.">
-<title>Minerva · Taxonomy</title>
+<meta name="description" content="Minerva gives every claim an owner, a warrant and a dependency trail. 25 fields, 984 stable IDs, a browser tool and an API. Know what the evidence can actually support.">
+<title>Minerva: The Open Knowledge Standard for Claims | Taxonomy</title>
 <style>
 /* Layout: a 2010-era standards-body site. Fixed 960px sheet on a grey ground, blue banner, tab bar, left sidebar boxes, breadcrumb, footer link columns. Deliberately single light theme. */
 :root{
@@ -158,6 +158,18 @@ footer p a{display:inline;color:#c9d1dc}
   .divcards{grid-template-columns:1fr}.divcard.lead{grid-column:auto}
 }
 </style>
+<link rel="canonical" href="https://taxonomy.co.nz/minerva/">
+<meta property="og:site_name" content="Taxonomy">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Minerva: The Open Knowledge Standard for Claims | Taxonomy">
+<meta property="og:description" content="Minerva gives every claim an owner, a warrant and a dependency trail. 25 fields, 984 stable IDs, a browser tool and an API. Know what the evidence can actually support.">
+<meta property="og:url" content="https://taxonomy.co.nz/minerva/">
+<meta property="og:image" content="https://taxonomy.co.nz/og-taxonomy.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Minerva: The Open Knowledge Standard for Claims | Taxonomy">
+<meta name="twitter:description" content="Minerva gives every claim an owner, a warrant and a dependency trail. 25 fields, 984 stable IDs, a browser tool and an API. Know what the evidence can actually support.">
+<meta name="twitter:image" content="https://taxonomy.co.nz/og-taxonomy.png">
 
 <div class="page">
 <div class="util"><span><a href="/">Taxonomy</a></span><span>Minerva · Standard v3 (draft) · 17 October 2026</span><span><a href="#about" data-go="about">About the standard</a></span><span><a href="#contact" data-go="contact">Register</a></span><span><a href="/contact/">Contact</a></span></div>
@@ -168,7 +180,7 @@ footer p a{display:inline;color:#c9d1dc}
   <form class="search" role="search" id="searchf"><label for="q" style="position:absolute;left:-9999px">Search</label><input id="q" placeholder="Search a field, e.g. Law"><button type="submit">Go</button></form>
 </div>
 <nav class="drawer" id="drawer" hidden aria-label="Site menu"></nav>
-<nav class="tabs" aria-label="Taxonomy"><a class="tab" href="/">Home</a><a class="tab" href="/approach/">Approach</a><a class="tab" href="/minerva/" aria-current="page">Minerva</a><a class="tab" href="/skynet/">Skynet</a><a class="tab" href="/defence/">Defence</a><a class="tab" href="/blade-runner/">Blade Runner</a><a class="tab" href="/medical/">Medical</a><a class="tab" href="/tech/">Tech</a><a class="tab" href="/chris-townsend/">Chris</a><a class="tab" href="/contact/">Contact</a></nav>
+<nav class="tabs" aria-label="Taxonomy"><a class="tab" href="/">Home</a><a class="tab" href="/approach/">Approach</a><a class="tab" href="/minerva/" aria-current="page">Minerva</a><a class="tab" href="/skynet/">Skynet</a><a class="tab" href="/defence/">Defence</a><a class="tab" href="/blade-runner/">Blade Runner</a><a class="tab" href="/medical/">Medical</a><a class="tab" href="/tech/">Tech</a><a class="tab" href="/chris-townsend/">Chris</a><a class="tab" href="/books/">Books</a><a class="tab" href="/contact/">Contact</a></nav>
 <div class="tabs" role="tablist" id="tabs" aria-label="Minerva"></div>
 <div class="crumb" id="crumb"></div>
 
@@ -600,8 +612,8 @@ SECTIONS.forEach(([id,name,desc])=>{
   const b=document.createElement('button');b.role='tab';b.id='t-'+id;b.textContent=name;b.setAttribute('aria-controls','p-'+id);b.addEventListener('click',()=>go(id));tabs.appendChild(b);
   const a=document.createElement('a');a.href='#'+id;a.innerHTML=name+'<small>'+desc+'</small>';a.addEventListener('click',e=>{e.preventDefault();go(id)});drawer.appendChild(a);
 });
-[['/','Home','Company'],['/approach/','Approach','How we work'],['/minerva/','Minerva','Truth-seeking and mapping'],['/minerva/standard/','Standard','Minerva'],['/minerva/browser/','Browser tool','Minerva'],['/minerva/api/','API','Minerva'],['/minerva/mathematics/','Mathematics','Minerva'],['/minerva/claimguard/','ClaimGuard','Minerva'],['/minerva/evaluation/','Evaluation','Minerva'],['/minerva/changelog/','Changelog','Minerva'],['/skynet/','Skynet','Division'],['/defence/','Defence','Division'],['/blade-runner/','Blade Runner','Division'],['/medical/','Medical','Division'],['/tech/','Tech','Division'],['/chris-townsend/','Chris Townsend','Founder'],['/chris-townsend/speaking/','Speaking','Chris Townsend'],['/chris-townsend/writing/','Writing','Chris Townsend'],['/chris-townsend/video/','Video','Chris Townsend'],['/chris-townsend/advisory/','Advisory','Chris Townsend'],['/contact/','Contact','Enquiry'],['/privacy/','Privacy','Notice'],['/terms/','Terms','Notice']].slice().reverse().forEach(([href,name,desc])=>{const a=document.createElement('a');a.href=href;a.innerHTML=name+'<small>'+desc+'</small>';drawer.insertBefore(a,drawer.firstChild)});
-document.getElementById('fcols').innerHTML='<div><b>Taxonomy</b><a href="/">Home</a><a href="/approach/">Approach</a><a href="/chris-townsend/">Chris Townsend</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div><div><b>Divisions</b><a href="/minerva/">Minerva</a><a href="/skynet/">Skynet</a><a href="/defence/">Defence</a><a href="/blade-runner/">Blade Runner</a><a href="/medical/">Medical</a><a href="/tech/">Tech</a></div>'+[["The standard",["home","about"]],["The fields",["maths","fields","how"]],["Applications",["ai","uses","try"]],["Developers",["api","contact"]]].map(([h,ids])=>'<div><b>'+h+'</b>'+ids.map(i=>'<a data-go="'+i+'" href="#'+i+'">'+SECTIONS.find(s=>s[0]===i)[1]+'</a>').join('')+'</div>').join('');
+[['/','Home','Company'],['/approach/','Approach','How we work'],['/minerva/','Minerva','Truth-seeking and mapping'],['/minerva/standard/','Standard','Minerva'],['/minerva/browser/','Browser tool','Minerva'],['/minerva/api/','API','Minerva'],['/minerva/mathematics/','Mathematics','Minerva'],['/minerva/claimguard/','ClaimGuard','Minerva'],['/minerva/evaluation/','Evaluation','Minerva'],['/minerva/changelog/','Changelog','Minerva'],['/skynet/','Skynet','Division'],['/defence/','Defence','Division'],['/blade-runner/','Blade Runner','Division'],['/medical/','Medical','Division'],['/tech/','Tech','Division'],['/chris-townsend/','Chris Townsend','Founder'],['/chris-townsend/speaking/','Speaking','Chris Townsend'],['/chris-townsend/writing/','Writing','Chris Townsend'],['/chris-townsend/video/','Video','Chris Townsend'],['/chris-townsend/advisory/','Advisory','Chris Townsend'],['/books/','Books','Economic Warfare series'],['/contact/','Contact','Enquiry'],['/privacy/','Privacy','Notice'],['/terms/','Terms','Notice']].slice().reverse().forEach(([href,name,desc])=>{const a=document.createElement('a');a.href=href;a.innerHTML=name+'<small>'+desc+'</small>';drawer.insertBefore(a,drawer.firstChild)});
+document.getElementById('fcols').innerHTML='<div><b>Taxonomy</b><a href="/">Home</a><a href="/approach/">Approach</a><a href="/chris-townsend/">Chris Townsend</a><a href="/books/">Books</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div><div><b>Divisions</b><a href="/minerva/">Minerva</a><a href="/skynet/">Skynet</a><a href="/defence/">Defence</a><a href="/blade-runner/">Blade Runner</a><a href="/medical/">Medical</a><a href="/tech/">Tech</a></div>'+[["The standard",["home","about"]],["The fields",["maths","fields","how"]],["Applications",["ai","uses","try"]],["Developers",["api","contact"]]].map(([h,ids])=>'<div><b>'+h+'</b>'+ids.map(i=>'<a data-go="'+i+'" href="#'+i+'">'+SECTIONS.find(s=>s[0]===i)[1]+'</a>').join('')+'</div>').join('');
 function go(id,noScroll){
   SECTIONS.forEach(([s])=>{document.getElementById('p-'+s).hidden=s!==id;document.getElementById('t-'+s).setAttribute('aria-selected',s===id?'true':'false')});
   const S=SECTIONS.find(s=>s[0]===id);

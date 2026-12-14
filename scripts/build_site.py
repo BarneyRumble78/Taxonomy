@@ -22,6 +22,7 @@ NAV = [
     ("medical", "Medical", "/medical/"),
     ("tech", "Tech", "/tech/"),
     ("chris", "Chris", "/chris-townsend/"),
+    ("books", "Books", "/books/"),
     ("contact", "Contact", "/contact/"),
 ]
 
@@ -47,6 +48,7 @@ DRAWER = [
     ("/chris-townsend/writing/", "Writing", "Chris Townsend"),
     ("/chris-townsend/video/", "Video", "Chris Townsend"),
     ("/chris-townsend/advisory/", "Advisory", "Chris Townsend"),
+    ("/books/", "Books", "Economic Warfare series"),
     ("/contact/", "Contact", "Enquiry"),
     ("/privacy/", "Privacy", "Notice"),
     ("/terms/", "Terms", "Notice"),
@@ -94,11 +96,124 @@ document.getElementById('menubtn').addEventListener('click',function(){
 </script>"""
 
 
+BASE = "https://taxonomy.co.nz"
+OG_IMAGE = BASE + "/og-taxonomy.png"
+SITEMAP_PAGES = []
+
+META = {
+    "index.html": ("Taxonomy: Know What the Evidence Can Actually Support", "Taxonomy is a New Zealand AI company. Minerva labels every claim by owner field, warrant, status and dependencies, so you can see exactly how much weight it will bear."),
+    "approach/index.html": ("Our Approach: Owner Field, Warrant, Status and Dependencies | Taxonomy", "How Taxonomy works: every claim gets an owner field, a warrant, a status and its dependencies, so you can state it as strongly as its evidence allows and no stronger."),
+    "minerva/index.html": ("Minerva: The Open Knowledge Standard for Claims | Taxonomy", "Minerva gives every claim an owner, a warrant and a dependency trail. 25 fields, 984 stable IDs, a browser tool and an API. Know what the evidence can actually support."),
+    "minerva/standard/index.html": ("The Minerva Standard: 25 Fields and 984 Stable IDs | Taxonomy", "The open Minerva standard: 25 fields, 984 stable IDs and defined evidence types, ready to browse, cite and build on."),
+    "minerva/browser/index.html": ("Minerva Browser Tool: Search the Fields and Place a Claim | Taxonomy", "Search the 25 Minerva fields and see where a claim sits, with the Minerva browser tool from Taxonomy."),
+    "minerva/api/index.html": ("Minerva API: Classify, Place, Audit and Verify Claims | Taxonomy", "The Minerva API exposes classify, place, audit and verify, plus the full field catalog. Every verdict carries its evidence and its reason."),
+    "minerva/mathematics/index.html": ("Mathematics: The Reference Domain for Minerva | Taxonomy", "Mathematics is the reference domain for Minerva because it is the field where warrant is clearest. See how Taxonomy tests its methods there first."),
+    "minerva/claimguard/index.html": ("ClaimGuard: Check Claims Against the Minerva Standard | Taxonomy", "ClaimGuard checks claims against the Minerva standard. Every verdict carries its evidence and its reason, and where evidence is missing it says unverified. Register your interest."),
+    "minerva/evaluation/index.html": ("Evaluation: Minerva's Published Baseline on 203 Claims | Taxonomy", "Taxonomy publishes its own baseline: a frozen test set of 203 claims, scored 62.1% on owner field and 37.9% on warrant. Honest numbers, in the open."),
+    "minerva/changelog/index.html": ("Minerva Changelog: Standard Versions and ID Stability | Taxonomy", "Every version of the Minerva standard and the ID stability policy that keeps a tag you set today pointing to the same place next year."),
+    "minerva/fields/index.html": ("Minerva Fields: Browse All 25 Fields of Knowledge | Taxonomy", "Browse the 25 fields of the Minerva catalog. Each field page lists its key line and links to the full pyramid JSON."),
+    "skynet/index.html": ("Skynet: Satellite and Imagery Intelligence | Taxonomy", "Skynet is the Taxonomy division for satellite and imagery intelligence, home of Mountain Maps, a 3D field guide to New Zealand."),
+    "defence/index.html": ("Defence: Know What an Assessment Rests On | Taxonomy", "Taxonomy Defence shows which parts of an assessment rest on evidence and which rest on assumption, so every decision stands on what the evidence can support."),
+    "blade-runner/index.html": ("Blade Runner: AI-Agent Security Research | Taxonomy", "Blade Runner is Taxonomy's security research for AI agents: see what an agent can reach, what it can do and where it can be turned against you."),
+    "medical/index.html": ("Medical: See the Evidence Grade Behind a Clinical Claim | Taxonomy", "Taxonomy Medical shows you the evidence grade behind a clinical claim before it reaches a decision."),
+    "tech/index.html": ("Tech: AI Architecture Built to Say What It Knows | Taxonomy", "Taxonomy Tech builds engineering and AI architecture that says what it knows, and no more."),
+    "chris-townsend/index.html": ("Chris Townsend: Founder of Taxonomy, AI Architect and Author", "Chris Townsend is the founder and CEO of Taxonomy, an AI architect in New Zealand, a former 1RNZIR intelligence analyst and the author of the Economic Warfare book series."),
+    "chris-townsend/speaking/index.html": ("Speaking: Book Chris Townsend for Keynotes and Workshops", "Keynotes and workshops from Chris Townsend on AI, evidence and knowing what you know, from a speaker who has presented to senior US defence and intelligence personnel."),
+    "chris-townsend/writing/index.html": ("Writing: Sentinel Geopolitical and the Economic Warfare Books", "Essays, free lecture series and the Economic Warfare books by Chris Townsend: defence logistics, offensive realism and the philosophy of butter, with the working shown."),
+    "chris-townsend/video/index.html": ("Video: Lectures and Talks by Chris Townsend", "Watch Chris Townsend's free lecture series on defence logistics, economic warfare and trade on Sentinel Geopolitical, plus plain-English readings of Advaita Vedanta."),
+    "chris-townsend/advisory/index.html": ("Advisory: AI Architecture and Evidence-Aware Systems | Chris Townsend", "Hands-on advisory from Chris Townsend on AI architecture and evidence-aware systems that say what they know, and no more."),
+    "books/index.html": ("Books: The Economic Warfare Series by Chris Townsend", "The Economic Warfare series by Chris Townsend: three Advanced Editions on defence logistics, offensive realism and how trade really works. On Kindle and paperback at Amazon."),
+    "contact/index.html": ("Contact Taxonomy: Speaking, Advisory, Press and Divisions", "Get in touch with Taxonomy about a division, a talk, an advisory question or a press enquiry. You will get a reply from a person, not a bot."),
+    "privacy/index.html": ("Privacy Notice | Taxonomy", "The Taxonomy privacy notice."),
+    "terms/index.html": ("Terms of Use | Taxonomy", "The Taxonomy terms of use."),
+}
+
+BOOKS_OG = BASE + "/og-books.jpg"
+
+
+def canonical_path(rel):
+    if rel == "index.html":
+        return "/"
+    if rel.endswith("/index.html"):
+        return "/" + rel[: -len("index.html")]
+    return None
+
+
+def seo_inject(rel, html):
+    """Apply the title and description overrides, then add canonical and Open Graph tags."""
+    title_desc = META.get(rel)
+    if title_desc:
+        title, desc = title_desc
+        html, n = re.subn(r"<title>.*?</title>", lambda m: "<title>" + esc(title) + "</title>", html, count=1, flags=re.S)
+        assert n == 1, rel
+        html, n = re.subn(r'<meta name="description" content="[^"]*">', lambda m: '<meta name="description" content="' + esc(desc) + '">', html, count=1)
+        assert n == 1, rel
+    path = canonical_path(rel)
+    if path is None:
+        tags = '<meta name="robots" content="noindex">'
+    else:
+        title = re.search(r"<title>(.*?)</title>", html, re.S).group(1)
+        desc = re.search(r'<meta name="description" content="([^"]*)">', html).group(1)
+        url = BASE + path
+        image = BOOKS_OG if rel == "books/index.html" else OG_IMAGE
+        tags = "\n".join([
+            f'<link rel="canonical" href="{url}">',
+            '<meta property="og:site_name" content="Taxonomy">',
+            '<meta property="og:locale" content="en_NZ">',
+            '<meta property="og:type" content="website">',
+            f'<meta property="og:title" content="{title}">',
+            f'<meta property="og:description" content="{desc}">',
+            f'<meta property="og:url" content="{url}">',
+            f'<meta property="og:image" content="{image}">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta name="twitter:title" content="{title}">',
+            f'<meta name="twitter:description" content="{desc}">',
+            f'<meta name="twitter:image" content="{image}">',
+        ])
+        if rel not in SITEMAP_PAGES:
+            SITEMAP_PAGES.append(rel)
+    if "</head>" in html:
+        return html.replace("</head>", tags + "\n</head>", 1)
+    # The Minerva template has no explicit head end tag. Its head metadata ends at the style block.
+    assert "</style>" in html, rel
+    return html.replace("</style>", "</style>\n" + tags, 1)
+
+
+def write_seo_files():
+    urls = []
+    for rel in sorted(SITEMAP_PAGES, key=lambda r: canonical_path(r)):
+        urls.append(f"  <url><loc>{BASE}{canonical_path(rel)}</loc></url>")
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n"
+    (DIST / "sitemap.xml").write_text(sm, encoding="utf-8")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+    assets = ROOT / "site" / "assets"
+    for src in sorted(assets.glob("*")):
+        target = DIST / ("books" if src.name.startswith("cover-") else ".") / src.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, target)
+    print(f"sitemap.xml written, {len(urls)} URLs; robots.txt written")
+
+
+
 def page_rules():
     src = (ROOT / "engine" / "rules.mjs").read_text(encoding="utf-8")
     if "/*__RULES_JS__*/" in src:
         raise SystemExit("rules file must not contain the page marker")
     return re.sub(r"^export ", "", src, flags=re.M)
+
+
+def patch_minerva_nav(t):
+    """Add the Books page to the Minerva page's own tab bar, drawer and footer."""
+    for old, new in [
+        ('<a class="tab" href="/chris-townsend/">Chris</a><a class="tab" href="/contact/">Contact</a>',
+         '<a class="tab" href="/chris-townsend/">Chris</a><a class="tab" href="/books/">Books</a><a class="tab" href="/contact/">Contact</a>'),
+        ("['/chris-townsend/advisory/','Advisory','Chris Townsend'],", "['/chris-townsend/advisory/','Advisory','Chris Townsend'],['/books/','Books','Economic Warfare series'],"),
+        ('<a href="/chris-townsend/">Chris Townsend</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>',
+         '<a href="/chris-townsend/">Chris Townsend</a><a href="/books/">Books</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>'),
+    ]:
+        assert old in t, old[:60]
+        t = t.replace(old, new, 1)
+    return t
 
 
 def build_minerva():
@@ -115,6 +230,8 @@ def build_minerva():
         .replace("__DATA__", json.dumps(data, ensure_ascii=False))
     )
     t = re.sub(r"[Tt]he Taxonomy", "Taxonomy", t)
+    t = patch_minerva_nav(t)
+    t = seo_inject("minerva/index.html", t)
     out = DIST / "minerva" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(t, encoding="utf-8")
@@ -169,13 +286,13 @@ def render_page(title, description, active, crumb_tail, body, hash_redirect=Fals
 </div>
 <footer>
   <div class="fcols">
-    <div><b>Taxonomy</b><a href="/">Home</a><a href="/approach/">Approach</a><a href="/chris-townsend/">About Chris</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+    <div><b>Taxonomy</b><a href="/">Home</a><a href="/approach/">Approach</a><a href="/chris-townsend/">About Chris</a><a href="/books/">Books</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
     <div><b>Divisions</b><a href="/minerva/">Minerva</a><a href="/skynet/">Skynet</a><a href="/defence/">Defence</a><a href="/blade-runner/">Blade Runner</a><a href="/medical/">Medical</a><a href="/tech/">Tech</a></div>
     <div><b>Minerva</b><a href="/minerva/standard/">Standard</a><a href="/minerva/fields/">Fields</a><a href="/minerva/browser/">Browser tool</a><a href="/minerva/api/">API</a><a href="/minerva/mathematics/">Mathematics</a><a href="/minerva/claimguard/">ClaimGuard</a><a href="/minerva/evaluation/">Evaluation</a><a href="/minerva/changelog/">Changelog</a></div>
-    <div><b>Chris Townsend</b><a href="/chris-townsend/speaking/">Speaking</a><a href="/chris-townsend/writing/">Writing</a><a href="/chris-townsend/video/">Video</a><a href="/chris-townsend/advisory/">Advisory</a></div>
+    <div><b>Chris Townsend</b><a href="/chris-townsend/speaking/">Speaking</a><a href="/chris-townsend/writing/">Writing</a><a href="/chris-townsend/video/">Video</a><a href="/chris-townsend/advisory/">Advisory</a><a href="/books/">Books</a></div>
   </div>
   <p>Taxonomy · New Zealand<br>
-  <a href="/minerva/">Minerva</a> · <a href="/skynet/">Skynet</a> · <a href="/defence/">Defence</a> · <a href="/blade-runner/">Blade Runner</a> · <a href="/medical/">Medical</a> · <a href="/tech/">Tech</a> · <a href="/chris-townsend/">About Chris</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a><br>
+  <a href="/minerva/">Minerva</a> · <a href="/skynet/">Skynet</a> · <a href="/defence/">Defence</a> · <a href="/blade-runner/">Blade Runner</a> · <a href="/medical/">Medical</a> · <a href="/tech/">Tech</a> · <a href="/chris-townsend/">About Chris</a> · <a href="/books/">Books</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a><br>
   <em>Know what the evidence can actually support.</em></p>
 </footer>
 </div>
@@ -258,6 +375,7 @@ document.getElementById("filter").addEventListener("input", function () {{
 
 
 def write_page(rel, html):
+    html = seo_inject(rel, html)
     out = DIST / rel
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
@@ -286,6 +404,7 @@ def main():
         ("chris-townsend/writing/index.html", "chris-writing.html", "Writing · Chris Townsend", "Writing.", "chris", '<a href="/chris-townsend/">Chris Townsend</a> &gt; Writing', False),
         ("chris-townsend/video/index.html", "chris-video.html", "Video · Chris Townsend", "Video.", "chris", '<a href="/chris-townsend/">Chris Townsend</a> &gt; Video', False),
         ("chris-townsend/advisory/index.html", "chris-advisory.html", "Advisory · Chris Townsend", "Advisory.", "chris", '<a href="/chris-townsend/">Chris Townsend</a> &gt; Advisory', False),
+        ("books/index.html", "books.html", "Books · Chris Townsend", "The Economic Warfare series.", "books", "Books", False),
         ("contact/index.html", "contact.html", "Contact · Taxonomy", "Contact Taxonomy.", "contact", "Contact", False),
         ("privacy/index.html", "privacy.html", "Privacy · Taxonomy", "Privacy.", "privacy", "Privacy", False),
         ("terms/index.html", "terms.html", "Terms · Taxonomy", "Terms.", "terms", "Terms", False),
@@ -306,6 +425,7 @@ def main():
         shutil.rmtree(about)
         print("removed site/dist/about (redirects to /chris-townsend/)")
     (DIST / "_redirects").write_text(REDIRECTS, encoding="utf-8")
+    write_seo_files()
     print("site/dist/_redirects written")
 
 
