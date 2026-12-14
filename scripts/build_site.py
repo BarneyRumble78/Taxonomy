@@ -185,7 +185,9 @@ def write_seo_files():
         urls.append(f"  <url><loc>{BASE}{canonical_path(rel)}</loc></url>")
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n"
     (DIST / "sitemap.xml").write_text(sm, encoding="utf-8")
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+    # Keep Cloudflare's content-signal notice, which it served here before this file existed.
+    header = (ROOT / "site" / "robots-header.txt").read_text(encoding="utf-8").rstrip("\n")
+    (DIST / "robots.txt").write_text(f"{header}\n\nUser-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     assets = ROOT / "site" / "assets"
     for src in sorted(assets.glob("*")):
         target = DIST / ("books" if src.name.startswith("cover-") else ".") / src.name
